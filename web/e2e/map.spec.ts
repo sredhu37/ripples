@@ -7,9 +7,9 @@ test("map: a Paused lesson is not on the trail and numbers stay consecutive", as
   });
   await page.route("**/api/features", (route) => route.fulfill({ json: { "show-loans": false } }));
   await openTrail(page);
-  const stops = page.locator(".trail button.place");
+  const stones = page.locator(".map-stone");
   await expect(page.getByText("Loans", { exact: true })).toHaveCount(0);
-  await expect(stops.nth(5)).toContainText("6. Banks");
+  await expect(stones.nth(5)).toHaveAttribute("aria-label", /Lesson 6: Banks/);
 });
 
 test("map: group sections, badge count and the first stop above the fold on a phone", async ({
@@ -20,23 +20,14 @@ test("map: group sections, badge count and the first stop above the fold on a ph
   await openTrail(page);
   await expect(page.locator(".shelf-count")).toHaveText(/^0 of \d+$/);
   await expect(page.locator(".shelf-row .medal")).toHaveCount(0);
-  await expect(page.locator(".trail h2")).toHaveCount(6);
-  await expect(page.locator(".trail .stop-locked")).toHaveCount(2);
+  await expect(page.locator(".map-group-switcher")).toContainText("Money and Work");
+  await expect(page.locator(".map-stone-locked")).toHaveCount(11);
   const viewportHeight = 844;
-  const continueBox = await page.locator(".continue").boundingBox();
-  const stopBox = await page.locator(".trail button.place").first().boundingBox();
-  expect(continueBox!.y + continueBox!.height).toBeLessThanOrEqual(viewportHeight);
-  expect(stopBox!.y + stopBox!.height).toBeLessThanOrEqual(viewportHeight);
+  const stoneBox = await page.locator(".map-stone").first().boundingBox();
+  expect(stoneBox!.y + stoneBox!.height).toBeLessThanOrEqual(viewportHeight);
   for (const width of [360, 390, 820, 1366]) {
     await page.setViewportSize({ width, height: 844 });
-    // The shelf and the trail fit. The header row is ticket #331 and is not checked here.
-    const right = await page.evaluate(() =>
-      Math.max(
-        ...Array.from(document.querySelectorAll(".shelf, .trail, .trail *")).map(
-          (el) => el.getBoundingClientRect().right,
-        ),
-      ),
-    );
+    const right = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(right).toBeLessThanOrEqual(width);
   }
 });
@@ -66,23 +57,22 @@ test("map: a new family logs in, adds a kid and sees the trail", async ({ page }
   await page.getByRole("button", { name: "Ava", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Ripples" })).toBeVisible();
   await expect(page.getByText("Hi Ava! Pick a place on the trail.")).toBeVisible();
-  await expect(page.locator(".river-svg-bg")).toBeVisible();
-  const stops = page.locator(".trail button.place");
-  await expect(stops).toHaveCount(3);
-  await expect(stops.first()).toBeEnabled();
-  await expect(stops.nth(1)).toBeDisabled();
-  await expect(page.getByRole("button", { name: /^Continue: / })).toBeVisible();
-  // The trail has one section per curriculum group, in order.
-  await expect(page.locator(".trail h2").first()).toHaveText("Money and Work");
+  await expect(page.locator(".map-background")).toBeVisible();
+  const stones = page.locator(".map-stone");
+  await expect(stones).toHaveCount(12);
+  await expect(stones.first()).toBeEnabled();
+  await expect(page.locator(".map-stone-next")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Let's go!" })).toBeVisible();
+  await expect(page.locator(".map-group-switcher")).toContainText("Money and Work");
   await step();
 
   // Switch language: the trail and greeting follow.
   await page.getByRole("button", { name: "DE", exact: true }).click();
   await expect(page.getByText("Hallo Ava! Such dir einen Ort auf dem Pfad aus.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Weiter: / })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Los geht's!" })).toBeVisible();
   await step();
   await page.getByRole("button", { name: "PL", exact: true }).click();
   await expect(page.getByText("Cześć Ava! Wybierz miejsce na ścieżce.")).toBeVisible();
-  await page.locator(".trail").scrollIntoViewIfNeeded();
+  await page.locator(".map-screen").scrollIntoViewIfNeeded();
   await step();
 });

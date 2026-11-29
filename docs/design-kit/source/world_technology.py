@@ -1,31 +1,35 @@
 """Group 6, "Technology": the last stretch of the river, from the first machines to AI, ending at the sea.
 
-Friendly and hopeful: machines are helpers (round, smiling robots watering plants and picking apples), new ideas
-glow in a light-bulb dome, and old workshops sit beside new ones. The river enters from the left (top on phone)
+Friendly and hopeful. Each place shows its lesson's story: the ox plow beside the Steam Mill, bikes and clocks
+on the Bike Factory line, counting beads by the Computer House, tape reels by post and cables on Cable Hill,
+robot arms behind a light curtain in the Robot Workshop, apples and pears in the Idea Lab, the lamplighter's
+ladder on Lamp Street. The river enters from the left (top on phone)
 and, as the end of the journey, flows out into the sea at Lighthouse Point, echoing the harbor on the original map.
 
 Coordinates: landscape 1194 x 834 (same stage as the original map), portrait 390 x PORTRAIT_H.
 """
 from parts import _path_d, points_along
-from scenery import (AMBER, TEAL, computer_house, easel, flowers, helper_robot, house, idea_lab, lighthouse, link,
-                     music_notes, new_shop, river, shop, signal_tower, steam_mill, toy_factory, tree, tuft, veg_rows, hill)
+from scenery import (AMBER, TEAL, computer_house, easel, flowers, hill, house, lighthouse, music_notes, new_shop, river,
+                     steam_mill, tree, tuft)
+from scenery_story import (abacus, bike_factory, cable, cable_pole, idea_lab_learning, lamplighter_ladder, ox_plow,
+                           post_cart, robot_workshop, street_lamp)
 
 ID, NUMBER, TITLE = "technology", 6, "Technology"
 CURRENT = 6  # stone shown as "up next" in the mockups: the Idea Lab
 
 # slug, title, one-line summary (draft copy, to be replaced by the lesson authors)
 LESSONS = [
-    ("tools", "Tools to Steam", "From hand tools to water wheels and steam engines."),
-    ("massproduction", "Mass Production", "Making many of the same thing quickly on a moving line."),
-    ("computers", "Computers", "Machines that follow instructions very, very fast."),
-    ("internet", "The Internet", "Computers everywhere sending messages to each other."),
-    ("automation", "Robots and Automation", "Helper machines that water, pick and carry."),
-    ("ai", "Artificial Intelligence", "Computers that learn from examples. What can they do, and what can't they?"),
-    ("jobs", "Changing Jobs", "As tools change, old jobs change and new ones appear."),
-    ("humanedge", "The Human Edge", "Kindness, ideas and imagination: what people bring that machines can't."),
+    ("tools", "Tools to Steam", "From ox-pulled plows to the first steam engines."),
+    ("massproduction", "Mass Production", "Clocks and bicycles built on a production line instead of by hand."),
+    ("computers", "Computers", "From wooden counting beads to computers."),
+    ("internet", "The Internet", "Data once went by post on tape. Now messages travel through cables."),
+    ("automation", "Robots and Automation", "Robot arms weld and paint in a factory, behind a safety light curtain."),
+    ("ai", "Artificial Intelligence", "A computer learns to tell an apple from a pear from many examples."),
+    ("jobs", "Changing Jobs", "Someone once lit every street lamp by hand. Jobs keep changing."),
+    ("humanedge", "The Human Edge", "What only people can do, like caring and imagining."),
 ]
-PLACE_OF = {1: "Steam Mill", 2: "Toy Factory", 3: "Computer House", 4: "Signal Hill", 5: "Robot Farm", 6: "Idea Lab",
-            7: "Workshop Row", 8: "Lighthouse Point"}
+PLACE_OF = {1: "Steam Mill", 2: "Bike Factory", 3: "Computer House", 4: "Cable Hill", 5: "Robot Workshop", 6: "Idea Lab",
+            7: "Lamp Street", 8: "Lighthouse Point"}
 
 
 def lesson_rows():
@@ -60,8 +64,8 @@ RIVER_L = [(-30, 260), ((100, 250), (220, 150), (380, 160)), ((540, 170), (700, 
            ((520, 650), (640, 720), (800, 730)), ((900, 736), (980, 760), (1060, 790))]
 SEA_L = "M 960 834 C 1000 780, 1060 740, 1120 716 C 1150 704, 1176 698, 1194 694 L 1194 834 Z"
 STONES_L = points_along(RIVER_L, [0.06 + i * (0.89 / 7) for i in range(8)])
-LABELS_L = [("Steam Mill", 140, 318), ("Toy Factory", 366, 312), ("Computer House", 566, 312), ("Signal Hill", 876, 100),
-            ("Robot Farm", 712, 212), ("Idea Lab", 392, 456), ("Workshop Row", 700, 640), ("Lighthouse Point", 976, 556)]
+LABELS_L = [("Steam Mill", 140, 318), ("Bike Factory", 366, 312), ("Computer House", 566, 312), ("Cable Hill", 876, 100),
+            ("Robot Workshop", 776, 364), ("Idea Lab", 392, 456), ("Lamp Street", 700, 640), ("Lighthouse Point", 976, 556)]
 
 
 def landscape_illustration():
@@ -77,21 +81,21 @@ def landscape_illustration():
          f'<path d="{SEA_L}" fill="#3E93A6"/>',
          _wave(1080, 790), _wave(1140, 750), _sailboat(1100, 774)]
     # Steam Mill
-    s += [steam_mill(140, 220)]
+    s += [steam_mill(140, 220), ox_plow(-4, 332)]
     # Toy Factory
-    s += [toy_factory(350, 214)]
+    s += [bike_factory(350, 214)]
     # Computer House
-    s += [computer_house(590, 210)]
-    # Robot Farm: helper robots watering and picking
-    s += [veg_rows(724, 300, 132, 56), helper_robot(736, 252, TEAL, "can"), helper_robot(806, 256, AMBER, "basket"),
-          tree(870, 372, 12, "#D2453A")]
-    # Signal Hill: tower and connected houses
-    s += [signal_tower(1062, 252), house(960, 160, "#C24E2E"), house(1130, 180, AMBER),
-          link(982, 170, 1056, 150), link(1152, 190, 1068, 150)]
+    s += [computer_house(590, 210), abacus(708, 254)]
+    # Robot Workshop: robot arms paint a bike frame behind a safety light curtain
+    s.append(robot_workshop(760, 270))
+    # Cable Hill: tapes once went by post; now messages run through cables between houses
+    s += [house(960, 160, "#C24E2E"), house(1130, 180, AMBER), cable_pole(1030, 230), cable_pole(1090, 244),
+          cable(982, 150, 1024, 176), cable(1036, 176, 1083, 190), cable(1097, 190, 1152, 170), post_cart(964, 228)]
     # Idea Lab
-    s += [idea_lab(380, 352)]
+    s += [idea_lab_learning(380, 352)]
     # Workshop Row: an old wheelwright beside newer workshops
-    s += [shop(700, 560, "#C24E2E", "wheel"), new_shop(770, 560, TEAL, "gear"), new_shop(840, 560, AMBER, "screen")]
+    s += [street_lamp(712, 624), street_lamp(750, 624, lit=False), lamplighter_ladder(716, 624),
+          new_shop(770, 560, TEAL, "gear"), new_shop(840, 560, AMBER, "screen")]
     # Lighthouse Point: where the river meets the sea
     s += [lighthouse(1150, 704), easel(1006, 600), music_notes(1066, 640), flowers(1040, 672), flowers(990, 676)]
     # village, trees, details
@@ -111,8 +115,8 @@ RIVER_P = [(300, -20), ((300, 140), (80, 140), (80, 290)), ((80, 450), (310, 420
 SEA_P = "M 0 1590 C 110 1560, 250 1620, 390 1570 L 390 1800 L 0 1800 Z"
 # Stones sit on the path up to its last bend, so extending the downstream tail never moves them.
 STONES_P = points_along(RIVER_P[:-1], [0.10 + i * (0.86 / 7) for i in range(8)])
-LABELS_P = [("Steam Mill", 236, 300), ("Toy Factory", 232, 404), ("Computer House", 140, 556), ("Signal Hill", 14, 598),
-            ("Robot Farm", 240, 934), ("Idea Lab", 34, 1190), ("Workshop Row", 20, 1322), ("Lighthouse Point", 184, 1404)]
+LABELS_P = [("Steam Mill", 236, 300), ("Bike Factory", 232, 404), ("Computer House", 140, 556), ("Cable Hill", 14, 598),
+            ("Robot Workshop", 236, 934), ("Idea Lab", 34, 1190), ("Lamp Street", 20, 1322), ("Lighthouse Point", 184, 1404)]
 
 
 def portrait_illustration():
@@ -127,16 +131,18 @@ def portrait_illustration():
          river(d, 44),
          f'<path d="{SEA_P}" fill="#3E93A6"/>',
          _wave(40, 1660), _wave(240, 1700), _wave(120, 1750), _sailboat(250, 1640)]
-    s += [_scaled(steam_mill, 214, 214, 0.85)]
-    s += [_scaled(toy_factory, 204, 318, 0.85)]
-    s += [computer_house(22, 480)]
-    s += [signal_tower(84, 770), house(14, 650, "#C24E2E"), house(130, 690, AMBER), link(36, 662, 80, 662), link(152, 702, 90, 662, 2)]
-    s += [veg_rows(214, 856, 150, 56), helper_robot(220, 806, TEAL, "can"), helper_robot(300, 810, AMBER, "basket")]
-    s += [idea_lab(20, 1082)]
-    s += [shop(16, 1244, "#C24E2E", "wheel"), new_shop(82, 1244, TEAL, "gear"), new_shop(148, 1244, AMBER, "screen")]
+    s += [_scaled(steam_mill, 214, 214, 0.85), _scaled(ox_plow, 6, 140, 0.6)]
+    s += [_scaled(bike_factory, 204, 318, 0.85)]
+    s += [computer_house(22, 480), _scaled(abacus, 146, 500, 0.8)]
+    s += [house(14, 650, "#C24E2E"), house(130, 690, AMBER), cable_pole(90, 722), cable(36, 640, 84, 668), cable(97, 668, 152, 680),
+          post_cart(24, 736)]
+    s.append(_scaled(robot_workshop, 214, 806, 0.9))
+    s += [idea_lab_learning(20, 1082)]
+    s += [street_lamp(26, 1310), street_lamp(60, 1310, lit=False), lamplighter_ladder(30, 1310),
+          new_shop(82, 1244, TEAL, "gear"), new_shop(148, 1244, AMBER, "screen")]
     s += [easel(232, 1446), music_notes(296, 1476), lighthouse(342, 1590), flowers(220, 1508), flowers(290, 1520)]
     s += [house(300, 1100, "#1F6B7A")]
-    s += [tree(x, y, r) for x, y, r in [(40, 120, 12), (30, 220, 12), (360, 420, 11), (200, 560, 11), (360, 760, 12),
+    s += [tree(x, y, r) for x, y, r in [(30, 220, 12), (360, 420, 11), (200, 560, 11), (360, 760, 12),
                                         (200, 960, 11), (360, 1000, 12), (360, 1300, 12), (30, 1430, 12), (360, 1420, 11)]]
     s += [tuft(x, y) for x, y in [(180, 230), (40, 420), (240, 760), (60, 980), (220, 1180), (60, 1520)]]
     return "\n".join(s)

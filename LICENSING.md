@@ -14,6 +14,7 @@ These files are covered by CC BY-NC-ND 4.0 (share with credit, no commercial use
 - `src/content/**` (stories, questions, fact cards, diagrams, toys, all languages)
 - `src/timeline/data.ts`
 - `src/components/Otto.tsx` and `src/components/cast.tsx` (Otto and the cast of characters)
+- `web/src/kit/otto/**` and `web/src/kit/icons/**` (Otto and the icons from the design kit, `docs/design-kit/`)
 - `public/icon.svg` and `public/apple-touch-icon.png`
 - `public/audio/**` (Otto's voice files, see below)
 
@@ -65,6 +66,10 @@ The npm dependencies keep their own licenses (mostly MIT). They are not covered 
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.1 land and India point of view                                | Coastlines, India's outline, the present-day map | Public domain                                                                                                                                                  |
 
 Every shape is cut to Natural Earth land, so the files hold no coastline from a share-alike source. The sources were checked on 2026-11-24 in [#374](https://github.com/sredhu37/ripples/issues/374) and [#380](https://github.com/sredhu37/ripples/issues/380) (reading of the license pages, not legal advice). The Python tools that make the files (shapely, pyshp, numpy, matplotlib) are not part of the app.
+
+## Fonts
+
+`web/src/kit/fonts/` holds Fredoka and Nunito, built by `npm run fonts` (`scripts/fonts/`) from the [Google Fonts](https://github.com/google/fonts) sources. Both are under the SIL Open Font License 1.1 (`OFL-Fredoka.txt`, `OFL-Nunito.txt` next to the fonts), not under the licenses above. Fredoka is a modified version: the Polish letters are added as base letter plus accent. Neither font declares a Reserved Font Name, so the modified font keeps its name.
 
 ## Contributions
 

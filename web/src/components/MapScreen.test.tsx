@@ -61,8 +61,10 @@ describe("MapScreen with a Paused lesson", () => {
     expect(container.querySelectorAll(".shelf-row .medal-on").length).toBe(5);
     expect(container.querySelector(".shelf-count")?.textContent).toBe(`5 of ${LESSONS.length - 1}`);
     expect(container.textContent).not.toContain("Loans");
-    // Trail numbers stay consecutive: "Loans" was 6, "Banks" is now 6.
-    expect(container.querySelectorAll(".trail .stop")[5].textContent).toContain("6. Banks");
+    // The paused lesson is omitted from the current map.
+    expect(container.querySelectorAll(".map-stone").length).toBe(11);
+    expect(container.querySelector('[aria-label*="Lesson 6: Banks"]')).toBeTruthy();
+    expect(container.textContent).not.toContain("Loans");
     expect(progress.badges).toContain("loans");
     done();
 
@@ -76,10 +78,9 @@ describe("MapScreen with disabled lessons", () => {
   it("hides disabled lessons from trail and renumbers remaining stops consecutively", async () => {
     const progress: Progress = { ...emptyProgress(), name: "Child", disabledLessons: ["work"] };
     const { container, done } = await renderMap(progress);
-    const trailStops = container.querySelectorAll(".trail .stop");
-    expect(trailStops[0].textContent).toContain("1. What is money?");
-    // "Work and pay" was skipped, so stop 2 is "Savings".
-    expect(trailStops[1].textContent).toContain("2. Savings");
+    const mapStones = container.querySelectorAll(".map-stone");
+    expect(mapStones[0].getAttribute("aria-label")).toContain("Lesson 1: What is money?");
+    expect(mapStones[1].getAttribute("aria-label")).toContain("Lesson 2: Savings");
     expect(container.textContent).not.toContain("Work and pay");
     expect(container.querySelector(".shelf-count")?.textContent).toBe(`0 of ${LESSONS.length - 1}`);
     done();
@@ -88,7 +89,7 @@ describe("MapScreen with disabled lessons", () => {
   it("skips disabled lessons for the continue button", async () => {
     const progress: Progress = { ...emptyProgress(), name: "Child", disabledLessons: ["money"] };
     const { container, done } = await renderMap(progress);
-    expect(container.querySelector(".continue")?.textContent).toContain("Work and pay");
+    expect(container.querySelector(".map-stone-card h2")?.textContent).toBe("Work and pay");
     done();
   });
 });
@@ -98,12 +99,10 @@ describe("MapScreen order", () => {
     const group1 = CURRICULUM_GROUPS[0].lessonIds;
     const progress: Progress = { ...emptyProgress(), name: "Child", badges: [...group1] };
     const { container, done } = await renderMap(progress);
-    const stops = container.querySelectorAll(".trail .stop");
-    // 12 done, then the next stop and two locked ones: 12 + 3 = 15 in full, numbered on.
-    expect(stops[12].textContent).toContain("13. ");
-    expect(stops.length).toBe(15);
-    const first = LESSONS.find((l) => l.id === CURRICULUM_GROUPS[1].lessonIds[0])!;
-    expect(container.querySelector(".continue")?.textContent).toContain(first.title.en);
+    expect(container.querySelector(".map-group-switcher")?.textContent).toContain("Business");
+    expect(container.querySelector(".map-stone-next")?.getAttribute("aria-label")).toContain(
+      "Costs and profit",
+    );
     done();
   });
 });
@@ -116,10 +115,9 @@ describe("MapScreen fresh profile", () => {
       "Your first badge is waiting",
     );
     expect(container.querySelectorAll(".shelf-row .medal").length).toBe(0);
-    expect(container.querySelectorAll(".trail h2").length).toBe(CURRICULUM_GROUPS.length);
-    expect(container.querySelectorAll(".trail .stop-locked").length).toBe(2);
-    expect(container.querySelectorAll(".trail .stop-next").length).toBe(1);
-    expect(container.querySelector(".trail-group-muted")?.textContent).toContain("Lessons:");
+    expect(container.querySelector(".map-group-switcher")?.textContent).toContain("Money and Work");
+    expect(container.querySelectorAll(".map-stone-locked").length).toBe(11);
+    expect(container.querySelectorAll(".map-stone-next").length).toBe(1);
     done();
   });
 
@@ -130,7 +128,8 @@ describe("MapScreen fresh profile", () => {
       disabledLessons: [...CURRICULUM_GROUPS[1].lessonIds],
     };
     const { container, done } = await renderMap(progress);
-    expect(container.querySelectorAll(".trail h2").length).toBe(CURRICULUM_GROUPS.length - 1);
+    expect(container.querySelector(".map-group-switcher")?.textContent).toContain("Money and Work");
+    expect(container.textContent).not.toContain("Business");
     done();
   });
 });

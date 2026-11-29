@@ -1,0 +1,1890 @@
+{
+  "mapSize": {
+    "width": 1194,
+    "height": 834
+  },
+  "mapPortraitSize": {
+    "width": 390,
+    "height": 1500
+  },
+  "landmarks": [
+    {
+      "name": "Otto's Den",
+      "labelAt": {
+        "x": 30,
+        "y": 310
+      }
+    },
+    {
+      "name": "Market Square",
+      "labelAt": {
+        "x": 672,
+        "y": 96
+      }
+    },
+    {
+      "name": "Town Hall",
+      "labelAt": {
+        "x": 588,
+        "y": 380
+      }
+    },
+    {
+      "name": "Harbor",
+      "labelAt": {
+        "x": 884,
+        "y": 626
+      }
+    }
+  ],
+  "landmarksPortrait": [
+    {
+      "name": "Otto's Den",
+      "labelAt": {
+        "x": 16,
+        "y": 166
+      }
+    },
+    {
+      "name": "Market Square",
+      "labelAt": {
+        "x": 214,
+        "y": 196
+      }
+    },
+    {
+      "name": "Town Hall",
+      "labelAt": {
+        "x": 236,
+        "y": 592
+      }
+    },
+    {
+      "name": "Harbor",
+      "labelAt": {
+        "x": 244,
+        "y": 1118
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "money",
+      "number": 1,
+      "title": "Money and Work",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "money",
+          "title": "What is money?",
+          "place": "Swap Stall",
+          "summary": "Finn has fish but wants bread. Swapping is hard; coins make it easy.",
+          "map": {
+            "x": 223,
+            "y": 241
+          },
+          "mapPortrait": {
+            "x": 235,
+            "y": 229
+          }
+        },
+        {
+          "n": 2,
+          "slug": "work",
+          "title": "Work and pay",
+          "place": "Craft Lane",
+          "summary": "Bea the baker, Sam the shoemaker and the boat fixer earn coins for their work.",
+          "map": {
+            "x": 375,
+            "y": 256
+          },
+          "mapPortrait": {
+            "x": 310,
+            "y": 410
+          }
+        },
+        {
+          "n": 3,
+          "slug": "savings",
+          "title": "Savings",
+          "place": "Pip's Cottage",
+          "summary": "Pip saves pocket money in a piggy bank and a rainy-day jar for a red bike.",
+          "map": {
+            "x": 519,
+            "y": 198
+          },
+          "mapPortrait": {
+            "x": 126,
+            "y": 512
+          }
+        },
+        {
+          "n": 4,
+          "slug": "business",
+          "title": "Starting a business",
+          "place": "Ice Cream Cart",
+          "summary": "Finn builds an ice cream cart and hires Leo. But on rainy days nobody buys.",
+          "map": {
+            "x": 669,
+            "y": 168
+          },
+          "mapPortrait": {
+            "x": 121,
+            "y": 685
+          }
+        },
+        {
+          "n": 5,
+          "slug": "equity",
+          "title": "Assets and equity",
+          "place": "Ice Cream Cart",
+          "summary": "Mira pays for a waffle press for Finn's cart and owns part of it.",
+          "map": {
+            "x": 803,
+            "y": 240
+          },
+          "mapPortrait": {
+            "x": 303,
+            "y": 791
+          }
+        },
+        {
+          "n": 6,
+          "slug": "loans",
+          "title": "Loans",
+          "place": "River Bank",
+          "summary": "Bea borrows coins from her neighbour Pim for a big oven and pays them back.",
+          "map": {
+            "x": 808,
+            "y": 382
+          },
+          "mapPortrait": {
+            "x": 234,
+            "y": 962
+          }
+        },
+        {
+          "n": 7,
+          "slug": "banks",
+          "title": "Banks",
+          "place": "River Bank",
+          "summary": "Finn keeps his coins in the bank, not under his bed. The bank lends them to Bea.",
+          "map": {
+            "x": 668,
+            "y": 441
+          },
+          "mapPortrait": {
+            "x": 72,
+            "y": 1089
+          }
+        },
+        {
+          "n": 8,
+          "slug": "interest",
+          "title": "Interest",
+          "place": "River Bank",
+          "summary": "Finn pays back a little more than he borrowed.",
+          "map": {
+            "x": 534,
+            "y": 511
+          },
+          "mapPortrait": {
+            "x": 193,
+            "y": 1239
+          }
+        },
+        {
+          "n": 9,
+          "slug": "taxes",
+          "title": "Taxes",
+          "place": "Town Square",
+          "summary": "Everyone pays a little into the town chest to fix the harbour road.",
+          "map": {
+            "x": 548,
+            "y": 658
+          },
+          "mapPortrait": {
+            "x": 319,
+            "y": 1389
+          }
+        },
+        {
+          "n": 10,
+          "slug": "inflation",
+          "title": "Prices and inflation",
+          "place": "Town Square",
+          "summary": "A scoop of ice cream cost one coin last summer. Now it costs more.",
+          "map": {
+            "x": 686,
+            "y": 720
+          },
+          "mapPortrait": {
+            "x": 160,
+            "y": 1516
+          }
+        },
+        {
+          "n": 11,
+          "slug": "printing",
+          "title": "Why not print money?",
+          "place": "Town Square",
+          "summary": "Mayor Moss prints lots of new coins, and prices go up.",
+          "map": {
+            "x": 839,
+            "y": 696
+          },
+          "mapPortrait": {
+            "x": 84,
+            "y": 1687
+          }
+        },
+        {
+          "n": 12,
+          "slug": "rates",
+          "title": "Interest rates up and down",
+          "place": "Big Dial",
+          "summary": "The town bank turns a dial, like a thermostat, when the town runs too hot or too cold.",
+          "map": {
+            "x": 990,
+            "y": 670
+          },
+          "mapPortrait": {
+            "x": 255,
+            "y": 1812
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-money.svg",
+        "labels": [
+          {
+            "name": "Swap Stall",
+            "x": 16,
+            "y": 252
+          },
+          {
+            "name": "Craft Lane",
+            "x": 300,
+            "y": 430
+          },
+          {
+            "name": "Pip's Cottage",
+            "x": 484,
+            "y": 356
+          },
+          {
+            "name": "Ice Cream Cart",
+            "x": 846,
+            "y": 98
+          },
+          {
+            "name": "River Bank",
+            "x": 640,
+            "y": 352
+          },
+          {
+            "name": "Town Square",
+            "x": 612,
+            "y": 612
+          },
+          {
+            "name": "Big Dial",
+            "x": 930,
+            "y": 560
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 2240
+        },
+        "background": "assets/illustrations/map-money-portrait.svg",
+        "labels": [
+          {
+            "name": "Swap Stall",
+            "x": 262,
+            "y": 150
+          },
+          {
+            "name": "Craft Lane",
+            "x": 14,
+            "y": 410
+          },
+          {
+            "name": "Pip's Cottage",
+            "x": 232,
+            "y": 616
+          },
+          {
+            "name": "Ice Cream Cart",
+            "x": 14,
+            "y": 874
+          },
+          {
+            "name": "River Bank",
+            "x": 252,
+            "y": 1160
+          },
+          {
+            "name": "Town Square",
+            "x": 18,
+            "y": 1414
+          },
+          {
+            "name": "Big Dial",
+            "x": 40,
+            "y": 1990
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    },
+    {
+      "id": "business",
+      "number": 2,
+      "title": "Business",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "profit",
+          "title": "Costs and profit",
+          "place": "Bea's Bakery",
+          "summary": "From each loaf, Bea pays for flour and rent. The rest is her profit.",
+          "map": {
+            "x": 94,
+            "y": 387
+          },
+          "mapPortrait": {
+            "x": 243,
+            "y": 149
+          }
+        },
+        {
+          "n": 2,
+          "slug": "sales",
+          "title": "Making sales",
+          "place": "Fish Market",
+          "summary": "Finn waits at his fish table at the harbour market for buyers.",
+          "map": {
+            "x": 301,
+            "y": 241
+          },
+          "mapPortrait": {
+            "x": 269,
+            "y": 348
+          }
+        },
+        {
+          "n": 3,
+          "slug": "ticketsize",
+          "title": "Small and big prices",
+          "place": "Shop Lane",
+          "summary": "Bea sells many cheap sweet rolls; Sam sells one expensive pair of boots.",
+          "map": {
+            "x": 532,
+            "y": 164
+          },
+          "mapPortrait": {
+            "x": 99,
+            "y": 489
+          }
+        },
+        {
+          "n": 4,
+          "slug": "marketshare",
+          "title": "Market share",
+          "place": "Apple Stands",
+          "summary": "Finn's and Clara's apple stands share the same buyers.",
+          "map": {
+            "x": 774,
+            "y": 236
+          },
+          "mapPortrait": {
+            "x": 164,
+            "y": 674
+          }
+        },
+        {
+          "n": 5,
+          "slug": "competition",
+          "title": "Friendly competition",
+          "place": "Two Bakeries",
+          "summary": "Luca opens a second bakery across the street from Bea's.",
+          "map": {
+            "x": 870,
+            "y": 377
+          },
+          "mapPortrait": {
+            "x": 310,
+            "y": 828
+          }
+        },
+        {
+          "n": 6,
+          "slug": "marketing",
+          "title": "Spreading the word",
+          "place": "Big Sign",
+          "summary": "Sam paints a big sign at the harbour crossroads for his dry boots.",
+          "map": {
+            "x": 669,
+            "y": 533
+          },
+          "mapPortrait": {
+            "x": 172,
+            "y": 987
+          }
+        },
+        {
+          "n": 7,
+          "slug": "hiring",
+          "title": "Hiring and risk",
+          "place": "Busy Bakery",
+          "summary": "Bea's bakery is too busy for one, so she hires Leo.",
+          "map": {
+            "x": 764,
+            "y": 709
+          },
+          "mapPortrait": {
+            "x": 107,
+            "y": 1175
+          }
+        },
+        {
+          "n": 8,
+          "slug": "scale",
+          "title": "Big and small business",
+          "place": "Boot Factory",
+          "summary": "Sam sews one pair of boots a week; a big boot factory opens across the bay.",
+          "map": {
+            "x": 1017,
+            "y": 685
+          },
+          "mapPortrait": {
+            "x": 278,
+            "y": 1318
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-business.svg",
+        "labels": [
+          {
+            "name": "Bea's Bakery",
+            "x": 24,
+            "y": 156
+          },
+          {
+            "name": "Fish Market",
+            "x": 176,
+            "y": 150
+          },
+          {
+            "name": "Shop Lane",
+            "x": 396,
+            "y": 334
+          },
+          {
+            "name": "Apple Stands",
+            "x": 900,
+            "y": 230
+          },
+          {
+            "name": "Two Bakeries",
+            "x": 636,
+            "y": 396
+          },
+          {
+            "name": "Big Sign",
+            "x": 492,
+            "y": 566
+          },
+          {
+            "name": "Busy Bakery",
+            "x": 876,
+            "y": 600
+          },
+          {
+            "name": "Boot Factory",
+            "x": 1040,
+            "y": 596
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 1760
+        },
+        "background": "assets/illustrations/map-business-portrait.svg",
+        "labels": [
+          {
+            "name": "Bea's Bakery",
+            "x": 14,
+            "y": 296
+          },
+          {
+            "name": "Fish Market",
+            "x": 150,
+            "y": 198
+          },
+          {
+            "name": "Shop Lane",
+            "x": 232,
+            "y": 560
+          },
+          {
+            "name": "Apple Stands",
+            "x": 14,
+            "y": 836
+          },
+          {
+            "name": "Two Bakeries",
+            "x": 232,
+            "y": 704
+          },
+          {
+            "name": "Big Sign",
+            "x": 254,
+            "y": 1124
+          },
+          {
+            "name": "Busy Bakery",
+            "x": 14,
+            "y": 1374
+          },
+          {
+            "name": "Boot Factory",
+            "x": 40,
+            "y": 1528
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    },
+    {
+      "id": "markets",
+      "number": 3,
+      "title": "Markets",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "supplydemand",
+          "title": "Supply and demand",
+          "place": "Town Pier",
+          "summary": "Finn sells six fish at the Ripple Town pier and tries different prices.",
+          "map": {
+            "x": 90,
+            "y": 186
+          },
+          "mapPortrait": {
+            "x": 195,
+            "y": 117
+          }
+        },
+        {
+          "n": 2,
+          "slug": "commodities",
+          "title": "Raw commodities",
+          "place": "Grain Silo",
+          "summary": "Maya and Tom bring wheat to the town silo. The weather changes the harvest.",
+          "map": {
+            "x": 275,
+            "y": 210
+          },
+          "mapPortrait": {
+            "x": 81,
+            "y": 279
+          }
+        },
+        {
+          "n": 3,
+          "slug": "gold",
+          "title": "Gold and safe harbors",
+          "place": "Shell Vault",
+          "summary": "Captain Coral shows Otto an old gold bar in the vault.",
+          "map": {
+            "x": 459,
+            "y": 208
+          },
+          "mapPortrait": {
+            "x": 236,
+            "y": 410
+          }
+        },
+        {
+          "n": 4,
+          "slug": "currencies",
+          "title": "Currencies",
+          "place": "Exchange Bridge",
+          "summary": "Finn's gold coins are too heavy, so he keeps them in a vault and pays with a paper note.",
+          "map": {
+            "x": 646,
+            "y": 185
+          },
+          "mapPortrait": {
+            "x": 288,
+            "y": 588
+          }
+        },
+        {
+          "n": 5,
+          "slug": "fx",
+          "title": "Exchange rates",
+          "place": "Exchange Bridge",
+          "summary": "A child takes their money to another country to buy a toy car.",
+          "map": {
+            "x": 827,
+            "y": 230
+          },
+          "mapPortrait": {
+            "x": 111,
+            "y": 702
+          }
+        },
+        {
+          "n": 6,
+          "slug": "stocks",
+          "title": "Shares and dividends",
+          "place": "Cider Mill",
+          "summary": "Neighbours help pay for Maya's cider mill and own a share of it.",
+          "map": {
+            "x": 895,
+            "y": 374
+          },
+          "mapPortrait": {
+            "x": 143,
+            "y": 883
+          }
+        },
+        {
+          "n": 7,
+          "slug": "bonds",
+          "title": "Bonds and debt",
+          "place": "Harbour Wall",
+          "summary": "Sam lends coins to the town for a harbour wall, written on a scroll.",
+          "map": {
+            "x": 718,
+            "y": 418
+          },
+          "mapPortrait": {
+            "x": 306,
+            "y": 1009
+          }
+        },
+        {
+          "n": 8,
+          "slug": "stocksvsbonds",
+          "title": "Stocks vs bonds",
+          "place": "Coral's Ship",
+          "summary": "Finn owns part of Captain Coral's ship, Bea lends it coins. Who does better?",
+          "map": {
+            "x": 532,
+            "y": 401
+          },
+          "mapPortrait": {
+            "x": 198,
+            "y": 1168
+          }
+        },
+        {
+          "n": 9,
+          "slug": "derivatives",
+          "title": "Contracts and risk hedging",
+          "place": "Windmill Farm",
+          "summary": "In spring, Maya and Bea agree today on the wheat price for autumn.",
+          "map": {
+            "x": 518,
+            "y": 567
+          },
+          "mapPortrait": {
+            "x": 82,
+            "y": 1323
+          }
+        },
+        {
+          "n": 10,
+          "slug": "philanthropy",
+          "title": "Giving back forever",
+          "place": "Swim and Read",
+          "summary": "Captain Coral's fund pays for reading and swimming lessons for years.",
+          "map": {
+            "x": 652,
+            "y": 691
+          },
+          "mapPortrait": {
+            "x": 240,
+            "y": 1453
+          }
+        },
+        {
+          "n": 11,
+          "slug": "supply_demand",
+          "title": "Prices and Scarcity",
+          "place": "Market Street",
+          "summary": "A storm hits the apple orchard. What happens at the market?",
+          "map": {
+            "x": 838,
+            "y": 688
+          },
+          "mapPortrait": {
+            "x": 285,
+            "y": 1632
+          }
+        },
+        {
+          "n": 12,
+          "slug": "scarcity_prices",
+          "title": "Salaries and Assets",
+          "place": "Engine Shop",
+          "summary": "Few can fix a jet engine, many can carry boxes. Rare skills cost more.",
+          "map": {
+            "x": 1024,
+            "y": 677
+          },
+          "mapPortrait": {
+            "x": 107,
+            "y": 1746
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-markets.svg",
+        "labels": [
+          {
+            "name": "Town Pier",
+            "x": 40,
+            "y": 300
+          },
+          {
+            "name": "Grain Silo",
+            "x": 226,
+            "y": 372
+          },
+          {
+            "name": "Shell Vault",
+            "x": 384,
+            "y": 344
+          },
+          {
+            "name": "Exchange Bridge",
+            "x": 548,
+            "y": 98
+          },
+          {
+            "name": "Cider Mill",
+            "x": 754,
+            "y": 366
+          },
+          {
+            "name": "Harbour Wall",
+            "x": 560,
+            "y": 232
+          },
+          {
+            "name": "Coral's Ship",
+            "x": 556,
+            "y": 440
+          },
+          {
+            "name": "Windmill Farm",
+            "x": 566,
+            "y": 604
+          },
+          {
+            "name": "Swim and Read",
+            "x": 664,
+            "y": 790
+          },
+          {
+            "name": "Market Street",
+            "x": 812,
+            "y": 790
+          },
+          {
+            "name": "Engine Shop",
+            "x": 1060,
+            "y": 786
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 2200
+        },
+        "background": "assets/illustrations/map-markets-portrait.svg",
+        "labels": [
+          {
+            "name": "Town Pier",
+            "x": 16,
+            "y": 216
+          },
+          {
+            "name": "Grain Silo",
+            "x": 226,
+            "y": 330
+          },
+          {
+            "name": "Shell Vault",
+            "x": 22,
+            "y": 494
+          },
+          {
+            "name": "Exchange Bridge",
+            "x": 214,
+            "y": 724
+          },
+          {
+            "name": "Cider Mill",
+            "x": 226,
+            "y": 948
+          },
+          {
+            "name": "Harbour Wall",
+            "x": 14,
+            "y": 1066
+          },
+          {
+            "name": "Coral's Ship",
+            "x": 250,
+            "y": 1060
+          },
+          {
+            "name": "Windmill Farm",
+            "x": 236,
+            "y": 1396
+          },
+          {
+            "name": "Swim and Read",
+            "x": 20,
+            "y": 1540
+          },
+          {
+            "name": "Market Street",
+            "x": 150,
+            "y": 1700
+          },
+          {
+            "name": "Engine Shop",
+            "x": 230,
+            "y": 1856
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    },
+    {
+      "id": "government",
+      "number": 4,
+      "title": "Governments",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "whygovernment",
+          "title": "Why Government?",
+          "place": "Village Well",
+          "summary": "The village well belongs to everyone, so nobody fixes it.",
+          "map": {
+            "x": 84,
+            "y": 173
+          },
+          "mapPortrait": {
+            "x": 206,
+            "y": 108
+          }
+        },
+        {
+          "n": 2,
+          "slug": "elections",
+          "title": "How Leaders are Chosen",
+          "place": "Voting Square",
+          "summary": "The town votes on a pier or a pavilion, with paper slips in a locked box.",
+          "map": {
+            "x": 260,
+            "y": 218
+          },
+          "mapPortrait": {
+            "x": 90,
+            "y": 277
+          }
+        },
+        {
+          "n": 3,
+          "slug": "democracy",
+          "title": "Democracy",
+          "place": "Voting Square",
+          "summary": "Mayor Moss wants all the town's coins for a tower. The town talks and finds a middle way.",
+          "map": {
+            "x": 437,
+            "y": 191
+          },
+          "mapPortrait": {
+            "x": 226,
+            "y": 428
+          }
+        },
+        {
+          "n": 4,
+          "slug": "monarchy",
+          "title": "Monarchy",
+          "place": "Castle Island",
+          "summary": "On Castle Island, the royal family makes the rules.",
+          "map": {
+            "x": 614,
+            "y": 149
+          },
+          "mapPortrait": {
+            "x": 302,
+            "y": 608
+          }
+        },
+        {
+          "n": 5,
+          "slug": "dictatorship",
+          "title": "Dictatorship",
+          "place": "Far Harbor",
+          "summary": "In Far Harbor nobody may tell the ruler about a leaking pipe, so it is never fixed.",
+          "map": {
+            "x": 789,
+            "y": 188
+          },
+          "mapPortrait": {
+            "x": 139,
+            "y": 740
+          }
+        },
+        {
+          "n": 6,
+          "slug": "capitalism",
+          "title": "Capitalism",
+          "place": "Market Square",
+          "summary": "Leo opens a second bakery across the market square from Bea's.",
+          "map": {
+            "x": 880,
+            "y": 329
+          },
+          "mapPortrait": {
+            "x": 105,
+            "y": 928
+          }
+        },
+        {
+          "n": 7,
+          "slug": "communism",
+          "title": "Communism",
+          "place": "High Valley",
+          "summary": "In High Valley one planning desk shares out coats and shoes equally.",
+          "map": {
+            "x": 741,
+            "y": 428
+          },
+          "mapPortrait": {
+            "x": 277,
+            "y": 1052
+          }
+        },
+        {
+          "n": 8,
+          "slug": "powertriangle",
+          "title": "The Power Triangle",
+          "place": "Three Houses",
+          "summary": "Homes, shops and the town hall keep each other in balance, like a three-cornered table.",
+          "map": {
+            "x": 562,
+            "y": 416
+          },
+          "mapPortrait": {
+            "x": 260,
+            "y": 1243
+          }
+        },
+        {
+          "n": 9,
+          "slug": "centralbanks",
+          "title": "Central Banks",
+          "place": "Central Bank",
+          "summary": "Even Bea's bank has a bank of its own.",
+          "map": {
+            "x": 542,
+            "y": 562
+          },
+          "mapPortrait": {
+            "x": 93,
+            "y": 1371
+          }
+        },
+        {
+          "n": 10,
+          "slug": "bailouts",
+          "title": "Bank bailouts",
+          "place": "Central Bank",
+          "summary": "When one big bank falls, others fall like dominoes. Mayor Moss steps in.",
+          "map": {
+            "x": 686,
+            "y": 669
+          },
+          "mapPortrait": {
+            "x": 156,
+            "y": 1554
+          }
+        },
+        {
+          "n": 11,
+          "slug": "deficit",
+          "title": "Deficits and national debt",
+          "place": "Tax Pot",
+          "summary": "The town wants a school, a road, a park and a harbour wall, but the tax pot is too small.",
+          "map": {
+            "x": 864,
+            "y": 687
+          },
+          "mapPortrait": {
+            "x": 299,
+            "y": 1700
+          }
+        },
+        {
+          "n": 12,
+          "slug": "gdp",
+          "title": "GDP",
+          "place": "Tally Hill",
+          "summary": "Counting all the fish, bread and shoes the town makes in one year.",
+          "map": {
+            "x": 1044,
+            "y": 660
+          },
+          "mapPortrait": {
+            "x": 198,
+            "y": 1872
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-government.svg",
+        "labels": [
+          {
+            "name": "Village Well",
+            "x": 62,
+            "y": 412
+          },
+          {
+            "name": "Voting Square",
+            "x": 298,
+            "y": 352
+          },
+          {
+            "name": "Castle Island",
+            "x": 618,
+            "y": 350
+          },
+          {
+            "name": "Far Harbor",
+            "x": 802,
+            "y": 232
+          },
+          {
+            "name": "Market Square",
+            "x": 924,
+            "y": 236
+          },
+          {
+            "name": "High Valley",
+            "x": 1070,
+            "y": 236
+          },
+          {
+            "name": "Three Houses",
+            "x": 606,
+            "y": 462
+          },
+          {
+            "name": "Central Bank",
+            "x": 642,
+            "y": 792
+          },
+          {
+            "name": "Tax Pot",
+            "x": 982,
+            "y": 594
+          },
+          {
+            "name": "Tally Hill",
+            "x": 940,
+            "y": 772
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 2300
+        },
+        "background": "assets/illustrations/map-government-portrait.svg",
+        "labels": [
+          {
+            "name": "Village Well",
+            "x": 236,
+            "y": 268
+          },
+          {
+            "name": "Voting Square",
+            "x": 14,
+            "y": 534
+          },
+          {
+            "name": "Castle Island",
+            "x": 14,
+            "y": 664
+          },
+          {
+            "name": "Far Harbor",
+            "x": 252,
+            "y": 800
+          },
+          {
+            "name": "Market Square",
+            "x": 200,
+            "y": 918
+          },
+          {
+            "name": "High Valley",
+            "x": 14,
+            "y": 1094
+          },
+          {
+            "name": "Three Houses",
+            "x": 226,
+            "y": 1296
+          },
+          {
+            "name": "Central Bank",
+            "x": 254,
+            "y": 1440
+          },
+          {
+            "name": "Tax Pot",
+            "x": 20,
+            "y": 1720
+          },
+          {
+            "name": "Tally Hill",
+            "x": 236,
+            "y": 2034
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    },
+    {
+      "id": "history",
+      "number": 5,
+      "title": "History",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "mughals",
+          "title": "The Mughals",
+          "place": "Garden Palace",
+          "summary": "Emperor Akbar's domes, roads and gardens.",
+          "map": {
+            "x": 122,
+            "y": 285
+          },
+          "mapPortrait": {
+            "x": 207,
+            "y": 143
+          }
+        },
+        {
+          "n": 2,
+          "slug": "spicetrade",
+          "title": "The Spice Trade",
+          "place": "Spice Port",
+          "summary": "A sack of pepper travels by camel and by sailing ship.",
+          "map": {
+            "x": 360,
+            "y": 175
+          },
+          "mapPortrait": {
+            "x": 300,
+            "y": 342
+          }
+        },
+        {
+          "n": 3,
+          "slug": "britishinindia",
+          "title": "The British in India",
+          "place": "Old Station",
+          "summary": "New trade rules and railways change life for India's village weavers.",
+          "map": {
+            "x": 614,
+            "y": 186
+          },
+          "mapPortrait": {
+            "x": 117,
+            "y": 488
+          }
+        },
+        {
+          "n": 4,
+          "slug": "independence",
+          "title": "The Independence Movement",
+          "place": "Salt Road",
+          "summary": "Mahatma Gandhi's walk to the sea for salt, and the spinning wheel.",
+          "map": {
+            "x": 770,
+            "y": 393
+          },
+          "mapPortrait": {
+            "x": 143,
+            "y": 696
+          }
+        },
+        {
+          "n": 5,
+          "slug": "ww1",
+          "title": "World War 1",
+          "place": "Peace Table",
+          "summary": "One quarrel spreads across Europe. Afterwards, leaders sit at one open table to talk.",
+          "map": {
+            "x": 818,
+            "y": 602
+          },
+          "mapPortrait": {
+            "x": 309,
+            "y": 859
+          }
+        },
+        {
+          "n": 6,
+          "slug": "ww2",
+          "title": "World War 2 and Human Rights",
+          "place": "Peace Garden",
+          "summary": "After a very hard time, the world writes down a promise of rights for every person.",
+          "map": {
+            "x": 578,
+            "y": 697
+          },
+          "mapPortrait": {
+            "x": 176,
+            "y": 1036
+          }
+        },
+        {
+          "n": 7,
+          "slug": "rebuilding",
+          "title": "Rebuilding Europe",
+          "place": "New Bridge",
+          "summary": "Six countries share coal and steel and rebuild bridges together.",
+          "map": {
+            "x": 766,
+            "y": 773
+          },
+          "mapPortrait": {
+            "x": 94,
+            "y": 1232
+          }
+        },
+        {
+          "n": 8,
+          "slug": "whyhistory",
+          "title": "Why History Matters",
+          "place": "Museum",
+          "summary": "A museum archive of old letters and stone seals.",
+          "map": {
+            "x": 1015,
+            "y": 692
+          },
+          "mapPortrait": {
+            "x": 277,
+            "y": 1384
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-history.svg",
+        "labels": [
+          {
+            "name": "Garden Palace",
+            "x": 40,
+            "y": 92
+          },
+          {
+            "name": "Spice Port",
+            "x": 314,
+            "y": 284
+          },
+          {
+            "name": "Old Station",
+            "x": 560,
+            "y": 376
+          },
+          {
+            "name": "Salt Road",
+            "x": 790,
+            "y": 200
+          },
+          {
+            "name": "Peace Table",
+            "x": 1060,
+            "y": 548
+          },
+          {
+            "name": "Peace Garden",
+            "x": 606,
+            "y": 436
+          },
+          {
+            "name": "New Bridge",
+            "x": 872,
+            "y": 652
+          },
+          {
+            "name": "Museum",
+            "x": 952,
+            "y": 790
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 1800
+        },
+        "background": "assets/illustrations/map-history-portrait.svg",
+        "labels": [
+          {
+            "name": "Garden Palace",
+            "x": 14,
+            "y": 296
+          },
+          {
+            "name": "Spice Port",
+            "x": 14,
+            "y": 436
+          },
+          {
+            "name": "Old Station",
+            "x": 232,
+            "y": 604
+          },
+          {
+            "name": "Salt Road",
+            "x": 14,
+            "y": 872
+          },
+          {
+            "name": "Peace Table",
+            "x": 14,
+            "y": 1014
+          },
+          {
+            "name": "Peace Garden",
+            "x": 232,
+            "y": 1206
+          },
+          {
+            "name": "New Bridge",
+            "x": 14,
+            "y": 1306
+          },
+          {
+            "name": "Museum",
+            "x": 54,
+            "y": 1476
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    },
+    {
+      "id": "technology",
+      "number": 6,
+      "title": "Technology",
+      "lessons": [
+        {
+          "n": 1,
+          "slug": "tools",
+          "title": "Tools to Steam",
+          "place": "Steam Mill",
+          "summary": "From ox-pulled plows to the first steam engines.",
+          "map": {
+            "x": 95,
+            "y": 229
+          },
+          "mapPortrait": {
+            "x": 197,
+            "y": 134
+          }
+        },
+        {
+          "n": 2,
+          "slug": "massproduction",
+          "title": "Mass Production",
+          "place": "Bike Factory",
+          "summary": "Clocks and bicycles built on a production line instead of by hand.",
+          "map": {
+            "x": 361,
+            "y": 159
+          },
+          "mapPortrait": {
+            "x": 84,
+            "y": 325
+          }
+        },
+        {
+          "n": 3,
+          "slug": "computers",
+          "title": "Computers",
+          "place": "Computer House",
+          "summary": "From wooden counting beads to computers.",
+          "map": {
+            "x": 636,
+            "y": 156
+          },
+          "mapPortrait": {
+            "x": 260,
+            "y": 477
+          }
+        },
+        {
+          "n": 4,
+          "slug": "internet",
+          "title": "The Internet",
+          "place": "Cable Hill",
+          "summary": "Data once went by post on tape. Now messages travel through cables.",
+          "map": {
+            "x": 889,
+            "y": 234
+          },
+          "mapPortrait": {
+            "x": 260,
+            "y": 685
+          }
+        },
+        {
+          "n": 5,
+          "slug": "automation",
+          "title": "Robots and Automation",
+          "place": "Robot Workshop",
+          "summary": "Robot arms weld and paint in a factory, behind a safety light curtain.",
+          "map": {
+            "x": 763,
+            "y": 430
+          },
+          "mapPortrait": {
+            "x": 85,
+            "y": 841
+          }
+        },
+        {
+          "n": 6,
+          "slug": "ai",
+          "title": "Artificial Intelligence",
+          "place": "Idea Lab",
+          "summary": "A computer learns to tell an apple from a pear from many examples.",
+          "map": {
+            "x": 522,
+            "y": 520
+          },
+          "mapPortrait": {
+            "x": 197,
+            "y": 1026
+          }
+        },
+        {
+          "n": 7,
+          "slug": "jobs",
+          "title": "Changing Jobs",
+          "place": "Lamp Street",
+          "summary": "Someone once lit every street lamp by hand. Jobs keep changing.",
+          "map": {
+            "x": 685,
+            "y": 710
+          },
+          "mapPortrait": {
+            "x": 305,
+            "y": 1213
+          }
+        },
+        {
+          "n": 8,
+          "slug": "humanedge",
+          "title": "The Human Edge",
+          "place": "Lighthouse Point",
+          "summary": "What only people can do, like caring and imagining.",
+          "map": {
+            "x": 956,
+            "y": 756
+          },
+          "mapPortrait": {
+            "x": 144,
+            "y": 1386
+          }
+        }
+      ],
+      "map": {
+        "size": {
+          "width": 1194,
+          "height": 834
+        },
+        "background": "assets/illustrations/map-technology.svg",
+        "labels": [
+          {
+            "name": "Steam Mill",
+            "x": 140,
+            "y": 318
+          },
+          {
+            "name": "Bike Factory",
+            "x": 366,
+            "y": 312
+          },
+          {
+            "name": "Computer House",
+            "x": 566,
+            "y": 312
+          },
+          {
+            "name": "Cable Hill",
+            "x": 876,
+            "y": 100
+          },
+          {
+            "name": "Robot Workshop",
+            "x": 776,
+            "y": 364
+          },
+          {
+            "name": "Idea Lab",
+            "x": 392,
+            "y": 456
+          },
+          {
+            "name": "Lamp Street",
+            "x": 700,
+            "y": 640
+          },
+          {
+            "name": "Lighthouse Point",
+            "x": 976,
+            "y": 556
+          }
+        ],
+        "overlayZones": {
+          "topBar": {
+            "x1": 0,
+            "y1": 0,
+            "x2": 1194,
+            "y2": 84
+          },
+          "stoneCard": {
+            "x1": 0,
+            "y1": 490,
+            "x2": 470,
+            "y2": 834
+          },
+          "otto": {
+            "x1": 950,
+            "y1": 280,
+            "x2": 1194,
+            "y2": 540
+          }
+        }
+      },
+      "mapPortrait": {
+        "size": {
+          "width": 390,
+          "height": 1800
+        },
+        "background": "assets/illustrations/map-technology-portrait.svg",
+        "labels": [
+          {
+            "name": "Steam Mill",
+            "x": 236,
+            "y": 300
+          },
+          {
+            "name": "Bike Factory",
+            "x": 232,
+            "y": 404
+          },
+          {
+            "name": "Computer House",
+            "x": 140,
+            "y": 556
+          },
+          {
+            "name": "Cable Hill",
+            "x": 14,
+            "y": 598
+          },
+          {
+            "name": "Robot Workshop",
+            "x": 236,
+            "y": 934
+          },
+          {
+            "name": "Idea Lab",
+            "x": 34,
+            "y": 1190
+          },
+          {
+            "name": "Lamp Street",
+            "x": 20,
+            "y": 1322
+          },
+          {
+            "name": "Lighthouse Point",
+            "x": 184,
+            "y": 1404
+          }
+        ],
+        "scrollCurrentStoneToScreenY": 300
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "title": "What is money?",
+      "place": "Otto's Den",
+      "status": "done",
+      "summary": "Why shells, coins and paper money help us get the things we need.",
+      "map": {
+        "x": 183,
+        "y": 207
+      },
+      "mapPortrait": {
+        "x": 248,
+        "y": 111
+      }
+    },
+    {
+      "id": 2,
+      "title": "Swap it!",
+      "place": "Otto's Den",
+      "status": "done",
+      "summary": "How people traded with each other before money existed.",
+      "map": {
+        "x": 387,
+        "y": 238
+      },
+      "mapPortrait": {
+        "x": 110,
+        "y": 230
+      }
+    },
+    {
+      "id": 3,
+      "title": "Needs or wants?",
+      "place": "Market Square",
+      "status": "done",
+      "summary": "Sort the things we must have from the things we would like to have.",
+      "map": {
+        "x": 688,
+        "y": 266
+      },
+      "mapPortrait": {
+        "x": 169,
+        "y": 379
+      }
+    },
+    {
+      "id": 4,
+      "title": "Why do prices change?",
+      "place": "Market Square",
+      "status": "current",
+      "summary": "A storm hits the apple orchard. What happens at the market?",
+      "map": {
+        "x": 891,
+        "y": 295
+      },
+      "mapPortrait": {
+        "x": 309,
+        "y": 502
+      }
+    },
+    {
+      "id": 5,
+      "title": "Who pays for the bridge?",
+      "place": "Town Hall",
+      "status": "locked",
+      "summary": "How a town shares money to build things that everyone uses.",
+      "map": {
+        "x": 837,
+        "y": 507
+      },
+      "mapPortrait": {
+        "x": 88,
+        "y": 668
+      }
+    },
+    {
+      "id": 6,
+      "title": "The very first coins",
+      "place": "Town Hall",
+      "status": "locked",
+      "summary": "Travel back in time to see how the very first coins were made.",
+      "map": {
+        "x": 654,
+        "y": 534
+      },
+      "mapPortrait": {
+        "x": 192,
+        "y": 811
+      }
+    },
+    {
+      "id": 7,
+      "title": "Ships full of spices",
+      "place": "Harbor",
+      "status": "locked",
+      "summary": "Why boats carried goods across the sea a long time ago.",
+      "map": {
+        "x": 603,
+        "y": 711
+      },
+      "mapPortrait": {
+        "x": 285,
+        "y": 988
+      }
+    },
+    {
+      "id": 8,
+      "title": "Everyone is good at something",
+      "place": "Harbor",
+      "status": "locked",
+      "summary": "How trading helps two towns end up with more than they could make alone.",
+      "map": {
+        "x": 830,
+        "y": 731
+      },
+      "mapPortrait": {
+        "x": 109,
+        "y": 1089
+      }
+    }
+  ]
+}

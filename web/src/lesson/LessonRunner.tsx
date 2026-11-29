@@ -129,7 +129,7 @@ export function LessonRunner({
       {phase.k === "toy" && (
         <section className="lesson-body">
           <div className="hello">
-            <Otto size={96} />
+            <Otto size={96} pose="point" />
             <SpeechBubble text={resolveText(lesson.toyIntro, lang)} lang={lang} auto />
           </div>
           <div className="stage-wrap">
@@ -318,7 +318,7 @@ function StoryView({
         )}
       </div>
       <div className="hello">
-        <Otto size={96} mood={beat.mood ?? "happy"} />
+        <Otto size={96} pose={beat.mood === "think" ? "think" : "point"} />
         <SpeechBubble key={step} text={resolveText(line, lang)} lang={lang} auto />
       </div>
       <div className="row nav">
@@ -371,7 +371,10 @@ function QuestionView({
   return (
     <section className="lesson-body">
       <div className="hello">
-        <Otto size={96} mood={state === "wrong" ? "think" : "happy"} />
+        <Otto
+          size={96}
+          pose={state === "wrong" ? "encourage" : state === "right" ? "cheer" : "point"}
+        />
         <SpeechBubble text={say} lang={lang} auto />
       </div>
 

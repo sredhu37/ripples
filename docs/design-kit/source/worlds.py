@@ -10,9 +10,9 @@ from world_screens import group_data, map_landscape, map_phone
 # group module, Otto's teaser on the landscape map, shorter teaser on phone
 GROUPS = [
     (world_money, "Hi, I'm Otto! This is my den. Let's find out what money is!", "Hi, I'm Otto! Let's go!"),
-    (world_business, "Next stop: Shop Lane! Should we sell lots of sweets or one big bike?", "Next stop: Shop Lane!"),
+    (world_business, "Next stop: Shop Lane! Lots of cheap sweet rolls, or one pricey pair of boots?", "Next stop: Shop Lane!"),
     (world_markets, "Next stop: the apple stall! Something funny is happening to apple prices.", "Next stop: the apple stall!"),
-    (world_government, "Next stop: the Three Houses! Who makes the rules, who carries them out, and who checks?", "Next stop: the Three Houses!"),
+    (world_government, "Next stop: the Three Houses! How do homes, shops and the town hall keep each other in balance?", "Next stop: the Three Houses!"),
     (world_history, "Next stop: the New Bridge! Let's see how towns were mended and rebuilt.", "Next stop: the New Bridge!"),
     (world_technology, "Next stop: the Idea Lab! Let's meet computers that can learn.", "Next stop: the Idea Lab!"),
 ]

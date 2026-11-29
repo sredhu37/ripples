@@ -1,0 +1,23 @@
+/* Built by `npm run fonts` (scripts/fonts/). Fredoka: static 600 and 700 with the Polish letters
+   added; Nunito: variable 200 to 1000. One file per face, no unicode-range split. */
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 300 650;
+  font-display: swap;
+  src: url("./Fredoka-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 651 900;
+  font-display: swap;
+  src: url("./Fredoka-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("./Nunito.woff2") format("woff2");
+}

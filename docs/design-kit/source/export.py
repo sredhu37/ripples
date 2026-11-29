@@ -262,7 +262,7 @@ if __name__ == "__main__":
     build_data()
     render_screens()
     (KIT / "source").mkdir()
-    for f in ["parts.py", "components.py", "screens.py", "responsive.py", "scenery.py", "world_screens.py", "worlds.py",
+    for f in ["parts.py", "components.py", "screens.py", "responsive.py", "scenery.py", "scenery_story.py", "world_screens.py", "worlds.py",
               "world_markets.py", "world_money.py", "world_business.py", "world_government.py", "world_history.py", "world_technology.py", "export.py", "dc-mini.js", "KIT_README.md"]:
         shutil.copy(SRC / f, KIT / "source" / f)
     if (SRC / "KIT_README.md").exists():

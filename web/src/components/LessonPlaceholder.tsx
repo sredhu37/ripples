@@ -29,7 +29,7 @@ export function LessonPlaceholder({ lessonId, progress, onBack, onLang }: Props)
         {lesson && <LessonIcon id={lesson.id} size={36} />}{" "}
         {lesson ? getLessonTitle(lesson, lang) : ""}
       </h2>
-      <Otto size={170} mood="think" />
+      <Otto size={170} pose="think" />
       <SpeechBubble text={t(lang, "lessonBuilding")} lang={lang} />
     </main>
   );
