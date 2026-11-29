@@ -2,6 +2,8 @@
 
 Date: 2026-11-25
 
+Superseded by [0018](0018-design-kit-source-of-truth.md) for colors, fonts, Otto, the map and the lesson layout.
+
 ## Context
 
 The earlier UI used heavy 3px cartoon borders, a saturated cyan background, and generic stacked cards. The app needed a cohesive, premium visual language tailored for 8 to 12 year old children and their parents.

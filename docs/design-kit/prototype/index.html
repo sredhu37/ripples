@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ripples prototype</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>body{margin:0;padding:48px;background:#F3EAD2;color:#2B2118;font-family:Nunito,sans-serif;font-size:20px}
+h1{font-family:Fredoka,sans-serif;font-size:44px;margin:0 0 8px}h2{font-family:Fredoka,sans-serif;font-size:26px;margin:28px 0 4px}
+a{color:#1F6B7A;font-weight:800}li{margin:8px 0}</style>
+</head><body><h1>Ripples prototype</h1>
+<p>Flow on every device: map, tap stone 4, Let's go, answer, Next, lesson complete, back to the trail.</p>
+<p><a id="auto" href="Main.html">Open the layout for this screen size</a></p>
+<h2>Phone (390 x 844)</h2><ul><li><a href="MapPhone.html">River trail map</a></li><li><a href="LessonPhone.html">Lesson (lesson 4)</a></li><li><a href="CelebrationPhone.html">Lesson complete</a></li></ul>
+<h2>Tablet portrait (834 x 1194)</h2><ul><li><a href="MapTabletPortrait.html">River trail map</a></li><li><a href="LessonTabletPortrait.html">Lesson (lesson 4)</a></li><li><a href="CelebrationTabletPortrait.html">Lesson complete</a></li></ul>
+<h2>Tablet landscape (1194 x 834)</h2><ul><li><a href="Main.html">River trail map</a></li><li><a href="Lesson.html">Lesson (lesson 4)</a></li><li><a href="Celebration.html">Lesson complete</a></li></ul>
+<h2>Desktop (1440 x 900)</h2><ul><li><a href="MapDesktop.html">River trail map</a></li><li><a href="LessonDesktop.html">Lesson (lesson 4)</a></li><li><a href="CelebrationDesktop.html">Lesson complete</a></li></ul><h2>Character</h2><ul><li><a href="OttoSheet.html">Otto character sheet</a></li></ul><h2>Group maps</h2><ul><li>Group 1: Money and Work: <a href="MapMoney.html">landscape</a>, <a href="MapMoneyPhone.html">phone</a></li><li>Group 2: Business: <a href="MapBusiness.html">landscape</a>, <a href="MapBusinessPhone.html">phone</a></li><li>Group 3: Markets: <a href="MapMarkets.html">landscape</a>, <a href="MapMarketsPhone.html">phone</a></li><li>Group 4: Governments: <a href="MapGovernment.html">landscape</a>, <a href="MapGovernmentPhone.html">phone</a></li><li>Group 5: History: <a href="MapHistory.html">landscape</a>, <a href="MapHistoryPhone.html">phone</a></li><li>Group 6: Technology: <a href="MapTechnology.html">landscape</a>, <a href="MapTechnologyPhone.html">phone</a></li></ul>
+<script>
+var w = window.innerWidth;
+document.getElementById('auto').href = w < 600 ? 'MapPhone.html' : w < 1024 ? 'MapTabletPortrait.html' : w < 1280 ? 'Main.html' : 'MapDesktop.html';
+</script>
+</body></html>

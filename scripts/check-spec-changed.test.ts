@@ -31,6 +31,11 @@ describe("checkSpecChanged", () => {
     expect(checkSpecChanged(files).ok).toBe(true);
   });
 
+  it("passes for UI files outside web/, like the design kit reference", () => {
+    const files = ["docs/design-kit/tokens/tokens.css", "docs/design-kit/fonts/fonts.css"];
+    expect(checkSpecChanged(files).ok).toBe(true);
+  });
+
   it("does not count files that only look like specs", () => {
     expect(
       checkSpecChanged(["web/src/App.tsx", "web/e2e/helpers.ts", "web/src/map.spec.ts"]).ok,
