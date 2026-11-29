@@ -12,9 +12,9 @@ describe("group map data", () => {
       expect(group.lessonIds).toEqual(appGroup.lessonIds);
       expect(group.lessons.map((lesson) => lesson.id)).toEqual(appGroup.lessonIds);
       expect(group.lessons.every((lesson) => lesson.map.x >= 0 && lesson.map.y >= 0)).toBe(true);
-      expect(group.lessons.every((lesson) => lesson.mapPortrait.x >= 0 && lesson.mapPortrait.y >= 0)).toBe(
-        true,
-      );
+      expect(
+        group.lessons.every((lesson) => lesson.mapPortrait.x >= 0 && lesson.mapPortrait.y >= 0),
+      ).toBe(true);
       expect(group.lessons.map((lesson) => lesson.map.x)).not.toEqual(
         group.lessons.map((lesson) => lesson.mapPortrait.x),
       );

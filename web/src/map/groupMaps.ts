@@ -23,6 +23,12 @@ export type KitMapLesson = {
   map: MapPoint;
   mapPortrait: MapPoint;
 };
+export type MapLabel = { name: string; x: number; y: number };
+export type MapLayout = {
+  size: { width: number; height: number };
+  labels: MapLabel[];
+  overlayZones: Record<string, unknown>;
+};
 export type GroupMap = {
   id: string;
   number: number;
@@ -30,11 +36,19 @@ export type GroupMap = {
   lessonIds: string[];
   background: string;
   backgroundPortrait: string;
+  map: MapLayout;
+  mapPortrait: MapLayout;
   lessons: KitMapLesson[];
 };
 
 type KitLesson = Omit<KitMapLesson, "id">;
-type KitGroup = { number: number; id: string; lessons: KitLesson[] };
+type KitGroup = {
+  number: number;
+  id: string;
+  lessons: KitLesson[];
+  map: MapLayout;
+  mapPortrait: MapLayout;
+};
 
 const backgrounds: Record<string, [string, string]> = {
   money: [moneyBackground, moneyBackgroundPortrait],
@@ -45,7 +59,7 @@ const backgrounds: Record<string, [string, string]> = {
   technology: [technologyBackground, technologyBackgroundPortrait],
 };
 
-const kitGroups = kitContent.groups as KitGroup[];
+const kitGroups = kitContent.groups as unknown as KitGroup[];
 
 export const groupMaps: GroupMap[] = CURRICULUM_GROUPS.map((appGroup, index) => {
   const kitGroup = kitGroups[index];
@@ -64,6 +78,8 @@ export const groupMaps: GroupMap[] = CURRICULUM_GROUPS.map((appGroup, index) => 
     lessonIds: appGroup.lessonIds,
     background,
     backgroundPortrait,
+    map: kitGroup.map,
+    mapPortrait: kitGroup.mapPortrait,
     lessons,
   };
 });
