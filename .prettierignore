@@ -10,5 +10,7 @@ docs/design-kit/
 
 # Design kit copies in the app: byte for byte equal to docs/design-kit (web/src/kit/kit.test.ts).
 web/src/kit/tokens.css
+web/src/kit/maps/
+web/src/kit/lessons.json
 web/src/kit/otto/
 web/src/kit/icons/

@@ -16,6 +16,16 @@ const mine = {
     import: "default",
     eager: true,
   }),
+  maps: import.meta.glob<string>("./maps/*.svg", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
+  lessons: import.meta.glob<string>("./lessons.json", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
 };
 const kit = {
   tokens: import.meta.glob<string>("../../../docs/design-kit/tokens/tokens.css", {
@@ -33,6 +43,16 @@ const kit = {
     import: "default",
     eager: true,
   }),
+  maps: import.meta.glob<string>("../../../docs/design-kit/assets/illustrations/map-*.svg", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
+  lessons: import.meta.glob<string>("../../../docs/design-kit/content/lessons.json", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
 };
 const fontsCss = import.meta.glob<string>("./fonts/fonts.css", {
   query: "?raw",
@@ -43,14 +63,19 @@ const fontFiles = Object.keys(import.meta.glob("./fonts/*.woff2")).map((p) => p.
 
 const byFile = (files: Record<string, string>) =>
   Object.fromEntries(Object.entries(files).map(([p, text]) => [p.replace(/^.*\//, ""), text]));
+const groupMapFiles = (files: Record<string, string>) =>
+  Object.fromEntries(Object.entries(files).filter(([p]) => !p.includes("map-background")));
 
 describe("design kit copies", () => {
-  for (const part of ["tokens", "otto", "icons"] as const) {
+  for (const part of ["tokens", "otto", "icons", "maps", "lessons"] as const) {
     it(`${part}: same files as docs/design-kit, byte for byte`, () => {
       const kitFiles = byFile(kit[part]);
-      expect(Object.keys(kitFiles).length).toBeGreaterThan(0);
-      for (const text of Object.values(kitFiles)) expect(text.length).toBeGreaterThan(100);
-      expect(byFile(mine[part])).toEqual(kitFiles);
+      const mineFiles = byFile(mine[part]);
+      const expected = part === "maps" ? groupMapFiles(kitFiles) : kitFiles;
+      const actual = part === "maps" ? groupMapFiles(mineFiles) : mineFiles;
+      expect(Object.keys(expected).length).toBeGreaterThan(0);
+      for (const text of Object.values(expected)) expect(text.length).toBeGreaterThan(100);
+      expect(actual).toEqual(expected);
     });
   }
 
