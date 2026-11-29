@@ -1,0 +1,192 @@
+{
+  "mapSize": {
+    "width": 1194,
+    "height": 834
+  },
+  "mapPortraitSize": {
+    "width": 390,
+    "height": 1500
+  },
+  "landmarks": [
+    {
+      "name": "Otto's Den",
+      "labelAt": {
+        "x": 30,
+        "y": 310
+      }
+    },
+    {
+      "name": "Market Square",
+      "labelAt": {
+        "x": 672,
+        "y": 96
+      }
+    },
+    {
+      "name": "Town Hall",
+      "labelAt": {
+        "x": 588,
+        "y": 380
+      }
+    },
+    {
+      "name": "Harbor",
+      "labelAt": {
+        "x": 884,
+        "y": 626
+      }
+    }
+  ],
+  "landmarksPortrait": [
+    {
+      "name": "Otto's Den",
+      "labelAt": {
+        "x": 16,
+        "y": 166
+      }
+    },
+    {
+      "name": "Market Square",
+      "labelAt": {
+        "x": 214,
+        "y": 196
+      }
+    },
+    {
+      "name": "Town Hall",
+      "labelAt": {
+        "x": 236,
+        "y": 592
+      }
+    },
+    {
+      "name": "Harbor",
+      "labelAt": {
+        "x": 244,
+        "y": 1118
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "title": "What is money?",
+      "place": "Otto's Den",
+      "status": "done",
+      "summary": "Why shells, coins and paper money help us get the things we need.",
+      "map": {
+        "x": 183,
+        "y": 207
+      },
+      "mapPortrait": {
+        "x": 248,
+        "y": 111
+      }
+    },
+    {
+      "id": 2,
+      "title": "Swap it!",
+      "place": "Otto's Den",
+      "status": "done",
+      "summary": "How people traded with each other before money existed.",
+      "map": {
+        "x": 387,
+        "y": 238
+      },
+      "mapPortrait": {
+        "x": 110,
+        "y": 230
+      }
+    },
+    {
+      "id": 3,
+      "title": "Needs or wants?",
+      "place": "Market Square",
+      "status": "done",
+      "summary": "Sort the things we must have from the things we would like to have.",
+      "map": {
+        "x": 688,
+        "y": 266
+      },
+      "mapPortrait": {
+        "x": 169,
+        "y": 379
+      }
+    },
+    {
+      "id": 4,
+      "title": "Why do prices change?",
+      "place": "Market Square",
+      "status": "current",
+      "summary": "A storm hits the apple orchard. What happens at the market?",
+      "map": {
+        "x": 891,
+        "y": 295
+      },
+      "mapPortrait": {
+        "x": 309,
+        "y": 502
+      }
+    },
+    {
+      "id": 5,
+      "title": "Who pays for the bridge?",
+      "place": "Town Hall",
+      "status": "locked",
+      "summary": "How a town shares money to build things that everyone uses.",
+      "map": {
+        "x": 837,
+        "y": 507
+      },
+      "mapPortrait": {
+        "x": 88,
+        "y": 668
+      }
+    },
+    {
+      "id": 6,
+      "title": "The very first coins",
+      "place": "Town Hall",
+      "status": "locked",
+      "summary": "Travel back in time to see how the very first coins were made.",
+      "map": {
+        "x": 654,
+        "y": 534
+      },
+      "mapPortrait": {
+        "x": 192,
+        "y": 811
+      }
+    },
+    {
+      "id": 7,
+      "title": "Ships full of spices",
+      "place": "Harbor",
+      "status": "locked",
+      "summary": "Why boats carried goods across the sea a long time ago.",
+      "map": {
+        "x": 603,
+        "y": 711
+      },
+      "mapPortrait": {
+        "x": 285,
+        "y": 988
+      }
+    },
+    {
+      "id": 8,
+      "title": "Everyone is good at something",
+      "place": "Harbor",
+      "status": "locked",
+      "summary": "How trading helps two towns end up with more than they could make alone.",
+      "map": {
+        "x": 830,
+        "y": 731
+      },
+      "mapPortrait": {
+        "x": 109,
+        "y": 1089
+      }
+    }
+  ]
+}

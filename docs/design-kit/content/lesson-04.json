@@ -1,0 +1,73 @@
+{
+  "id": 4,
+  "title": "Why do prices change?",
+  "place": "Market Square",
+  "steps": 5,
+  "stepShown": 2,
+  "story": {
+    "title": "The apple stall",
+    "before": {
+      "label": "Before the storm",
+      "apples": 10,
+      "buyers": 4,
+      "price": "2 shells each"
+    },
+    "after": {
+      "label": "After the storm",
+      "apples": 3,
+      "applesLost": 7,
+      "buyers": 10,
+      "price": "? shells each"
+    }
+  },
+  "question": "What happens to the price of one apple?",
+  "otto": {
+    "intro": {
+      "pose": "point",
+      "line": "Oh no! A storm blew through the orchard. Now the apple stall has only 3 apples, but 10 otters want one!"
+    }
+  },
+  "choices": [
+    {
+      "id": "up",
+      "label": "It goes up",
+      "icon": "arrow-up",
+      "correct": true,
+      "note": "Yes, that is right!",
+      "otto": {
+        "pose": "cheer",
+        "line": "You got it! When lots of otters want only a few apples, the seller can ask for more shells. That is how prices change."
+      }
+    },
+    {
+      "id": "down",
+      "label": "It goes down",
+      "icon": "arrow-down",
+      "correct": false,
+      "note": "Not quite, try again",
+      "otto": {
+        "pose": "encourage",
+        "line": "Hmm, look again. 10 otters want an apple, but there are only 3. Would the seller make them cheaper?"
+      }
+    },
+    {
+      "id": "same",
+      "label": "It stays the same",
+      "icon": "equals",
+      "correct": false,
+      "note": "Not quite, try again",
+      "otto": {
+        "pose": "encourage",
+        "line": "Good guess! But something changed: fewer apples, and more otters who want one. Try another answer."
+      }
+    }
+  ],
+  "completion": {
+    "headline": "Lesson complete!",
+    "subline": "You figured out why prices change.",
+    "takeaway": "When lots of otters want something and there is only a little of it, the price goes up.",
+    "takeawayChip": "Fewer apples, more buyers, higher price",
+    "rewardShells": 3,
+    "unlocks": 5
+  }
+}
