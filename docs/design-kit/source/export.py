@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 import parts
 from parts import LESSONS, POSE_INFO, STROKE_ICONS
 from screens import SHEET_H
+import worlds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PROJECT = ROOT / "source", ROOT / "design"
@@ -28,6 +29,7 @@ DEVICES = [  # folder, label, viewport, (map, lesson, celebration) stems
     ("desktop", "Desktop (1440 x 900)", (1440, 900), ("MapDesktop", "LessonDesktop", "CelebrationDesktop")),
 ]
 SCREENS = [stem for *_, stems in DEVICES for stem in stems] + ["OttoSheet"]
+GROUP_SCREENS = [name.replace(".dc.html", "") for name in worlds.builders()]
 FONTS = {
     "Fredoka-latin.woff2": ("https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89U.woff2", "Fredoka", "300 700"),
     "Nunito-latin.woff2": ("https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2", "Nunito", "200 1000"),
@@ -49,7 +51,7 @@ def png(svg_path, out, width):
 
 
 def build_design():
-    for f in ["canvas.json"] + [f"{s}.dc.html" for s in SCREENS]:
+    for f in ["canvas.json"] + [f"{s}.dc.html" for s in SCREENS + GROUP_SCREENS]:
         shutil.copy(PROJECT / f, KIT / "design" / f)
 
 
@@ -67,7 +69,7 @@ def build_fonts():
 def build_prototype():
     out = KIT / "prototype"
     shutil.copy(SRC / "dc-mini.js", out / "dc-mini.js")
-    for s in SCREENS:
+    for s in SCREENS + GROUP_SCREENS:
         html = (PROJECT / f"{s}.dc.html").read_text()
         html = html.replace('<script src="./support.js"></script>', '<script src="./dc-mini.js"></script>')
         html = html.replace(parts.FONTS_LINK, '<link rel="stylesheet" href="../fonts/fonts.css">')
@@ -76,6 +78,9 @@ def build_prototype():
     links = "\n".join(
         f'<h2>{label}</h2><ul>' + "".join(f'<li><a href="{stem}.html">{n}</a></li>' for stem, n in zip(stems, names)) + '</ul>'
         for _, label, _, stems in DEVICES) + '<h2>Character</h2><ul><li><a href="OttoSheet.html">Otto character sheet</a></li></ul>'
+    links += '<h2>Group maps</h2><ul>' + "".join(
+        f'<li>Group {g.NUMBER}: {g.TITLE}: <a href="{worlds.board_name(g)[:-8]}.html">landscape</a>, '
+        f'<a href="{worlds.board_name(g, True)[:-8]}.html">phone</a></li>' for g, *_ in worlds.GROUPS) + '</ul>'
     write(out / "index.html", f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Ripples prototype</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -119,6 +124,15 @@ def build_assets():
     write(p, f'<svg xmlns="http://www.w3.org/2000/svg" width="{pw}" height="{ph}" viewBox="0 0 {pw} {ph}">\n'
              f'{parts.portrait_map_illustration()}\n</svg>\n')
     png(p, a / "illustrations" / "map-background-portrait@3x.png", pw * 3)
+    for g, *_ in worlds.GROUPS:
+        p = a / "illustrations" / f"map-{g.ID}.svg"
+        write(p, f'<svg xmlns="http://www.w3.org/2000/svg" width="1194" height="834" viewBox="0 0 1194 834">\n'
+                 f'{g.landscape_illustration()}\n</svg>\n')
+        png(p, a / "illustrations" / f"map-{g.ID}@2x.png", 2388)
+        p = a / "illustrations" / f"map-{g.ID}-portrait.svg"
+        write(p, f'<svg xmlns="http://www.w3.org/2000/svg" width="390" height="{g.PORTRAIT_H}" viewBox="0 0 390 {g.PORTRAIT_H}">\n'
+                 f'{g.portrait_illustration()}\n</svg>\n')
+        png(p, a / "illustrations" / f"map-{g.ID}-portrait@3x.png", 1170)
 
 
 def build_data():
@@ -172,6 +186,7 @@ def build_data():
         "mapPortraitSize": {"width": parts.PORTRAIT_SIZE[0], "height": parts.PORTRAIT_SIZE[1]},
         "landmarks": [{"name": n, "labelAt": {"x": x, "y": y}} for n, x, y in parts.LANDMARK_LABELS],
         "landmarksPortrait": [{"name": n, "labelAt": {"x": x, "y": y}} for n, x, y in parts.LANDMARK_LABELS_P],
+        "groups": worlds.content(),
         "lessons": lessons}, indent=2, ensure_ascii=False) + "\n")
 
     lesson4 = {
@@ -216,6 +231,10 @@ def render_screens():
                  (f"{folder}/05-lesson-right-answer.png", l, 'button:has-text("It goes up")', size),
                  (f"{folder}/06-lesson-complete.png", c, None, size)]
     plan.append(("otto-character-sheet.png", "OttoSheet", None, (1440, SHEET_H)))
+    for g, *_ in worlds.GROUPS:
+        tag = f"group-{g.NUMBER}-{g.ID}"
+        plan += [(f"maps/{tag}-landscape.png", worlds.board_name(g)[:-8], None, (1194, 834)),
+                 (f"maps/{tag}-phone.png", worlds.board_name(g, True)[:-8], None, (390, 844))]
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for name, screen, click, (w, h) in plan:
@@ -243,7 +262,8 @@ if __name__ == "__main__":
     build_data()
     render_screens()
     (KIT / "source").mkdir()
-    for f in ["parts.py", "components.py", "screens.py", "responsive.py", "export.py", "dc-mini.js", "KIT_README.md"]:
+    for f in ["parts.py", "components.py", "screens.py", "responsive.py", "scenery.py", "world_screens.py", "worlds.py",
+              "world_markets.py", "world_money.py", "world_business.py", "world_government.py", "world_history.py", "world_technology.py", "export.py", "dc-mini.js", "KIT_README.md"]:
         shutil.copy(SRC / f, KIT / "source" / f)
     if (SRC / "KIT_README.md").exists():
         shutil.copy(SRC / "KIT_README.md", KIT / "README.md")

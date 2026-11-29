@@ -15,10 +15,11 @@ MODS = [{"n": n, "title": t, "place": p, "status": s, "blurb": b} for n, t, p, s
 
 # ---------------------------------------------------------------- map pieces
 
-def stones_markup(coords, small=64, big=84, check_px=30, lock_px=26, number_px=36):
-    """Eight stepping-stone buttons at centre `coords` (list of (x, y)), in lesson order."""
+def stones_markup(coords, small=64, big=84, check_px=30, lock_px=26, number_px=36, lessons=None):
+    """Stepping-stone buttons at centre `coords` (list of (x, y)), in lesson order.
+    `lessons` rows are (n, title, place, status, ...); defaults to the original 8-stone map."""
     out = []
-    for (n, title, _, status, _, _, _), (cx, cy) in zip(LESSONS, coords):
+    for (n, title, _, status, *_), (cx, cy) in zip(lessons or LESSONS, coords):
         size = big if status == "current" else small
         base = (f"position: absolute; left: {cx - size // 2}px; top: {cy - size // 2}px; width: {size}px; height: {size}px; "
                 f"{STONE_SHAPE}; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center")
@@ -99,9 +100,9 @@ def grownups_button(height=56, icon_only=False, text_px=18):
 
 
 def speech_bubble(text, tail="up", tail_at=60, pad="14px 16px", font_px=17, radius=20, extra=""):
-    """Otto's speech bubble. `tail` is the side the pointer sits on: up, down or left."""
+    """Otto's speech bubble. `tail` is the side the pointer sits on: up, down, left or right."""
     t = {"up": f"left: {tail_at}px; top: -10px;", "down": f"left: {tail_at}px; bottom: -10px;",
-         "left": f"left: -10px; top: {tail_at}px;"}[tail]
+         "left": f"left: -10px; top: {tail_at}px;", "right": f"right: -10px; top: {tail_at}px;"}[tail]
     return (f'<div style="position: relative; box-sizing: border-box; padding: {pad}; border-radius: {radius}px; {PILL}; '
             f'font-size: {font_px}px; font-weight: 800; line-height: 1.35; {extra}">\n'
             f'<div style="position: absolute; {t} width: 20px; height: 20px; background: #FFFDF7; transform: rotate(45deg)" aria-hidden="true"></div>\n'

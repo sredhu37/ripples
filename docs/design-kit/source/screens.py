@@ -306,7 +306,7 @@ def build_sheet():
 # ---------------------------------------------------------------- index
 
 PAGES = [{"id": "phone", "name": "Phone"}, {"id": "tablet", "name": "Tablet"},
-         {"id": "desktop", "name": "Desktop"}, {"id": "otto", "name": "Otto"}]
+         {"id": "desktop", "name": "Desktop"}, {"id": "otto", "name": "Otto"}, {"id": "maps", "name": "Group maps"}]
 
 
 def _row(page, names, w, h, y, gap=80, interactive=True):
@@ -351,8 +351,13 @@ BUILDERS = {"Main.dc.html": build_map, "Lesson.dc.html": build_lesson,
 
 if __name__ == "__main__":
     import responsive
+    import worlds
     OUT.mkdir(parents=True, exist_ok=True)
-    builders = dict(BUILDERS, **responsive.BUILDERS)
+    builders = dict(BUILDERS, **responsive.BUILDERS, **worlds.builders())
+    group_boards, group_notes = worlds.canvas_entries()
+    CANVAS["boards"].update(group_boards)
+    CANVAS["order"] = list(CANVAS["boards"])
+    CANVAS["notes"].update(group_notes)
     for name, fn in builders.items():
         (OUT / name).write_text(fn())
     (OUT / "canvas.json").write_text(json.dumps(CANVAS, ensure_ascii=False))

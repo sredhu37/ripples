@@ -3,7 +3,7 @@
  * screens open directly in any browser, offline.
  *
  * Supports the subset the Ripples screens use:
- *   {{ path }} text and attribute holes, onClick="{{ fn }}" handlers,
+ *   {{ path }} text and attribute holes, onClick="{{ fn }}" handlers, ref="{{ fn }}" callbacks,
  *   <sc-if value>, <sc-for list as>, <helmet>, data-props defaults,
  *   class Component extends DCLogic { renderVals() } with setState.
  * Links to Foo.dc.html are rewritten to Foo.html.
@@ -47,6 +47,8 @@
     });
   }
 
+  var pendingRefs = [];
+
   function renderChildren(node, scope, parent) {
     for (var i = 0; i < node.childNodes.length; i++) renderNode(node.childNodes[i], scope, parent);
   }
@@ -87,6 +89,11 @@
       var attr = node.attributes[a];
       if (attr.name.indexOf('hint-') === 0) continue;
       var whole = attr.value.match(WHOLE);
+      if (attr.name === 'ref' && whole) {
+        var ref = lookup(whole[1], scope);
+        if (typeof ref === 'function') pendingRefs.push([ref, el]);
+        continue;
+      }
       if (/^on[a-z]+$/i.test(attr.name) && whole) {
         var fn = lookup(whole[1], scope);
         if (typeof fn === 'function') el.addEventListener(attr.name.slice(2).toLowerCase(), fn);
@@ -137,8 +144,10 @@
     instance.__render = function () {
       var vals = instance.renderVals ? instance.renderVals() : {};
       var frag = document.createDocumentFragment();
+      pendingRefs = [];
       renderChildren(xdc, vals, frag);
       stage.replaceChildren(frag);
+      pendingRefs.forEach(function (r) { r[0](r[1]); });
     };
     instance.__render();
     if (instance.componentDidMount) instance.componentDidMount();
