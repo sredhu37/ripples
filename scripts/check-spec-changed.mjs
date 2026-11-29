@@ -1,5 +1,6 @@
 // CI rule "Specs present" (docs/factory.md, CI tools): a pull request that
-// changes a *.tsx or *.css file must also change at least one web/e2e/*.spec.ts.
+// changes a *.tsx or *.css file under web/ must also change at least one web/e2e/*.spec.ts.
+// Files outside web/ (for example the design kit reference in docs/design-kit/) are not app UI.
 // Lesson content (web/src/content/**) is exempt: the lesson spec runs changed
 // lessons by id. Unit tests (*.test.tsx) are not UI and are exempt too.
 //
@@ -9,7 +10,7 @@
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const UI_FILE = /\.(tsx|css)$/;
+const UI_FILE = /^web\/.*\.(tsx|css)$/;
 const EXEMPT = [/^web\/src\/content\//, /\.test\.tsx$/];
 const SPEC_FILE = /^web\/e2e\/[^/]+\.spec\.ts$/;
 
@@ -23,7 +24,7 @@ export function checkSpecChanged(files) {
   if (ui.length === 0) {
     return {
       ok: true,
-      message: "No *.tsx or *.css change outside web/src/content/: no spec needed.",
+      message: "No *.tsx or *.css change in web/ outside web/src/content/: no spec needed.",
     };
   }
   const specs = files.filter((f) => SPEC_FILE.test(f));
