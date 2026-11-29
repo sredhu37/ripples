@@ -1,9 +1,9 @@
 """Group 5, "History": the river runs past places that remember the past, from the Mughal gardens to today.
 
-Calm by design: no battles, soldiers or weapons. Hard times appear as quiet places to remember (a poppy field
-with a memorial, a peace garden with a promise wall and doves, an old broken bridge overgrown with flowers),
+Calm by design: no battles, soldiers or weapons. Hard times appear as quiet places to remember (the Peace Table
+where leaders sat down to talk, a peace garden with a promise wall and doves, an old broken bridge overgrown with flowers),
 and the trail then crosses a rebuilt bridge on its way to the museum. Real places are suggested by architecture
-and things (a domed garden palace, tall ships with spices, a steam train, spinning wheels), never by flags,
+and things (a domed garden palace, a camel and a tall ship with spices, a steam train, salt pans and spinning wheels), never by flags,
 logos or people.
 
 The river enters from the left (top on phone) and leaves to the right (bottom on phone).
@@ -11,24 +11,25 @@ Coordinates: landscape 1194 x 834 (same stage as the original map), portrait 390
 """
 from parts import _path_d, points_along
 from scenery import (AMBER, arch_bridge_v, charbagh, cloth_line, crane, dove, flowers, garden_palace, house,
-                     lanterns, little_train, memorial, museum, poppies, promise_wall, river, signpost, spice_piles,
+                     lanterns, little_train, museum, promise_wall, river, signpost, spice_piles,
                      spinning_wheel, station, tall_ship, track, tree, tuft, crate)
+from scenery_story import camel, footpath, peace_table, salt_pans
 
 ID, NUMBER, TITLE = "history", 5, "History"
 CURRENT = 7  # stone shown as "up next" in the mockups: the rebuilt bridge
 
 # slug, title, one-line summary (draft copy, to be replaced by the lesson authors)
 LESSONS = [
-    ("mughals", "The Mughals", "Gardens, domes and a great empire that shaped much of India."),
-    ("spicetrade", "The Spice Trade", "Tall ships sailing far for pepper, cinnamon and cloves."),
-    ("britishinindia", "The British in India", "How traders from far away came to rule, and what changed."),
-    ("independence", "The Independence Movement", "Spinning wheels and peaceful marches: how India became free."),
-    ("ww1", "World War 1", "A sad time the world remembers with poppies."),
-    ("ww2", "World War 2 and Human Rights", "After a very hard time, the world promised that every person has rights."),
-    ("rebuilding", "Rebuilding Europe", "Mending bridges and towns, and helping each other start again."),
-    ("whyhistory", "Why History Matters", "What the past teaches us about today and tomorrow."),
+    ("mughals", "The Mughals", "Emperor Akbar's domes, roads and gardens."),
+    ("spicetrade", "The Spice Trade", "A sack of pepper travels by camel and by sailing ship."),
+    ("britishinindia", "The British in India", "New trade rules and railways change life for India's village weavers."),
+    ("independence", "The Independence Movement", "Mahatma Gandhi's walk to the sea for salt, and the spinning wheel."),
+    ("ww1", "World War 1", "One quarrel spreads across Europe. Afterwards, leaders sit at one open table to talk."),
+    ("ww2", "World War 2 and Human Rights", "After a very hard time, the world writes down a promise of rights for every person."),
+    ("rebuilding", "Rebuilding Europe", "Six countries share coal and steel and rebuild bridges together."),
+    ("whyhistory", "Why History Matters", "A museum archive of old letters and stone seals."),
 ]
-PLACE_OF = {1: "Garden Palace", 2: "Spice Port", 3: "Old Station", 4: "Weavers' Village", 5: "Poppy Field",
+PLACE_OF = {1: "Garden Palace", 2: "Spice Port", 3: "Old Station", 4: "Salt Road", 5: "Peace Table",
             6: "Peace Garden", 7: "New Bridge", 8: "Museum"}
 
 
@@ -58,8 +59,8 @@ RIVER_L = [(-30, 300), ((100, 320), (200, 250), (300, 200)), ((400, 150), (520, 
            ((740, 680), (600, 640), (560, 720)), ((540, 780), (760, 800), (900, 740)),
            ((1020, 690), (1120, 640), (1230, 640))]
 STONES_L = points_along(RIVER_L, [0.07 + i * (0.83 / 7) for i in range(8)])
-LABELS_L = [("Garden Palace", 40, 92), ("Spice Port", 314, 284), ("Old Station", 560, 376), ("Weavers' Village", 790, 200),
-            ("Poppy Field", 1060, 548), ("Peace Garden", 606, 436), ("New Bridge", 872, 652), ("Museum", 952, 790)]
+LABELS_L = [("Garden Palace", 40, 92), ("Spice Port", 314, 284), ("Old Station", 560, 376), ("Salt Road", 790, 200),
+            ("Peace Table", 1060, 548), ("Peace Garden", 606, 436), ("New Bridge", 872, 652), ("Museum", 952, 790)]
 
 
 def landscape_illustration():
@@ -73,15 +74,15 @@ def landscape_illustration():
     # Garden Palace and its four-part garden
     s += [garden_palace(36, 126), charbagh(168, 304, 124, 72)]
     # Spice Port: a tall ship on the river, spices on the bank
-    s += [_scaled(tall_ship, 446, 100, 0.8), spice_piles(298, 238), crate(424, 246), crate(436, 230)]
+    s += [_scaled(tall_ship, 446, 100, 0.8), spice_piles(298, 238), crate(424, 246), crate(436, 230), camel(406, 286, 0.8)]
     # Old Station with a little train
     s += [station(560, 236), track(440, 676, 346), _scaled(little_train, 470, 320, 0.7)]
-    # Weavers' Village
-    s += [house(820, 296, "#C24E2E"), spinning_wheel(876, 318), spinning_wheel(816, 244), cloth_line(870, 250, 944, 246),
+    # Salt Road: the walk from the weavers' village down to the salt pans by the water, with the spinning wheel
+    s += [footpath([(1010, 214), (960, 250), (920, 290), (880, 312)]), salt_pans(812, 300, 104, 44), spinning_wheel(816, 244),
           house(1000, 150, AMBER), house(1080, 186, "#1F6B7A"), house(1150, 140, "#C24E2E"), spinning_wheel(1040, 224),
           cloth_line(990, 112, 1140, 106)]
-    # Poppy Field with a memorial
-    s += [poppies(880, 550, 300, 92), memorial(1010, 622)]
+    # Peace Table: the open round table where leaders sat down to talk, with lamps of remembering
+    s += [peace_table(900, 548), flowers(1040, 630), flowers(880, 640)]
     # Peace Garden: promise wall, doves, lanterns; the old broken bridge just downstream
     s += [promise_wall(612, 512), dove(650, 478, 0.9), dove(700, 466, 0.8, flip=True), dove(752, 486, 0.9),
           lanterns(604, 504, 744, 500, 5)]
@@ -105,8 +106,8 @@ RIVER_P = [(80, -20), ((80, 130), (310, 140), (310, 290)), ((310, 450), (80, 420
            ((80, 1330), (300, 1300), (300, 1460)), ((300, 1580), (200, 1690), (200, 1850))]
 # Stones sit on the path up to its last bend, so extending the downstream tail never moves them.
 STONES_P = points_along(RIVER_P[:-1], [0.11 + i * (0.85 / 7) for i in range(8)])
-LABELS_P = [("Garden Palace", 14, 296), ("Spice Port", 14, 436), ("Old Station", 232, 604), ("Weavers' Village", 14, 872),
-            ("Poppy Field", 14, 1014), ("Peace Garden", 232, 1206), ("New Bridge", 14, 1306), ("Museum", 54, 1476)]
+LABELS_P = [("Garden Palace", 14, 296), ("Spice Port", 14, 436), ("Old Station", 232, 604), ("Salt Road", 14, 872),
+            ("Peace Table", 14, 1014), ("Peace Garden", 232, 1206), ("New Bridge", 14, 1306), ("Museum", 54, 1476)]
 
 
 def portrait_illustration():
@@ -117,11 +118,11 @@ def portrait_illustration():
          '<ellipse cx="300" cy="1140" rx="120" ry="100" fill="#E4ECC6"/>',
          river(d, 44)]
     s += [_scaled(garden_palace, 14, 192, 0.78), charbagh(130, 228, 76, 48)]
-    s += [_scaled(tall_ship, 190, 378, 0.6), spice_piles(16, 384)]
+    s += [_scaled(tall_ship, 190, 378, 0.6), spice_piles(16, 384), camel(140, 400, 0.7)]
     s += [_scaled(station, 228, 476, 0.8), track(196, 384, 572), _scaled(little_train, 236, 548, 0.55)]
-    s += [house(24, 784, "#C24E2E"), spinning_wheel(84, 812), spinning_wheel(134, 802), cloth_line(16, 732, 150, 728),
-          house(300, 650, AMBER), cloth_line(240, 660, 290, 656)]
-    s += [poppies(10, 902, 170, 100), memorial(96, 990)]
+    s += [salt_pans(14, 740, 110, 40), footpath([(160, 860), (120, 820), (76, 784)]), spinning_wheel(84, 812),
+          spinning_wheel(134, 802), house(300, 650, AMBER), cloth_line(240, 660, 290, 656)]
+    s.append(_scaled(peace_table, 14, 910, 0.9))
     s.append(_rotated(arch_bridge_v(250, 900, 990, 40, broken=True), 250, 945, -48))
     s += [promise_wall(240, 1100), dove(262, 1080, 0.8), dove(312, 1070, 0.75, flip=True), dove(350, 1088, 0.8)]
     s.append(_rotated(arch_bridge_v(160, 1250, 1336, 40), 160, 1293, 53))

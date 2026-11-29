@@ -90,96 +90,102 @@ The app has 60 lessons in 6 groups; each group has its own river map, and togeth
 - **Stones** follow the river in lesson order. Landscape stones are at least 140 px apart; phone stones at least 170 px apart.
 - **Two sizes per group**: landscape 1194 x 834 (scale it like the original map) and phone 390 wide, as tall as the trail needs, scrolling vertically.
 - **Overlays** (`groups[].map.overlayZones`): on landscape, stones and labels stay out of the top bar, the stone card (bottom left) and Otto's spot (right middle, Otto plus bubble as on Main). On phone, Otto stands on the top edge of the stone sheet with a short bubble, so he never needs a spot on the map; on open, scroll so the current stone sits `scrollCurrentStoneToScreenY` (300 px) from the top of the screen.
-- **Data** (`content/lessons.json`, `groups[]`): for each lesson its `slug`, `title`, `place`, a draft `summary`, and the stone centre on both maps (`map`, `mapPortrait`); label pills (top-left corner) for both maps; and the background asset paths.
+- **Data** (`content/lessons.json`, `groups[]`): for each lesson its `slug`, `title`, `place`, `summary` (stone card text), and the stone centre on both maps (`map`, `mapPortrait`); label pills (top-left corner) for both maps; and the background asset paths.
 - **Adding a group**: copy `source/world_markets.py` to `source/world_<id>.py`, draw its places, register it in `source/worlds.py`, rerun the build.
 
 ### Group 1: Money and Work
 
 Where Otto's journey begins and where the app opens. The trail follows a child's first steps with money: earn it, keep it, make more, borrow it, share it, and watch its value move.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Otto's Den (spring pond) | 1 What is money? | Otto's home, where the river and the journey start; the same den as on the original map. |
-| Berry Fields | 2 Work and pay | A first job a child understands: pick berries, get paid. |
-| Savings Tree (a jar of shells in the hollow) | 3 Savings | Squirrel away shells for later. |
-| Lemonade Stand and lemon cart | 4 Starting a business, 5 Assets and equity | The classic first business; the stand and cart are things you own. |
-| River Bank | 6 Loans, 7 Banks, 8 Interest | A bank on the river bank. |
-| Town Square: Town Hall, Bakery (price board), Mint | 9 Taxes, 10 Prices and inflation, 11 Why not print money? | Shared money, rising bread prices, and where coins are made. |
-| River Lock | 12 Interest rates up and down | The water level rises and falls, like rates. |
+| Swap Stall | 1 What is money? | A basket of fish and a basket of bread with a swap arrow between them, coins in the middle. Otto's Den and the spring pond sit just upstream. |
+| Craft Lane | 2 Work and pay | Bea's bakery, Sam's shop with a boot sign, and an upturned boat being fixed, each with its coins. |
+| Pip's Cottage | 3 Savings | A piggy bank and a rainy-day jar in the window, the red bike outside. |
+| Ice Cream Cart | 4 Starting a business, 5 Assets and equity | Finn's cart with Mira's waffle press, and a small rain cloud for the days nobody buys. |
+| River Bank | 6 Loans, 7 Banks, 8 Interest | The bank on the river bank, where coins are kept and lent. |
+| Town Square | 9 Taxes, 10 Prices and inflation, 11 Why not print money? | The town chest beside the mended harbour road, an ice cream price board (1 coin, then more), and the Mint. |
+| Big Dial | 12 Interest rates up and down | The town bank's thermostat dial, from cool blue to hot red. |
 
 ### Group 2: Business
 
-The makers' quarter between Otto's home village and the market town. The trail follows one small business growing up.
+The makers' quarter between Otto's home village and the market town. The trail follows Bea, Finn, Sam and their neighbours running small businesses.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Toy Workshop (toy boats in the window, a sales table) | 1 Costs and profit, 2 Making sales | Make something, count what it cost, sell it. |
-| Shop Lane: sweet kiosk and bike shop | 3 Small and big prices | Many small sales next to a few big ones. |
-| Ice Cream Bend: two carts on opposite banks | 4 Market share, 5 Friendly competition | Two rivals sharing one crowd. |
-| Kite Hill (notice board, kites) | 6 Spreading the word | Posters and kites carry the news. |
-| Builder's Yard (half-built house, helpers board) | 7 Hiring and risk | More helpers build faster, but must be paid either way. |
-| Boatworks with a one-otter stall beside it | 8 Big and small business | Big and tiny side by side. |
+| Bea's Bakery | 1 Costs and profit | Bea's bakery with flour sacks by the door and the day's coins split into costs and profit. |
+| Fish Market | 2 Making sales | Finn's fish table at the harbour market, waiting for buyers. |
+| Shop Lane | 3 Small and big prices | A sweet roll stall with many cheap rolls beside Sam's shop with one pricey pair of boots. |
+| Apple Stands | 4 Market share | Finn's and Clara's apple stands side by side, sharing the same buyers. |
+| Two Bakeries | 5 Friendly competition | Bea's bakery and Luca's new bakery facing each other across the street. |
+| Big Sign | 6 Spreading the word | Sam's big billboard of dry boots under a rain cloud at the harbour crossroads, paint pots below. |
+| Busy Bakery | 7 Hiring and risk | Bea's bakery with bread stacked outside and a helper-wanted board with an apron: time to hire Leo. |
+| Boot Factory | 8 Big and small business | A big boot factory across the bay, with Sam's one-otter boot stall beside it. |
 
 ### Group 3: Markets
 
-A busy market town downstream of the farms. The trail follows how goods and money move, from the field to the shop:
+A busy market town downstream of the farms. The trail follows how goods and money move, from the field to the shop.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Orchard Farms (barn, wheat, logs, apple trees) | 1 Supply and demand, 2 Raw commodities | Where goods start: apples, grain and wood. |
-| Shell Vault | 3 Gold and safe harbors | The strong, safe place to keep treasure. |
-| Exchange Bridge (with a money-swap booth) | 4 Currencies, 5 Exchange rates | Two banks of the river with different coins meet in the middle. |
-| Trading Hall and boatyard | 6 Shares, 7 Bonds, 8 Stocks vs bonds | Own a piece of the boatyard, or lend shells to the Trading Hall. |
-| Windmill Farm | 9 Contracts and risk hedging | The miller and the farmer agree on a price before the harvest. |
-| Giving Garden (fountain, heart-lantern tree) | 10 Giving back forever | A shared gift the whole town enjoys. |
-| Market Street (apple stall, bakery, wheelwright, tailor) | 11 Prices and Scarcity, 12 Salaries and Assets | Lesson 11's apple stall from the Lesson screen; workshops where otters earn shells. |
-
-Lesson summaries for this group are draft copy for the stone card; replace them with the authors' text.
+| Town Pier | 1 Supply and demand | Finn's six fish on a table at the pier, with price tags. |
+| Grain Silo | 2 Raw commodities | The town silo with a wheat cart and a weather vane. |
+| Shell Vault | 3 Gold and safe harbors | The vault with a gold bar inside. |
+| Exchange Bridge | 4 Currencies, 5 Exchange rates | A bridge between two banks with a money-swap booth and scales. |
+| Cider Mill | 6 Shares and dividends | Maya's cider mill with an apple press, barrels and apples. |
+| Harbour Wall | 7 Bonds and debt | A harbour wall being built from stone blocks, with Sam's loan written on a scroll. |
+| Coral's Ship | 8 Stocks vs bonds | Captain Coral's ship on the river. |
+| Windmill Farm | 9 Contracts and risk hedging | The windmill and the wheat field, where the autumn price is agreed in spring. |
+| Swim and Read | 10 Giving back forever | A library kiosk and a swimming pond with lane ropes, paid for by Captain Coral's fund. |
+| Market Street | 11 Prices and Scarcity | The apple stall from the Lesson screen, under bunting. |
+| Engine Shop | 12 Salaries and Assets | A jet engine on its stand beside piles of boxes: a rare skill next to a common one. |
 
 ### Group 4: Governments
 
 The old hill country where towns decide how to run themselves. Kept neutral on purpose: every way of running a place gets a building of the same size, palette and care (lit windows, flowers, plain one-colour pennants, never real flags), and paired ideas stand side by side as equals.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Meeting Tree (a ring of stools under a big tree) | 1 Why Government? | Neighbours gathering to agree on shared rules. |
-| Voting Square: voting tent with ballot box, round assembly pavilion | 2 How Leaders are Chosen, 3 Democracy | Choosing together. |
-| Twin Hills: a castle and a tall tower, the same size | 4 Monarchy, 5 Dictatorship | Two ways to lead, shown as equals. |
-| Garden Valley: one shared field beside family garden plots | 6 Capitalism, 7 Communism | Two ways to own and share, side by side. |
-| Three Houses: council, mayor's hall and court, joined by a triangle path | 8 The Power Triangle | Make the rules, carry them out, check them. |
-| Central Bank on an island in a river pool, a rescue boat nearby | 9 Central Banks, 10 Bank bailouts | The bank in the middle; bailing out a leaky boat. |
-| Counting House (abacus sign, stack of ledgers) | 11 Deficits and national debt | Keeping count of what is spent and owed. |
-| Lookout Hill | 12 GDP | See everything the land makes. |
+| Village Well | 1 Why Government? | A shared well with a broken rope and a bucket on its side that nobody fixes. |
+| Voting Square | 2 How Leaders are Chosen, 3 Democracy | A voting tent with a locked ballot box, and the pavilion the town voted on. |
+| Castle Island | 4 Monarchy | A castle on a ring island. |
+| Far Harbor | 5 Dictatorship | A tall tower on its own island, with a slow-dripping pipe nobody may mention. Same size and care as the castle. |
+| Market Square | 6 Capitalism | Bea's bakery and Leo's new one facing each other across the square. |
+| High Valley | 7 Communism | A planning desk sharing out coats and shoes equally. |
+| Three Houses | 8 The Power Triangle | Pip's house, Bea's bakery and the town hall joined by a three-cornered path. |
+| Central Bank | 9 Central Banks, 10 Bank bailouts | The bank of banks on an island in a river pool, with a row of dominoes stopped by a post. |
+| Tax Pot | 11 Deficits and national debt | A pot of coins beside a wish board: school, road, park and harbour wall. |
+| Tally Hill | 12 GDP | A tally board counting the year's fish, bread and shoes, with full crates below. |
 
 ### Group 5: History
 
-The river runs past places that remember the past, from the Mughal gardens to today. Calm by design: no battles, soldiers or weapons. Hard times are quiet places to remember, and the trail then crosses a rebuilt bridge. Real places are suggested by architecture and things, never by flags, logos or people.
+The river runs past places that remember the past, from the Mughal gardens to today. Calm by design: no battles, soldiers or weapons. Hard times are quiet places to remember, and the trail then crosses a rebuilt bridge. Real places are suggested by architecture and things, never by flags, logos or people; Akbar and Gandhi appear only through places and objects.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Garden Palace (domed pavilion, four-part water garden) | 1 The Mughals | Gardens and domes of the Mughal era. |
-| Spice Port (tall ship, baskets of spices) | 2 The Spice Trade | Ships sailing far for spices. |
-| Old Station (station clock, little steam train) | 3 The British in India | The railway era, shown through the trains. |
-| Weavers' Village (spinning wheels, cloth drying) | 4 The Independence Movement | The spinning wheel as a peaceful symbol of self-reliance. |
-| Poppy Field with a stone memorial | 5 World War 1 | Remembering, quietly. |
-| Peace Garden (promise wall, lanterns, doves) beside an old broken bridge overgrown with flowers | 6 World War 2 and Human Rights | A hard time remembered, and a promise of rights for everyone. |
-| New Bridge, with a crane on phone | 7 Rebuilding Europe | Mending what was broken. |
-| Museum (hourglass over the door) | 8 Why History Matters | Where the whole trail is remembered. |
+| Garden Palace | 1 The Mughals | A domed palace and a four-part water garden. |
+| Spice Port | 2 The Spice Trade | A tall ship, spice baskets and a camel with a sack. |
+| Old Station | 3 The British in India | The station clock and a little steam train. |
+| Salt Road | 4 The Independence Movement | A footpath to salt pans by the sea, with a spinning wheel. |
+| Peace Table | 5 World War 1 | One round open table with empty chairs, lamps and a dove. |
+| Peace Garden | 6 World War 2 and Human Rights | A promise wall, lanterns and doves beside an old broken bridge overgrown with flowers. |
+| New Bridge | 7 Rebuilding Europe | A rebuilt bridge, with a crane on phone. |
+| Museum | 8 Why History Matters | A museum with an hourglass over the door. |
 
 ### Group 6: Technology
 
 The last stretch of the river, from the first machines to AI, ending at the sea. Friendly and hopeful: machines are smiling helpers, ideas glow, and old workshops sit beside new ones.
 
-| Place | Lessons | Why |
+| Place | Lessons | What is drawn |
 |---|---|---|
-| Steam Mill (water wheel, engine house with a puffing chimney) | 1 Tools to Steam | From water power to steam. |
-| Toy Factory (conveyor of identical toy boats) | 2 Mass Production | Many of the same thing, quickly. |
-| Computer House (a big friendly old computer) | 3 Computers | Machines that follow instructions fast. |
-| Signal Hill (radio tower, houses linked by message dots) | 4 The Internet | Everyone connected. |
-| Robot Farm (round helper robots watering and picking) | 5 Robots and Automation | Machines as helpers. |
-| Idea Lab (glass dome with a glowing light bulb) | 6 Artificial Intelligence | Computers that learn. |
-| Workshop Row (an old wheelwright beside repair, design and app workshops) | 7 Changing Jobs | Old jobs change, new ones appear. |
-| Lighthouse Point (easel, music, lighthouse where the river meets the sea) | 8 The Human Edge | Imagination and care: the light people bring. Echoes the harbor on the original map. |
+| Steam Mill | 1 Tools to Steam | An ox pulling a plow beside the water wheel and puffing engine house. |
+| Bike Factory | 2 Mass Production | A production line carrying identical bikes and clocks out of the door. |
+| Computer House | 3 Computers | A big friendly computer next to an abacus. |
+| Cable Hill | 4 The Internet | A post cart with tape reels, and houses linked by cables on poles. |
+| Robot Workshop | 5 Robots and Automation | Robot arms building a bike behind a light curtain. |
+| Idea Lab | 6 Artificial Intelligence | A glass dome with a glowing bulb and a screen sorting apples from pears. |
+| Lamp Street | 7 Changing Jobs | Old street lamps with the lamplighter's ladder beside new shops. |
+| Lighthouse Point | 8 The Human Edge | An easel, music and the lighthouse where the river meets the sea. |
 
 ## Implementation notes
 

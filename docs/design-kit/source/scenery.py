@@ -254,7 +254,7 @@ def giving_tree(x, y, r=30):
 
 
 def shop(x, y, awning, sign):
-    """Workshop with awning and a simple shape sign. sign: 'loaf', 'wheel' or 'spool'. 60 x 66."""
+    """Workshop with awning and a simple shape sign. sign: 'loaf', 'wheel', 'spool' or 'none' (add your own). 60 x 66."""
     out = shadow(x + 30, y + 66, 38, 5)
     out += (f'<rect x="{x}" y="{y+14}" width="60" height="52" fill="{CREAM}"/>'
             f'<path d="M {x-4} {y+16} L {x+30} {y-6} L {x+64} {y+16} Z" fill="{WOOD_DARK}"/>'
@@ -267,7 +267,7 @@ def shop(x, y, awning, sign):
         out += f'<ellipse cx="{sx}" cy="{sy}" rx="10" ry="6" fill="{AMBER}"/><path d="M {sx-5} {sy-2} l 3 3 M {sx} {sy-3} l 3 3 M {sx+5} {sy-2} l 2 3" stroke="#C9962A" stroke-width="1.4"/>'
     elif sign == "wheel":
         out += f'<circle cx="{sx}" cy="{sy}" r="8" fill="none" stroke="{WOOD_DARK}" stroke-width="2.6"/><path d="M {sx-8} {sy} L {sx+8} {sy} M {sx} {sy-8} L {sx} {sy+8}" stroke="{WOOD_DARK}" stroke-width="1.8"/>'
-    else:
+    elif sign == "spool":
         out += f'<rect x="{sx-7}" y="{sy-8}" width="14" height="16" rx="2" fill="{TEAL}"/><rect x="{sx-9}" y="{sy-9}" width="18" height="3" fill="{WOOD}"/><rect x="{sx-9}" y="{sy+6}" width="18" height="3" fill="{WOOD}"/>'
     return out
 
