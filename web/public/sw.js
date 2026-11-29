@@ -1,6 +1,6 @@
 // Offline support. App files are cached on first load and refreshed in the
 // background, so the app opens without internet after one visit.
-const CACHE = "ripples-v5";
+const CACHE = "ripples-v6";
 // Otto's voice files are named after their content, so a cached file never goes stale. They live
 // in their own cache, which survives app updates, and are never fetched again once kept.
 const AUDIO_CACHE = "ripples-audio-v1";

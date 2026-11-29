@@ -20,6 +20,7 @@
     "format:check": "oxfmt --check",
     "voices": "scripts/voices/voices.sh",
     "borders": "scripts/borders/borders.sh",
+    "fonts": "scripts/fonts/fonts.sh",
     "workflows:map": "node scripts/workflows-map.mjs",
     "workflows:check": "node scripts/workflows-map.mjs --check"
   },

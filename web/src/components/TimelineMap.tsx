@@ -422,7 +422,7 @@ function ThoughtCloud({ pin, lang, style, onClose, onReadMore }: CloudProps) {
   return (
     <div className="tm-cloud" style={style} role="group" aria-label={resolveText(pin.title, lang)}>
       <div className="tm-cloud-face" aria-hidden="true">
-        <Otto size={64} mood="think" />
+        <Otto size={64} pose="think" />
       </div>
       <div className="tm-cloud-body">
         <div className="tm-cloud-head">

@@ -24,6 +24,6 @@ The Claude Design project is now exported as a kit in [`docs/design-kit/`](../de
 
 ## Consequences
 
-- The kit fonts are a Latin subset without Polish letters (ą ę ł ś ż ź ć ń). The app ships the Latin Extended subset of Fredoka and Nunito.
+- The kit fonts are a Latin subset without Polish letters (ą ę ł ś ż ź ć ń). The app builds its own Fredoka and Nunito with Latin Extended (`npm run fonts`); Google's Fredoka has no precomposed Polish letters even there, so they are added as base letter plus accent (`scripts/fonts/README.md`).
 - `docs/design-kit/` is generated: it is in `.prettierignore` and is changed only through its `source/` scripts.
 - Screens the kit does not cover yet (story beats, toy, In real life, Ask Dad, fact card, profiles, Grown-ups, timeline) need a design decision before they are built.
