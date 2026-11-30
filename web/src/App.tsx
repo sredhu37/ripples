@@ -340,6 +340,11 @@ export function App() {
         onParents={() => setScreen({ kind: "settings", gated: true })}
         onTimeline={() => setScreen({ kind: "timeline" })}
         avatar={active.avatar}
+        onHome={() => {
+          // Already on the map: nothing is lost, the page just returns to the top.
+          setScreen({ kind: "map" });
+          window.scrollTo({ top: 0 });
+        }}
         onSwitchProfile={() => {
           setActiveId(null);
           setScreen({ kind: "picker" });

@@ -17,6 +17,7 @@ interface Props {
   onParents: () => void;
   onTimeline: () => void;
   onSwitchProfile: () => void;
+  onHome: () => void;
   /** Stored avatar of the active kid. One the app cannot draw shows the first villager. */
   avatar: string;
 }
@@ -31,6 +32,7 @@ export function MapScreen({
   onParents,
   onTimeline,
   onSwitchProfile,
+  onHome,
   avatar,
 }: Props) {
   const { lang, name, muted } = progress;
@@ -65,6 +67,7 @@ export function MapScreen({
         onParents={onParents}
         onTimeline={onTimeline}
         onSwitchProfile={onSwitchProfile}
+        onHome={onHome}
       />
 
       <MapStage
