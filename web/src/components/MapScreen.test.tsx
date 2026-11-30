@@ -180,33 +180,11 @@ describe("MapScreen kid switch", () => {
   });
 });
 
-describe("MapScreen progress and shells", () => {
-  it("counts the stones of the map on screen and shows 0 shells", async () => {
-    const progress: Progress = { ...emptyProgress(), name: "Ava", badges: ["money", "work"] };
-    const { container, done } = await renderMap(progress);
-    const bar = container.querySelector('[role="img"][aria-label$="lessons finished"]')!;
-    expect(bar.getAttribute("aria-label")).toBe("2 of 12 lessons finished");
-    expect(bar.textContent).toBe("2 of 12 stones");
-    expect(container.querySelector(".map-bar > span")?.getAttribute("style")).toContain("17%");
+describe("MapScreen shells", () => {
+  it("shows the shell count without making it a control", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
     expect(container.querySelector(".map-shells")?.textContent).toBe("0 shells");
-    // The pills are not controls.
-    expect(container.querySelector(".map-progress button, .map-shells button")).toBeNull();
-    expect(container.querySelector(".map-progress")?.getAttribute("tabindex")).toBeNull();
-    done();
-  });
-
-  it("leaves Paused and Disabled lessons out of the count, like the stone card", async () => {
-    const progress: Progress = {
-      ...emptyProgress(),
-      name: "Ava",
-      badges: ["money", "work"],
-      disabledLessons: ["savings"],
-    };
-    const { container, done } = await renderMap(progress, new Set(["loans"]));
-    expect(container.querySelector(".map-progress")?.getAttribute("aria-label")).toBe(
-      "2 of 10 lessons finished",
-    );
-    expect(cardText(container)).toContain("of 10");
+    expect(container.querySelector(".map-shells button")).toBeNull();
     done();
   });
 });

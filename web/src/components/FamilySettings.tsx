@@ -87,6 +87,7 @@ export function ProfileForm({
           <li key={name}>
             <ProfileTile
               nickname={name}
+              showName={false}
               avatar={name}
               selected={avatar === name}
               onClick={() => setAvatar(name)}

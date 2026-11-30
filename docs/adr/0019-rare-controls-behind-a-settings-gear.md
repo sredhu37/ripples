@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 30.11.2026 ([#435](https://github.com/sredhu37/ripples/issues/435)). Changes the map screen only. Supersedes the header part of point 4 of [0018](0018-design-kit-source-of-truth.md) and the global language switcher of [0006](0006-multilingual-i18n-cultural-localization.md) for the map screen.
+Accepted, 30.11.2026 ([#435](https://github.com/sredhu37/ripples/issues/435)). Changes the map screen only. Supersedes the header part of point 4 of [0018](0018-design-kit-source-of-truth.md) and the global language switcher of [0006](0006-multilingual-i18n-cultural-localization.md) for the map screen. Issue [#438](https://github.com/sredhu37/ripples/issues/438) later changed the header order and removed its progress pill.
 
 ## Context
 
@@ -10,7 +10,7 @@ The map header had an avatar, the logo, three labelled buttons (Sound, Timeline,
 
 ## Decision
 
-1. **Frequency rule.** What a kid needs often stays visible on the map: the profile avatar, progress, the shell pill, the Timeline icon and the Medal icon. What is rare or set once goes behind the gear: Language, Sound, Parents.
+1. **Frequency rule.** What a kid needs often stays visible on the map: the shell pill, the Timeline icon, the Medal icon and the profile button. What is rare or set once goes behind the gear: Language, Sound, Parents. As changed by #438, the order is logo, shell pill, Timeline, Medal, Gear, then profile button. The progress pill and its bar are removed without replacement; the map stones, stone card and group bar already show progress.
 2. **One sheet part.** A `Sheet` serves the Settings gear and the Medal icon: centred on tablet and desktop, a bottom sheet on phones. It closes with a button, a tap outside or Escape, traps focus and returns it to the opener.
 3. **Badge shelf is gone.** The badges open from the Medal icon, as ADR 0018 point 4 says ("behind a tap").
 4. **The kit's Grown-ups pill is not built.** The gear replaces it; Parents is a row in the Settings sheet and still opens the maths gate.

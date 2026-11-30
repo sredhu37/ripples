@@ -15,9 +15,6 @@ interface Props {
   name: string;
   avatar: string;
   muted: boolean;
-  /** Stones finished on the map on screen, and all its stones. */
-  done: number;
-  total: number;
   /** Shells earned. The map passes 0 until shells exist (#433). */
   shells: number;
   /** Badges earned, for the Medal sheet: lessons the kid can see, over all maps. */
@@ -34,10 +31,10 @@ type Open = "settings" | "medals" | null;
 
 /**
  * The header of the map screen (issue #435, ADR 0019): what a kid needs often stays in view
- * (profile, progress, shells, Timeline, Medals); what is rare or set once sits behind the gear.
+ * (logo, shells, Timeline, Medals, profile); what is rare or set once sits behind the gear.
  */
 export function MapHeader(props: Props) {
-  const { lang, name, avatar, muted, done, total, shells, earned, badgeTotal } = props;
+  const { lang, name, avatar, muted, shells, earned, badgeTotal } = props;
   const who = villagerOf(avatar);
   const [open, setOpen] = useState<Open>(null);
   const medalButton = useRef<HTMLButtonElement>(null);
@@ -46,37 +43,10 @@ export function MapHeader(props: Props) {
 
   return (
     <header className="map-header">
-      <button
-        type="button"
-        className="profile-btn"
-        aria-label={`${t(lang, "switchProfile")}: ${name}`}
-        title={t(lang, "switchProfile")}
-        onClick={props.onSwitchProfile}
-      >
-        <svg className="profile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
-          <Person {...CAST[who]} />
-        </svg>
-        <span className="profile-name">{name}</span>
-      </button>
-
       <h1 className="map-logo">
         <KitIcon name="ripples-logo" size={36} />
         <span className="map-logo-text">{t(lang, "appName")}</span>
       </h1>
-
-      <div
-        className="map-pill map-progress"
-        role="img"
-        aria-label={t(lang, "stonesLabel", { done, total })}
-      >
-        <span className="map-pill-text">
-          {t(lang, "stonesOf", { done, total })}
-          <span className="map-more"> {tPlural(lang, "stoneWord", total)}</span>
-        </span>
-        <span className="map-bar" aria-hidden="true">
-          <span style={{ width: `${total === 0 ? 0 : Math.round((done / total) * 100)}%` }} />
-        </span>
-      </div>
 
       <div className="map-pill map-shells" role="img" aria-label={shellText}>
         <KitIcon name="shell" size={28} />
@@ -101,6 +71,19 @@ export function MapHeader(props: Props) {
           buttonRef={gearButton}
         />
       </div>
+
+      <button
+        type="button"
+        className="profile-btn"
+        aria-label={`${t(lang, "switchProfile")}: ${name}`}
+        title={t(lang, "switchProfile")}
+        onClick={props.onSwitchProfile}
+      >
+        <svg className="profile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
+          <Person {...CAST[who]} />
+        </svg>
+        <span className="profile-name">{name}</span>
+      </button>
 
       {open === "settings" && (
         <Sheet

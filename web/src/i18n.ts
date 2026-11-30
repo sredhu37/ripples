@@ -87,10 +87,6 @@ const en: Dict = {
   pickerNone: "No profiles yet. Ask a parent to add one.",
   addKid: "Add a kid",
   switchProfile: "Switch profile",
-  stonesOf: "{done} of {total}",
-  stoneWord_one: "stone",
-  stoneWord_other: "stones",
-  stonesLabel: "{done} of {total} lessons finished",
   shellWord_one: "shell",
   shellWord_other: "shells",
   settings: "Settings",
@@ -221,10 +217,6 @@ const de: Dict = {
   pickerNone: "Noch keine Profile. Bitte einen Erwachsenen, eins anzulegen.",
   addKid: "Kind hinzufügen",
   switchProfile: "Profil wechseln",
-  stonesOf: "{done} von {total}",
-  stoneWord_one: "Stein",
-  stoneWord_other: "Steinen",
-  stonesLabel: "{done} von {total} Lektionen geschafft",
   shellWord_one: "Muschel",
   shellWord_other: "Muscheln",
   settings: "Einstellungen",
@@ -355,10 +347,6 @@ const pl: Dict = {
   pickerNone: "Nie ma jeszcze profili. Poproś rodzica o dodanie.",
   addKid: "Dodaj dziecko",
   switchProfile: "Zmień profil",
-  stonesOf: "{done} z {total}",
-  stoneWord_one: "kamienia",
-  stoneWord_other: "kamieni",
-  stonesLabel: "Ukończone lekcje: {done} z {total}",
   shellWord_one: "muszla",
   shellWord_few: "muszle",
   shellWord_many: "muszli",
@@ -419,7 +407,7 @@ export function t(lang: Lang, key: UiKey, vars: Record<string, string | number> 
 }
 
 /** A word with plural forms, chosen by the language's own rules: `<base>_one`, `_few`, `_many`, `_other`. */
-export function tPlural(lang: Lang, base: "stoneWord" | "shellWord", n: number): string {
+export function tPlural(lang: Lang, base: "shellWord", n: number): string {
   const category = new Intl.PluralRules(lang).select(n);
   return dicts[lang][`${base}_${category}`] ?? dicts[lang][`${base}_other`];
 }
