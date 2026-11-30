@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
-import { CAST } from "../components/cast";
-import { Coin, InlineIcon, Person, Piggy } from "../components/icons";
+import { useState, useEffect, type ReactNode } from "react";
+import { CastPerson } from "../components/cast";
 import { CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { ToyProps, WidgetProps } from "../lesson/types";
 import type { Lang } from "../progress";
 import { Boat } from "./interest.icons";
+import { Coin, KitObj } from "./interest.kit";
 import "./interest.css";
 
 /**
@@ -28,6 +28,30 @@ export function reachesTarget(rate: number, years: number): boolean {
 
 type Mode = "save" | "loan";
 
+function Mini({
+  box,
+  children,
+  className = "ig-mini",
+}: {
+  box: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <svg className={className} viewBox={box} aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+function Face({ who }: { who: "Bea" | "Finn" }) {
+  return (
+    <Mini box="0 0 100 100" className="ig-face">
+      <CastPerson who={who} size={100} />
+    </Mini>
+  );
+}
+
 interface ChartProps {
   values: number[];
   start: number;
@@ -40,7 +64,7 @@ interface ChartProps {
 
 const W = 720;
 const H = 116;
-const AXIS = 16;
+const AXIS = 0;
 
 /**
  * Bars for each year. Teal is the coins you started with. On top comes the plain
@@ -54,7 +78,13 @@ function Chart({ values, start, rate, mode, scaleMax, band, label }: ChartProps)
   const y = (v: number) => H - (Math.min(v, max) / max) * H;
   const h = (v: number) => (Math.min(v, max) / max) * H;
   return (
-    <svg className="ig-chart" viewBox={`0 0 ${W} ${H + AXIS}`} role="img" aria-label={label}>
+    <svg
+      className="ig-chart"
+      viewBox={`0 0 ${W} ${H + AXIS}`}
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={label}
+    >
       {band && (
         <>
           <rect
@@ -91,12 +121,6 @@ function Chart({ values, start, rate, mode, scaleMax, band, label }: ChartProps)
           </g>
         );
       })}
-      <text className="ig-axis" x={10} y={H + 13}>
-        0
-      </text>
-      <text className="ig-axis" x={W - 10} y={H + 13} textAnchor="end">
-        {n - 1}
-      </text>
     </svg>
   );
 }
@@ -118,15 +142,15 @@ function Swatch({ cls, children }: { cls: string; children: string }) {
 
 export function Garden({ lang, onDone }: ToyProps) {
   const [mode, setMode] = useState<Mode>("save");
-  const [start, setStart] = useState(100);
+  const start = 100;
   const [rate, setRate] = useState(5);
   const [years, setYears] = useState(10);
 
   useEffect(() => {
-    if (start !== 100 || rate !== 5 || years !== 10 || mode !== "save") {
+    if (rate !== 5 || years !== 10 || mode !== "save") {
       onDone?.();
     }
-  }, [start, rate, years, mode, onDone]);
+  }, [rate, years, mode, onDone]);
 
   const values = grow(start, rate, years);
   const total = Math.round(values[years]);
@@ -152,31 +176,25 @@ export function Garden({ lang, onDone }: ToyProps) {
         <div className="ig-modes">
           <ToyButton pressed={save} onClick={() => setMode("save")}>
             <span className="btn-icons">
-              <InlineIcon size={30}>
-                <Piggy />
-              </InlineIcon>
-              <span className="sr-only">
-                {lang === "pl" ? "Oszczędzanie" : lang === "de" ? "Sparen" : "Saving"}
-              </span>
+              <Mini box="0 0 84 64">
+                <KitObj name="piggy-bank" />
+              </Mini>
+              <span>{lang === "pl" ? "Oszczędzanie" : lang === "de" ? "Sparen" : "Saving"}</span>
             </span>
           </ToyButton>
           <ToyButton pressed={!save} onClick={() => setMode("loan")}>
             <span className="btn-icons">
-              <InlineIcon size={30}>
+              <Mini box="0 0 100 100">
                 <Boat />
-              </InlineIcon>
-              <span className="sr-only">
-                {lang === "pl" ? "Pożyczka" : lang === "de" ? "Geld leihen" : "Loan"}
-              </span>
+              </Mini>
+              <span>{lang === "pl" ? "Pożyczka" : lang === "de" ? "Geld leihen" : "Loan"}</span>
             </span>
           </ToyButton>
         </div>
         <Chart values={values} start={start} rate={rate} mode={mode} label={chartLabel} />
         <div className="ig-readout" role="status">
           <span className="ig-big">
-            <InlineIcon size={30}>
-              {save ? <Person {...CAST.Bea} /> : <Person {...CAST.Finn} />}
-            </InlineIcon>
+            <Face who={save ? "Bea" : "Finn"} />
             {save
               ? lang === "pl"
                 ? `Po ${years} latach: ${total} monet`
@@ -220,27 +238,7 @@ export function Garden({ lang, onDone }: ToyProps) {
           </span>
           <span className="ig-small">{ratePhrase(lang, rate)}</span>
         </div>
-        <div className="ig-sliders">
-          <Slider
-            label={
-              save
-                ? lang === "pl"
-                  ? "Wpłacone monety"
-                  : lang === "de"
-                    ? "Eingezahlte Münzen"
-                    : "Coins put in"
-                : lang === "pl"
-                  ? "Pożyczone monety"
-                  : lang === "de"
-                    ? "Geliehene Münzen"
-                    : "Coins borrowed"
-            }
-            value={start}
-            min={10}
-            max={200}
-            step={10}
-            onChange={setStart}
-          />
+        <div className="ig-sliders two">
           <Slider
             label={lang === "pl" ? "Odsetki (%)" : lang === "de" ? "Zinsen (%)" : "Interest (%)"}
             value={rate}
@@ -296,12 +294,10 @@ export function GardenWidget({ lang, onAnswer }: WidgetProps) {
           />
           <div className="ig-readout" role="status">
             <span className="ig-big">
-              <InlineIcon size={30}>
-                <Person {...CAST.Bea} />
-              </InlineIcon>
-              <InlineIcon size={30}>
-                <Coin />
-              </InlineIcon>
+              <Face who="Bea" />
+              <Mini box="0 0 48 48">
+                <Coin size={48} />
+              </Mini>
               {lang === "pl"
                 ? `Bea ma ${total} monet po ${years} latach`
                 : lang === "de"
