@@ -7,10 +7,23 @@ const assets = import.meta.glob<string>("../kit/people/*/*.svg", {
   import: "default",
 });
 
-export function illustrationUrl(who: CastName, mood: Mood = "happy", portrait = false): string {
+/** The moods of the app, plus the smiling face of the picture preview. */
+export type Expression = Mood | "excited";
+
+const EXPRESSION = {
+  happy: "happy",
+  sad: "worried",
+  think: "curious",
+  excited: "excited",
+} as const;
+
+export function illustrationUrl(
+  who: CastName,
+  mood: Expression = "happy",
+  portrait = false,
+): string {
   const id = who.toLowerCase();
-  const expression = { happy: "happy", sad: "worried", think: "curious" }[mood];
-  const path = `../kit/people/${id}/${id}-${portrait ? "portrait-" : ""}${expression}.svg`;
+  const path = `../kit/people/${id}/${id}-${portrait ? "portrait-" : ""}${EXPRESSION[mood]}.svg`;
   const url = assets[path];
   if (!url) throw new Error(`Missing illustration: ${path}`);
   return url;

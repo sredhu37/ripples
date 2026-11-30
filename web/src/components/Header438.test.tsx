@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 import { MapHeader } from "./MapHeader";
-import { ProfileForm } from "./FamilySettings";
+import { ProfileForm } from "./ProfileForm";
 
 // @ts-expect-error React test flag
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -45,17 +45,19 @@ describe("map header and picture choices", () => {
       root.render(
         <ProfileForm
           lang="en"
+          variant="parent"
+          name="Edit"
           initial={{ nickname: "", avatar: "Finn" }}
           submitLabel="Save"
           onSubmit={() => {}}
         />,
       ),
     );
-    const buttons = el.querySelectorAll<HTMLButtonElement>(".tile-grid button");
+    const buttons = el.querySelectorAll<HTMLButtonElement>(".picture-grid button");
     expect(buttons.length).toBeGreaterThan(0);
     for (const button of buttons) {
       expect(button.getAttribute("aria-label")).toBeTruthy();
-      expect(button.querySelector(".tile-name")).toBeNull();
+      expect(button.querySelector(".kid-name")).toBeNull();
     }
     await act(async () => root.unmount());
   });

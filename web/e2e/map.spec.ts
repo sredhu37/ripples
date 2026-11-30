@@ -57,15 +57,17 @@ test("map: a new family logs in, adds a kid and sees the trail", async ({ page }
   await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Who is learning with Otto?" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Family settings" })).toHaveCount(0);
-  await expect(page.locator(".profile-form .tile-name")).toHaveCount(0);
-  await expect(page.locator(".profile-form").getByRole("button", { name: "Finn" })).toBeVisible();
+  await expect(page.locator(".profile-form .picture")).toHaveCount(11);
+  await expect(
+    page.locator(".profile-form").getByRole("button", { name: "Picture 1 of 11" }),
+  ).toBeVisible();
   await step();
 
   // An empty nickname cannot be sent.
-  await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Let's go!", exact: true })).toBeDisabled();
   await page.getByLabel("Nickname").fill("Ava");
   await step();
-  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Let's go!", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Who is playing?" })).toBeVisible();
 
   // The picker shows Ava; one tap opens her trail.

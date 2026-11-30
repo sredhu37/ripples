@@ -351,7 +351,7 @@ export function App() {
   return (
     <>
       {renderScreen()}
-      {notSaved && (
+      {notSaved && screen.kind !== "firstKid" && (
         <p role="status" className="save-notice">
           {t(progress.lang, "notSaved")}
         </p>
