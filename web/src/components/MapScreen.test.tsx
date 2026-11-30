@@ -52,6 +52,13 @@ async function renderMap(
   };
 }
 
+async function openSheet(container: HTMLElement, label: string) {
+  await act(async () => {
+    container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!.click();
+  });
+}
+const openMedals = (container: HTMLElement) => openSheet(container, "Medals");
+
 describe("MapScreen with a Paused lesson", () => {
   it("leaves the lesson out but keeps its badge in progress", async () => {
     const earlier = ["money", "work", "savings", "business", "equity"];
@@ -62,8 +69,9 @@ describe("MapScreen with a Paused lesson", () => {
     };
     const { container, done } = await renderMap(progress, new Set(["loans"]));
     // The Paused badge is not on the shelf and not counted.
-    expect(container.querySelectorAll(".shelf-row .medal-on").length).toBe(5);
-    expect(container.querySelector(".shelf-count")?.textContent).toBe(`5 of ${LESSONS.length - 1}`);
+    await openMedals(container);
+    expect(container.querySelectorAll(".medal-list .medal-on").length).toBe(5);
+    expect(container.querySelector(".medal-count")?.textContent).toBe(`5 of ${LESSONS.length - 1}`);
     expect(container.textContent).not.toContain("Loans");
     // The paused lesson is omitted from the current map.
     expect(container.querySelectorAll(".map-stone").length).toBe(11);
@@ -73,7 +81,8 @@ describe("MapScreen with a Paused lesson", () => {
     done();
 
     const again = await renderMap(progress);
-    expect(again.container.querySelectorAll(".shelf-row .medal-on").length).toBe(6);
+    await openMedals(again.container);
+    expect(again.container.querySelectorAll(".medal-list .medal-on").length).toBe(6);
     again.done();
   });
 });
@@ -86,7 +95,8 @@ describe("MapScreen with disabled lessons", () => {
     expect(mapStones[0].getAttribute("aria-label")).toContain("Lesson 1: What is money?");
     expect(mapStones[1].getAttribute("aria-label")).toContain("Lesson 2: Savings");
     expect(container.textContent).not.toContain("Work and pay");
-    expect(container.querySelector(".shelf-count")?.textContent).toBe(`0 of ${LESSONS.length - 1}`);
+    await openMedals(container);
+    expect(container.querySelector(".medal-count")?.textContent).toBe(`0 of ${LESSONS.length - 1}`);
     done();
   });
 
@@ -112,13 +122,14 @@ describe("MapScreen order", () => {
 });
 
 describe("MapScreen fresh profile", () => {
-  it("shows 0 of N, no empty medals, a heading per group and few locked stops", async () => {
+  it("shows 0 of N, an empty Medal sheet, a heading per group and few locked stops", async () => {
     const { container, done } = await renderMap({ ...emptyProgress(), name: "Child" });
-    expect(container.querySelector(".shelf-count")?.textContent).toBe(`0 of ${LESSONS.length}`);
-    expect(container.querySelector(".shelf-empty")?.textContent).toBe(
+    await openMedals(container);
+    expect(container.querySelector(".medal-count")?.textContent).toBe(`0 of ${LESSONS.length}`);
+    expect(container.querySelector(".medal-empty")?.textContent).toBe(
       "Your first badge is waiting",
     );
-    expect(container.querySelectorAll(".shelf-row .medal").length).toBe(0);
+    expect(container.querySelectorAll(".medal-list .medal").length).toBe(0);
     expect(container.querySelector(".map-group-switcher")?.textContent).toContain("Money and Work");
     expect(container.querySelectorAll(".map-stone-locked").length).toBe(11);
     expect(container.querySelectorAll(".map-stone-next").length).toBe(1);
@@ -156,10 +167,146 @@ describe("MapScreen kid switch", () => {
     done();
   });
 
-  it("labels the sound, timeline and parents buttons", async () => {
+  it("has the profile switch and three icon buttons in the header, and no shelf", async () => {
     const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
-    const labels = Array.from(container.querySelectorAll(".labeled-btn")).map((b) => b.textContent);
-    expect(labels).toEqual(["Sound", "Timeline", "Parents"]);
+    const icons = Array.from(container.querySelectorAll(".map-icon-btn")).map((b) =>
+      b.getAttribute("aria-label"),
+    );
+    expect(icons).toEqual(["World Timeline", "Medals", "Settings"]);
+    // Language, sound and parents are behind the gear, not in the header.
+    expect(container.querySelector(".map-header .seg")).toBeNull();
+    expect(container.querySelector(".shelf")).toBeNull();
+    done();
+  });
+});
+
+describe("MapScreen progress and shells", () => {
+  it("counts the stones of the map on screen and shows 0 shells", async () => {
+    const progress: Progress = { ...emptyProgress(), name: "Ava", badges: ["money", "work"] };
+    const { container, done } = await renderMap(progress);
+    const bar = container.querySelector('[role="img"][aria-label$="lessons finished"]')!;
+    expect(bar.getAttribute("aria-label")).toBe("2 of 12 lessons finished");
+    expect(bar.textContent).toBe("2 of 12 stones");
+    expect(container.querySelector(".map-bar > span")?.getAttribute("style")).toContain("17%");
+    expect(container.querySelector(".map-shells")?.textContent).toBe("0 shells");
+    // The pills are not controls.
+    expect(container.querySelector(".map-progress button, .map-shells button")).toBeNull();
+    expect(container.querySelector(".map-progress")?.getAttribute("tabindex")).toBeNull();
+    done();
+  });
+
+  it("leaves Paused and Disabled lessons out of the count, like the stone card", async () => {
+    const progress: Progress = {
+      ...emptyProgress(),
+      name: "Ava",
+      badges: ["money", "work"],
+      disabledLessons: ["savings"],
+    };
+    const { container, done } = await renderMap(progress, new Set(["loans"]));
+    expect(container.querySelector(".map-progress")?.getAttribute("aria-label")).toBe(
+      "2 of 10 lessons finished",
+    );
+    expect(cardText(container)).toContain("of 10");
+    done();
+  });
+});
+
+describe("MapScreen sheets", () => {
+  it("opens the Settings sheet with language, sound and parents", async () => {
+    const onLang = vi.fn();
+    const onToggleMute = vi.fn();
+    const onParents = vi.fn();
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MapScreen
+          progress={{ ...emptyProgress(), name: "Ava", muted: true }}
+          returning={false}
+          onLang={onLang}
+          onToggleMute={onToggleMute}
+          onOpenLesson={() => {}}
+          onParents={onParents}
+          onTimeline={() => {}}
+          avatar="Finn"
+          onSwitchProfile={() => {}}
+        />,
+      );
+    });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    await openSheet(container, "Settings");
+    const dialog = container.querySelector('[role="dialog"]')!;
+    expect(dialog.getAttribute("aria-modal")).toBe("true");
+    const names = Array.from(dialog.querySelectorAll("button")).map(
+      (b) => b.getAttribute("aria-label") ?? b.textContent,
+    );
+    expect(names).toEqual(["Close", "EN", "DE", "PL", "Sound on", "For parents"]);
+    await act(async () => {
+      dialog.querySelectorAll("button")[2].click();
+    });
+    expect(onLang).toHaveBeenCalledWith("de");
+    await act(async () => {
+      Array.from(dialog.querySelectorAll("button"))
+        .find((b) => b.textContent === "Sound on")!
+        .click();
+    });
+    expect(onToggleMute).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      Array.from(dialog.querySelectorAll("button"))
+        .find((b) => b.textContent === "For parents")!
+        .click();
+    });
+    expect(onParents).toHaveBeenCalledTimes(1);
+    root.unmount();
+    container.remove();
+  });
+
+  it("closes with Escape, the Close button and a tap outside", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    for (const label of ["Settings", "Medals"]) {
+      for (const how of ["escape", "button", "outside"]) {
+        await openSheet(container, label);
+        expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+        await act(async () => {
+          if (how === "escape") {
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+          } else if (how === "button") {
+            container.querySelector<HTMLButtonElement>(".sheet-close")!.click();
+          } else {
+            container.querySelector<HTMLElement>(".sheet-backdrop")!.click();
+          }
+        });
+        expect(container.querySelector('[role="dialog"]'), `${label} ${how}`).toBeNull();
+        // Focus is back on the button that opened it.
+        expect(document.activeElement?.getAttribute("aria-label")).toBe(label);
+      }
+    }
+    done();
+  });
+
+  it("keeps Tab inside the open sheet", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    await openSheet(container, "Settings");
+    const buttons = Array.from(container.querySelectorAll<HTMLElement>(".sheet button"));
+    expect(document.activeElement).toBe(buttons[0]);
+    buttons[buttons.length - 1].focus();
+    const forward = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    await act(async () => {
+      document.dispatchEvent(forward);
+    });
+    expect(forward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(buttons[0]);
+    const back = new KeyboardEvent("keydown", {
+      key: "Tab",
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    await act(async () => {
+      document.dispatchEvent(back);
+    });
+    expect(document.activeElement).toBe(buttons[buttons.length - 1]);
     done();
   });
 });

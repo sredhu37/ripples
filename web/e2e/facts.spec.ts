@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LABEL, fakeFamily, openTrail, passParentGate, steps } from "./evidence";
+import { LABEL, fakeFamily, openParents, openTrail, passParentGate, steps } from "./evidence";
 
 test("facts: a parent opens the fact cards behind the maths gate", async ({ page }) => {
   const step = await steps(page, "facts");
@@ -61,7 +61,7 @@ test("facts: a parent opens the fact cards behind the maths gate", async ({ page
 test("parents: the gate focuses the answer and is asked once per visit", async ({ page }) => {
   await fakeFamily(page);
   await openTrail(page);
-  await page.getByRole("button", { name: LABEL.parents.en }).click();
+  await openParents(page);
   await expect(page.getByRole("textbox")).toBeFocused();
   await expect(page.locator("form.panel p").first()).not.toContainText("For parents");
   await page.getByRole("button", { name: "All lessons" }).click();
@@ -83,6 +83,6 @@ test("parents: the gate focuses the answer and is asked once per visit", async (
   // Leave to the trail: the next visit asks again.
   await page.getByRole("button", { name: "Back to kids" }).click();
   await page.getByRole("button", { name: "All lessons" }).click();
-  await page.getByRole("button", { name: LABEL.parents.en }).click();
+  await openParents(page);
   await expect(page.locator("form.panel")).toBeVisible();
 });

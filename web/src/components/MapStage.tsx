@@ -65,7 +65,7 @@ const labels: Record<
 /** Kit value: on a phone the current stone opens this far from the top of the screen. */
 const DEFAULT_SCROLL_Y = 300;
 
-function mapGroupForProgress(progress: Progress, paused: ReadonlySet<string>): GroupMap {
+export function mapGroupForProgress(progress: Progress, paused: ReadonlySet<string>): GroupMap {
   const order = CURRICULUM_ORDER.filter(
     (id) => !paused.has(id) && !progress.disabledLessons?.includes(id),
   );
@@ -79,6 +79,17 @@ function mapGroupForProgress(progress: Progress, paused: ReadonlySet<string>): G
     -1,
   );
   return groupMaps[Math.max(0, latestBadgeIndex >= nextIndex ? latestBadgeIndex : nextIndex)];
+}
+
+/** The stones of the map on screen: its lessons without the Paused and the Disabled ones. */
+export function mapDisplayLessons(
+  group: GroupMap,
+  progress: Progress,
+  paused: ReadonlySet<string>,
+): KitMapLesson[] {
+  return group.lessons.filter(
+    (lesson) => !paused.has(lesson.id) && !progress.disabledLessons?.includes(lesson.id),
+  );
 }
 
 function lessonTitle(id: string, lang: Lang): string {
@@ -179,9 +190,7 @@ export function MapStage({ progress, paused, greeting, greetingVoice, onOpenLess
     (id) => !paused.has(id) && !progress.disabledLessons?.includes(id),
   );
   const next = nextLessonId(progress, order);
-  const displayLessons = group.lessons.filter(
-    (lesson) => !paused.has(lesson.id) && !progress.disabledLessons?.includes(lesson.id),
-  );
+  const displayLessons = mapDisplayLessons(group, progress, paused);
   const currentId = displayLessons.some((lesson) => lesson.id === next)
     ? next
     : (displayLessons.find((lesson) => progress.badges.includes(lesson.id))?.id ??

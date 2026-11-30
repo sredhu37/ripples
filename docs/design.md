@@ -53,7 +53,7 @@ Political neutrality and framing decisions: see [docs/adr/0002-group-4-governmen
 
 ## Experience
 
-- **Map and badges.** A trail on a map with one stop per lesson, and a shelf of badges. Shells are the only reward currency, one for each question answered right on the first try (changed 29.11.2026, [ADR 0018](adr/0018-design-kit-source-of-truth.md)). No streaks, no timers.
+- **Map and badges.** A trail on a map with one stop per lesson, and a Medal sheet with the badges. Shells are the only reward currency, one for each question answered right on the first try (changed 29.11.2026, [ADR 0018](adr/0018-design-kit-source-of-truth.md)). No streaks, no timers.
 - **Quiz rule.** A wrong answer gets a hint and a retry, with no red cross. The badge comes after all 3 are right. Toy actions (set the slider so bread stays at 2 coins) are mixed into the questions so random tapping does not pass.
 - **Guide.** Otto the otter, drawn as flat SVG, with CSS animation. Art is code, not generated images.
 - **Voice.** Every speech bubble has a read-aloud button. Outside lessons (name screen, trail map) Otto speaks only when tapped. Inside a lesson Otto reads each new line by himself: each story line, the toy intro, the quiz prompt, the hint after a wrong answer and the right-answer line. Next or Back stops the voice and starts the new line; the speaker button replays it. The Sound off switch silences voice and sound effects together. Otto speaks with warm female voices made in advance as voice files (Kokoro Bella in English, Kokoro Kerstin in German, Piper Justyna in Polish; [#372](https://github.com/sredhu37/ripples/issues/372)). A line without a file, or offline before its first play, falls back to the device voice. Otto is the only speaker, so the voice is Otto's voice in every language.
@@ -69,7 +69,8 @@ UX rules (the ux-ui review agent checks these first):
 - **No emoji.** All pictures, icons and badges are flat SVG drawn in code. A plain text arrow on a button is fine.
 - **Instructions never look like buttons.** Instructions sit in the dashed, non-clickable `ActionPrompt` card. Action buttons are solid with a verb phrase.
 - **Say it once.** The same explanatory text never appears in both a card and the mascot's speech bubble.
-- **Language switcher on every screen.** `LangSwitch` sits in the header of every screen. Switching keeps the child's place.
+- **Language switcher on every screen.** `LangSwitch` sits in the header of every screen, except the map. On the map it is a row in the Settings sheet behind the gear, with Sound and Parents ([ADR 0019](adr/0019-rare-controls-behind-a-settings-gear.md)). Switching keeps the child's place.
+- **Map header and sheets.** The map header shows the avatar, progress, shells, Timeline and Medals. The gear opens the Settings sheet, the medal icon the Medal sheet (the badges). A sheet is centred on tablet and desktop and a bottom sheet on phones; Escape, its Close button and a tap outside close it.
 
 ## Technology and hosting
 

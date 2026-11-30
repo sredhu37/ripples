@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { fakeFamily, steps } from "./evidence";
+import { closeSheet, fakeFamily, openMedals, openSettings, steps } from "./evidence";
 
 test("picker: each kid keeps their own badges, language and mute", async ({ page }) => {
   const step = await steps(page, "picker");
@@ -24,15 +24,22 @@ test("picker: each kid keeps their own badges, language and mute", async ({ page
   // Ava: German, one badge, sound on.
   await page.getByRole("button", { name: "Ava", exact: true }).click();
   await expect(page.getByText("Willkommen zurück, Ava!")).toBeVisible();
-  await expect(page.locator(".shelf-row .medal-on")).toHaveCount(1);
+  await openMedals(page, "de");
+  await expect(page.locator(".medal-list .medal-on")).toHaveCount(1);
+  await closeSheet(page, "de");
+  await openSettings(page, "de");
   await expect(page.getByRole("button", { name: "Ton aus" })).toBeVisible();
+  await closeSheet(page, "de");
   await step();
 
   // Switch profile: the picker is back. Ben has no badge, English, sound off.
   await page.getByRole("button", { name: "Profil wechseln: Ava" }).click();
   await page.getByRole("button", { name: "Ben", exact: true }).click();
   await expect(page.getByText("Hi Ben! Tap the red stone to start.")).toBeVisible();
-  await expect(page.locator(".shelf-row .medal-on")).toHaveCount(0);
+  await openMedals(page);
+  await expect(page.locator(".medal-list .medal-on")).toHaveCount(0);
+  await closeSheet(page);
+  await openSettings(page);
   await expect(page.getByRole("button", { name: "Sound on" })).toBeVisible();
   await step();
 
@@ -44,7 +51,9 @@ test("picker: each kid keeps their own badges, language and mute", async ({ page
   expect(api.writes[0].body).toEqual({ muted: false });
   await page.reload();
   await page.getByRole("button", { name: "Ben", exact: true }).click();
+  await openSettings(page);
   await expect(page.getByRole("button", { name: "Sound off" })).toBeVisible();
+  await closeSheet(page);
   // The picker does not remember the last kid, and Ava is unchanged.
   expect(api.profiles[0].muted).toBe(false);
   expect(api.profiles[0].badges).toEqual(["money"]);
@@ -109,6 +118,7 @@ test("picker: a failed save shows a notice and the change stays", async ({ page 
   await page.goto("./");
   await page.getByRole("button", { name: "Ava", exact: true }).click();
   api.failWrites = true;
+  await openSettings(page);
   await page.getByRole("button", { name: "Sound on" }).click();
   await expect(page.getByText("Not saved. Check your connection.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sound off" })).toBeVisible();
@@ -119,6 +129,7 @@ test("picker: a 401 returns to the login screen", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Ava", exact: true }).click();
   api.sessionExpired = true;
+  await openSettings(page);
   await page.getByRole("button", { name: "Sound on" }).click();
   await expect(page.getByLabel("Your email")).toBeVisible();
 });

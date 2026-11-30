@@ -207,11 +207,47 @@ export const LABEL = {
   next: { en: "Next", de: "Weiter", pl: "Dalej" },
   factCards: { en: "Fact cards", de: "Fakten-Karten", pl: "Karty faktów" },
   worldTimeline: { en: "World Timeline", de: "Weltzeitleiste", pl: "Oś czasu świata" },
+  settings: { en: "Settings", de: "Einstellungen", pl: "Ustawienia" },
+  medals: { en: "Medals", de: "Medaillen", pl: "Medale" },
+  close: { en: "Close", de: "Schließen", pl: "Zamknij" },
 } as const;
 
-/** Opens the parent gate from the map and answers the maths question. */
+/**
+ * Opens the Settings sheet behind the gear on the map (language, sound, parents). The sheet covers
+ * the header, so close it with `closeSheet` before using a header control. The markup lives here.
+ */
+export async function openSettings(page: Page, lang: Lang = "en") {
+  await page.getByRole("button", { name: LABEL.settings[lang], exact: true }).click();
+  await expect(page.getByRole("dialog", { name: LABEL.settings[lang] })).toBeVisible();
+}
+
+/** Opens the Medal sheet: the badges the kid earned. */
+export async function openMedals(page: Page, lang: Lang = "en") {
+  await page.getByRole("button", { name: LABEL.medals[lang], exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+}
+
+/** Closes an open sheet with its Close button. */
+export async function closeSheet(page: Page, lang: Lang = "en") {
+  await page.getByRole("dialog").getByRole("button", { name: LABEL.close[lang] }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
+/**
+ * Taps Parents: the maths gate opens. On the map the button is a row in the Settings sheet; on
+ * the profile picker it is on the screen.
+ */
+export async function openParents(page: Page, lang: Lang = "en") {
+  const parents = page.getByRole("button", { name: LABEL.parents[lang] });
+  const gear = page.getByRole("button", { name: LABEL.settings[lang], exact: true });
+  await parents.or(gear).first().waitFor();
+  if (await gear.isVisible()) await openSettings(page, lang);
+  await parents.click();
+}
+
+/** Opens the parent gate from the map or the picker and answers the maths question. */
 export async function passParentGate(page: Page, step: () => Promise<void>, lang: Lang = "en") {
-  await page.getByRole("button", { name: LABEL.parents[lang] }).click();
+  await openParents(page, lang);
   const question = page.locator("form.panel p").first();
   await expect(question).toContainText("×");
   const [a, b] = ((await question.textContent()) ?? "").match(/\d+/g)!.map(Number);
