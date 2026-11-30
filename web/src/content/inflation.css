@@ -24,13 +24,14 @@
 }
 
 .inf-tag {
-  background: var(--white);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-tag);
   padding: 6px 16px;
   font-weight: 800;
   font-size: 1.15rem;
   line-height: 1.25;
+  color: var(--color-ink);
 }
 
 .inf-tag-label {
@@ -70,9 +71,12 @@
   justify-content: center;
   font-weight: 800;
   font-size: 1.3rem;
+  color: var(--color-ink);
 }
 
 .inf-count .btn-icons {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 
@@ -85,4 +89,13 @@
 .inf-sliders .slider {
   width: 310px;
   max-width: 100%;
+}
+
+.inf-sliders .slider-label {
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.inf-sliders .slider-ends {
+  color: var(--color-ink-muted);
 }
