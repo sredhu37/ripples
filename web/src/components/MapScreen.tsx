@@ -1,14 +1,10 @@
-import { villagerOf } from "../avatar";
 import { NO_LESSONS } from "../features";
-import { LESSONS, getLessonTitle, CURRICULUM_ORDER, type LessonMeta } from "../lessons";
+import { LESSONS, CURRICULUM_ORDER, type LessonMeta } from "../lessons";
 import { t } from "../i18n";
 import { nextLessonId, type Lang, type Progress } from "../progress";
 import { withoutName } from "../voice/key";
-import { LessonIcon, UiIcon } from "./appIcons";
-import { CAST } from "./cast";
-import { Person } from "./icons";
-import { LangSwitch } from "./LangSwitch";
-import { MapStage } from "./MapStage";
+import { MapHeader } from "./MapHeader";
+import { MapStage, mapDisplayLessons, mapGroupForProgress } from "./MapStage";
 
 interface Props {
   progress: Progress;
@@ -38,7 +34,6 @@ export function MapScreen({
   avatar,
 }: Props) {
   const { lang, name, muted } = progress;
-  const who = villagerOf(avatar);
   // A Paused lesson is left out like a Disabled one; its badge stays in `progress`.
   const order = CURRICULUM_ORDER.filter((id) => !paused.has(id));
   const visibleLessons = order
@@ -47,6 +42,12 @@ export function MapScreen({
     .filter((l): l is LessonMeta => l !== undefined);
   const earnedLessons = visibleLessons.filter((l) => progress.badges.includes(l.id));
   const total = visibleLessons.length;
+  // "n of N stones" counts the map on screen, like the stone card's "Lesson n of N".
+  const mapLessons = mapDisplayLessons(mapGroupForProgress(progress, paused), progress, paused);
+  const stonesDone = mapLessons.filter((l) => progress.badges.includes(l.id)).length;
+  const stonesTotal = mapLessons.length;
+  // Shells arrive with #433; until then the pill shows 0.
+  const shells = 0;
   const next = nextLessonId(progress, order);
   const greetingKey = next === null ? "allDone" : returning ? "welcomeBack" : "welcome";
   const greeting = t(lang, greetingKey, { name });
@@ -55,52 +56,22 @@ export function MapScreen({
 
   return (
     <main className="screen">
-      <header className="topbar trail-bar">
-        <button
-          type="button"
-          className="profile-btn"
-          aria-label={`${t(lang, "switchProfile")}: ${name}`}
-          title={t(lang, "switchProfile")}
-          onClick={onSwitchProfile}
-        >
-          <svg className="profile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
-            <Person {...CAST[who]} />
-          </svg>
-          <span className="profile-name">{name}</span>
-        </button>
-        <h1 className="logo">{t(lang, "appName")}</h1>
-        <div className="topbar-actions">
-          <button
-            type="button"
-            className="labeled-btn"
-            aria-label={t(lang, muted ? "unmute" : "mute")}
-            aria-pressed={muted}
-            onClick={onToggleMute}
-          >
-            <UiIcon name={muted ? "speakerOff" : "speakerOn"} />
-            <span aria-hidden="true">{t(lang, "soundLabel")}</span>
-          </button>
-          <button
-            type="button"
-            className="labeled-btn"
-            aria-label={t(lang, "worldTimeline")}
-            onClick={onTimeline}
-          >
-            <UiIcon name="globe" />
-            <span aria-hidden="true">{t(lang, "timelineLabel")}</span>
-          </button>
-          <button
-            type="button"
-            className="labeled-btn"
-            aria-label={t(lang, "parents")}
-            onClick={onParents}
-          >
-            <UiIcon name="gear" />
-            <span aria-hidden="true">{t(lang, "parentsLabel")}</span>
-          </button>
-        </div>
-        <LangSwitch lang={lang} onLang={onLang} />
-      </header>
+      <MapHeader
+        lang={lang}
+        name={name}
+        avatar={avatar}
+        muted={muted}
+        done={stonesDone}
+        total={stonesTotal}
+        shells={shells}
+        earned={earnedLessons}
+        badgeTotal={total}
+        onLang={onLang}
+        onToggleMute={onToggleMute}
+        onParents={onParents}
+        onTimeline={onTimeline}
+        onSwitchProfile={onSwitchProfile}
+      />
 
       <MapStage
         progress={progress}
@@ -109,36 +80,6 @@ export function MapScreen({
         greetingVoice={greetingVoice}
         onOpenLesson={onOpenLesson}
       />
-
-      <section aria-label={t(lang, "badges")} className="shelf">
-        <h2>
-          {t(lang, "badges")}:{" "}
-          <span className="shelf-count">
-            {t(lang, "badgeCount", { earned: String(earnedLessons.length), total: String(total) })}
-          </span>
-        </h2>
-        <div className="shelf-row">
-          {earnedLessons.length === 0 ? (
-            <p className="shelf-empty">{t(lang, "badgesEmpty")}</p>
-          ) : (
-            <ul className="shelf-medals">
-              {earnedLessons.map((l) => {
-                const title = getLessonTitle(l, lang);
-                return (
-                  <li key={l.id} className="medal medal-on" title={title}>
-                    <span aria-hidden="true">
-                      <LessonIcon id={l.id} size={34} />
-                    </span>
-                    <span className="sr-only">
-                      {title}: {t(lang, "lessonDone")}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </section>
     </main>
   );
 }

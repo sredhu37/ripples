@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   t,
+  tPlural,
   UI_KEYS,
   formatDate,
   formatNumber,
@@ -78,9 +79,13 @@ describe("i18n core", () => {
       "pickerNone",
       "addKid",
       "switchProfile",
-      "soundLabel",
-      "timelineLabel",
-      "parentsLabel",
+      "stonesOf",
+      "stoneWord_other",
+      "stonesLabel",
+      "shellWord_other",
+      "settings",
+      "medals",
+      "sheetClose",
       "firstKidTitle",
       "firstKidIntro",
       "firstKidAdd",
@@ -159,6 +164,35 @@ describe("i18n core", () => {
         expect(val, `key ${key} contains "${bad}"`).not.toContain(bad);
       }
     }
+  });
+
+  it("picks plural forms with the language's own rules", () => {
+    expect([0, 1, 2].map((n) => tPlural("en", "shellWord", n))).toEqual([
+      "shells",
+      "shell",
+      "shells",
+    ]);
+    expect([0, 1, 2].map((n) => tPlural("de", "shellWord", n))).toEqual([
+      "Muscheln",
+      "Muschel",
+      "Muscheln",
+    ]);
+    // Polish: 1 muszla, 2 to 4 muszle, 5 and more (and 0) muszli.
+    expect([0, 1, 2, 4, 5, 12, 22].map((n) => tPlural("pl", "shellWord", n))).toEqual([
+      "muszli",
+      "muszla",
+      "muszle",
+      "muszle",
+      "muszli",
+      "muszli",
+      "muszle",
+    ]);
+    // After "z 12" Polish wants the genitive plural; only "z 1" differs.
+    expect([1, 3, 12].map((n) => tPlural("pl", "stoneWord", n))).toEqual([
+      "kamienia",
+      "kamieni",
+      "kamieni",
+    ]);
   });
 
   it("interpolates parameters in Polish strings", () => {

@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
-import { GOOD_CODE, fakeFamily, openTrail, steps } from "./evidence";
+import {
+  GOOD_CODE,
+  closeSheet,
+  fakeFamily,
+  openMedals,
+  openSettings,
+  openTrail,
+  steps,
+} from "./evidence";
 
 const stone = (page: Page, n: number) =>
   page.getByRole("button", { name: new RegExp(`^(Lesson|Lektion|Lekcja) ${n}: `) });
@@ -21,8 +29,10 @@ test("map: group sections, badge count and the first stop above the fold on a ph
   await page.setViewportSize({ width: 390, height: 844 });
   await fakeFamily(page);
   await openTrail(page);
-  await expect(page.locator(".shelf-count")).toHaveText(/^0 of \d+$/);
-  await expect(page.locator(".shelf-row .medal")).toHaveCount(0);
+  await openMedals(page);
+  await expect(page.locator(".medal-count")).toHaveText(/^0 of \d+$/);
+  await expect(page.locator(".medal-list .medal")).toHaveCount(0);
+  await closeSheet(page);
   await expect(page.locator(".map-group-switcher")).toContainText("Money and Work");
   await expect(page.locator(".map-stone-locked")).toHaveCount(11);
   const viewportHeight = 844;
@@ -69,7 +79,8 @@ test("map: a new family logs in, adds a kid and sees the trail", async ({ page }
   await expect(page.locator(".map-group-switcher")).toContainText("Money and Work");
   await step();
 
-  // Switch language: the trail and greeting follow.
+  // Switch language in the Settings sheet: the trail and greeting follow.
+  await openSettings(page);
   await page.getByRole("button", { name: "DE", exact: true }).click();
   await expect(
     page.getByText("Hallo Ava! Tippe auf den roten Stein, um zu starten."),
@@ -80,6 +91,7 @@ test("map: a new family logs in, adds a kid and sees the trail", async ({ page }
   await expect(
     page.getByText("Cześć Ava! Dotknij czerwonego kamienia, żeby zacząć."),
   ).toBeVisible();
+  await closeSheet(page, "pl");
   await page.locator(".map-screen").scrollIntoViewIfNeeded();
   await step();
 });
@@ -163,14 +175,4 @@ test("map: the layout follows the kit breakpoints", async ({ page }) => {
     await expect(page.locator(".otto")).toHaveCount(1);
     await step();
   }
-});
-
-test("map: on a phone the badge shelf scrolls clear of the sheet", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await fakeFamily(page);
-  await openTrail(page);
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const shelf = await page.locator(".shelf").boundingBox();
-  const sheet = await page.locator(".map-sheet").boundingBox();
-  expect(shelf!.y + shelf!.height).toBeLessThanOrEqual(sheet!.y);
 });
