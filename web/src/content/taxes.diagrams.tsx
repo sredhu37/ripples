@@ -1,10 +1,22 @@
 import type { CSSProperties } from "react";
-import { CAST, Villager } from "../components/cast";
+import { CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
-import { Bread, Coin, NoSign, Person, Shoe } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import type { Lang } from "../progress";
-import { BallotBox, Cart, FireTruck, Hammer, Park, Pot, Road, Scale, School } from "./taxes.icons";
+import { Bread, Coin, Shoe } from "./taxes.kit";
+import {
+  BallotBox,
+  Cart,
+  FireTruck,
+  Hammer,
+  NoSign,
+  Park,
+  Pot,
+  Road,
+  Scale,
+  School,
+} from "./taxes.icons";
+import "./taxes.css";
 
 /** Animated diagrams for the Taxes lesson, one per story beat. `step` is how many taps so far. */
 
@@ -17,18 +29,18 @@ const BIG: CSSProperties = { fontSize: 34 };
 function RoadStrip({ y, holes = [] }: { y: number; holes?: number[] }) {
   return (
     <Pop>
-      <rect x="0" y={y} width="640" height="54" rx="10" fill="#5f6c75" />
+      <rect x="0" y={y} width="640" height="54" rx="10" fill="var(--color-ink-muted)" />
       <path
         d={`M16 ${y + 27} H624`}
-        stroke="#f4f1e8"
+        stroke="var(--color-surface-sunken)"
         strokeWidth="4"
         strokeDasharray="26 22"
         strokeLinecap="round"
       />
       {holes.map((x) => (
         <g key={x}>
-          <ellipse cx={x} cy={y + 30} rx="27" ry="12" fill="#434d54" />
-          <ellipse cx={x} cy={y + 33} rx="23" ry="9" fill="#2a3238" />
+          <ellipse cx={x} cy={y + 30} rx="27" ry="12" fill="var(--color-ink)" />
+          <ellipse cx={x} cy={y + 33} rx="23" ry="9" fill="var(--color-ink)" />
         </g>
       ))}
     </Pop>
@@ -151,7 +163,7 @@ export function PotDiagram({ lang, step }: DiagramProps) {
         <>
           {payers.map((who, i) => (
             <Pop key={who} x={396 + i * 80} y={8}>
-              <Person {...CAST[who]} size={72} />
+              <CastPerson who={who} size={72} />
             </Pop>
           ))}
           <Pop>
@@ -202,10 +214,10 @@ export function ShareDiagram({ lang, step }: DiagramProps) {
       )}
     >
       <Pop>
-        <rect x="0" y="196" width="640" height="54" rx="10" fill="#5f6c75" />
+        <rect x="0" y="196" width="640" height="54" rx="10" fill="var(--color-ink-muted)" />
         <path
           d="M16 223 H624"
-          stroke="#f4f1e8"
+          stroke="var(--color-surface-sunken)"
           strokeWidth="4"
           strokeDasharray="26 22"
           strokeLinecap="round"
@@ -288,7 +300,7 @@ export function EarnDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 4 && (
         <Pop x={230} y={104}>
-          <rect width="150" height="46" rx="23" fill="#1b8a9a" />
+          <rect width="150" height="46" rx="23" fill="var(--color-teal)" />
           <text className="chip-text" x="75" y="33" textAnchor="middle">
             4 &gt; 2
           </text>
@@ -421,16 +433,23 @@ export function VoteDiagram({ lang, step }: DiagramProps) {
               width="372"
               height="236"
               rx="22"
-              fill="#fff"
-              stroke="#23383f"
+              fill="var(--color-surface)"
+              stroke="var(--color-ink)"
               strokeWidth="5"
             />
             {[Road, School, FireTruck, Park].map((Icon, i) => (
               <Icon key={i} x={262 + i * 88} y={40} size={72} />
             ))}
-            <rect x="268" y="176" width="324" height="12" rx="6" fill="#d9e2e4" />
-            <rect x="268" y="176" width="150" height="12" rx="6" fill="#f08a2e" />
-            <circle cx="418" cy="182" r="20" fill="#f08a2e" stroke="#23383f" strokeWidth="4" />
+            <rect x="268" y="176" width="324" height="12" rx="6" fill="var(--color-stone-locked)" />
+            <rect x="268" y="176" width="150" height="12" rx="6" fill="var(--color-accent)" />
+            <circle
+              cx="418"
+              cy="182"
+              r="20"
+              fill="var(--color-accent)"
+              stroke="var(--color-ink)"
+              strokeWidth="4"
+            />
             <Pot x={268} y={196} size={50} heap={2} />
             <Coin x={340} y={206} size={32} />
             <Coin x={376} y={206} size={32} />
