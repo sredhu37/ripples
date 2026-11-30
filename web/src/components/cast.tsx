@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Pop } from "./diagram";
-import { Person } from "./icons";
+import { illustrationUrl } from "./illustrations";
 import type { Hat, Mood } from "./icons";
 
 /** The recurring Ripple Town cast. Use these so a person looks the same in every lesson. */
@@ -20,7 +20,34 @@ export const CAST = {
 
 export type CastName = keyof typeof CAST;
 
-/** A villager with their name under them, popping in. Not for a person that never changes: use Person directly. */
+/** A named cast member without a label or entrance animation. */
+export function CastPerson({
+  who,
+  x = 0,
+  y = 0,
+  size = 100,
+  mood = "happy",
+}: {
+  who: CastName;
+  x?: number;
+  y?: number;
+  size?: number;
+  mood?: Mood;
+}) {
+  return (
+    <image
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      href={illustrationUrl(who, mood)}
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+    />
+  );
+}
+
+/** A named villager with a label and entrance animation. */
 export function Villager({
   who,
   x,
@@ -40,7 +67,7 @@ export function Villager({
   const label = name ?? who;
   return (
     <Pop x={x} y={y}>
-      <Person {...CAST[who]} mood={mood} size={size} />
+      <CastPerson who={who} mood={mood} size={size} />
       {label && (
         <text className="diagram-name" x={size / 2} y={size + 30} textAnchor="middle">
           {label}

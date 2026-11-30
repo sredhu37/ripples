@@ -18,6 +18,10 @@ test("picker: each kid keeps their own badges, language and mute", async ({ page
     "data-avatar",
     "Finn",
   );
+  await expect(page.locator(".tile-grid .tile-face image").first()).toHaveAttribute(
+    "href",
+    /finn-portrait-happy/,
+  );
   await expect(page.locator(".tile-grid .tile-name")).toHaveText(["Ava", "Ben", "Add a kid"]);
   await step();
 

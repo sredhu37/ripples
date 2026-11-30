@@ -4,10 +4,9 @@ import { getLessonTitle, type LessonMeta } from "../lessons";
 import { t, tPlural } from "../i18n";
 import type { Lang } from "../progress";
 import { LessonIcon, UiIcon, type UiIconName } from "./appIcons";
-import { CAST } from "./cast";
-import { Person } from "./icons";
 import { KitIcon } from "./KitIcon";
 import { LangSwitch } from "./LangSwitch";
+import { illustrationUrl } from "./illustrations";
 import { Sheet } from "./Sheet";
 
 interface Props {
@@ -80,7 +79,7 @@ export function MapHeader(props: Props) {
         onClick={props.onSwitchProfile}
       >
         <svg className="profile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
-          <Person {...CAST[who]} />
+          <image href={illustrationUrl(who, "happy", true)} width="100" height="100" />
         </svg>
         <span className="profile-name">{name}</span>
       </button>

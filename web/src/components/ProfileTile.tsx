@@ -1,6 +1,5 @@
 import { villagerOf } from "../avatar";
-import { CAST } from "./cast";
-import { Person } from "./icons";
+import { illustrationUrl } from "./illustrations";
 
 interface Props {
   nickname: string;
@@ -27,7 +26,7 @@ export function ProfileTile({
   const inner = (
     <>
       <svg className="tile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
-        <Person {...CAST[who]} />
+        <image href={illustrationUrl(who, "happy", true)} width="100" height="100" />
       </svg>
       {showName && <span className="tile-name">{nickname}</span>}
       {selected && (
