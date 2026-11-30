@@ -58,7 +58,7 @@ export function parseLessonIds(value: unknown): string[] | undefined {
   return ids.every((id) => id !== undefined) ? [...new Set(ids as string[])] : undefined;
 }
 
-const COLUMNS = "id, nickname, avatar, lang, muted, badges, disabled_lessons";
+const COLUMNS = "id, nickname, avatar, lang, muted, badges, disabled_lessons, shells";
 
 function toProfile(row: Record<string, unknown>): Profile {
   return {
@@ -69,6 +69,7 @@ function toProfile(row: Record<string, unknown>): Profile {
     muted: row.muted as boolean,
     badges: row.badges as string[],
     disabledLessons: row.disabled_lessons as string[],
+    shells: (row.shells ?? {}) as Record<string, number>,
   };
 }
 
@@ -158,6 +159,27 @@ export async function addBadge(
      SET badges = CASE WHEN $3 = ANY(badges) THEN badges ELSE array_append(badges, $3::text) END
      WHERE id = $1 AND family_id = $2 RETURNING ${COLUMNS}`,
     [id, familyId, lessonId],
+  );
+  return rows[0] ? toProfile(rows[0]) : undefined;
+}
+
+/** One statement that never lowers a stored score. Rejects unknown profiles. */
+export async function addShells(
+  db: Executor,
+  familyId: string,
+  id: string,
+  lessonId: string,
+  score: number,
+): Promise<Profile | undefined> {
+  const { rows } = await db.query(
+    `UPDATE kid_profile
+     SET shells = jsonb_set(
+       shells,
+       ARRAY[$3::text],
+       to_jsonb(GREATEST(COALESCE((shells->$3)::int, 0), $4::int))
+     )
+     WHERE id = $1 AND family_id = $2 RETURNING ${COLUMNS}`,
+    [id, familyId, lessonId, score],
   );
   return rows[0] ? toProfile(rows[0]) : undefined;
 }

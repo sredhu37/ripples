@@ -1278,6 +1278,19 @@ p {
   border-color: rgba(237, 178, 67, 0.35);
 }
 
+.shell-slots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0;
+}
+.shell-slot {
+  opacity: 0.25;
+}
+.shell-slot-filled {
+  opacity: 1;
+}
+
 .big-medal {
   width: 150px;
   height: 150px;

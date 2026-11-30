@@ -28,6 +28,8 @@ export interface Profile {
   /** Lesson ids, in the order they were earned. */
   badges: string[];
   disabledLessons: string[];
+  /** Best shell score per lesson: 0 to 3. Absent key means 0. */
+  shells: Record<string, number>;
 }
 
 export interface FamilyResponse {

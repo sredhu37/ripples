@@ -8,6 +8,8 @@ export interface Progress {
   badges: string[];
   /** ids of lessons disabled by parents */
   disabledLessons?: string[];
+  /** Best shell score per lesson: 0 to 3. Absent key means 0. */
+  shells: Record<string, number>;
 }
 
 export type LessonState = "done" | "next" | "locked";
@@ -23,6 +25,7 @@ export function emptyProgress(): Progress {
     muted: false,
     badges: [],
     disabledLessons: [],
+    shells: {},
   };
 }
 
@@ -33,6 +36,7 @@ export function progressFromProfile(p: {
   muted: boolean;
   badges: string[];
   disabledLessons: string[];
+  shells: Record<string, number>;
 }): Progress {
   return {
     name: p.nickname,
@@ -40,6 +44,7 @@ export function progressFromProfile(p: {
     muted: p.muted,
     badges: p.badges,
     disabledLessons: p.disabledLessons,
+    shells: p.shells,
   };
 }
 
@@ -63,6 +68,10 @@ function sanitize(d: unknown): Progress {
     disabledLessons: Array.isArray(o.disabledLessons)
       ? [...new Set(o.disabledLessons.filter((b): b is string => typeof b === "string"))]
       : [],
+    shells:
+      typeof o.shells === "object" && o.shells !== null && !Array.isArray(o.shells)
+        ? (o.shells as Record<string, number>)
+        : {},
   };
 }
 
@@ -106,6 +115,18 @@ export function lessonState(p: Progress, order: string[], id: string): LessonSta
   if (p.disabledLessons?.includes(id)) return "locked";
   if (p.badges.includes(id)) return "done";
   return nextLessonId(p, order) === id ? "next" : "locked";
+}
+
+/** Sum of best shell scores across all lessons. */
+export function totalShells(p: Progress): number {
+  return Object.values(p.shells).reduce((sum, n) => sum + n, 0);
+}
+
+/** Returns a new Progress with score recorded if it is better than the stored value. */
+export function recordShells(p: Progress, lessonId: string, score: number): Progress {
+  const current = p.shells[lessonId] ?? 0;
+  if (score <= current) return p;
+  return { ...p, shells: { ...p.shells, [lessonId]: score } };
 }
 
 // Save/restore code for parents. Format: RIP1.<base64url json>.<checksum>
@@ -172,6 +193,7 @@ export function importCode(code: string, order: string[]): Progress | null {
       muted: false,
       badges: order.filter((_, i) => ((mask >> BigInt(i)) & 1n) === 1n),
       disabledLessons,
+      shells: {},
     };
   } catch {
     return null;

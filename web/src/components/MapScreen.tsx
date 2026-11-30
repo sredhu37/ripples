@@ -1,7 +1,7 @@
 import { NO_LESSONS } from "../features";
 import { LESSONS, CURRICULUM_ORDER, type LessonMeta } from "../lessons";
 import { t } from "../i18n";
-import { nextLessonId, type Lang, type Progress } from "../progress";
+import { nextLessonId, totalShells, type Lang, type Progress } from "../progress";
 import { withoutName } from "../voice/key";
 import { MapHeader } from "./MapHeader";
 import { MapStage } from "./MapStage";
@@ -43,7 +43,7 @@ export function MapScreen({
   const earnedLessons = visibleLessons.filter((l) => progress.badges.includes(l.id));
   const total = visibleLessons.length;
   // Shells arrive with #433; until then the pill shows 0.
-  const shells = 0;
+  const shells = totalShells(progress);
   const next = nextLessonId(progress, order);
   const greetingKey = next === null ? "allDone" : returning ? "welcomeBack" : "welcome";
   const greeting = t(lang, greetingKey, { name });

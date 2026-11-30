@@ -4,6 +4,7 @@ import type { Auth } from "./auth.js";
 import {
   addBadge,
   addProfile,
+  addShells,
   changeProfile,
   deleteProfile,
   familyIdOf,
@@ -92,6 +93,21 @@ export function profileRoutes(auth: Auth, db: Transactional): Hono<Env> {
     const lessonId = parseLessonId((await readBody(c))?.lessonId);
     if (lessonId === undefined) return invalid(c);
     const profile = await addBadge(db, c.get("familyId"), id, lessonId);
+    return profile ? c.json<Profile>(profile) : notFound(c);
+  });
+
+  routes.post("/profiles/:id/shells", async (c) => {
+    const id = c.req.param("id");
+    if (!isUuid(id)) return notFound(c);
+    const body = await readBody(c);
+    const lessonId = parseLessonId(body?.lessonId);
+    const rawScore = body?.score;
+    const score =
+      typeof rawScore === "number" && Number.isInteger(rawScore) && rawScore >= 0 && rawScore <= 3
+        ? rawScore
+        : undefined;
+    if (lessonId === undefined || score === undefined) return invalid(c);
+    const profile = await addShells(db, c.get("familyId"), id, lessonId, score);
     return profile ? c.json<Profile>(profile) : notFound(c);
   });
 

@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import {
-  ApiError,
-  changeProfile,
   createProfile,
+  changeProfile,
   fetchFamily,
   removeProfile,
   saveBadge,
+  saveShells,
   type Profile,
   type ProfileChanges,
+  ApiError,
 } from "./api";
 import { getSessionEmail, logOut } from "./auth";
 import { loadDeviceLang, saveDeviceLang } from "./deviceLang";
@@ -131,6 +132,25 @@ export function App() {
       ps.map((p) => (p.id === id ? { ...p, badges: [...p.badges, lessonId] } : p)),
     );
     void save(() => saveBadge(id, lessonId));
+  }
+
+  function awardShells(lessonId: string, score: number) {
+    if (!active) return;
+    const id = active.id;
+    setProfiles((ps) =>
+      ps.map((p) =>
+        p.id === id
+          ? {
+              ...p,
+              shells: {
+                ...p.shells,
+                [lessonId]: Math.max(p.shells[lessonId] ?? 0, score),
+              },
+            }
+          : p,
+      ),
+    );
+    void save(() => saveShells(id, lessonId, score));
   }
 
   function setLang(lang: Lang) {
@@ -288,6 +308,7 @@ export function App() {
             lang={progress.lang}
             alreadyDone={progress.badges.includes(screen.id)}
             onBadge={() => awardBadge(screen.id)}
+            onShells={(score) => awardShells(screen.id, score)}
             onExit={() => setScreen({ kind: "map" })}
             onLang={setLang}
             muted={progress.muted}

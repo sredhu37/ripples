@@ -20,6 +20,7 @@ function profiles(n: number): Profile[] {
     muted: false,
     badges: [],
     disabledLessons: [],
+    shells: {},
   })) as Profile[];
 }
 
