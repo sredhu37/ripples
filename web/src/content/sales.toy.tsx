@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
+import { DiagramCanvas, Pop, clientToDiagram } from "../components/diagram";
 import { Fish, Person } from "../components/icons";
 import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
@@ -70,9 +70,10 @@ export function SalesHarbor({
     setDragPos(null);
 
     if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const relX = ((e.clientX - rect.left) / rect.width) * 640;
-    const relY = ((e.clientY - rect.top) / rect.height) * 280;
+    const at = clientToDiagram(containerRef.current, e.clientX, e.clientY);
+    if (!at) return;
+    const relX = at.x;
+    const relY = at.y;
 
     // Hit test for customer area (x: 420 to 630, y: 20 to 240)
     if (relX >= 420 && relX <= 630 && relY >= 20 && relY <= 240) {

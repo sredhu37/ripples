@@ -197,6 +197,23 @@ p {
   color: var(--color-teal-shadow);
 }
 
+.map-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .map-logo-text {
   position: absolute;
   width: 1px;
@@ -250,6 +267,7 @@ p {
 }
 
 .profile-btn:focus-visible,
+.map-logo-btn:focus-visible,
 .map-icon-btn:focus-visible,
 .sheet-row-btn:focus-visible,
 .sheet-close:focus-visible {
@@ -294,6 +312,10 @@ p {
     height: auto;
     min-height: 60px;
     min-width: 60px;
+    padding: 0;
+  }
+
+  .map-logo-btn {
     padding: 0 12px;
   }
 }

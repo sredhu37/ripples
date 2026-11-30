@@ -16,5 +16,15 @@
 }
 
 .tb .diagram {
-  max-height: 31vh;
+  max-height: 34vh;
+}
+
+/* green only this lesson needs (grass, trees, ticks); the kit has none */
+:root {
+  --taxes-leaf: #6f9d52;
+  --taxes-leaf-dark: #4f7f3c;
+}
+
+.tb .slider-label {
+  font-size: 1.1rem;
 }

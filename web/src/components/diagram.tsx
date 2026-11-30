@@ -9,6 +9,24 @@ import type { ReactNode } from "react";
 export const DIAGRAM_W = 640;
 export const DIAGRAM_H = 280;
 
+/**
+ * Converts a pointer position to diagram units (0..DIAGRAM_W, 0..DIAGRAM_H).
+ * It uses the SVG's own transform, so it stays right when CSS max-height
+ * shrinks the drawing and centres it inside a wider box. Returns null if the
+ * container has no diagram.
+ */
+export function clientToDiagram(
+  container: Element,
+  clientX: number,
+  clientY: number,
+): { x: number; y: number } | null {
+  const svg = container.querySelector("svg.diagram") as SVGSVGElement | null;
+  const matrix = svg?.getScreenCTM();
+  if (!svg || !matrix) return null;
+  const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+  return { x: point.x, y: point.y };
+}
+
 export function DiagramCanvas({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg

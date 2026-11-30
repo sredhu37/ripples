@@ -28,6 +28,7 @@ describe("i18n core", () => {
   it("translates every single UI key in English, German, and Polish with non-empty values", () => {
     const keys = [
       "appName",
+      "logoHome",
       "tagline",
       "askName",
       "namePlaceholder",
