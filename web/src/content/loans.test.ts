@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OVEN_COST, plan, SALES_PER_WEEK } from "./loans";
+import { lesson, OVEN_COST, plan, SALES_PER_WEEK } from "./loans";
 
 describe("loans toy maths", () => {
   it("adds 1 extra coin per 10 coins per 4 weeks", () => {
@@ -22,5 +22,28 @@ describe("loans toy maths", () => {
     expect(plan(OVEN_COST - 10, 8).ovenBought).toBe(false);
     expect(plan(OVEN_COST, 8).ovenBought).toBe(true);
     expect(plan(60, 8).leftOver).toBe(20);
+  });
+});
+
+describe("loans lesson text", () => {
+  it("has a takeaway in every language", () => {
+    expect(lesson.takeaway?.en).toContain("Bea");
+    expect(lesson.takeaway?.de).toContain("Bea");
+    expect(lesson.takeaway?.pl).toContain("Bea");
+  });
+
+  it("marks the same number of terms in EN, DE and PL on every story line", () => {
+    const stars = (t: string) => (t.match(/\*[^*]+\*/g) ?? []).length;
+    for (const beat of lesson.story) {
+      for (const line of beat.lines ?? []) {
+        expect([stars(line.de), stars(line.pl)]).toEqual([stars(line.en), stars(line.en)]);
+      }
+    }
+  });
+
+  it("never calls story money shells", () => {
+    const all =
+      JSON.stringify(lesson.story) + JSON.stringify(lesson.questions.map((q) => q.prompt));
+    expect(all.toLowerCase()).not.toMatch(/shell|muschel|muszl/);
   });
 });
