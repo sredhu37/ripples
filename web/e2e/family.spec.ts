@@ -18,9 +18,11 @@ test("family settings: add with the hint, a default picture, rename, change pict
   // Add: the hint is visible and the new profile gets the first unused villager.
   await page.getByRole("button", { name: "Add profile" }).click();
   await expect(page.getByText("A real name is not needed.")).toBeVisible();
+  await expect(page.getByRole("form", { name: "Add a kid" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add kid", exact: true })).toBeDisabled();
   await page.getByLabel("Nickname").fill("Ben");
   await step();
-  await page.getByRole("button", { name: "Add profile" }).click();
+  await page.getByRole("button", { name: "Add kid", exact: true }).click();
   await expect(page.getByRole("button", { name: "Edit Ben" })).toBeVisible();
   expect(api.profiles.map((p) => [p.nickname, p.avatar])).toEqual([
     ["Ava", "Finn"],
@@ -30,10 +32,10 @@ test("family settings: add with the hint, a default picture, rename, change pict
   // Rename and change the picture.
   await page.getByRole("button", { name: "Edit Ben" }).click();
   await page.getByLabel("Nickname").fill("Benno");
-  await page.locator(".profile-form").getByRole("button", { name: "Moss" }).click();
+  await page.locator(".profile-form").getByRole("button", { name: "Picture 5 of 11" }).click();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("button", { name: "Edit Benno" })).toBeVisible();
-  await expect(page.locator(".profile-row .tile-face").nth(1)).toHaveAttribute(
+  await expect(page.locator(".profile-row .kid-face").nth(1)).toHaveAttribute(
     "data-avatar",
     "Moss",
   );
@@ -75,14 +77,29 @@ test("family settings: the chosen picture shows a check mark, a hovered one does
   await openSettings(page, step);
   await page.getByRole("button", { name: "Edit Ava" }).click();
   const form = page.locator(".profile-form");
-  const finn = form.getByRole("button", { name: "Finn" });
-  const moss = form.getByRole("button", { name: "Moss" });
-  await expect(form.locator(".tile-name")).toHaveCount(0);
+  const finn = form.getByRole("button", { name: "Picture 1 of 11" });
+  const moss = form.getByRole("button", { name: "Picture 5 of 11" });
+  // 11 people, no Otto, no names as text.
+  await expect(form.locator(".picture")).toHaveCount(11);
+  await expect(form.getByRole("button", { name: /Otto/ })).toHaveCount(0);
+  await expect(form.locator(".picture-grid")).toHaveText("");
   await expect(finn).toHaveAttribute("aria-pressed", "true");
-  await expect(finn.locator(".tile-check")).toBeVisible();
+  await expect(finn.locator(".picture-tick")).toBeVisible();
   await moss.hover();
-  await expect(moss).not.toHaveClass(/tile-on/);
-  await expect(moss.locator(".tile-check")).toHaveCount(0);
+  await expect(moss).toHaveAttribute("aria-pressed", "false");
+  await expect(moss.locator(".picture-tick")).toHaveCount(0);
+  // The larger copy next to the nickname follows the pick.
+  const preview = form.getByRole("img", { name: "Your picture" });
+  await expect(preview.locator("image")).toHaveAttribute("href", /finn-portrait-excited/);
+  await moss.click();
+  await expect(preview.locator("image")).toHaveAttribute("href", /moss-portrait-excited/);
+  // Keyboard: a picture is a button, Tab reaches it and Space picks it.
+  await form.getByRole("button", { name: "Picture 6 of 11" }).focus();
+  await page.keyboard.press("Space");
+  await expect(form.getByRole("button", { name: "Picture 6 of 11" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await step();
 });
 
@@ -110,6 +127,7 @@ test("family settings: the add form says when the limit of 6 is reached", async 
   await openSettings(page, step);
   await expect(page.getByText(/A family can have 6 profiles/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Add profile" })).toHaveCount(0);
+  await expect(page.getByText("6 of 6")).toBeVisible();
   await step();
 });
 
@@ -137,7 +155,7 @@ test("family settings: lessons are chosen per profile", async ({ page }) => {
 
   // Ava's trail starts one lesson later than Ben's.
   await page.getByRole("button", { name: "Back to kids" }).click();
-  await page.locator(".back-btn").click();
+  await page.locator(".settings-back").click();
   await page.getByRole("button", { name: "Ava", exact: true }).click();
   await expect(page.locator(".map-stone").first()).toContainText("1. Work and pay");
   await page.getByRole("button", { name: "Switch profile: Ava" }).click();

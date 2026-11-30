@@ -53,7 +53,7 @@ export function ConfirmDialog({
     <div className="dialog-backdrop">
       <div
         ref={box}
-        className="panel dialog"
+        className="dialog dialog-calm"
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
@@ -63,10 +63,10 @@ export function ConfirmDialog({
         <h2 id="confirm-title">{title}</h2>
         <p id="confirm-message">{message}</p>
         <div className="row">
-          <button ref={cancelButton} className="btn btn-quiet" type="button" onClick={onCancel}>
+          <button ref={cancelButton} className="profile-cancel" type="button" onClick={onCancel}>
             {cancelLabel}
           </button>
-          <button className="btn btn-danger" type="button" onClick={onConfirm}>
+          <button className="profile-submit" type="button" onClick={onConfirm}>
             {confirmLabel}
           </button>
         </div>
