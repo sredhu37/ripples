@@ -3,10 +3,7 @@ import type { IconProps } from "../components/icons";
 
 /** Flat SVG icons that only the work lesson needs. Same 100x100 box as the shared icons. */
 
-const INK = "#23383f";
-
-/** The boat fixer: a hard hat, a fresh shirt colour. Not part of the shared cast. */
-export const FIXER = { hat: "hardhat", shirt: "#2c8f8a" } as const;
+const INK = "var(--color-ink)";
 
 export function Boat(pos: IconProps) {
   return (
@@ -14,28 +11,28 @@ export function Boat(pos: IconProps) {
       <path d="M50 10 V62" stroke={INK} strokeWidth="4" strokeLinecap="round" />
       <path
         d="M55 14 L86 56 H55 Z"
-        fill="#ffffff"
+        fill="var(--color-surface)"
         stroke={INK}
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
       <path
         d="M45 26 L20 56 H45 Z"
-        fill="#f2b632"
+        fill="var(--color-sun)"
         stroke={INK}
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
       <path
         d="M8 60 H92 L78 82 H22 Z"
-        fill="#a86f3c"
+        fill="var(--color-accent-shadow)"
         stroke={INK}
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
       <path
         d="M6 90 Q18 82 30 90 T54 90 T78 90 T94 90"
-        stroke="#3b9ad9"
+        stroke="var(--color-sea)"
         strokeWidth="5"
         fill="none"
         strokeLinecap="round"
@@ -49,7 +46,7 @@ export function Wrench(pos: IconProps) {
     <Box {...pos}>
       <g
         transform="rotate(40 50 50)"
-        fill="#8f9ea5"
+        fill="var(--color-stone-locked-shadow)"
         stroke={INK}
         strokeWidth="3.5"
         strokeLinejoin="round"
@@ -65,10 +62,10 @@ export function Wrench(pos: IconProps) {
 export function GradCap(pos: IconProps) {
   return (
     <Box {...pos}>
-      <path d="M26 50 V68 C26 80 74 80 74 68 V50 L50 62 Z" fill="#3a525a" />
+      <path d="M26 50 V68 C26 80 74 80 74 68 V50 L50 62 Z" fill="var(--color-teal-shadow)" />
       <path d="M50 20 L94 40 L50 60 L6 40 Z" fill={INK} />
-      <path d="M86 43 V70" stroke="#f2b632" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="86" cy="73" r="5" fill="#f2b632" />
+      <path d="M86 43 V70" stroke="var(--color-sun)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="86" cy="73" r="5" fill="var(--color-sun)" />
     </Box>
   );
 }
@@ -83,11 +80,14 @@ export function Calendar({ n, ...pos }: IconProps & { n?: number }) {
         width="76"
         height="72"
         rx="10"
-        fill="#ffffff"
+        fill="var(--color-surface)"
         stroke={INK}
         strokeWidth="5"
       />
-      <path d="M14 36 V28 A10 10 0 0 1 24 18 H76 A10 10 0 0 1 86 28 V36 Z" fill="#d6403a" />
+      <path
+        d="M14 36 V28 A10 10 0 0 1 24 18 H76 A10 10 0 0 1 86 28 V36 Z"
+        fill="var(--color-accent)"
+      />
       <path d="M32 8 V24 M68 8 V24" stroke={INK} strokeWidth="6" strokeLinecap="round" />
       {n !== undefined && (
         <text
@@ -108,7 +108,11 @@ export function Calendar({ n, ...pos }: IconProps & { n?: number }) {
 
 export type Dir = "up" | "same" | "down";
 
-const DIR_COLOR: Record<Dir, string> = { up: "#3f9b4c", same: "#8a979c", down: "#d6403a" };
+const DIR_COLOR: Record<Dir, string> = {
+  up: "var(--color-teal)",
+  same: "var(--color-stone-locked-shadow)",
+  down: "var(--color-accent)",
+};
 
 /** A round arrow badge: green up, grey sideways, red down. Replaces the old emoji arrows. */
 export function ArrowIcon({ dir, ...pos }: IconProps & { dir: Dir }) {
@@ -123,7 +127,7 @@ export function ArrowIcon({ dir, ...pos }: IconProps & { dir: Dir }) {
       <circle cx="50" cy="50" r="44" fill={DIR_COLOR[dir]} />
       <path
         d={d}
-        stroke="#ffffff"
+        stroke="var(--color-surface)"
         strokeWidth="10"
         strokeLinecap="round"
         strokeLinejoin="round"
