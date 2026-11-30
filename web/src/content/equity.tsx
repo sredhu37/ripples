@@ -1,306 +1,105 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  EquityShareDiagram,
-  FinnAtSchoolDiagram,
-  LeoAtFountainDiagram,
-  MiraPartnershipDiagram,
-  ProductiveAssetDiagram,
-  WaffleCrowdDiagram,
-  WaffleIronNeedDiagram,
-  WeeklyProfitSplitDiagram,
+  BetterCartDiagram,
+  CartWorksDiagram,
+  LeoSellsDiagram,
+  MiraInvestsDiagram,
+  ProfitDiagram,
+  ShareDiagram,
+  SplitDiagram,
+  WaffleNeedDiagram,
 } from "./equity.diagrams";
 import { EquityPartnerToy } from "./equity.toy";
+import "./equity.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
-
-function Toy({ lang, onDone }: ToyProps) {
-  return <EquityPartnerToy lang={lang} onDone={onDone} />;
-}
-
-function Widget({ lang, onAnswer }: WidgetProps) {
-  return <EquityPartnerToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
-}
+function Toy({ lang, onDone }: ToyProps) { return <EquityPartnerToy lang={lang} onDone={onDone} />; }
+function Widget({ lang, onAnswer }: WidgetProps) { return <EquityPartnerToy lang={lang} isWidget onWidgetAnswer={onAnswer} />; }
 
 export const lesson: Lesson = {
   id: "equity",
-  story: [
-    animatedBeat(
-      [
-        T(
-          "On Monday morning, Finn sat at his desk in school for reading and numbers.",
-          "Am Montagmorgen saß Finn in der Schule und übte Lesen und Rechnen.",
-          "W poniedziałek rano Finn musiał siedzieć w ławce szkolnej i uczyć się czytania.",
-        ),
-        T(
-          "As an employee, if you do not show up, you earn zero pay.",
-          "Als Angestellter verdient man kein Geld, wenn man nicht zur Arbeit erscheint.",
-          "Jako pracownik, jeśli nie przyjdziesz do pracy, nie zarobisz ani grosza.",
-        ),
-      ],
-      FinnAtSchoolDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "But Finn's ice cream cart was not sitting idle in a shed!",
-          "Aber Finns Eiswagen stand keineswegs tatenlos im Schuppen herum!",
-          "Ale wózek z lodami Finna wcale nie stał bezczynnie w szopie!",
-        ),
-        T(
-          "Leo rolled the cart to the town fountain and scooped sweet treats for hungry villagers.",
-          "Leo schob den Wagen zum Marktbrunnen und verkaufte Eis an hungrige Bürger.",
-          "Leo zaprowadził wózek pod miejską fontannę i nakładał lody mieszkańcom.",
-        ),
-      ],
-      LeoAtFountainDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "Even while Finn was studying, coins were dropping into the cart's wooden register.",
-          "Während Finn im Unterricht saß, füllte sich die Kasse des Wagens mit Münzen.",
-          "Nawet gdy Finn uczył się w klasie, monety wpadały do drewnianej kasetki wózka.",
-        ),
-        T(
-          "This is *passive income*. The cart is a productive *asset* that earns without Finn's hands!",
-          "Das ist *passives Einkommen*. Der Wagen ist ein *Vermögenswert*, der für Finn arbeitet!",
-          "To jest *dochód pasywny*. Wózek to cenny *majątek*, który zarabia bez rąk Finna!",
-        ),
-      ],
-      ProductiveAssetDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "Customers loved the ice cream, but everyone wanted warm, crunchy waffle cones.",
-          "Die Kunden liebten das Eis, aber alle wünschten sich warme Waffeltüten.",
-          "Klienci uwielbiali lody, lecz wszyscy pytali o ciepłe, chrupiące gofry.",
-        ),
-        T(
-          "A cast-iron waffle press cost 10 coins. But Finn had spent his savings on the cart.",
-          "Ein Waffeleisen kostete 10 Münzen, doch Finns Ersparnisse steckten im Wagen.",
-          "Gofrownica kosztowała 10 monet, lecz Finn wydał już oszczędności na wózek.",
-        ),
-      ],
-      WaffleIronNeedDiagram,
-      "think",
-    ),
-    animatedBeat(
-      [
-        T(
-          "His friend Mira had 10 saved coins in her pocket and believed in the business.",
-          "Seine Freundin Mira hatte 10 gesparte Münzen und glaubte an den Erfolg.",
-          "Jego przyjaciółka Mira miała w kieszeni 10 monet i wierzyła w ten biznes.",
-        ),
-        T(
-          "Instead of lending the coins, Mira offered to invest and become a *co-owner*!",
-          "Statt das Geld nur zu leihen, wollte Mira investieren und *Mitinhaberin* werden!",
-          "Zamiast pożyczać monety, Mira zaproponowała, że zostanie *współwłaścicielką*!",
-        ),
-      ],
-      MiraPartnershipDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "For her 10 coins, Mira got a 50% *share* of the ice cream cart.",
-          "Für ihre 10 Münzen erhielt Mira einen 50%-igen *Anteil* am Eiswagen.",
-          "W zamian za 10 monet Mira otrzymała 50% *udział* w całym wózku z lodami.",
-        ),
-        T(
-          "Owning a slice of a productive business is called *equity*.",
-          "Den Anteil an einem produktiven Unternehmen nennt man *Eigenkapital*.",
-          "Posiadanie części przynoszącego dochód przedsiębiorstwa to własny *kapitał*.",
-        ),
-      ],
-      EquityShareDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "They bought the waffle iron, and the sweet vanilla aroma filled the entire town square!",
-          "Sie kauften das Waffeleisen, und herrlicher Vanilleduft erfüllte den ganzen Platz!",
-          "Kupili gofrownicę, a słodki zapach wanilii wypełnił cały rynek miasteczka!",
-        ),
-        T(
-          "Crowds lined up around the block, and waffle cone sales tripled in a single week.",
-          "Lange Schlangen bildeten sich, und die Verkäufe verdreifachten sich in einer Woche.",
-          "Ustawiały się długie kolejki, a sprzedaż potroiła się w ciągu zaledwie tygodnia.",
-        ),
-      ],
-      WaffleCrowdDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "Every Friday, after paying Leo and buying cream, Finn and Mira split the profit.",
-          "Jeden Freitag, nach Abzug von Leos Lohn und Zutaten, teilen Finn und Mira den Gewinn.",
-          "Co piątek, po opłaceniu pensji Leo i śmietanki, Finn i Mira dzielą zysk po równo.",
-        ),
-        T(
-          "Both partners earn rewarding coins together as proud co-owners of a growing *asset*!",
-          "Beide Partner verdienen gemeinsam gutes Geld als stolze Mitinhaber eines *Vermögens*!",
-          "Oboje wspólnicy zarabiają razem pieniądze jako dumni współwłaściciele rosnącego *majątku*!",
-        ),
-      ],
-      WeeklyProfitSplitDiagram,
-    ),
-  ],
-  toyIntro: T(
-    "Explore how Finn and Mira share profits from their waffle cart based on their 50% equity!",
-    "Erkunde, wie Finn und Mira den Gewinn ihres Wagens zu je 50% untereinander aufteilen!",
-    "Zobacz, jak Finn i Mira dzielą zyski ze swojego wózka po 50% na podstawie udziałów!",
+  takeaway: T(
+    "Mira puts coins into Finn's cart and becomes a co-owner. After costs, co-owners share the profit.",
+    "Mira gibt Münzen für Finns Wagen und wird Mitinhaberin. Nach den Kosten teilen Mitinhaber den Gewinn.",
+    "Mira daje monety na wózek Finna i zostaje współwłaścicielką. Po kosztach współwłaściciele dzielą zysk.",
   ),
+  story: [
+    animatedBeat([
+      T("Finn owns an ice cream cart.", "Finn besitzt einen Eiswagen.", "Finn ma wózek z lodami."),
+      T("The cart is an *asset*. An asset is something valuable you own.", "Der Wagen ist ein *Vermögenswert*. Das ist etwas Wertvolles, das dir gehört.", "Wózek to *majątek*. Majątek to cenna rzecz, która należy do ciebie."),
+      T("Finn wants the cart to earn coins.", "Finn möchte, dass der Wagen Münzen verdient.", "Finn chce, żeby wózek zarabiał monety."),
+    ], CartWorksDiagram),
+    animatedBeat([
+      T("On school days, Finn cannot sell ice cream.", "An Schultagen kann Finn kein Eis verkaufen.", "W dni szkolne Finn nie może sprzedawać lodów."),
+      T("Leo sells ice cream at the cart.", "Leo verkauft Eis am Wagen.", "Leo sprzedaje lody przy wózku."),
+      T("The cart can still bring in coins.", "Der Wagen kann trotzdem Münzen einbringen.", "Wózek może nadal przynosić monety."),
+    ], LeoSellsDiagram),
+    animatedBeat([
+      T("Customers ask for warm waffle cones.", "Die Kunden wünschen sich warme Waffeln.", "Klienci proszą o ciepłe gofry."),
+      T("A waffle press costs 10 coins.", "Ein Waffeleisen kostet 10 Münzen.", "Gofrownica kosztuje 10 monet."),
+      T("Finn spent the saved coins on the cart.", "Finn hat die gesparten Münzen für den Wagen ausgegeben.", "Finn wydał oszczędzone monety na wózek."),
+    ], WaffleNeedDiagram, "think"),
+    animatedBeat([
+      T("Mira has 10 saved coins.", "Mira hat 10 gesparte Münzen.", "Mira ma 10 zaoszczędzonych monet."),
+      T("Mira puts the coins into the cart.", "Mira gibt die Münzen für den Wagen.", "Mira daje monety na wózek."),
+      T("Mira becomes a *co-owner*, not a lender.", "Mira wird *Mitinhaberin*, nicht Kreditgeberin.", "Mira zostaje *współwłaścicielką*, a nie pożyczkodawczynią."),
+    ], MiraInvestsDiagram),
+    animatedBeat([
+      T("Finn and Mira agree to own half each.", "Finn und Mira vereinbaren je eine Hälfte.", "Finn i Mira ustalają po połowie."),
+      T("Each has a 50% *share* of the cart.", "Jeder hat einen 50%-*Anteil* am Wagen.", "Każde ma 50% *udziału* w wózku."),
+      T("That ownership is called *equity*.", "Dieses Eigentum heißt *Eigenkapital*.", "Taka własność to *kapitał własny*."),
+      T("They now own the cart together.", "Jetzt gehört ihnen der Wagen zusammen.", "Teraz wspólnie mają wózek."),
+    ], ShareDiagram),
+    animatedBeat([
+      T("They buy the waffle press for the cart.", "Sie kaufen das Waffeleisen für den Wagen.", "Kupują gofrownicę do wózka."),
+      T("More people come for ice cream and waffles.", "Mehr Menschen kommen für Eis und Waffeln.", "Więcej osób przychodzi po lody i gofry."),
+      T("The cart sells more cones.", "Der Wagen verkauft mehr Waffeln.", "Wózek sprzedaje więcej gofrów."),
+      T("More sales can mean more coins.", "Mehr Verkäufe können mehr Münzen bringen.", "Większa sprzedaż może dać więcej monet."),
+    ], BetterCartDiagram, "happy"),
+    animatedBeat([
+      T("First, the cart pays for ingredients and Leo's work.", "Zuerst bezahlt der Wagen Zutaten und Leos Arbeit.", "Najpierw wózek płaci za składniki i pracę Lea."),
+      T("Coins left after costs are called *profit*.", "Münzen nach den Kosten heißen *Gewinn*.", "Monety po kosztach to *zysk*."),
+      T("This week, 20 coins are left.", "Diese Woche bleiben 20 Münzen übrig.", "W tym tygodniu zostaje 20 monet."),
+      T("Profit is not the same as all sales.", "Gewinn ist nicht dasselbe wie alle Einnahmen.", "Zysk to nie cała sprzedaż."),
+    ], ProfitDiagram),
+    animatedBeat([
+      T("Finn and Mira each own half.", "Finn und Mira besitzen je die Hälfte.", "Finn i Mira mają po połowie."),
+      T("So they split the 20 profit coins equally.", "Darum teilen sie die 20 Gewinnmünzen gleich auf.", "Dlatego dzielą po równo 20 monet zysku."),
+      T("Finn gets 10 coins. Mira gets 10 coins.", "Finn bekommt 10 Münzen. Mira bekommt 10 Münzen.", "Finn dostaje 10 monet. Mira dostaje 10 monet."),
+    ], SplitDiagram, "happy"),
+  ],
+  toyIntro: T("Move the slider. See costs first, then the owners' equal shares.", "Bewege den Regler. Sieh erst die Kosten und dann die gleichen Anteile.", "Przesuń suwak. Najpierw zobacz koszty, a potem równe udziały."),
   Toy,
   questions: [
-    {
-      kind: "choice",
-      prompt: T(
-        "Why is Finn's ice cream cart called a productive asset?",
-        "Warum nennt man Finns Eiswagen einen produktiven Vermögenswert?",
-        "Dlaczego wózek z lodami Finna nazywamy produktywnym majątkiem?",
-      ),
-      options: [
-        {
-          text: T(
-            "It is a valuable tool that earns money while the owner does not work.",
-            "Er ist ein wertvolles Werkzeug, das Geld einbringt, auch wenn der Inhaber nicht arbeitet.",
-            "To wartościowe narzędzie, które przynosi dochód, nawet gdy właściciel nie pracuje osobiście.",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "It is something cold and sweet that you eat on hot summer days.",
-            "Es ist etwas Kaltes und Süßes, das man an heißen Sommertagen isst.",
-            "To coś zimnego i słodkiego, co zjada się w upalne dni lata.",
-          ),
-        },
-      ],
-      hint: T(
-        "An asset is something valuable that you own which can generate income or value over time.",
-        "Ein Vermögenswert ist etwas Wertvolles in deinem Besitz, das über die Zeit Ertrag abwirft.",
-        "Majątek to wartościowa rzecz w Twoim posiadaniu, która z czasem wytwarza dochód lub wartość.",
-      ),
-    },
-    {
-      kind: "choice",
-      prompt: T(
-        "Why does Mira receive half of the cart's weekly profit even though she does not scoop ice cream?",
-        "Warum bekommt Mira die Hälfte des wöchentlichen Gewinns, obwohl sie kein Eis verteilt?",
-        "Dlaczego Mira otrzymuje połowę tygodniowego zysku, chociaż sama nie nakłada lodów?",
-      ),
-      options: [
-        {
-          text: T(
-            "She bought an equity share, so she co-owns the business and shares profits.",
-            "Sie hat einen Geschäftsanteil gekauft und ist als Mitinhaberin am Gewinn beteiligt.",
-            "Wykupiła udział w firmie, stając się współwłaścicielką uprawnioną do podziału zysków.",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "She eats more ice cream cones than all the other villagers in Ripple Town.",
-            "Sie isst mehr Eiswaffeln als alle anderen Bewohner in Ripple Town.",
-            "Zjada więcej gofrów niż wszyscy inni mieszkańcy miasteczka.",
-          ),
-        },
-      ],
-      hint: T(
-        "Equity represents ownership. Co-owners share the business profits according to their ownership shares.",
-        "Anteile bedeuten Miteigentum. Mitinhaber teilen die Gewinne gemäß ihrer Beteiligung.",
-        "Udziały oznaczają współwłasność. Wspólnicy dzielą zyski proporcjonalnie do posiadanych udziałów.",
-      ),
-    },
-    {
-      kind: "widget",
-      prompt: T(
-        "Sell enough waffle cones so the cart generates at least 20 coins of profit, giving Mira at least 10 coins!",
-        "Verkaufe genug Waffeln für mindestens 20 Münzen Gesamtgewinn, sodass Mira mindestens 10 Münzen erhält!",
-        "Sprzedaj dość gofrów, by wypracować co najmniej 20 monet zysku, zapewniając Mirze minimum 10 monet!",
-      ),
-      Widget,
-      hint: T(
-        "Slide the cones slider higher until total profit reaches at least 20 coins. Mira will receive half.",
-        "Bewege den Schieberegler nach rechts, bis der Gewinn mindestens 20 Münzen beträgt. Mira erhält die Hälfte.",
-        "Przesuń suwak w prawo, aż całkowity zysk wyniesie co najmniej 20 monet. Mira otrzyma połowę tej kwoty.",
-      ),
-    },
+    { kind: "choice", prompt: T("What does Mira get for her 10 coins?", "Was bekommt Mira für ihre 10 Münzen?", "Co Mira dostaje za 10 monet?"), options: [
+      { text: T("Half ownership of the cart", "Die Hälfte des Wagens", "Połowę własności wózka"), correct: true },
+      { text: T("A free ice cream", "Ein Gratis-Eis", "Darmowe lody") },
+      { text: T("Leo's job", "Leos Arbeit", "Pracę Lea") },
+    ], hint: T("Mira puts coins into the cart and becomes a co-owner.", "Mira gibt Münzen für den Wagen und wird Mitinhaberin.", "Mira daje monety na wózek i zostaje współwłaścicielką.") },
+    { kind: "choice", prompt: T("When do Finn and Mira share coins?", "Wann teilen Finn und Mira Münzen?", "Kiedy Finn i Mira dzielą monety?"), options: [
+      { text: T("After paying the costs", "Nach dem Bezahlen der Kosten", "Po zapłaceniu kosztów"), correct: true },
+      { text: T("Before selling anything", "Vor jedem Verkauf", "Przed każdą sprzedażą") },
+      { text: T("When the cart is empty", "Wenn der Wagen leer ist", "Gdy wózek jest pusty") },
+    ], hint: T("Profit is what remains after costs are paid.", "Gewinn bleibt nach dem Bezahlen der Kosten übrig.", "Zysk zostaje po zapłaceniu kosztów.") },
+    { kind: "widget", prompt: T("Sell enough cones to give Mira 10 coins.", "Verkaufe genug Waffeln für 10 Münzen für Mira.", "Sprzedaj dość gofrów, by Mira dostała 10 monet."), Widget, hint: T("Try 32 cones. Half of the 20 profit coins is 10.", "Probiere 32 Waffeln. Die Hälfte von 20 Gewinnmünzen ist 10.", "Spróbuj 32 gofrów. Połowa z 20 monet zysku to 10.") },
   ],
-  askDad: T(
-    "Papa, how can someone own shares or equity in a company without having to go and work there every morning?",
-    "Papa, wie kann man Anteile an einer Firma besitzen und daran verdienen, ohne dort jeden Tag zu arbeiten?",
-    "Tato, jak można posiadać akcje lub udziały w firmie i na nich zarabiać, nie chodząc tam do pracy codziennie?",
-  ),
+  askDad: T("Papa, why might someone choose to be a co-owner instead of lending coins?", "Papa, warum möchte jemand Mitinhaber sein statt Münzen zu verleihen?", "Tato, dlaczego ktoś chce być współwłaścicielem zamiast pożyczać monety?"),
   realLife: {
-    title: {
-      en: "Equity and business partners in India",
-      de: "Beteiligungen und Mitinhaber in Deutschland",
-      pl: "Udziały w spółce i wspólnicy w Polsce",
-    },
-    body: {
-      en: "In India, many successful enterprises start as partnerships between friends or family members under the Partnership Act or LLP rules. One partner may manage daily customer operations, while another partner provides investment capital to purchase machinery or vehicles. Both co-owners hold equity and receive their share of the business profits.",
-      de: "In Deutschland schließen sich Gründer häufig in einer Gesellschaft wie einer GbR oder GmbH zusammen. Ein Gesellschafter leitet das operative Tagesgeschäft, während ein Partner Eigenkapital für teure Maschinen bereitstellt. Beide besitzen Geschäftsanteile und teilen den erwirtschafteten Jahresgewinn entsprechend auf.",
-      pl: "W Polsce wspólnicy bardzo często rejestrują spółki cywilne lub spółki z o.o., aby połączyć umiejętności i kapitał. Jeden wspólnik może zarządzać codzienną pracą zespołu, a drugi wnosi wkład finansowy na zakup sprzętu lub lokalu. Zgodnie z Kodeksem spółek handlowych oboje posiadają udziały i dzielą zyski spółki.",
-    },
+    title: T("Owning a German business", "Ein deutsches Unternehmen besitzen", "Własność niemieckiej firmy"),
+    body: T("In Germany, a GmbH can have one or more shareholders. A shareholder owns a business share. The company rules say how profits are used or paid out.", "In Deutschland kann eine GmbH einen oder mehrere Gesellschafter haben. Ein Gesellschafter besitzt einen Geschäftsanteil. Die Regeln der Firma bestimmen, wie Gewinne genutzt oder ausgezahlt werden.", "W Niemczech spółka GmbH może mieć jednego lub więcej wspólników. Wspólnik posiada udział w firmie. Zasady firmy określają, jak wykorzystuje się lub wypłaca zysk."),
   },
   factCard: {
     claims: [
-      {
-        text: {
-          en: "Corporate law defines equity as the residual ownership interest in the assets of an enterprise after all liabilities and debt obligations are settled.",
-          de: "Das Eigenkapital repräsentiert den rechnerischen Residualanspruch der Unternehmenseigner an den Vermögenswerten nach Abzug aller Verbindlichkeiten.",
-          pl: "Kapitał własny stanowi wartość aktywów przedsiębiorstwa przysługującą jego właścicielom po odliczeniu wszystkich zobowiązań.",
-        },
-        source: "https://wirtschaftslexikon.gabler.de/definition/eigenkapital-35324",
-      },
-      {
-        text: {
-          en: "Partnership and company law permits investors to acquire fractional ownership shares in a business and receive proportionate profit distributions.",
-          de: "Das Gesellschaftsrecht regelt, dass Mitgesellschafter entsprechend ihrer Beteiligungsquote am Gewinn und Verlust der Gesellschaft partizipieren.",
-          pl: "Kodeks spółek handlowych określa zasady obejmowania udziałów w spółkach oraz prawo wspólników do równego lub proporcjonalnego udziału w zysku.",
-        },
-        source: "https://www.gesetze-im-internet.de/gmbhg/__29.html",
-      },
-      {
-        text: {
-          en: "Financial accounting classifies productive tools, vehicles, and equipment as productive capital assets that generate recurring economic benefits over multi-year useful lives.",
-          de: "Im betrieblichen Rechnungswesen zählen Sachanlagen wie Maschinen und Ausrüstung zum Anlagevermögen, das dem Geschäftsbetrieb dauerhaft dient.",
-          pl: "Ustawa o rachunkowości zalicza maszyny, urządzenia i środki transportu do rzeczowych aktywów trwałych służących do generowania przychodów.",
-        },
-        source: "https://www.gesetze-im-internet.de/hgb/__247.html",
-      },
-      {
-        text: {
-          en: "Economic data tracks gross fixed capital formation to measure how much enterprises invest in productive machinery and infrastructure to expand output.",
-          de: "Statistische Ämter erfassen Bruttoanlageinvestitionen von Unternehmen, um die Ausstattung der Wirtschaft mit produktivem Sachkapital abzubilden.",
-          pl: "Główny Urząd Statystyczny (GUS) publikuje dane o nakładach brutto na środki trwałe, ilustrując inwestycje firm w nowoczesny park maszynowy.",
-        },
-        source:
-          "https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/_inhalt.html",
-      },
-      {
-        text: {
-          en: "Central banks highlight that equity capital formation enables enterprises to scale productivity and share business yields with savers and co-investors.",
-          de: "Zentralbanken betonen die volkswirtschaftliche Rolle von Eigenkapital als risikotragende Basis für Innovation, Wachstum und Wertschöpfung.",
-          pl: "Narodowy Bank Polski (NBP) w raportach o stabilności systemu finansowego podkreśla kluczowe znaczenie kapitału własnego firm dla odporności na kryzysy.",
-        },
-        source: "https://nbp.pl/system-finansowy/rozwoj-systemu-finansowego/",
-      },
+      { text: T("A GmbH has one or more shareholders who hold business shares.", "Eine GmbH hat einen oder mehrere Gesellschafter mit Geschäftsanteilen.", "GmbH ma jednego lub więcej wspólników z udziałami."), source: "https://www.gesetze-im-internet.de/gmbhg/__1.html" },
+      { text: T("The German Civil Code describes a partnership as people joining by agreement to pursue a shared purpose.", "Das BGB beschreibt eine Gesellschaft als Zusammenschluss für einen gemeinsamen Zweck.", "Niemiecki kodeks cywilny opisuje spółkę jako wspólne działanie dla celu."), source: "https://www.gesetze-im-internet.de/bgb/__705.html" },
+      { text: T("German GmbH law says the annual surplus can be distributed to shareholders unless law or the articles say otherwise.", "Das GmbHG erlaubt die Verteilung des Jahresüberschusses an Gesellschafter, wenn keine Regel entgegensteht.", "Niemieckie prawo GmbH pozwala dzielić roczny zysk między wspólników, jeśli zasady nie mówią inaczej."), source: "https://www.gesetze-im-internet.de/gmbhg/__29.html" },
+      { text: T("German commercial law lists machinery and equipment as fixed assets.", "Das deutsche Handelsrecht nennt Maschinen und Geräte Anlagevermögen.", "Niemieckie prawo handlowe wymienia maszyny i sprzęt jako środki trwałe."), source: "https://www.gesetze-im-internet.de/hgb/__247.html" },
+      { text: T("The German Commercial Code requires a balance sheet to show assets, liabilities and equity separately.", "Das HGB verlangt, dass Bilanz, Schulden und Eigenkapital getrennt gezeigt werden.", "Niemiecki kodeks handlowy wymaga osobnego pokazania aktywów, zobowiązań i kapitału własnego."), source: "https://www.gesetze-im-internet.de/hgb/__266.html" },
     ],
     simplified: [
-      {
-        en: "In the story, Finn and Mira split ownership 50/50 through a simple agreement. Real corporate equity involves notarized shareholder registries, voting rights, and legal articles of association.",
-        de: "In der Geschichte vereinbaren Finn und Mira ihre 50/50-Beteiligung per Handschlag. Echte Gesellschaftsverträge erfordern notarielle Beurkundung und Stimmrechtsregeln.",
-        pl: "W opowiadaniu wspólnicy dzielą się udziałami 50/50 na podstawie prostej umowy. W rzeczywistości powołanie spółki wymaga umowy notarialnej i wpisu do rejestru KRS.",
-      },
-      {
-        en: "Depreciation of the cart and waffle iron is omitted here to keep the connection between capital ownership and profit distribution easy to grasp for an 8-year-old.",
-        de: "Die buchhalterische Abschreibung von Wagen und Waffeleisen wird weggelassen, damit Kinder das Kernprinzip der Gewinnbeteiligung unmittelbar verstehen.",
-        pl: "Amortyzację wózka i sprzętu pominięto, aby ośmiolatek mógł bez przeszkód zrozumieć fundamentalną zasadę czerpania zysków ze współwłasności majątku.",
-      },
+      T("The story treats one cart as a simple business. Real business ownership uses written agreements and legal rules.", "Die Geschichte behandelt einen Wagen als einfache Firma. Echte Unternehmensanteile brauchen schriftliche Regeln und Gesetze.", "Historia traktuje jeden wózek jak prostą firmę. Prawdziwe udziały wymagają umów i zasad prawnych."),
+      T("The story splits profit equally. Real owners can agree on a different split.", "Die Geschichte teilt den Gewinn gleich. Echte Eigentümer können etwas anderes vereinbaren.", "W historii zysk jest po równo. Prawdziwi właściciele mogą ustalić inny podział."),
     ],
   },
 };

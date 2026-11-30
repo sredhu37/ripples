@@ -1,0 +1,11 @@
+.equity-toy { display: grid; gap: 14px; max-width: 620px; margin: 0 auto; }
+.equity-toy-number { fill: var(--color-ink); font-family: var(--font-heading); font-weight: 700; font-size: 38px; }
+.equity-toy-label { fill: var(--color-ink); font-family: var(--font-heading); font-weight: 700; font-size: 16px; }
+.equity-ledger { display: grid; gap: 8px; padding: 14px; border: 3px solid var(--color-ink); border-radius: 16px; background: var(--color-surface); }
+.equity-line { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
+.equity-profit { color: var(--color-teal-deep); border-top: 2px solid var(--color-ink-muted); padding-top: 8px; }
+.equity-shares { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.equity-shares > div { display: grid; gap: 4px; padding: 10px; border: 2px solid var(--color-ink); border-radius: 12px; background: var(--color-teal-tint); text-align: center; }
+.equity-shares > div:last-child { background: var(--color-accent-tint); }
+.equity-shares strong { font-family: var(--font-heading); }
+@media (max-width: 420px) { .equity-shares { gap: 6px; } .equity-shares > div { padding: 8px 4px; font-size: .9rem; } }

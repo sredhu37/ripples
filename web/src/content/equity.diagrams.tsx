@@ -1,477 +1,89 @@
-import { CAST, Villager } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Person } from "../components/icons";
+import { CastPerson, Villager } from "../components/cast";
+import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
-import type { Lang } from "../progress";
-import { IceCreamCart } from "./business.diagrams";
+import coinUrl from "../kit/objects/coin.svg";
+import cartUrl from "../kit/objects/ice-cream-cart.svg";
 
-function txt(en: string, de: string, pl: string, lang: Lang): string {
-  return lang === "pl" ? pl : lang === "de" ? de : en;
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-surface)";
+const TEAL = "var(--color-teal)";
+const ACCENT = "var(--color-accent)";
+const SUN = "var(--color-sun)";
+const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
+function Coin({ x, y, size = 48 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={coinUrl} aria-hidden="true" />;
+}
+function Cart({ x, y, size = 150 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={cartUrl} aria-hidden="true" />;
+}
+export function WafflePress({ x, y, size = 86 }: { x: number; y: number; size?: number }) {
+  const s = size / 86;
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x="12" y="46" width="62" height="22" rx="7" fill={TEAL} stroke={INK} strokeWidth="5" />
+    <path d="M16 46 L36 23 H66 L72 46 Z" fill={SUN} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+    <path d="M54 23 L74 8" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+    <path d="M30 47 L39 29 M46 47 L53 29 M62 47 L67 37" stroke={INK} strokeWidth="3" />
+  </g>;
 }
 
-export function WafflePressIcon({
-  x = 0,
-  y = 0,
-  size = 60,
-}: {
-  x?: number;
-  y?: number;
-  size?: number;
-}) {
-  const s = size / 60;
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {/* Base */}
-      <rect
-        x="10"
-        y="36"
-        width="40"
-        height="14"
-        rx="4"
-        fill="#475569"
-        stroke="#1e293b"
-        strokeWidth="2"
-      />
-      {/* Top iron lid */}
-      <path d="M12 36 L30 14 L48 36 Z" fill="#64748b" stroke="#1e293b" strokeWidth="2" />
-      {/* Handle */}
-      <line x1="30" y1="14" x2="42" y2="8" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
-      {/* Waffle grid lines */}
-      <line x1="20" y1="36" x2="30" y2="24" stroke="#fef08a" strokeWidth="1.5" />
-      <line x1="40" y1="36" x2="30" y2="24" stroke="#fef08a" strokeWidth="1.5" />
-      {/* Steam lines */}
-      <path
-        d="M22 10 Q24 4 22 0 M32 10 Q34 4 32 0"
-        stroke="#94a3b8"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </g>
-  );
+export function CartWorksDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Finn owns an ice cream cart.", "Finn besitzt einen Eiswagen.", "Finn ma wózek z lodami.", lang)}>
+    <Villager who="Finn" x={32} y={90} />
+    {step >= 2 && <Pop><Cart x={250} y={66} size={170} /></Pop>}
+    {step >= 3 && <TermChip x={382} y={18} w={180}>{alt("asset", "Vermögenswert", "majątek", lang)}</TermChip>}
+  </DiagramCanvas>;
 }
-
-/** Beat 1: Finn studying at school */
-export function FinnAtSchoolDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Finn at school studying reading and numbers",
-    "Finn in der Schule beim Lernen",
-    "Finn w szkole uczy się czytania i liczb",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      <Villager who="Finn" x={80} y={60} size={130} name="Finn" />
-      {step >= 2 && (
-        <Pop x={280} y={70}>
-          {/* School book desk */}
-          <rect
-            x="0"
-            y="40"
-            width="130"
-            height="14"
-            rx="4"
-            fill="#a86f3c"
-            stroke="#5a2f1a"
-            strokeWidth="2"
-          />
-          <path d="M25 40 L60 20 L95 40 Z" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
-          <line x1="60" y1="20" x2="60" y2="40" stroke="#334155" strokeWidth="2" />
-          <text x="60" y="75" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#334155">
-            1 + 2 = 3
-          </text>
-          <text x="60" y="95" textAnchor="middle" fontSize="12" fill="#64748b">
-            {txt("School day", "Schultag", "Dzień w szkole", lang)}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function LeoSellsDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Leo sells ice cream while Finn is at school.", "Leo verkauft Eis, während Finn in der Schule ist.", "Leo sprzedaje lody, gdy Finn jest w szkole.", lang)}>
+    <Villager who="Finn" x={24} y={90} mood="happy" />
+    {step >= 2 && <><Cart x={248} y={70} size={160} /><Villager who="Leo" x={445} y={88} /></>}
+    {step >= 3 && <><Arrow from={[440, 147]} to={[524, 147]} color={INK} /><Coin x={548} y={122} /></>}
+  </DiagramCanvas>;
 }
-
-/** Beat 2: Leo scooping at town fountain; coins rolling in */
-export function LeoAtFountainDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Leo operating the cart at the fountain",
-    "Leo bedient den Wagen am Brunnen",
-    "Leo obsługuje wózek przy fontannie",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={40} y={60}>
-        <IceCreamCart x={0} y={0} size={140} />
-      </Pop>
-      <Pop x={230} y={70}>
-        <Person {...CAST.Leo} size={120} />
-        <text className="diagram-name" x={60} y={150} textAnchor="middle">
-          Leo ({txt("Employee", "Angestellter", "Pracownik", lang)})
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={380} y={70}>
-          <rect
-            x="0"
-            y="0"
-            width="120"
-            height="120"
-            rx="10"
-            fill="#f0fdf4"
-            stroke="#22c55e"
-            strokeWidth="2"
-          />
-          <text x="60" y="30" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#166534">
-            {txt("Sales Coins", "Einnahmen", "Sprzedaż", lang)}
-          </text>
-          <circle cx="60" cy="70" r="22" fill="#eab308" stroke="#ca8a04" strokeWidth="2" />
-          <text x="60" y="77" textAnchor="middle" fontSize="20" fontWeight="bold" fill="#713f12">
-            $$$
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function WaffleNeedDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("The cart needs a waffle press.", "Der Wagen braucht ein Waffeleisen.", "Wózek potrzebuje gofrownicy.", lang)}>
+    <Cart x={40} y={72} size={165} />
+    {step >= 2 && <><Arrow from={[210, 144]} to={[304, 144]} color={INK} /><WafflePress x={326} y={86} size={110} /></>}
+    {step >= 3 && <><Coin x={472} y={110} /><text x="540" y="145" style={{ fill: INK, fontFamily: "var(--font-heading)", fontSize: 32, fontWeight: 700 }}>10</text></>}
+  </DiagramCanvas>;
 }
-
-/** Beat 3: The cart is an ASSET earning PASSIVE INCOME */
-export function ProductiveAssetDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "The cart is an asset generating passive income",
-    "Der Wagen ist ein ertragreiches Vermögen",
-    "Wózek to majątek dający dochód pasywny",
-    lang,
-  );
-  const assetTag = txt("ASSET", "VERMÖGENSWERT", "MAJĄTEK", lang);
-  const passiveTag = txt("PASSIVE INCOME", "PASSIVES EINKOMMEN", "DOCHÓD PASYWNY", lang);
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={80} y={50}>
-        <rect
-          x="-10"
-          y="-10"
-          width="160"
-          height="160"
-          rx="12"
-          fill="#eff6ff"
-          stroke="#3b82f6"
-          strokeWidth="3"
-        />
-        <IceCreamCart x={0} y={0} size={140} />
-        <rect x="0" y="115" width="140" height="26" rx="13" fill="#2563eb" />
-        <text x="70" y="132" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="bold">
-          ★ {assetTag}
-        </text>
-      </Pop>
-
-      {step >= 2 && (
-        <Pop x={280} y={60}>
-          <rect
-            x="0"
-            y="0"
-            width="200"
-            height="130"
-            rx="10"
-            fill="#ecfdf5"
-            stroke="#10b981"
-            strokeWidth="2"
-          />
-          <text x="100" y="32" textAnchor="middle" fontWeight="bold" fontSize="13" fill="#065f46">
-            ★ {passiveTag}
-          </text>
-          <text x="100" y="70" textAnchor="middle" fontSize="13" fill="#047857">
-            {txt("Coins earned while", "Geld verdient, während", "Pieniądze zarobione,", lang)}
-          </text>
-          <text x="100" y="92" textAnchor="middle" fontWeight="bold" fontSize="13" fill="#047857">
-            {txt("Finn is studying!", "Finn lernt!", "gdy Finn się uczy!", lang)}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function MiraInvestsDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Mira puts 10 coins into the cart.", "Mira gibt 10 Münzen für den Wagen.", "Mira daje 10 monet na wózek.", lang)}>
+    <Villager who="Mira" x={36} y={90} />
+    {step >= 2 && <>{[0, 1, 2].map((i) => <Coin key={i} x={205 + i * 50} y={118} />)}<Arrow from={[358, 144]} to={[438, 144]} color={INK} /><Cart x={444} y={72} size={150} /></>}
+    {step >= 3 && <TermChip x={215} y={20} w={210}>{alt("co-owner", "Mitinhaberin", "współwłaścicielka", lang)}</TermChip>}
+  </DiagramCanvas>;
 }
-
-/** Beat 4: Finn wants a waffle-cone iron (costs 10 coins) */
-export function WaffleIronNeedDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Finn wants a waffle iron costing 10 coins",
-    "Finn wünscht sich ein Waffeleisen für 10 Münzen",
-    "Finn potrzebuje gofrownicy za 10 monet",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      <Villager who="Finn" x={80} y={70} size={120} name="Finn" />
-      <Pop x={240} y={60}>
-        <rect
-          x="0"
-          y="0"
-          width="130"
-          height="140"
-          rx="10"
-          fill="#fffbeb"
-          stroke="#f59e0b"
-          strokeWidth="2"
-        />
-        <WafflePressIcon x={35} y={15} size={60} />
-        <text x="65" y="95" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#78350f">
-          {txt("Waffle Press", "Waffeleisen", "Gofrownica", lang)}
-        </text>
-        <text x="65" y="120" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#b45309">
-          10 {txt("coins", "Münzen", "monet", lang)}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={400} y={80}>
-          <circle cx="40" cy="40" r="35" fill="#fef2f2" stroke="#ef4444" strokeWidth="2" />
-          <text x="40" y="46" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#b91c1c">
-            {txt("Need 10!", "Fehlen 10!", "Brak 10!", lang)}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function ShareDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Finn and Mira each own half.", "Finn und Mira besitzen je die Hälfte.", "Finn i Mira mają po połowie.", lang)}>
+    <Villager who="Finn" x={42} y={90} />
+    {step >= 2 && <><path d="M320 55 A85 85 0 0 0 320 225 Z" fill={TEAL} stroke={INK} strokeWidth="5" /><path d="M320 55 A85 85 0 0 1 320 225 Z" fill={ACCENT} stroke={INK} strokeWidth="5" /><text x="273" y="148" textAnchor="middle" style={{ fill: PAPER, fontFamily: "var(--font-heading)", fontSize: 27, fontWeight: 700 }}>50%</text><text x="367" y="148" textAnchor="middle" style={{ fill: PAPER, fontFamily: "var(--font-heading)", fontSize: 27, fontWeight: 700 }}>50%</text></>}
+    {step >= 3 && <Villager who="Mira" x={470} y={90} />}
+    {step >= 4 && <TermChip x={240} y={18} w={160}>{alt("equity", "Eigenkapital", "kapitał", lang)}</TermChip>}
+  </DiagramCanvas>;
 }
-
-/** Beat 5: Mira arrives with 10 saved coins to become a CO-OWNER */
-export function MiraPartnershipDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Mira brings 10 coins to become a co-owner",
-    "Mira bringt 10 Münzen als Mitinhaberin",
-    "Mira wnosi 10 monet jako współwłaścicielka",
-    lang,
-  );
-  const coOwnerTag = txt("CO-OWNER", "MITINHABERIN", "WSPÓŁWŁAŚCICIELKA", lang);
-  return (
-    <DiagramCanvas label={label}>
-      <Villager who="Finn" x={60} y={70} size={120} name="Finn" />
-      <Pop x={220} y={70}>
-        <Person {...CAST.Mira} size={120} />
-        <text className="diagram-name" x={60} y={150} textAnchor="middle">
-          Mira
-        </text>
-        <rect x="-10" y="160" width="140" height="26" rx="13" fill="#ec4899" />
-        <text x="60" y="177" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="bold">
-          ★ {coOwnerTag}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={380} y={80}>
-          <rect
-            x="0"
-            y="0"
-            width="110"
-            height="90"
-            rx="8"
-            fill="#fefce8"
-            stroke="#ca8a04"
-            strokeWidth="2"
-          />
-          <text x="55" y="35" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#854d0e">
-            {txt("Mira's Capital", "Miras Kapital", "Wkład Miry", lang)}
-          </text>
-          <text x="55" y="65" textAnchor="middle" fontSize="22" fontWeight="bold" fill="#a16207">
-            +10
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function BetterCartDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("The press helps the cart sell more.", "Das Eisen hilft beim Verkaufen.", "Gofrownica pomaga sprzedawać.", lang)}>
+    <Cart x={55} y={76} size={160} />
+    {step >= 2 && <WafflePress x={188} y={66} size={88} />}
+    {step >= 3 && <><CastPerson who="Pip" x={360} y={110} size={105} /><CastPerson who="Clara" x={465} y={110} size={105} /></>}
+    {step >= 4 && <Bubble x={380} y={28} w={145} h={62} tail="bottom-left"><text x="72" y="41" textAnchor="middle" style={{ fill: INK, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 20 }}>+ coins</text></Bubble>}
+  </DiagramCanvas>;
 }
-
-/** Beat 6: The 50/50 Equity Share Pie */
-export function EquityShareDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "The 50/50 equity pie: Finn and Mira each own a share",
-    "Die 50/50-Beteiligung: Finn und Mira besitzen Anteile",
-    "Podział udziałów 50/50: Finn i Mira mają po połowie",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      {/* 50/50 Pie Chart */}
-      <Pop x={60} y={35}>
-        <svg viewBox="0 0 160 160" width="160" height="160">
-          <circle cx="80" cy="80" r="70" fill="#f8fafc" stroke="#23383f" strokeWidth="3" />
-          {/* Left half: Finn 50% */}
-          <path
-            d="M80 80 L80 10 A70 70 0 0 0 80 150 Z"
-            fill="#38bdf8"
-            stroke="#23383f"
-            strokeWidth="2"
-          />
-          {/* Right half: Mira 50% */}
-          <path
-            d="M80 80 L80 10 A70 70 0 0 1 80 150 Z"
-            fill="#ec4899"
-            stroke="#23383f"
-            strokeWidth="2"
-          />
-          <text x="45" y="85" textAnchor="middle" fill="#0c4a6e" fontWeight="bold" fontSize="16">
-            50%
-          </text>
-          <text x="115" y="85" textAnchor="middle" fill="#831843" fontWeight="bold" fontSize="16">
-            50%
-          </text>
-        </svg>
-      </Pop>
-
-      {step >= 2 && (
-        <Pop x={250} y={45}>
-          <rect
-            x="0"
-            y="0"
-            width="220"
-            height="140"
-            rx="10"
-            fill="#f8fafc"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-          />
-          <text x="110" y="30" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#1e293b">
-            ★ {txt("EQUITY SHARES", "GESCHÄFTSANTEILE", "UDZIAŁY W SPÓŁCE", lang)}
-          </text>
-          <text x="20" y="65" fontSize="13" fill="#0369a1" fontWeight="bold">
-            • {txt("Finn: 50% ownership", "Finn: 50% Anteil", "Finn: 50% udziałów", lang)}
-          </text>
-          <text x="20" y="95" fontSize="13" fill="#be185d" fontWeight="bold">
-            • {txt("Mira: 50% ownership", "Mira: 50% Anteil", "Mira: 50% udziałów", lang)}
-          </text>
-          <text x="110" y="125" textAnchor="middle" fontSize="12" fill="#64748b">
-            {txt(
-              "Partners in the business",
-              "Partner im Unternehmen",
-              "Wspólnicy w biznesie",
-              lang,
-            )}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function ProfitDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("They pay costs before sharing profit.", "Sie zahlen Kosten vor dem Gewinnteilen.", "Najpierw płacą koszty.", lang)}>
+    <Cart x={35} y={72} size={150} />
+    {step >= 2 && <><Arrow from={[180, 142]} to={[275, 142]} color={INK} /><rect x="290" y="90" width="116" height="106" rx="16" fill={PAPER} stroke={INK} strokeWidth="5" /><text x="348" y="132" textAnchor="middle" className="diagram-name">{alt("costs", "Kosten", "koszty", lang)}</text><text x="348" y="170" textAnchor="middle" style={{ fill: INK, fontFamily: "var(--font-heading)", fontSize: 28, fontWeight: 700 }}>12</text></>}
+    {step >= 3 && <><Arrow from={[412, 142]} to={[488, 142]} color={INK} /><Coin x={505} y={115} size={58} /><text x="534" y="159" textAnchor="middle" style={{ fill: INK, fontFamily: "var(--font-heading)", fontSize: 23, fontWeight: 700 }}>20</text></>}
+    {step >= 4 && <TermChip x={240} y={18} w={170}>{alt("profit", "Gewinn", "zysk", lang)}</TermChip>}
+  </DiagramCanvas>;
 }
-
-/** Beat 7: Waffle press installed; sweet smell and big crowds */
-export function WaffleCrowdDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Waffle press installed and crowd lines up",
-    "Waffeleisen eingebaut und Kundenschlange wächst",
-    "Zamontowana gofrownica i długa kolejka klientów",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={60}>
-        <IceCreamCart x={0} y={0} size={140} />
-        <WafflePressIcon x={105} y={10} size={50} />
-      </Pop>
-      {step >= 2 && (
-        <Pop x={260} y={50}>
-          <rect
-            x="0"
-            y="0"
-            width="200"
-            height="130"
-            rx="10"
-            fill="#fdf2f8"
-            stroke="#f472b6"
-            strokeWidth="2"
-          />
-          <text x="100" y="35" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#9d174d">
-            ✨ {txt("Sweet Vanilla Smell!", "Süßer Waffelduft!", "Zapach ciepłych gofrów!", lang)}
-          </text>
-          <text x="100" y="70" textAnchor="middle" fontSize="13" fill="#be185d">
-            {txt("Lines around the corner!", "Schlangen um die Ecke!", "Kolejka za róg!", lang)}
-          </text>
-          <text x="100" y="105" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#047857">
-            {txt("Sales doubled!", "Verkauf verdoppelt!", "Sprzedaż podwojona!", lang)}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
-}
-
-/** Beat 8: Equal Friday profit split: Finn 10, Mira 10 */
-export function WeeklyProfitSplitDiagram({ lang, step }: DiagramProps) {
-  const label = txt(
-    "Friday profit split: equal shares for Finn and Mira",
-    "Gewinnteilung am Freitag: gleiche Anteile für Finn und Mira",
-    "Podział zysku w piątek: równe części dla Finna i Miry",
-    lang,
-  );
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={20} y={40}>
-        <rect
-          x="0"
-          y="0"
-          width="130"
-          height="150"
-          rx="8"
-          fill="#eff6ff"
-          stroke="#3b82f6"
-          strokeWidth="2"
-        />
-        <Person {...CAST.Finn} x={25} y={10} size={80} />
-        <text x="65" y="110" textAnchor="middle" fontWeight="bold" fontSize="13" fill="#1e40af">
-          Finn (50%)
-        </text>
-        <text x="65" y="135" textAnchor="middle" fontWeight="bold" fontSize="18" fill="#2563eb">
-          +10 {txt("coins", "Münzen", "monet", lang)}
-        </text>
-      </Pop>
-
-      <Pop x={170} y={40}>
-        <rect
-          x="0"
-          y="0"
-          width="130"
-          height="150"
-          rx="8"
-          fill="#fdf2f8"
-          stroke="#ec4899"
-          strokeWidth="2"
-        />
-        <Person {...CAST.Mira} x={25} y={10} size={80} />
-        <text x="65" y="110" textAnchor="middle" fontWeight="bold" fontSize="13" fill="#9d174d">
-          Mira (50%)
-        </text>
-        <text x="65" y="135" textAnchor="middle" fontWeight="bold" fontSize="18" fill="#db2777">
-          +10 {txt("coins", "Münzen", "monet", lang)}
-        </text>
-      </Pop>
-
-      {step >= 2 && (
-        <Pop x={320} y={40}>
-          <rect
-            x="0"
-            y="0"
-            width="160"
-            height="150"
-            rx="8"
-            fill="#f0fdf4"
-            stroke="#22c55e"
-            strokeWidth="2"
-          />
-          <text x="80" y="30" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#166534">
-            {txt("Total Profit", "Gesamtgewinn", "Cały zysk", lang)}
-          </text>
-          <text x="80" y="70" textAnchor="middle" fontWeight="bold" fontSize="32" fill="#15803d">
-            20
-          </text>
-          <text x="80" y="105" textAnchor="middle" fontSize="12" fill="#166534">
-            {txt(
-              "Split by equity share!",
-              "Geteilt nach Anteilen!",
-              "Podzielony wg udziałów!",
-              lang,
-            )}
-          </text>
-          <text x="80" y="130" textAnchor="middle" fontSize="11" fill="#64748b">
-            (50% + 50%)
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+export function SplitDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Finn and Mira split the profit.", "Finn und Mira teilen den Gewinn.", "Finn i Mira dzielą zysk.", lang)}>
+    <Coin x={275} y={85} size={86} />
+    {step >= 2 && <><Arrow from={[285, 170]} to={[150, 200]} color={TEAL} /><Arrow from={[350, 170]} to={[492, 200]} color={ACCENT} /><Villager who="Finn" x={76} y={128} size={105} /><Villager who="Mira" x={445} y={128} size={105} /></>}
+    {step >= 3 && <><text x="128" y="252" textAnchor="middle" style={{ fill: INK, fontFamily: "var(--font-heading)", fontSize: 25, fontWeight: 700 }}>10</text><text x="514" y="252" textAnchor="middle" style={{ fill: INK, fontFamily: "var(--font-heading)", fontSize: 25, fontWeight: 700 }}>10</text></>}
+  </DiagramCanvas>;
 }
