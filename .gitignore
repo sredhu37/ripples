@@ -24,3 +24,5 @@ scripts/borders/.cache/
 # Factory local runner working state
 .factory-local/
 scripts/fonts/.cache/
+
+.evidence/
