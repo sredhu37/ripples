@@ -55,7 +55,7 @@
 }
 
 .sv-tile-treat {
-  border-color: #f06a8d;
+  border-color: var(--color-accent);
 }
 
 .sv-grid {
@@ -96,7 +96,7 @@
 }
 
 .sv-cell.sv-week.sv-buy {
-  background: #d8f0c8;
+  background: var(--color-teal-tint);
   border-color: var(--green);
 }
 
@@ -126,4 +126,27 @@
 
 .sv-head .inline-icon {
   margin: 0 auto 0 0;
+}
+
+@media (max-width: 520px) {
+  .sv-grid {
+    grid-template-columns: 30px repeat(15, minmax(0, 1fr));
+    gap: 2px;
+    font-size: 0.62rem;
+  }
+
+  .sv-cell {
+    border-width: 1px;
+    border-radius: 5px;
+    min-height: 22px;
+  }
+
+  .sv-week {
+    font-size: 0.62rem;
+  }
+
+  .sv-cell .inline-icon {
+    width: 14px;
+    height: 14px;
+  }
 }
