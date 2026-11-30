@@ -59,6 +59,13 @@ RENDERS = [  # file name, artboard base, clicks; numbered in the order the scree
     ("25-lesson-complete-replay", "CelebrationAgain", []),
     ("26-lesson-complete-map-end", "CelebrationMapEnd", []),
     ("27-parent-facts", "ParentFacts", []),
+    ("28-first-kid-empty", "FirstKid", []),
+    ("29-first-kid-filled", "FirstKidFilled", []),
+    ("30-first-kid-error", "FirstKidError", []),
+    ("31-picker-one-kid", "Picker1", []),
+    ("32-picker-three-kids", "Picker3", []),
+    ("33-family-add-kid", "ProfileAdd", []),
+    ("34-family-edit-kid", "ProfileEdit", []),
 ]
 LATIN = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, "
          "U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD")

@@ -17,23 +17,28 @@ const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
 export const lesson: Lesson = {
   id: "interest",
+  takeaway: T(
+    "Interest is the extra coins Finn pays the bank to borrow. Bea's saved coins earn interest too.",
+    "Zinsen sind die Extra-Münzen, die Finn der Bank fürs Leihen zahlt. Auch Beas gespartes Geld bringt Zinsen.",
+    "Odsetki to dodatkowe monety, które Finn płaci bankowi za pożyczkę. Zaoszczędzone monety Bei też przynoszą odsetki.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Remember Bea the baker? She keeps 100 coins safe in the town bank.",
-          "Weißt du noch, Bea die Bäckerin? Sie bewahrt 100 Münzen sicher in der Stadtbank auf.",
-          "Pamiętasz piekarza Beę? Trzyma bezpiecznie 100 monet w miejskim banku.",
+          "Bea the baker keeps 100 coins safe in the town bank.",
+          "Bäckerin Bea bewahrt 100 Münzen sicher in der Stadtbank auf.",
+          "Bea, piekarka, trzyma 100 monet bezpiecznie w miejskim banku.",
         ),
         T(
-          "Finn the fisherman wants a new boat, but he does not have enough coins.",
-          "Fischer Finn möchte ein neues Boot, aber er hat nicht genug Münzen.",
-          "Rybak Finn chce nową łódź, ale nie ma wystarczająco dużo monet.",
+          "Finn the fisherman wants a new boat. But he has too few coins.",
+          "Fischer Finn möchte ein neues Boot. Aber er hat zu wenige Münzen.",
+          "Rybak Finn chce nową łódź. Ale ma za mało monet.",
         ),
         T(
-          "So the bank lends Bea's coins to Finn, and he can buy his boat. Finn borrows the money.",
-          "Also leiht die Bank Beas Münzen an Finn, und er kann sein Boot kaufen. Finn leiht sich das Geld.",
-          "Bank pożycza więc monety Bei Finnowi i ten może kupić łódź. Finn pożycza pieniądze.",
+          "So the bank lends Bea's coins to Finn. He borrows them and buys his boat.",
+          "Also leiht die Bank Beas Münzen an Finn. Er leiht sie sich und kauft sein Boot.",
+          "Bank pożycza więc monety Bei Finnowi. Finn je pożycza i kupuje łódź.",
         ),
       ],
       BankLoanDiagram,
@@ -41,14 +46,14 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "One year later, Finn pays the coins back. But he does not pay back only 100 coins. He pays back 105!",
-          "Ein Jahr später gibt Finn die Münzen zurück. Aber er zahlt nicht nur 100 Münzen zurück. Er zahlt 105!",
-          "Rok później Finn oddaje monety. Lecz nie oddaje samych 100 monet. Zwraca aż 105!",
+          "A year later, Finn pays back 105 coins, not only 100!",
+          "Ein Jahr später zahlt Finn 105 Münzen zurück, nicht nur 100!",
+          "Rok później Finn oddaje 105 monet, a nie tylko 100!",
         ),
         T(
-          "The 5 extra coins are the price of the loan. Finn pays them to the bank, because he borrowed money.",
-          "Die 5 Extra-Münzen sind der Preis fürs Leihen. Finn zahlt sie der Bank, weil er sich Geld geliehen hat.",
-          "Te 5 dodatkowych monet to koszt pożyczki. Finn płaci je bankowi, ponieważ pożyczył pieniądze.",
+          "The 5 extra coins are the price of the loan. Finn pays them to the bank.",
+          "Die 5 Extra-Münzen sind der Preis fürs Leihen. Finn zahlt sie der Bank.",
+          "Te 5 dodatkowych monet to cena pożyczki. Finn płaci je bankowi.",
         ),
         T(
           "This extra money has a name. It is called *interest*.",
@@ -62,19 +67,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Banks count interest in a special way. Finn pays 5 extra coins for every 100 coins he borrows, each year.",
-          "Banken zählen Zinsen auf eine besondere Art. Finn zahlt jedes Jahr 5 Extra-Münzen für je 100 Münzen, die er sich leiht.",
-          "Banki liczą odsetki w specjalny sposób. Finn płaci 5 dodatkowych monet za każde pożyczone 100 monet rocznie.",
+          "Each year, Finn pays 5 extra coins for every 100 coins he borrows.",
+          "Jedes Jahr zahlt Finn 5 Extra-Münzen für je 100 Münzen, die er leiht.",
+          "Co roku Finn płaci 5 dodatkowych monet za każde 100 pożyczonych monet.",
         ),
         T(
-          "That is 5 out of every hundred. Out of a hundred has its own name. It is called *percent*.",
-          "Das sind 5 von hundert. Von hundert hat einen eigenen Namen. Es heißt *Prozent*.",
-          "To oznacza 5 na każde sto. „Na sto” ma swoją własną nazwę. Nazywa się to *procent*.",
+          "That is 5 out of every hundred. This has a name. It is called *percent*.",
+          "Das sind 5 von hundert. Dafür gibt es ein Wort. Es heißt *Prozent*.",
+          "To 5 na każde sto. Na to jest osobne słowo. To *procent*.",
         ),
         T(
-          "We write percent with a special sign: 5%. So Finn pays 5 percent interest a year.",
-          "Prozent schreibt man mit einem besonderen Zeichen: 5 %. Finn zahlt also 5 Prozent Zinsen im Jahr.",
-          "Procent zapisujemy specjalnym znakiem: 5%. Finn płaci więc 5 procent odsetek rocznie.",
+          "We write it with a sign: 5%. So Finn pays 5 percent interest a year.",
+          "Wir schreiben es mit einem Zeichen: 5 %. Finn zahlt also 5 Prozent Zinsen im Jahr.",
+          "Zapisujemy to znakiem: 5%. Finn płaci więc 5 procent odsetek rocznie.",
         ),
       ],
       PercentDiagram,
@@ -175,37 +180,28 @@ export const lesson: Lesson = {
     ),
   ],
   toyIntro: T(
-    "Welcome to the money garden! Pick the coins, the interest and the years. Then switch to a loan and see what the same numbers cost.",
-    "Willkommen im Geldgarten! Wähle die Münzen, die Zinsen und die Jahre. Schalte dann auf Geld leihen und sieh, was dieselben Zahlen kosten.",
-    "Witaj w ogrodzie pieniędzy! Wybierz kwotę monet, odsetki i liczbę lat. Następnie przełącz na pożyczkę i zobacz, ile kosztują te same wartości.",
+    "Welcome to the money garden! Change the interest and the years. Then switch to a loan and see what it costs.",
+    "Willkommen im Geldgarten! Ändere die Zinsen und die Jahre. Schalte dann auf Geld leihen und sieh, was es kostet.",
+    "Witaj w ogrodzie pieniędzy! Zmieniaj odsetki i lata. Potem przełącz na pożyczkę i zobacz, ile kosztuje.",
   ),
   Toy: Garden,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Interest is the price of a loan. Finn borrows 100 coins. Which loan costs Finn the most?",
-        "Zinsen sind der Preis fürs Leihen. Finn leiht sich 100 Münzen. Welches Leihen kostet Finn am meisten?",
-        "Odsetki to koszt pożyczki. Finn pożycza 100 monet. Która pożyczka kosztuje Finna najwięcej?",
+        "Finn borrowed 100 coins. A year later he pays back 112. How much interest did he pay?",
+        "Finn hat sich 100 Münzen geliehen. Ein Jahr später zahlt er 112 zurück. Wie viele Zinsen waren das?",
+        "Finn pożyczył 100 monet. Rok później oddaje 112. Ile odsetek zapłacił?",
       ),
       options: [
-        {
-          text: T("5 extra coins a year", "5 Extra-Münzen im Jahr", "5 dodatkowych monet rocznie"),
-        },
-        {
-          text: T(
-            "10 extra coins a year",
-            "10 Extra-Münzen im Jahr",
-            "10 dodatkowych monet rocznie",
-          ),
-          correct: true,
-        },
-        { text: T("2 extra coins a year", "2 Extra-Münzen im Jahr", "2 dodatkowe monety rocznie") },
+        { text: T("12 coins", "12 Münzen", "12 monet"), correct: true },
+        { text: T("112 coins", "112 Münzen", "112 monet") },
+        { text: T("100 coins", "100 Münzen", "100 monet") },
       ],
       hint: T(
-        "Interest is the price of the loan, so higher interest means Finn pays back more. With 10 extra coins he pays back 110.",
-        "Zinsen sind der Preis fürs Leihen. Je höher die Zinsen, desto mehr zahlt Finn zurück. Mit 10 Extra-Münzen zahlt er 110 zurück.",
-        "Odsetki to cena pożyczki, więc wyższe oprocentowanie oznacza większy zwrot. Przy 10 dodatkowych monetach oddaje 110.",
+        "Interest is only the extra part. Finn borrowed 100 and pays back 112, so the extra is 12.",
+        "Zinsen sind nur der Extra-Teil. Finn hat 100 geliehen und zahlt 112 zurück, also sind es 12 extra.",
+        "Odsetki to tylko ta dodatkowa część. Finn pożyczył 100 i oddaje 112, więc dodatkowe jest 12.",
       ),
     },
     {

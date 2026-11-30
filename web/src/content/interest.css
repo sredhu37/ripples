@@ -20,39 +20,26 @@
 
 .ig-chart {
   width: 100%;
-  height: auto;
+  height: 150px;
   display: block;
-  background: var(--white);
-  border: 2px solid var(--ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
   border-radius: 14px;
 }
 
 .ig-bar-start {
-  fill: var(--teal);
-}
-
-.ig-bar-extra-save {
-  fill: var(--green);
-}
-
-.ig-bar-extra-loan {
-  fill: var(--orange);
+  fill: var(--color-teal);
 }
 
 .ig-band {
-  fill: var(--green);
-  opacity: 0.45;
+  fill: var(--color-meadow);
 }
 
 .ig-mark {
-  stroke: var(--ink);
+  vector-effect: non-scaling-stroke;
+  stroke: var(--color-ink);
   stroke-width: 1;
   stroke-dasharray: 4 3;
-}
-
-.ig-axis {
-  font-size: 11px;
-  fill: var(--ink);
 }
 
 .ig-readout {
@@ -66,7 +53,7 @@
 
 .ig-big {
   font-size: 1.35rem;
-  color: var(--teal-dark);
+  color: var(--color-teal-shadow);
 }
 
 .ig-small {
@@ -107,19 +94,19 @@
 }
 
 .ig-bar-simple-save {
-  fill: var(--green);
+  fill: var(--color-sea);
 }
 
 .ig-bar-comp-save {
-  fill: #e3a91a;
+  fill: var(--color-sun);
 }
 
 .ig-bar-simple-loan {
-  fill: var(--orange);
+  fill: var(--color-amber);
 }
 
 .ig-bar-comp-loan {
-  fill: #c0392b;
+  fill: var(--color-accent);
 }
 
 .ig-big {
@@ -147,29 +134,99 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--color-ink);
 }
 
 .ig-swatch.ig-bar-start {
-  background: var(--teal);
+  background: var(--color-teal);
 }
 
 .ig-swatch.ig-bar-simple-save {
-  background: var(--green);
+  background: var(--color-sea);
 }
 
 .ig-swatch.ig-bar-comp-save {
-  background: #e3a91a;
+  background: var(--color-sun);
 }
 
 .ig-swatch.ig-bar-simple-loan {
-  background: var(--orange);
+  background: var(--color-amber);
 }
 
 .ig-swatch.ig-bar-comp-loan {
-  background: #c0392b;
+  background: var(--color-accent);
 }
 
 .ig-modes .btn-icons {
   padding: 0 6px;
+}
+
+.ig-mini {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.ig-modes .btn-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Diagram parts: kit tokens only. */
+.ig-fill-teal {
+  fill: var(--color-teal);
+}
+.ig-fill-teal-tint {
+  fill: var(--color-teal-tint);
+}
+.ig-fill-sea {
+  fill: var(--color-sea);
+}
+.ig-fill-sun {
+  fill: var(--color-sun);
+}
+.ig-fill-accent {
+  fill: var(--color-accent);
+}
+.ig-fill-surface {
+  fill: var(--color-surface);
+}
+.ig-stroke-ink {
+  stroke: var(--color-ink);
+}
+.ig-stroke-sea {
+  stroke: var(--color-sea);
+}
+.ig-stroke-accent {
+  stroke: var(--color-accent);
+}
+.ig-card {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 4;
+}
+.ig-bar {
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+}
+
+/* Mode buttons: the pressed one is solid teal, the other one is an outline. */
+.ig-modes .btn-toy {
+  background: var(--color-surface);
+  color: var(--color-teal);
+  border: 3px solid var(--color-teal);
+  box-shadow: 0 3px 0 var(--color-choice-shadow);
+}
+
+.ig-modes .btn-toy[aria-pressed="true"] {
+  background: var(--color-teal);
+  color: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-teal-shadow);
+}
+
+.ig-face {
+  width: 46px;
+  height: 46px;
+  flex: none;
 }
