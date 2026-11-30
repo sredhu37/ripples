@@ -3,7 +3,7 @@ import type { IconProps } from "../components/icons";
 
 /** Lesson-specific flat SVG icons for the loans lesson. */
 
-const INK = "#23383f";
+const INK = "var(--color-ink)";
 
 /** A clay bread oven with a fire inside. */
 export function Oven(pos: IconProps) {
@@ -19,7 +19,7 @@ export function Oven(pos: IconProps) {
         fill="none"
       />
       <path d="M30 94 V68 C30 56 39 49 50 49 C61 49 70 56 70 68 V94 Z" fill="#3a2a26" />
-      <path d="M50 92 C38 86 40 72 50 60 C60 72 62 86 50 92 Z" fill="#f08a2e" />
+      <path d="M50 92 C38 86 40 72 50 60 C60 72 62 86 50 92 Z" fill="var(--color-accent)" />
       <path d="M50 92 C45 88 46 80 50 74 C54 80 55 88 50 92 Z" fill="#f6c23e" />
     </Box>
   );
@@ -84,14 +84,14 @@ export function Warning(pos: IconProps) {
   );
 }
 
-/** A green circle with a check mark. */
+/** A teal circle with a check mark. */
 export function Tick(pos: IconProps) {
   return (
     <Box {...pos}>
-      <circle cx="50" cy="50" r="42" fill="#4fa75a" />
+      <circle cx="50" cy="50" r="42" fill="var(--color-teal)" />
       <path
         d="M28 52 L44 68 L74 34"
-        stroke="#fff"
+        stroke="var(--color-surface)"
         strokeWidth="11"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -110,7 +110,7 @@ export function Plus(pos: IconProps) {
   );
 }
 
-/** A coin with an orange ring: the extra coins Bea pays. */
+/** A coin with a dashed ring: the extra coins Bea pays. */
 export function ExtraRing(pos: IconProps) {
   return (
     <Box {...pos}>
@@ -119,7 +119,7 @@ export function ExtraRing(pos: IconProps) {
         cy="50"
         r="47"
         fill="none"
-        stroke="#f08a2e"
+        stroke="var(--color-accent)"
         strokeWidth="7"
         strokeDasharray="12 8"
       />
@@ -127,13 +127,13 @@ export function ExtraRing(pos: IconProps) {
   );
 }
 
-/** A little downward trend arrow in red. */
+/** A little downward trend arrow in the accent colour. */
 export function DownTrend(pos: IconProps) {
   return (
     <Box {...pos}>
       <path
         d="M12 22 L40 52 L56 38 L88 74"
-        stroke="#d6403a"
+        stroke="var(--color-accent)"
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -141,7 +141,7 @@ export function DownTrend(pos: IconProps) {
       />
       <path
         d="M90 50 V78 H62"
-        stroke="#d6403a"
+        stroke="var(--color-accent)"
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"

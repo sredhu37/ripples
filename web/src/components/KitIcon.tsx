@@ -39,7 +39,7 @@ const SVG = byName(
 
 interface KitIconProps {
   name: KitIconName;
-  size?: number;
+  size?: number | string;
   /** Spoken name; without it the icon is decoration next to a visible word. */
   label?: string;
 }
