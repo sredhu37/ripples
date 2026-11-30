@@ -45,8 +45,8 @@ async function mount(n: number) {
 }
 
 function addTile(container: HTMLElement) {
-  return Array.from(container.querySelectorAll("button")).find((b) =>
-    b.textContent?.includes("Add a kid"),
+  return Array.from(container.querySelectorAll("button")).find(
+    (b) => b.getAttribute("aria-label") === "Add a kid, a grown-up helps",
   );
 }
 
@@ -62,5 +62,14 @@ describe("ProfilePicker", () => {
   it("hides the Add a kid tile at the profile limit", async () => {
     const { container } = await mount(MAX_PROFILES);
     expect(addTile(container)).toBeUndefined();
+  });
+
+  it("words the parent button for children, with a lock, and keeps one tile per kid", async () => {
+    const { container } = await mount(3);
+    const names = Array.from(container.querySelectorAll("button")).map((b) => b.textContent);
+    expect(names).toContain("Grown-ups");
+    expect(names).not.toContain("For parents");
+    expect(container.querySelectorAll(".picker-grid .kid-tile")).toHaveLength(4);
+    expect(addTile(container)!.querySelector(".kid-add-lock")).not.toBeNull();
   });
 });

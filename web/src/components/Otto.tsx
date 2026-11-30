@@ -19,21 +19,23 @@ interface OttoProps {
    * encourage: wrong answer, try again; think: Otto wonders. Never sad or angry.
    */
   pose?: OttoPose;
+  /** The height comes from the CSS variable --otto-h, so a screen can size Otto by breakpoint. */
+  fluid?: boolean;
 }
 
 /** Otto the otter, drawn from the kit's SVG. */
-export function Otto({ size = 140, pose = "wave" }: OttoProps) {
-  const avatar = size < AVATAR_BELOW;
+export function Otto({ size = 140, pose = "wave", fluid = false }: OttoProps) {
+  const avatar = !fluid && size < AVATAR_BELOW;
   const name = avatar ? "avatar" : pose;
   // Poses are 160 x 180, the avatar is square.
   const width = avatar ? size : Math.round((size * 160) / 180);
   return (
     <span
-      className={`otto otto-${name}`}
+      className={`otto otto-${name}${fluid ? " otto-fluid" : ""}`}
       role="img"
       aria-label="Otto the otter"
       data-pose={name}
-      style={{ width, height: size }}
+      style={fluid ? undefined : { width, height: size }}
       // Static files from web/src/kit, checked against the kit by kit.test.ts.
       dangerouslySetInnerHTML={{ __html: SVG[`otto-${name}`] }}
     />
