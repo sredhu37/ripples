@@ -1,11 +1,11 @@
 import type { ComponentType } from "react";
-import { CAST } from "../components/cast";
+import { CastPerson } from "../components/cast";
 import { DiagramCanvas } from "../components/diagram";
-import { Bread, Coin, Person, Shoe } from "../components/icons";
 import type { IconProps } from "../components/icons";
 import { Slider, Stage } from "../lesson/toolkit";
 import type { Text } from "../lesson/types";
 import type { Lang } from "../progress";
+import { Bread, Coin, Shoe } from "./taxes.kit";
 import { Cross, FireTruck, Park, Pot, Road, School, Tick } from "./taxes.icons";
 import "./taxes.css";
 
@@ -115,8 +115,8 @@ export function BudgetBoard({
                   width={TILE_W}
                   height="140"
                   rx="18"
-                  fill={on ? "#e3f6d9" : "#fff"}
-                  stroke={on ? "#3f9b4a" : "#23383f"}
+                  fill={on ? "var(--color-meadow)" : "var(--color-surface)"}
+                  stroke={on ? "var(--taxes-leaf-dark)" : "var(--color-ink)"}
                   strokeWidth="4"
                   strokeDasharray={on ? undefined : "9 7"}
                 />
@@ -162,7 +162,7 @@ export function BudgetBoard({
           </text>
 
           {/* one person and their ten coins */}
-          <Person {...CAST.Pip} mood={b.enough ? "happy" : "sad"} x={252} y={150} size={86} />
+          <CastPerson who="Pip" mood={b.enough ? "happy" : "sad"} x={236} y={146} size={116} />
           {tax > 0 && (
             <rect
               x={STRIP_X - 4}
@@ -170,7 +170,7 @@ export function BudgetBoard({
               width={tax * PITCH + (COIN - PITCH) + 8}
               height={COIN + 8}
               rx={(COIN + 8) / 2}
-              fill="#1b8a9a"
+              fill="var(--color-teal)"
             />
           )}
           {Array.from({ length: INCOME }, (_, i) => (
@@ -182,7 +182,7 @@ export function BudgetBoard({
             <>
               <path
                 d={`M${STRIP_X} 200 H${STRIP_X + tax * PITCH - (PITCH - COIN) - 2}`}
-                stroke="#1b8a9a"
+                stroke="var(--color-teal)"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
@@ -191,7 +191,7 @@ export function BudgetBoard({
                 x={STRIP_X + (tax * PITCH) / 2 - 8}
                 y="226"
                 textAnchor="middle"
-                style={{ fill: "#1b8a9a" }}
+                style={{ fill: "var(--color-teal)" }}
               >
                 {tax}
               </text>
@@ -199,7 +199,7 @@ export function BudgetBoard({
           )}
           <path
             d={`M${keptX} 200 H${keptX + keptW}`}
-            stroke={b.enough ? "#3f9b4a" : "#d6403a"}
+            stroke={b.enough ? "var(--taxes-leaf-dark)" : "var(--color-accent)"}
             strokeWidth="5"
             strokeLinecap="round"
           />
@@ -208,7 +208,7 @@ export function BudgetBoard({
             x={keptX + keptW / 2}
             y="226"
             textAnchor="middle"
-            style={{ fill: b.enough ? "#2d7a37" : "#c0392b" }}
+            style={{ fill: b.enough ? "var(--taxes-leaf-dark)" : "var(--color-accent-shadow)" }}
           >
             {keepsLabel}
           </text>

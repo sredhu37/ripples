@@ -212,6 +212,7 @@ export async function openLessonFromMap(page: Page, title?: string) {
 /** Labels from src/i18n.ts that the specs click or check. */
 export const LABEL = {
   parents: { en: "For parents", de: "Für Eltern", pl: "Rodzice" },
+  grownUps: { en: "Grown-ups", de: "Erwachsene", pl: "Dorośli" },
   gateGo: { en: "Open", de: "Öffnen", pl: "Otwórz" },
   next: { en: "Next", de: "Weiter", pl: "Dalej" },
   factCards: { en: "Fact cards", de: "Fakten-Karten", pl: "Karty faktów" },
@@ -247,7 +248,9 @@ export async function closeSheet(page: Page, lang: Lang = "en") {
  * the profile picker it is on the screen.
  */
 export async function openParents(page: Page, lang: Lang = "en") {
-  const parents = page.getByRole("button", { name: LABEL.parents[lang] });
+  const parents = page
+    .getByRole("button", { name: LABEL.parents[lang] })
+    .or(page.getByRole("button", { name: LABEL.grownUps[lang] }));
   const gear = page.getByRole("button", { name: LABEL.settings[lang], exact: true });
   await parents.or(gear).first().waitFor();
   if (await gear.isVisible()) await openSettings(page, lang);

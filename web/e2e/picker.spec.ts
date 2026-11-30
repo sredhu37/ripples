@@ -13,16 +13,20 @@ test("picker: each kid keeps their own badges, language and mute", async ({ page
 
   // The picker shows a picture and the nickname of each profile. No password.
   await expect(page.getByRole("heading", { name: "Who is playing?" })).toBeVisible();
-  await expect(page.locator(".tile-grid .tile")).toHaveCount(3); // two kids and Add a kid
-  await expect(page.locator(".tile-grid .tile-face").first()).toHaveAttribute(
+  await expect(page.locator(".picker-grid .kid-tile")).toHaveCount(3); // two kids and Add a kid
+  await expect(page.locator(".picker-grid .kid-face").first()).toHaveAttribute(
     "data-avatar",
     "Finn",
   );
-  await expect(page.locator(".tile-grid .tile-face image").first()).toHaveAttribute(
+  await expect(page.locator(".picker-grid .kid-face image").first()).toHaveAttribute(
     "href",
     /finn-portrait-happy/,
   );
-  await expect(page.locator(".tile-grid .tile-name")).toHaveText(["Ava", "Ben", "Add a kid"]);
+  await expect(page.locator(".picker-grid .kid-name")).toHaveText(["Ava", "Ben", "Add a kid"]);
+  // The grown-ups side is worded for children, with a lock, and the add tile says a grown-up helps.
+  await expect(page.getByRole("button", { name: "Grown-ups" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add a kid, a grown-up helps" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "For parents" })).toHaveCount(0);
   await step();
 
   // Ava: German, one badge, sound on.
@@ -73,9 +77,9 @@ test("picker: readable names and an Add a kid tile through the gate", async ({ p
   await page.goto("./");
 
   // Names are at least 20 px and the tiles fit a 360 px phone without sideways scroll.
-  await expect(page.locator(".tile-grid .tile-btn")).toHaveCount(4);
+  await expect(page.locator(".picker-grid .kid-tile")).toHaveCount(4);
   const size = await page
-    .locator(".tile-grid .tile-name")
+    .locator(".picker-grid .kid-name")
     .first()
     .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(size).toBeGreaterThanOrEqual(20);
@@ -84,13 +88,13 @@ test("picker: readable names and an Add a kid tile through the gate", async ({ p
     window.innerWidth,
   ]);
   expect(widths[0]).toBe(widths[1]);
-  const box = await page.getByRole("button", { name: "Add a kid" }).boundingBox();
+  const box = await page.getByRole("button", { name: "Add a kid, a grown-up helps" }).boundingBox();
   expect(box!.width).toBeGreaterThanOrEqual(44);
   expect(box!.height).toBeGreaterThanOrEqual(44);
   await step();
 
   // A wrong gate answer stays on the gate.
-  await page.getByRole("button", { name: "Add a kid" }).click();
+  await page.getByRole("button", { name: "Add a kid, a grown-up helps" }).click();
   const question = page.locator("form.panel p").first();
   const [a, b] = ((await question.textContent()) ?? "").match(/\d+/g)!.map(Number);
   const input = page.getByRole("textbox");
@@ -104,9 +108,9 @@ test("picker: readable names and an Add a kid tile through the gate", async ({ p
   await expect(page.getByLabel("Nickname")).toBeFocused();
   await page.getByLabel("Nickname").fill("Dan");
   await step();
-  await page.getByRole("button", { name: "Add profile" }).click();
+  await page.getByRole("button", { name: "Add kid", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Who is playing?" })).toBeVisible();
-  await expect(page.locator(".tile-grid .tile-name")).toHaveText([
+  await expect(page.locator(".picker-grid .kid-name")).toHaveText([
     "Ava",
     "Ben",
     "Cleo",
