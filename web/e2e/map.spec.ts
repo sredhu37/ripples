@@ -57,6 +57,8 @@ test("map: a new family logs in, adds a kid and sees the trail", async ({ page }
   await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Who is learning with Otto?" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Family settings" })).toHaveCount(0);
+  await expect(page.locator(".profile-form .tile-name")).toHaveCount(0);
+  await expect(page.locator(".profile-form").getByRole("button", { name: "Finn" })).toBeVisible();
   await step();
 
   // An empty nickname cannot be sent.

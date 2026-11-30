@@ -77,6 +77,7 @@ test("family settings: the chosen picture shows a check mark, a hovered one does
   const form = page.locator(".profile-form");
   const finn = form.getByRole("button", { name: "Finn" });
   const moss = form.getByRole("button", { name: "Moss" });
+  await expect(form.locator(".tile-name")).toHaveCount(0);
   await expect(finn).toHaveAttribute("aria-pressed", "true");
   await expect(finn.locator(".tile-check")).toBeVisible();
   await moss.hover();

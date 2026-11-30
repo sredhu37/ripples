@@ -4,7 +4,9 @@ import { closeSheet, fakeFamily, openMedals, openSettings, openTrail, steps } fr
 const WIDTHS = [
   { width: 360, height: 800 },
   { width: 390, height: 844 },
+  { width: 720, height: 900 },
   { width: 820, height: 1180 },
+  { width: 834, height: 1194 },
   { width: 1194, height: 834 },
   { width: 1366, height: 900 },
 ];
@@ -22,7 +24,7 @@ for (const size of WIDTHS) {
     await expect(profile.locator(".profile-face")).toHaveAttribute("data-avatar", "Finn");
     await expect(profile.locator(".profile-name")).toHaveText("Ava");
     await expect(page.getByText("Change kid")).toHaveCount(0);
-    if (size.width >= 1100) {
+    if (size.width >= 720) {
       const clipped = await profile
         .locator(".profile-name")
         .evaluate((el) => el.scrollWidth > el.clientWidth);
@@ -30,19 +32,14 @@ for (const size of WIDTHS) {
     }
     await expect(page.getByRole("heading", { level: 1, name: "Ripples" })).toBeVisible();
 
-    // Progress and shells are plain pills with a spoken name, not buttons.
-    const progress = page.getByRole("img", { name: "0 of 12 lessons finished" });
+    // The shell pill is informational, not a button.
     const shells = page.getByRole("img", { name: "0 shells" });
-    await expect(progress).toBeVisible();
     await expect(shells).toBeVisible();
-    // The words after the number are hidden on small screens (innerText skips hidden text).
     const shown = (el: Element) => (el as HTMLElement).innerText.trim();
-    expect(await progress.evaluate(shown)).toBe(size.width >= 800 ? "0 of 12 stones" : "0 of 12");
     expect(await shells.evaluate(shown)).toBe(size.width >= 800 ? "0 shells" : "0");
-    for (const pill of [progress, shells]) {
-      expect(await pill.evaluate((el) => getComputedStyle(el).cursor)).not.toBe("pointer");
-      await expect(pill.locator("button, a, [tabindex]")).toHaveCount(0);
-    }
+    expect(await shells.evaluate((el) => getComputedStyle(el).cursor)).not.toBe("pointer");
+    await expect(shells.locator("button, a, [tabindex]")).toHaveCount(0);
+    await expect(page.getByRole("img", { name: /lessons finished/ })).toHaveCount(0);
 
     // The three icon buttons keep a spoken name. Language, sound and parents are not here.
     const icons = [
@@ -75,18 +72,22 @@ for (const size of WIDTHS) {
       await c.click({ trial: true });
     }
 
-    // From 720 px the header is one row. A phone has two: the controls, then progress and shells
-    // (at 360 px the logo mark gives way, there is no room beside three 60 px buttons).
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const rows = await page.locator(".map-header > *").evaluateAll((els) => {
-      const centers = els
-        .filter((el) => el.getBoundingClientRect().width > 1)
-        .map((el) => el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2)
-        .sort((a, b) => a - b);
-      return centers.filter((c, i) => i === 0 || c - centers[i - 1] > 20).length;
-    });
-    expect(rows).toBe(size.width >= 720 ? 1 : 2);
-    if (size.width >= 380) await expect(page.locator(".map-logo .kit-icon")).toBeVisible();
+    // The visual order follows the DOM, with the brand first and profile last.
+    const parts = [page.locator(".map-logo"), shells, ...icons, profile];
+    const boxes = await Promise.all(parts.map((part) => part.boundingBox()));
+    for (let i = 1; i < boxes.length; i++) {
+      const current = boxes[i]!;
+      const previous = boxes[i - 1]!;
+      expect(current.y > previous.y + 20 || current.x >= previous.x + previous.width - 1).toBe(
+        true,
+      );
+    }
+    if (size.width >= 720) {
+      expect(
+        Math.max(...boxes.map((box) => box!.y)) - Math.min(...boxes.map((box) => box!.y)),
+      ).toBeLessThan(2);
+    }
+    await expect(page.locator(".map-logo .kit-icon")).toBeVisible();
 
     // Tapping the profile switch opens the picker.
     await profile.click();

@@ -70,7 +70,8 @@ UX rules (the ux-ui review agent checks these first):
 - **Instructions never look like buttons.** Instructions sit in the dashed, non-clickable `ActionPrompt` card. Action buttons are solid with a verb phrase.
 - **Say it once.** The same explanatory text never appears in both a card and the mascot's speech bubble.
 - **Language switcher on every screen.** `LangSwitch` sits in the header of every screen, except the map. On the map it is a row in the Settings sheet behind the gear, with Sound and Parents ([ADR 0019](adr/0019-rare-controls-behind-a-settings-gear.md)). Switching keeps the child's place.
-- **Map header and sheets.** The map header shows the avatar, progress, shells, Timeline and Medals. The gear opens the Settings sheet, the medal icon the Medal sheet (the badges). A sheet is centred on tablet and desktop and a bottom sheet on phones; Escape, its Close button and a tap outside close it.
+- **Map header and sheets.** The map header shows, in order, the logo, shell pill, Timeline, Medal, Gear and profile button ([#438](https://github.com/sredhu37/ripples/issues/438)). It has no progress pill; the map itself shows progress. The gear opens the Settings sheet, the medal icon the Medal sheet (the badges). A sheet is centred on tablet and desktop and a bottom sheet on phones; Escape, its Close button and a tap outside close it.
+- **Profile pictures.** The profile form's picture choices have no visible character names, but each button keeps its accessible name. Profile picker and family settings lists still show nicknames.
 
 ## Technology and hosting
 
