@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { CAST } from "../components/cast";
-import { Bread, Clock, Coin, Person, Tag } from "../components/icons";
+import { CastPerson } from "../components/cast";
+import { Bread, Clock, Coin, Tag } from "../components/icons";
 import type { Mood } from "../components/icons";
 import { Slider, Stage } from "../lesson/toolkit";
 import type { Lang } from "../progress";
@@ -177,7 +177,7 @@ export function LoanBoard({ lang, coins, weeks, onCoins, onWeeks }: LoanBoardPro
           }
         >
           {/* Pim lends coins to Bea, Bea has the oven */}
-          <Person {...CAST.Pim} x={6} y={4} size={96} />
+          <CastPerson who="Pim" x={6} y={4} size={96} />
           <CoinNum x={110} y={6} n={coins} />
           <path d="M108 68 H200" stroke="#23383f" strokeWidth="5" strokeLinecap="round" />
           <polygon
@@ -187,7 +187,7 @@ export function LoanBoard({ lang, coins, weeks, onCoins, onWeeks }: LoanBoardPro
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <Person {...CAST.Bea} mood={mood} x={216} y={4} size={96} />
+          <CastPerson who="Bea" mood={mood} x={216} y={4} size={96} />
           <g opacity={p.ovenBought ? 1 : 0.28}>
             <Oven x={318} y={14} size={86} />
           </g>

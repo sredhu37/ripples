@@ -79,6 +79,29 @@ describe("design kit copies", () => {
     });
   }
 
+  it("illustration files match the source kit", () => {
+    const app = import.meta.glob<string>("./{people,objects}/**/*.svg", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    });
+    const kit = import.meta.glob<string>(
+      "../../../docs/design-kit/assets/illustrations/{people,objects}/**/*.svg",
+      { query: "?raw", import: "default", eager: true },
+    );
+    const normalize = (files: Record<string, string>) =>
+      Object.fromEntries(
+        Object.entries(files).map(([path, text]) => [
+          path.slice(
+            path.indexOf("/people/") >= 0 ? path.indexOf("/people/") : path.indexOf("/objects/"),
+          ),
+          text,
+        ]),
+      );
+    expect(Object.keys(app)).toHaveLength(101);
+    expect(normalize(app)).toEqual(normalize(kit));
+  });
+
   it("every Otto pose and icon name has its file", () => {
     expect(OTTO_POSES.map((p) => `otto-${p}.svg`).sort()).toEqual(
       Object.keys(byFile(mine.otto)).sort(),

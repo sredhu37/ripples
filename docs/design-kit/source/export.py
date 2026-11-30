@@ -139,7 +139,10 @@ document.getElementById('auto').href = w < 600 ? 'MapPhone.html' : w < 1024 ? 'M
 
 
 def build_assets():
+    from illustrations_430 import build as build_illustrations
+
     a = KIT / "assets"
+    build_illustrations(a / "illustrations")
     for pose, name, _ in POSE_INFO:
         p = a / "otto" / f"otto-{pose}.svg"
         write(p, standalone(parts.otto(pose, 160, label=f"Otto, {name.lower()}")))
