@@ -1,16 +1,17 @@
-"""Reusable screen pieces shared by every breakpoint (phone, tablet portrait, tablet landscape, desktop).
+"""Map and story-diagram pieces shared by every breakpoint (phone, tablet portrait, tablet landscape, desktop).
 
 Each function returns .dc.html markup. Sizes are parameters so the same piece serves every layout;
 the defaults reproduce the tablet landscape design.
 """
 import json
 
-from parts import (FONT_BODY, FONT_HEAD, INK, LANDMARK_LABELS, LESSONS, apple, apple_gone, icon,
-                   map_illustration, otter_buyer, otto, shell, storm)
+from parts import (FONT_HEAD, INK, LANDMARK_LABELS, LESSONS, apple, apple_gone, icon, map_illustration, otter_buyer,
+                   shell, shell_slot, storm)
 
 PILL = "background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12)"
 STONE_SHAPE = "border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%"
-MODS = [{"n": n, "title": t, "place": p, "status": s, "blurb": b} for n, t, p, s, _, _, b in LESSONS]
+BEST = {1: 3, 2: 2, 3: 3}  # sample best scores (shells out of 3) for the done stones on the original map
+MODS = [{"n": n, "title": t, "place": p, "status": s, "blurb": b, "best": BEST.get(n, 0)} for n, t, p, s, _, _, b in LESSONS]
 
 
 # ---------------------------------------------------------------- map pieces
@@ -48,21 +49,21 @@ def labels_markup(labels, font_px=18, pad="6px 14px"):
 SCALED_LABELS = [(t, 572 if t == "Town Hall" else x, y) for t, x, y in LANDMARK_LABELS]
 
 
-def landscape_stage(label_px=18, labels=LANDMARK_LABELS):
+def landscape_stage(label_px=18, labels=LANDMARK_LABELS, lessons=None):
     """The 1194 x 834 map: illustration, landmark labels and stones (no Otto, no chrome).
     Scaled-down copies use bigger labels (SCALED_LABELS, 21 px) so they stay readable."""
     return (f'<svg width="1194" height="834" viewBox="0 0 1194 834" style="position: absolute; left: 0; top: 0" aria-hidden="true">\n'
             f'{map_illustration()}\n</svg>\n'
             + labels_markup(labels, font_px=label_px) + "\n"
-            + stones_markup([(l[4], l[5]) for l in LESSONS]))
+            + stones_markup([(l[4], l[5]) for l in LESSONS], lessons=lessons))
 
 
-def scaled_stage(scale, extra_style=""):
+def scaled_stage(scale, extra_style="", lessons=None):
     """Landscape stage scaled into a box of 1194*scale x 834*scale."""
     w, h = round(1194 * scale), round(834 * scale)
     return (f'<div style="position: relative; width: {w}px; height: {h}px; overflow: hidden; flex-shrink: 0; {extra_style}">\n'
             f'<div style="position: absolute; left: 0; top: 0; width: 1194px; height: 834px; transform: scale({scale}); transform-origin: 0 0">\n'
-            f'{landscape_stage(21, SCALED_LABELS)}\n</div>\n</div>')
+            f'{landscape_stage(21, SCALED_LABELS, lessons)}\n</div>\n</div>')
 
 
 def logo_pill(height=56, mark=36, text_px=28, show_text=True):
@@ -76,27 +77,9 @@ def logo_pill(height=56, mark=36, text_px=28, show_text=True):
             f'border-radius: 999px; {PILL}">\n{logo_mark(mark)}\n{text}\n</div>')
 
 
-def progress_pill(height=56, bar=160, text="3 of 8 stones", text_px=18, pad="0 22px", grow=False):
-    g = "flex: 1; min-width: 0;" if grow else ""
-    return (f'<div style="display: flex; align-items: center; {g} gap: 12px; height: {height}px; padding: {pad}; border-radius: 999px; {PILL}">\n'
-            f'<span style="font-size: {text_px}px; font-weight: 800; white-space: nowrap">{text}</span>\n'
-            f'<div style="width: {bar}px; flex-shrink: 1; min-width: 40px; height: 14px; border-radius: 999px; background: #EADFC6; overflow: hidden" '
-            f'role="img" aria-label="3 of 8 lessons finished"><div style="width: 37.5%; height: 100%; border-radius: 999px; background: #E0A23B"></div></div>\n</div>')
-
-
 def shells_pill(height=56, shell_px=30, text="12 shells", text_px=20, pad="0 20px 0 14px"):
     return (f'<div style="display: flex; align-items: center; gap: 8px; height: {height}px; padding: {pad}; border-radius: 999px; {PILL}">\n'
             f'{shell(shell_px)}\n<span style="font-size: {text_px}px; font-weight: 800; white-space: nowrap">{text}</span>\n</div>')
-
-
-def grownups_button(height=56, icon_only=False, text_px=18):
-    if icon_only:
-        return (f'<button aria-label="Grown-ups" style="display: flex; align-items: center; justify-content: center; width: {height}px; '
-                f'height: {height}px; flex-shrink: 0; border-radius: 999px; border: none; {PILL}; cursor: pointer">\n'
-                f'{icon("lock", 22, "#5B4C3C", 2.4)}\n</button>')
-    return (f'<button style="display: flex; align-items: center; gap: 8px; height: {height}px; padding: 0 20px; border-radius: 999px; '
-            f'border: none; {PILL}; {FONT_BODY}; font-size: {text_px}px; font-weight: 800; color: #5B4C3C; cursor: pointer; white-space: nowrap">\n'
-            f'{icon("lock", 22, "#5B4C3C", 2.4)}\nGrown-ups\n</button>')
 
 
 def speech_bubble(text, tail="up", tail_at=60, pad="14px 16px", font_px=17, radius=20, extra=""):
@@ -129,9 +112,9 @@ def stone_card(style, pad="24px 26px", title_px=30, body_px=18, btn_h=64, btn_px
 </sc-if>
 <sc-if value="{{{{ sel.isDone }}}}" hint-placeholder-val="{{{{ false }}}}">
 <div style="margin-top: 6px; display: flex; align-items: center; gap: 12px">
-<span style="flex: 1; display: flex; align-items: center; gap: 8px; height: {btn_h}px; padding: 0 16px; border-radius: 20px; background: #FBEFCB; font-size: {body_px}px; font-weight: 800">
-{icon("check", 24, INK, 3)}
-Finished
+<span role="img" aria-label="Finished. Your best: {{{{ sel.best }}}} of 3 shells" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; height: {btn_h}px; padding: 0 14px; border-radius: 20px; background: #FBEFCB">
+<span style="display: flex; align-items: center; gap: 4px; font-size: {tag_px - 1}px; font-weight: 800; color: #6B5A48">{icon("check", 16, "#6B5A48", 3)}Your best</span>
+<span style="display: flex; align-items: center; gap: 4px"><sc-for list="{{{{ sel.slots }}}}" as="sl" hint-placeholder-count="3"><sc-if value="{{{{ sl.full }}}}" hint-placeholder-val="{{{{ true }}}}">{shell(round(btn_h * 0.4))}</sc-if><sc-if value="{{{{ sl.empty }}}}" hint-placeholder-val="{{{{ false }}}}">{shell_slot(round(btn_h * 0.4))}</sc-if></sc-for></span>
 </span>
 <button style="flex: 1; height: {btn_h}px; border-radius: 20px; border: none; background: #1F6B7A; box-shadow: 0 6px 0 #134650; {FONT_HEAD}; font-size: {btn_px - 4}px; font-weight: 600; color: #FFFFFF; cursor: pointer">Play again</button>
 </div>
@@ -145,10 +128,10 @@ Finish lesson 4 to open this stone
 </section>'''
 
 
-MAP_SCRIPT = '''class Component extends DCLogic {
+MAP_SCRIPT_TEMPLATE = '''class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { selected: 4 };
+    this.state = { selected: SELECTED };
   }
   renderVals() {
     const accent = this.props.accent ?? '#C24E2E';
@@ -163,13 +146,21 @@ MAP_SCRIPT = '''class Component extends DCLogic {
     });
     const s = mods[this.state.selected - 1];
     vals.sel = Object.assign({}, s, {
+      slots: [1, 2, 3].map((i) => ({ full: i <= (s.best || 0), empty: i > (s.best || 0) })),
       isDone: s.status === 'done',
       isCurrent: s.status === 'current',
       isLocked: s.status === 'locked'
     });
     return vals;
   }
-}'''.replace("MODS", json.dumps(MODS, ensure_ascii=False).replace("'", "\\u0027"))
+}'''
+
+
+def map_script(mods=MODS, selected=4):
+    return MAP_SCRIPT_TEMPLATE.replace("MODS", json.dumps(mods, ensure_ascii=False).replace("'", "\\u0027")).replace("SELECTED", str(selected))
+
+
+MAP_SCRIPT = map_script()
 
 MAP_CSS = ("@keyframes ripple-out{0%{transform:scale(1);opacity:0.7}100%{transform:scale(1.7);opacity:0}}\n"
            ".ripple{animation:ripple-out 2.4s ease-out infinite}\n.ripple-late{animation-delay:1.2s}\n"
@@ -201,7 +192,7 @@ def story_panel(title, aria, apples, otters, tag, tag_bg, icon_px=34, gap=8, pad
 
 
 def story_panels(**kw):
-    before = story_panel("Before the storm", "Before the storm: 10 apples, 4 otters want one, 2 shells each",
+    before = story_panel("Before the storm", "Before the storm: 10 apples, 10 otters want one, 2 shells each",
                          "beforeApples", "beforeOtters", "2 shells each", "#FBEFCB", **kw)
     after = story_panel("After the storm", "After the storm: 3 apples, 10 otters want one, price unknown",
                         "afterApples", "afterOtters", "? shells each", "#F6DCD2", **kw)
@@ -211,117 +202,3 @@ def story_panels(**kw):
 def storm_divider(cloud=60, arrow=40):
     return (f'<div style="display: flex; flex-direction: column; align-items: center; gap: 8px" aria-hidden="true">\n'
             f'{storm(cloud)}\n{icon("arrow-right", arrow, "#6B5A48", 3)}\n</div>')
-
-
-def otto_poses(width):
-    return "\n".join(
-        f'<sc-if value="{{{{ pose.{p} }}}}" hint-placeholder-val="{{{{ {"true" if p == "point" else "false"} }}}}">'
-        f'{otto(p, width, "{{accent}}", label)}</sc-if>'
-        for p, label in [("point", "Otto pointing at the story"), ("cheer", "Otto cheering"), ("encourage", "Otto encouraging you")])
-
-
-def otto_line(font_px=23, name_px=18):
-    return (f'<span style="display: block; margin-bottom: 6px; {FONT_HEAD}; font-size: {name_px}px; font-weight: 600; color: #1F6B7A">Otto</span>\n'
-            f'<p style="margin: 0; font-size: {font_px}px; font-weight: 800; line-height: 1.4; text-wrap: pretty" aria-live="polite">{{{{ line }}}}</p>')
-
-
-def choice_buttons(icon_circle=60, icon_px=32, label_px=25, note_px=15):
-    """The three answer buttons; layout comes from the per-breakpoint CHOICE_BASE in the script."""
-    return f'''<sc-for list="{{{{ choices }}}}" as="c" hint-placeholder-count="3">
-<button onClick="{{{{ c.pick }}}}" style="{{{{ c.style }}}}">
-<span style="width: {icon_circle}px; height: {icon_circle}px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{{{ c.iconBg }}}}">
-<svg width="{icon_px}" height="{icon_px}" viewBox="0 0 24 24" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{{{ c.icon }}}}"/></svg>
-</span>
-<span style="display: flex; flex-direction: column; align-items: {{{{ c.align }}}}; gap: 2px; text-align: {{{{ c.textAlign }}}}">
-<span style="{FONT_HEAD}; font-size: {label_px}px; font-weight: 600; line-height: 1.1">{{{{ c.label }}}}</span>
-<sc-if value="{{{{ c.showNote }}}}" hint-placeholder-val="{{{{ false }}}}"><span style="font-size: {note_px}px; font-weight: 800; color: {{{{ c.noteColor }}}}">{{{{ c.note }}}}</span></sc-if>
-</span>
-</button>
-</sc-for>'''
-
-
-def next_button(href, style, font_px=28, arrow=28, radius=26):
-    return f'''<sc-if value="{{{{ solved }}}}" hint-placeholder-val="{{{{ false }}}}">
-<a href="{href}" style="display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: {radius}px; background: {{{{accent}}}}; box-shadow: 0 8px 0 #7E3119; {FONT_HEAD}; font-size: {font_px}px; font-weight: 600; color: #FFFFFF; text-decoration: none; {style}">Next
-{icon("arrow-right", arrow, "#FFFFFF", 3)}
-</a>
-</sc-if>
-<sc-if value="{{{{ unsolved }}}}" hint-placeholder-val="{{{{ true }}}}">
-<button disabled style="display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: {radius}px; border: none; background: #E9E0CC; {FONT_HEAD}; font-size: {font_px}px; font-weight: 600; color: #6B5A48; {style}">Next
-{icon("arrow-right", arrow, "#6B5A48", 3)}
-</button>
-</sc-if>'''
-
-
-LESSON_SCRIPT = '''class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { picked: null };
-  }
-  renderVals() {
-    const accent = this.props.accent ?? '#C24E2E';
-    const picked = this.state.picked;
-    const solved = picked === 'up';
-    const lines = {
-      none: 'Oh no! A storm blew through the orchard. Now the apple stall has only 3 apples, but 10 otters want one!',
-      up: 'You got it! When lots of otters want only a few apples, the seller can ask for more shells. That is how prices change.',
-      down: 'Hmm, look again. 10 otters want an apple, but there are only 3. Would the seller make them cheaper?',
-      same: 'Good guess! But something changed: fewer apples, and more otters who want one. Try another answer.'
-    };
-    const base = 'CHOICE_BASE';
-    const look = {
-      idle: 'background: #FFFFFF; border: 3px solid #E3D3AE; box-shadow: 0 8px 0 #D6C49B;',
-      right: 'background: #E3F1F3; border: 3px solid #1F6B7A; box-shadow: 0 8px 0 #1F6B7A;',
-      wrong: 'background: #FBE9E2; border: 3px solid #C24E2E; box-shadow: 0 8px 0 #C24E2E;',
-      faded: 'background: #FFFFFF; border: 3px solid #E3D3AE; box-shadow: 0 8px 0 #D6C49B; opacity: 0.5;'
-    };
-    const options = [
-      { id: 'up', label: 'It goes up', icon: 'M12 19V5M5 12l7-7 7 7', iconBg: '#FBEFCB' },
-      { id: 'down', label: 'It goes down', icon: 'M12 5v14M19 12l-7 7-7-7', iconBg: '#E3F1F3' },
-      { id: 'same', label: 'It stays the same', icon: 'M5 9h14M5 15h14', iconBg: '#EFE7D6' }
-    ];
-    const choices = options.map((o) => {
-      const isPicked = picked === o.id;
-      const state = isPicked ? (o.id === 'up' ? 'right' : 'wrong') : (solved ? 'faded' : 'idle');
-      return Object.assign({}, o, {
-        style: base + look[state],
-        align: 'CHOICE_ALIGN',
-        textAlign: 'CHOICE_TEXT_ALIGN',
-        showNote: isPicked,
-        note: o.id === 'up' ? 'NOTE_RIGHT' : 'NOTE_WRONG',
-        noteColor: o.id === 'up' ? '#1F6B7A' : '#A8401F',
-        pick: () => this.setState({ picked: o.id })
-      });
-    });
-    const dot = (bg, w) => 'display: block; height: DOT_Hpx; border-radius: 999px; DOT_WIDTH' + w + 'px; background: ' + bg + ';';
-    const dots = [1, 2, 3, 4, 5].map((i) => ({
-      style: i === 1 || (i === 2 && solved) ? dot('#E0A23B', DOT_W) : i === 2 ? dot(accent, DOT_W_CURRENT) : dot('#E3D7BD', DOT_W)
-    }));
-    const fill = (n, full) => Array.from({ length: n }, () => ({ full: full, gone: !full }));
-    return {
-      accent: accent,
-      line: lines[picked || 'none'],
-      pose: { point: !picked, cheer: solved, encourage: !!picked && !solved },
-      choices: choices,
-      solved: solved,
-      unsolved: !solved,
-      dots: dots,
-      beforeApples: fill(10, true),
-      afterApples: fill(3, true).concat(fill(7, false)),
-      beforeOtters: fill(4, true),
-      afterOtters: fill(10, true)
-    };
-  }
-}'''
-
-ROW_CHOICE = ('display: flex; align-items: center; gap: 16px; padding: 0 20px; border-radius: 26px; cursor: pointer; '
-              'font-family: Nunito, sans-serif; color: #2B2118; ')
-
-
-def lesson_script(choice_base=ROW_CHOICE, align="flex-start", text_align="left", dot_h=12, dot_w=24, dot_w_current=36,
-                  fluid_dots=False, note_right="Yes, that is right!", note_wrong="Not quite, try again"):
-    width = "flex: 1; width: " if fluid_dots else "width: "
-    return (LESSON_SCRIPT.replace("CHOICE_BASE", choice_base).replace("CHOICE_ALIGN", align)
-            .replace("CHOICE_TEXT_ALIGN", text_align).replace("DOT_H", str(dot_h)).replace("DOT_WIDTH", width)
-            .replace("DOT_W_CURRENT", str(dot_w_current)).replace("DOT_W", str(dot_w))
-            .replace("NOTE_RIGHT", note_right).replace("NOTE_WRONG", note_wrong))

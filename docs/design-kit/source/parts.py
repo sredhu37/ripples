@@ -130,6 +130,18 @@ STROKE_ICONS = {
     "speaker": '<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/>',
     "pin": '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
     "unlock": '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/>',
+    "gear": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    "medal": '<circle cx="12" cy="15" r="6"/><path d="M8.6 10.1L6 3h4.2l1.8 4.6M15.4 10.1L18 3h-4.2"/><path d="M12 12.6l.9 1.6 1.7.3-1.2 1.2.3 1.7-1.7-.8-1.7.8.3-1.7-1.2-1.2 1.7-.3z"/>',
+    "timeline": '<path d="M3 18h18"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/><path d="M12 14V4l6 2.5-6 2.5"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/>',
+    "restart": '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4.5H9"/>',
+    "chevron-right": '<path d="M9 5l7 7-7 7"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
+    "minus": '<path d="M5 12h14"/>',
+    "bulb": '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    "speaker-off": '<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 10l4 4M20 10l-4 4"/>',
+    "chat": '<path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/>',
+    "link-out": '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
 }
 
 
@@ -153,6 +165,13 @@ def apple(size=34):
             f'<path d="{APPLE_PATH}" fill="#D2453A"/><path d="M17 9 L 18 3" stroke="#5E3A24" stroke-width="2.2" stroke-linecap="round"/>'
             '<path d="M18 6 C 21 2, 26 3, 27 5 C 24 8, 20 8, 18 6 Z" fill="#6FA765"/>'
             '<ellipse cx="11" cy="15" rx="2.5" ry="4" fill="#FFFFFF" opacity="0.35"/></svg>')
+
+
+def shell_slot(size=24):
+    """An empty shell slot: same outline as the shell, dashed and unfilled."""
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true">'
+            f'<path d="M12 20.5 L3.5 9.5 C 6.5 3.5, 17.5 3.5, 20.5 9.5 Z" fill="#FFFDF7" stroke="#9C8B6E" stroke-width="1.6" '
+            f'stroke-dasharray="2.6 2" stroke-linejoin="round"/></svg>')
 
 
 def apple_gone(size=34):

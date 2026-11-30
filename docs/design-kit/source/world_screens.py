@@ -6,17 +6,19 @@ Overlays (top bar, stone card, Otto and his bubble) match the original Main and 
 """
 import json
 
-from components import (MAP_CSS, PILL, grownups_button, labels_markup, logo_pill, progress_pill, shells_pill,
-                        speech_bubble, stone_card, stones_markup)
+from components import MAP_CSS, labels_markup, speech_bubble, stone_card, stones_markup
 from parts import FONT_BODY, INK, otto
+from flow import FOCUS_CSS
 from screens import page, size_props
+from ui import SHEET_CSS, map_header, medal_sheet, settings_sheet, with_sheets
 
 PHONE_SHEET_TOP = 560     # approximate top of the stone sheet in the 844 px phone viewport
 PHONE_STONE_SCREEN_Y = 300  # where the current stone lands on screen after the initial scroll
 
 
 def _script(group, scroll_to=None):
-    mods = [{"n": n, "title": t, "place": p, "status": s, "blurb": b} for n, t, p, s, _, b in group.lesson_rows()]
+    mods = [{"n": n, "title": t, "place": p, "status": s, "blurb": b, "best": (2 if n % 4 == 0 else 3) if s == "done" else 0}
+            for n, t, p, s, _, b in group.lesson_rows()]
     scroll = ""
     if scroll_to is not None:
         scroll = f'''
@@ -44,6 +46,7 @@ def _script(group, scroll_to=None):
     }});
     const s = mods[this.state.selected - 1];
     vals.sel = Object.assign({{}}, s, {{
+      slots: [1, 2, 3].map((i) => ({{ full: i <= s.best, empty: i > s.best }})),
       isDone: s.status === 'done',
       isCurrent: s.status === 'current',
       isLocked: s.status === 'locked'
@@ -60,11 +63,12 @@ def _card(group, style, lesson_href, **kw):
             .replace("Finish lesson 4 to open this stone", f"Finish lesson {group.CURRENT} to open this stone"))
 
 
-def _progress(group, **kw):
-    n, done = len(group.LESSONS), group.CURRENT - 1
-    text = kw.pop("text", f"{done} of {n} stones")
-    return (progress_pill(text=text, **kw).replace("3 of 8 lessons finished", f"{done} of {n} lessons finished")
-            .replace("width: 37.5%", f"width: {round(100 * done / n, 1)}%"))
+CSS = "\n".join([MAP_CSS, SHEET_CSS, FOCUS_CSS])
+
+
+def _sheets(bp):
+    parents = "ParentFactsPhone.dc.html" if bp == "phone" else "ParentFacts.dc.html"
+    return settings_sheet(bp, "map", parents_href=parents) + "\n" + medal_sheet(bp)
 
 
 def _rows(group):
@@ -83,18 +87,14 @@ def map_landscape(group, teaser):
 </div>
 {speech_bubble(teaser, extra="position: absolute; left: 972px; top: 424px; width: 206px")}
 
-<div style="position: absolute; left: 24px; top: 20px; right: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-{logo_pill()}
-{_progress(group)}
-<div style="display: flex; align-items: center; gap: 12px">
-{shells_pill()}
-{grownups_button()}
-</div>
+<div style="position: absolute; left: 24px; top: 20px; right: 24px">
+{map_header("landscape")}
 </div>
 
-{_card(group, "position: absolute; left: 24px; bottom: 24px; width: 430px", "Lesson.dc.html")}
+{_card(group, "position: absolute; left: 24px; bottom: 24px; width: 430px", "Story.dc.html")}
+{_sheets("landscape")}
 </div>'''
-    return page(f"Ripples: {group.TITLE} map", body, _script(group), size_props(1194, 834), MAP_CSS)
+    return page(f"Ripples: {group.TITLE} map", body, with_sheets(_script(group)), size_props(1194, 834), CSS)
 
 
 def map_phone(group, teaser):
@@ -105,7 +105,7 @@ def map_phone(group, teaser):
                     f'{otto("wave", 84, "{{accent}}", "Otto the otter waving")}\n</div>\n'
                     + speech_bubble(teaser, tail="right", tail_at=22, pad="10px 12px", font_px=14, radius=16,
                                     extra="position: absolute; right: 108px; top: -86px; width: 178px"))
-    sheet = (_card(group, "position: absolute; left: 0; right: 0; bottom: 0", "LessonPhone.dc.html", pad="10px 20px 22px",
+    sheet = (_card(group, "position: absolute; left: 0; right: 0; bottom: 0", "StoryPhone.dc.html", pad="10px 20px 34px",
                    title_px=24, body_px=16, btn_h=56, btn_px=22, radius=28, tag_px=14)
              .replace("border-radius: 28px; background: #FFFDF7; box-shadow: 0 6px 0 rgba(43,33,24,0.14)",
                       "border-radius: 28px 28px 0 0; background: #FFFDF7; box-shadow: 0 -6px 24px rgba(43,33,24,0.16)")
@@ -123,16 +123,12 @@ def map_phone(group, teaser):
 </div>
 </div>
 
-<div style="position: absolute; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px">
-{logo_pill(height=48, mark=30, show_text=False)}
-{_progress(group, height=48, bar=56, text=f"{group.CURRENT - 1} of {len(group.LESSONS)}", text_px=16, pad="0 16px", grow=True)}
-{shells_pill(height=48, shell_px=24, text="12", text_px=17, pad="0 14px 0 10px")}
-{grownups_button(height=48, icon_only=True)}
-</div>
+{map_header("phone")}
 
 {sheet}
+{_sheets("phone")}
 </div>'''
-    return page(f"Ripples: {group.TITLE} map, phone", body, _script(group, scroll_to), size_props(390, 844), MAP_CSS)
+    return page(f"Ripples: {group.TITLE} map, phone", body, with_sheets(_script(group, scroll_to)), size_props(390, 844), CSS)
 
 
 def group_data(group):

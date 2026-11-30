@@ -17,6 +17,8 @@ test("kit: fonts come from the app and draw every Polish letter in Fredoka and N
   await page.setViewportSize({ width: 1194, height: 834 });
   await fakeFamily(page, { kids: [{ nickname: "Zofia", lang: "pl", badges: [], muted: true }] });
   await openTrail(page, "Zofia");
+  await expect(page.locator(".map-logo .kit-icon-ripples-logo svg")).toBeVisible();
+  await expect(page.locator(".map-shells .kit-icon-shell svg")).toBeVisible();
   await page.evaluate(async () => {
     await document.fonts.load(`600 30px Fredoka`);
     await document.fonts.load(`700 30px Fredoka`);
