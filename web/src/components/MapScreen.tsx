@@ -4,7 +4,7 @@ import { t } from "../i18n";
 import { nextLessonId, type Lang, type Progress } from "../progress";
 import { withoutName } from "../voice/key";
 import { MapHeader } from "./MapHeader";
-import { MapStage, mapDisplayLessons, mapGroupForProgress } from "./MapStage";
+import { MapStage } from "./MapStage";
 
 interface Props {
   progress: Progress;
@@ -42,10 +42,6 @@ export function MapScreen({
     .filter((l): l is LessonMeta => l !== undefined);
   const earnedLessons = visibleLessons.filter((l) => progress.badges.includes(l.id));
   const total = visibleLessons.length;
-  // "n of N stones" counts the map on screen, like the stone card's "Lesson n of N".
-  const mapLessons = mapDisplayLessons(mapGroupForProgress(progress, paused), progress, paused);
-  const stonesDone = mapLessons.filter((l) => progress.badges.includes(l.id)).length;
-  const stonesTotal = mapLessons.length;
   // Shells arrive with #433; until then the pill shows 0.
   const shells = 0;
   const next = nextLessonId(progress, order);
@@ -61,8 +57,6 @@ export function MapScreen({
         name={name}
         avatar={avatar}
         muted={muted}
-        done={stonesDone}
-        total={stonesTotal}
         shells={shells}
         earned={earnedLessons}
         badgeTotal={total}

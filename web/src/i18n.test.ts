@@ -79,9 +79,6 @@ describe("i18n core", () => {
       "pickerNone",
       "addKid",
       "switchProfile",
-      "stonesOf",
-      "stoneWord_other",
-      "stonesLabel",
       "shellWord_other",
       "settings",
       "medals",
@@ -186,12 +183,6 @@ describe("i18n core", () => {
       "muszli",
       "muszli",
       "muszle",
-    ]);
-    // After "z 12" Polish wants the genitive plural; only "z 1" differs.
-    expect([1, 3, 12].map((n) => tPlural("pl", "stoneWord", n))).toEqual([
-      "kamienia",
-      "kamieni",
-      "kamieni",
     ]);
   });
 

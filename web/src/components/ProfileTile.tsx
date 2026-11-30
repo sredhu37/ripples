@@ -11,17 +11,25 @@ interface Props {
   selected?: boolean;
   /** Accessible name of the button. Defaults to the nickname. */
   label?: string;
+  showName?: boolean;
 }
 
 /** A villager picture with the nickname under it. Used by the picker and family settings. */
-export function ProfileTile({ nickname, avatar, onClick, selected = false, label }: Props) {
+export function ProfileTile({
+  nickname,
+  avatar,
+  onClick,
+  selected = false,
+  label,
+  showName = true,
+}: Props) {
   const who = villagerOf(avatar);
   const inner = (
     <>
       <svg className="tile-face" data-avatar={who} viewBox="0 0 100 100" aria-hidden="true">
         <Person {...CAST[who]} />
       </svg>
-      <span className="tile-name">{nickname}</span>
+      {showName && <span className="tile-name">{nickname}</span>}
       {selected && (
         <span className="tile-check" aria-hidden="true">
           ✓
