@@ -2,14 +2,13 @@ import { useState } from "react";
 import { CheckButton, animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  BedDiagram,
   CardDiagram,
   DepositDiagram,
   LendDiagram,
-  OvenDiagram,
   ProtectDiagram,
   ReadyDiagram,
   RunDiagram,
+  SafeHomeDiagram,
 } from "./banks.diagrams";
 import { BankBoard, Controls, START, bankIsBalanced } from "./banks.toy";
 import type { Board } from "./banks.toy";
@@ -17,399 +16,138 @@ import type { Board } from "./banks.toy";
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
 function Toy({ lang, onDone }: ToyProps) {
-  const [s, set] = useState<Board>(START);
+  const [board, setBoard] = useState<Board>(START);
   return (
     <>
-      <BankBoard lang={lang} s={s} />
-      <Controls
-        lang={lang}
-        s={s}
-        set={(newBoard) => {
-          set(newBoard);
-          onDone?.();
-        }}
-      />
+      <BankBoard lang={lang} s={board} />
+      <Controls lang={lang} s={board} set={(next) => { setBoard(next); onDone?.(); }} />
     </>
   );
 }
 
 function BalanceWidget({ lang, onAnswer }: WidgetProps) {
-  const [s, set] = useState<Board>(START);
+  const [board, setBoard] = useState<Board>(START);
   return (
     <>
-      <BankBoard lang={lang} s={s} />
-      <Controls lang={lang} s={s} set={set} />
-      <div className="row nav">
-        <CheckButton lang={lang} onClick={() => onAnswer(bankIsBalanced(s))} />
-      </div>
+      <BankBoard lang={lang} s={board} />
+      <Controls lang={lang} s={board} set={setBoard} />
+      <div className="row nav"><CheckButton lang={lang} onClick={() => onAnswer(bankIsBalanced(board))} /></div>
     </>
   );
 }
 
 export const lesson: Lesson = {
   id: "banks",
+  takeaway: T(
+    "Finn keeps coins safely at the bank. The bank can lend some, but keeps coins ready too.",
+    "Finn bewahrt Münzen sicher bei der Bank auf. Die Bank kann einige verleihen und hält andere bereit.",
+    "Finn trzyma monety bezpiecznie w banku. Bank może część pożyczyć, ale część zostawia w gotowości.",
+  ),
   story: [
-    animatedBeat(
-      [
-        T(
-          "This is Finn again. He has a few spare coins that he does not need today.",
-          "Das ist wieder Finn. Er hat ein paar Münzen übrig, die er heute nicht braucht.",
-          "To znowu Finn. Ma kilka wolnych monet, których dzisiaj nie potrzebuje.",
-        ),
-        T(
-          "So he hides them under his bed.",
-          "Darum versteckt er sie unter seinem Bett.",
-          "Chowa je więc pod swoim łóżkiem.",
-        ),
-        T(
-          "But what if the cat finds them? Or what if Finn forgets where he hid them?",
-          "Aber was, wenn die Katze sie findet? Oder wenn Finn vergisst, wo er sie versteckt hat?",
-          "Ale co, jeśli kot je znajdzie? Albo co, jeśli Finn zapomni, gdzie je schował?",
-        ),
-        T(
-          "A bed is not a very safe place for coins.",
-          "Ein Bett ist kein besonders sicherer Ort für Münzen.",
-          "Łóżko nie jest zbyt bezpiecznym miejscem na monety.",
-        ),
-      ],
-      BedDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "Bea is a baker, and she has a big wish. She wants a new oven, so she can bake more bread.",
-          "Bea ist Bäckerin und hat einen großen Wunsch. Sie möchte einen neuen Ofen, damit sie mehr Brot backen kann.",
-          "Bea jest piekarzem i ma wielkie marzenie. Chce nowy piec, aby piec więcej chleba.",
-        ),
-        T(
-          "The oven costs 4 coins. But Bea does not have 4 coins, so she needs to borrow them.",
-          "Der Ofen kostet 4 Münzen. Aber Bea hat keine 4 Münzen, also muss sie sich welche leihen.",
-          "Piec kosztuje 4 monety. Lecz Bea nie ma 4 monet, więc musi je pożyczyć.",
-        ),
-        T(
-          "But who has coins to spare? Bea cannot knock on every door in town.",
-          "Aber wer hat Münzen übrig? Bea kann ja nicht an jeder Tür im Ort klingeln.",
-          "Ale kto ma wolne monety? Bea nie może pukać do każdych drzwi w miasteczku.",
-        ),
-      ],
-      OvenDiagram,
-      "think",
-    ),
-    animatedBeat(
-      [
-        T(
-          "Luckily, Ripple Town has a *bank*. A bank is a safe place that looks after people's coins.",
-          "Zum Glück gibt es in Ripple Town eine *Bank*. Eine Bank ist ein sicherer Ort, der auf die Münzen der Leute aufpasst.",
-          "Na szczęście w Ripple Town jest *bank*. Bank to bezpieczne miejsce, które pilnuje monet mieszkańców.",
-        ),
-        T(
-          "Finn brings his spare coins to the bank.",
-          "Finn bringt seine übrigen Münzen zur Bank.",
-          "Finn przynosi swoje wolne monety do banku.",
-        ),
-        T(
-          "Putting coins into a bank has a name. It is called a *deposit*. Finn makes a deposit.",
-          "Münzen auf die Bank zu bringen hat einen Namen. Es heißt *Einzahlung*. Finn zahlt seine Münzen ein.",
-          "Wpłacenie monet do banku ma swoją nazwę. To jest *wpłata* (depozyt). Finn dokonuje wpłaty.",
-        ),
-        T(
-          "The bank writes down whose coins they are. These coins belong to Finn.",
-          "Die Bank schreibt auf, wem die Münzen gehören. Diese Münzen gehören Finn.",
-          "Bank zapisuje, czyje to monety. Te monety należą do Finna.",
-        ),
-      ],
-      DepositDiagram,
-      "happy",
-    ),
-    animatedBeat(
-      [
-        T(
-          "Now Bea goes to the bank. She asks if she can borrow 4 coins.",
-          "Jetzt geht Bea zur Bank. Sie fragt, ob sie sich 4 Münzen leihen darf.",
-          "Teraz Bea idzie do banku. Pyta, czy może pożyczyć 4 monety.",
-        ),
-        T(
-          "The bank lends her some of the saved coins.",
-          "Die Bank leiht ihr einige der gesparten Münzen.",
-          "Bank pożycza jej część zaoszczędzonych monet.",
-        ),
-        T(
-          "Now Bea can buy her new oven!",
-          "Jetzt kann Bea ihren neuen Ofen kaufen!",
-          "Teraz Bea może kupić swój nowy piec!",
-        ),
-        T(
-          "Later, Bea pays the coins back to the bank.",
-          "Später zahlt Bea die Münzen an die Bank zurück.",
-          "Później Bea spłaca monety do banku.",
-        ),
-      ],
-      LendDiagram,
-    ),
-    animatedBeat(
-      [
-        T(
-          "But Finn may want his coins back soon. Savers can ask for their coins on any day.",
-          "Aber Finn will seine Münzen vielleicht bald zurückhaben. Sparer dürfen an jedem Tag nach ihren Münzen fragen.",
-          "Ale Finn może wkrótce zechcieć odzyskać swoje monety. Oszczędzający mogą zażądać zwrotu w dowolnym dniu.",
-        ),
-        T(
-          "So the bank never lends out everything. Some coins stay ready in its safe.",
-          "Darum verleiht die Bank nie alles. Ein paar Münzen bleiben im Tresor bereit.",
-          "Dlatego bank nigdy nie pożycza wszystkiego. Część monet pozostaje w skarbcu w gotowości.",
-        ),
-        T(
-          "On a normal day only a few savers come. Then the coins in the safe are enough.",
-          "An einem normalen Tag kommen nur wenige Sparer. Dann reichen die Münzen im Tresor.",
-          "W zwykły dzień przychodzi tylko kilku oszczędzających. Wtedy monety w skarbcu w zupełności wystarczają.",
-        ),
-      ],
-      ReadyDiagram,
-      "think",
-    ),
-    animatedBeat(
-      [
-        T(
-          "But what if lots of savers come on the very same day?",
-          "Aber was, wenn ganz viele Sparer am selben Tag kommen?",
-          "Ale co, jeśli wielu oszczędzających przyjdzie dokładnie tego samego dnia?",
-        ),
-        T(
-          "Some of the coins are with Bea. So the bank cannot give everything back at once.",
-          "Ein Teil der Münzen ist bei Bea. Die Bank kann nicht alles auf einmal zurückgeben.",
-          "Część monet ma Bea, więc bank nie może oddać wszystkiego od razu.",
-        ),
-        T(
-          "When many savers want their coins back at once, it is called a *bank run*.",
-          "Wenn viele Sparer gleichzeitig ihre Münzen zurückwollen, nennt man das einen *Ansturm auf die Bank*.",
-          "Kiedy wielu klientów chce wypłacić monety naraz, to nazywa się *paniką bankową*.",
-        ),
-      ],
-      RunDiagram,
-      "think",
-    ),
-    animatedBeat(
-      [
-        T(
-          "In real life, the law protects the money that people keep in a bank.",
-          "In echt schützt das Gesetz das Geld, das Leute auf der Bank haben.",
-          "W prawdziwym życiu prawo chroni pieniądze, które ludzie trzymają w banku.",
-        ),
-        T(
-          "This is called *deposit protection*. If a bank ever fails, savers still get their money back, up to a limit.",
-          "Das heißt *Einlagensicherung*. Wenn eine Bank pleitegeht, bekommen die Sparer ihr Geld trotzdem zurück, bis zu einer Grenze.",
-          "Nazywa się to *ochroną depozytów*. Gdyby bank upadł, oszczędzający i tak odzyskają pieniądze, do określonego limitu.",
-        ),
-        T(
-          "So Finn's coins are protected. You can read the limit on the card at the end of the lesson.",
-          "So sind Finns Münzen geschützt. Die Grenze steht auf der Karte am Ende der Lektion.",
-          "Dlatego monety Finna są chronione. O limitach możesz przeczytać na karcie na końcu lekcji.",
-        ),
-      ],
-      ProtectDiagram,
-      "happy",
-    ),
-    animatedBeat(
-      [
-        T(
-          "A bank also helps with paying. Sam wants to pay Bea, but he does not use coins. He uses a card.",
-          "Eine Bank hilft auch beim Bezahlen. Sam will Bea bezahlen, aber nicht mit Münzen. Er nimmt eine Karte.",
-          "Bank pomaga również w płatnościach. Sam chce zapłacić Bei, ale nie używa monet. Używa karty.",
-        ),
-        T(
-          "No coins have to move! The bank just changes numbers on its computer.",
-          "Es müssen keine Münzen wandern! Die Bank ändert nur Zahlen in ihrem Computer.",
-          "Żadne monety nie muszą wędrować! Bank po prostu zmienia liczby w swoim komputerze.",
-        ),
-        T(
-          "Sam's number gets smaller and Bea's number gets bigger. Money in a bank is mostly numbers like these.",
-          "Sams Zahl wird kleiner und Beas Zahl wird größer. Geld auf der Bank besteht meistens aus solchen Zahlen.",
-          "Liczba u Sama maleje, a u Bei rośnie. Pieniądze w banku to w większości właśnie takie cyfrowe zapisy.",
-        ),
-      ],
-      CardDiagram,
-    ),
+    animatedBeat([
+      T("Finn has spare coins after selling fish.", "Finn hat nach dem Fischverkauf Münzen übrig.", "Finn ma wolne monety po sprzedaży ryb."),
+      T("He hides them under his bed.", "Er chowa je unter seinem Bett.", "Chowa je pod łóżkiem."),
+      T("A cat can find them. Finn can forget them.", "Eine Katze kann sie finden. Finn kann sie vergessen.", "Kot może je znaleźć. Finn może o nich zapomnieć."),
+      T("Coins need a safer home.", "Münzen brauchen ein sichereres Zuhause.", "Monety potrzebują bezpieczniejszego domu."),
+    ], SafeHomeDiagram),
+    animatedBeat([
+      T("Bea needs a new oven for her bakery.", "Bea braucht einen neuen Ofen für ihre Bäckerei.", "Bea potrzebuje nowego pieca do piekarni."),
+      T("The oven costs four coins.", "Der Ofen kostet vier Münzen.", "Piec kosztuje cztery monety."),
+      T("Bea has no spare coins today.", "Bea hat heute keine Münzen übrig.", "Bea nie ma dziś wolnych monet."),
+      T("She needs to borrow coins.", "Sie muss sich Münzen leihen.", "Musi pożyczyć monety."),
+    ], LendDiagram, "think"),
+    animatedBeat([
+      T("Ripple Town has a *bank*.", "Ripple Town hat eine *Bank*.", "Ripple Town ma *bank*."),
+      T("A bank keeps people's coins safe.", "Eine Bank bewahrt die Münzen der Leute sicher auf.", "Bank bezpiecznie przechowuje monety ludzi."),
+      T("Finn brings his spare coins there.", "Finn bringt seine übrigen Münzen dorthin.", "Finn przynosi tam swoje wolne monety."),
+      T("This is a *deposit*.", "Das ist eine *Einzahlung*.", "To jest *wpłata*."),
+      T("The bank records that the coins are Finn's.", "Die Bank notiert, dass die Münzen Finn gehören.", "Bank zapisuje, że monety należą do Finna."),
+    ], DepositDiagram, "happy"),
+    animatedBeat([
+      T("Bea asks the bank for four coins.", "Bea fragt die Bank nach vier Münzen.", "Bea prosi bank o cztery monety."),
+      T("The bank lends Bea some saved coins.", "Die Bank leiht Bea einige gesparte Münzen.", "Bank pożycza Bei część oszczędzonych monet."),
+      T("Bea buys her oven and bakes bread.", "Bea kauft ihren Ofen und backt Brot.", "Bea kupuje piec i piecze chleb."),
+      T("Later, Bea pays the coins back.", "Später zahlt Bea die Münzen zurück.", "Później Bea oddaje monety."),
+    ], LendDiagram),
+    animatedBeat([
+      T("Finn may want his coins back soon.", "Finn möchte seine Münzen vielleicht bald zurück.", "Finn może wkrótce zechcieć odzyskać monety."),
+      T("So the bank keeps some coins ready.", "Darum hält die Bank einige Münzen bereit.", "Dlatego bank trzyma część monet w gotowości."),
+      T("On most days, that is enough.", "An den meisten Tagen reicht das.", "W większości dni to wystarcza."),
+    ], ReadyDiagram, "think"),
+    animatedBeat([
+      T("What if many savers come together?", "Was ist, wenn viele Sparer zusammen kommen?", "A co, jeśli wielu oszczędzających przyjdzie razem?"),
+      T("Some coins are still with Bea.", "Einige Münzen sind noch bei Bea.", "Część monet jest jeszcze u Bei."),
+      T("The bank cannot return every coin at once.", "Die Bank kann nicht alle Münzen sofort zurückgeben.", "Bank nie może od razu oddać wszystkich monet."),
+      T("This is a *bank run*.", "Das ist ein *Bankansturm*.", "To jest *panika bankowa*."),
+    ], RunDiagram, "think"),
+    animatedBeat([
+      T("In Germany, the law protects bank deposits.", "In Deutschland schützt das Gesetz Bankeinlagen.", "W Niemczech prawo chroni depozyty bankowe."),
+      T("This is called *deposit protection*.", "Das heißt *Einlagensicherung*.", "To nazywa się *ochroną depozytów*."),
+      T("It protects money up to a limit.", "Sie schützt Geld bis zu einer Grenze.", "Chroni pieniądze do określonego limitu."),
+    ], ProtectDiagram, "happy"),
+    animatedBeat([
+      T("Sam pays Bea with a card.", "Sam bezahlt Bea mit einer Karte.", "Sam płaci Bei kartą."),
+      T("No coins travel between their homes.", "Keine Münzen wandern zwischen ihren Häusern.", "Żadne monety nie wędrują między ich domami."),
+      T("The bank changes two numbers.", "Die Bank ändert zwei Zahlen.", "Bank zmienia dwie liczby."),
+      T("Sam has less. Bea has more.", "Sam hat weniger. Bea hat mehr.", "Sam ma mniej. Bea ma więcej."),
+    ], CardDiagram),
   ],
   toyIntro: T(
-    "Put coins into the bank and lend some to Bea. Then press Bank run. Can everyone get their coins back?",
-    "Bringe Münzen zur Bank und verleihe einige. Drück dann Ansturm. Bekommen alle ihre Münzen zurück?",
-    "Wpłać monety do banku i pożycz część Bei. Następnie naciśnij Panika bankowa. Czy wszyscy odzyskają swoje monety?",
+    "Put coins in the bank. Lend coins to Bea. Then start a bank run and watch what happens.",
+    "Lege Münzen in die Bank. Verleihe Münzen an Bea. Starte dann einen Bankansturm.",
+    "Wpłać monety do banku. Pożycz monety Bei. Potem wywołaj panikę bankową.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
-      prompt: T(
-        "Why does the bank keep some coins ready instead of lending them all?",
-        "Warum behält die Bank einige Münzen bereit, statt alle zu verleihen?",
-        "Dlaczego bank trzyma część monet w pogotowiu, zamiast pożyczyć wszystkie?",
-      ),
+      prompt: T("Why does a bank keep some coins ready?", "Warum hält eine Bank einige Münzen bereit?", "Dlaczego bank trzyma część monet w gotowości?"),
       options: [
-        {
-          text: T(
-            "Bea only needs a few coins",
-            "Bea braucht nur ein paar Münzen",
-            "Bea potrzebuje tylko kilku monet",
-          ),
-        },
-        {
-          text: T(
-            "Lending coins is not allowed in Ripple Town",
-            "Münzen verleihen ist in Ripple Town nicht erlaubt",
-            "Pożyczanie monet jest zabronione w Ripple Town",
-          ),
-        },
-        {
-          text: T(
-            "Savers can ask for their coins back",
-            "Sparer können ihre Münzen zurückverlangen",
-            "Oszczędzający mogą w każdej chwili zażądać zwrotu",
-          ),
-          correct: true,
-        },
+        { text: T("Bea only needs a few coins", "Bea braucht nur wenige Münzen", "Bea potrzebuje tylko kilku monet") },
+        { text: T("Banks cannot lend coins", "Banken dürfen keine Münzen verleihen", "Banki nie mogą pożyczać monet") },
+        { text: T("Savers may ask for coins back", "Sparer können Münzen zurückfordern", "Oszczędzający mogą poprosić o zwrot monet"), correct: true },
       ],
-      hint: T(
-        "Think of Finn. He may come to get his coins on any day. So the bank needs some coins ready for him.",
-        "Denk an Finn. Er kann an jedem Tag kommen und seine Münzen holen. Darum braucht die Bank ein paar Münzen für ihn bereit.",
-        "Pomyśl o Finnie. Może przyjść po swoje monety w dowolnym dniu. Dlatego bank musi mieć monety przygotowane do wypłaty.",
-      ),
+      hint: T("Think of Finn. He may ask for his coins on any day.", "Denk an Finn. Er kann an jedem Tag nach seinen Münzen fragen.", "Pomyśl o Finnie. Może poprosić o swoje monety każdego dnia."),
     },
     {
       kind: "widget",
-      prompt: T(
-        "Set the bank so Bea gets her oven AND a bank run still works. Try Bank run, then press Check.",
-        "Stelle die Bank so ein, dass Bea ihren Ofen bekommt UND ein Ansturm klappt. Teste mit Ansturm, dann Prüfen.",
-        "Ustaw bank tak, aby Bea dostała piec ORAZ bank wytrzymał panikę bankową. Przetestuj to przyciskiem Panika bankowa, potem naciśnij Sprawdź.",
-      ),
+      prompt: T("Give Bea four coins. Keep enough ready for a bank run. Press Check.", "Gib Bea vier Münzen. Halte genug für einen Bankansturm bereit. Drücke Prüfen.", "Daj Bei cztery monety. Zostaw dość na panikę bankową. Naciśnij Sprawdź."),
       Widget: BalanceWidget,
-      hint: T(
-        "Bea needs 4 coins. And on a bank run day, enough coins must stay ready. Try Bank run!",
-        "Bea braucht 4 Münzen. Beim Ansturm müssen genug bereit bleiben. Probier ihn aus!",
-        "Bea potrzebuje 4 monet. W dniu paniki bankowej wystarczająco dużo monet musi zostać w skarbcu. Wypróbuj panikę bankową!",
-      ),
+      hint: T("Bea needs four coins. Then start a bank run to see how many coins must stay ready.", "Bea braucht vier Münzen. Starte dann einen Bankansturm und schau, wie viele bereit bleiben müssen.", "Bea potrzebuje czterech monet. Potem wywołaj panikę i sprawdź, ile monet musi zostać."),
     },
     {
       kind: "choice",
-      prompt: T(
-        "Sam pays Bea with a card. What does the bank do?",
-        "Sam bezahlt Bea mit einer Karte. Was macht die Bank?",
-        "Sam płaci Bei kartą. Co robi bank?",
-      ),
+      prompt: T("Sam pays Bea with a card. What changes?", "Sam bezahlt Bea mit Karte. Was ändert sich?", "Sam płaci Bei kartą. Co się zmienia?"),
       options: [
-        {
-          text: T(
-            "It changes numbers: less for Sam, more for Bea",
-            "Sie ändert Zahlen: weniger bei Sam, mehr bei Bea",
-            "Zmienia zapisy: mniej u Sama, więcej u Bei",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "It carries a bag of coins from Sam's house to Bea",
-            "Sie trägt einen Beutel Münzen von Sams Haus zu Bea",
-            "Niesie worek monet z domu Sama do Bei",
-          ),
-        },
-        {
-          text: T(
-            "It waits until Sam brings enough coins to the bank",
-            "Sie wartet, bis Sam genug Münzen zur Bank bringt",
-            "Czeka, aż Sam przyniesie wystarczająco dużo monet do banku",
-          ),
-        },
+        { text: T("A bag of coins travels home", "Ein Beutel Münzen wandert nach Hause", "Worek monet wędruje do domu") },
+        { text: T("Sam's number falls and Bea's rises", "Sams Zahl sinkt und Beas steigt", "Liczba Sama maleje, a Bei rośnie"), correct: true },
+        { text: T("The card makes new coins", "Die Karte macht neue Münzen", "Karta tworzy nowe monety") },
       ],
-      hint: T(
-        "No coins have to move. Money in a bank is mostly numbers on a computer, so the bank just changes the numbers.",
-        "Es müssen keine Münzen wandern. Geld auf der Bank besteht meistens aus Zahlen im Computer, also ändert die Bank nur die Zahlen.",
-        "Monety nie muszą wędrować. Pieniądze w banku to w większości zapisy w komputerze, więc bank po prostu aktualizuje liczby.",
-      ),
+      hint: T("A card payment changes records at the bank. Coins do not need to travel.", "Eine Kartenzahlung ändert Einträge bei der Bank. Münzen müssen nicht wandern.", "Płatność kartą zmienia zapisy w banku. Monety nie muszą wędrować."),
     },
   ],
   askDad: T(
-    "Do we keep any money at a bank? What do you think the bank does with it while it waits? And why do people feel safer with their money in a bank than under a bed?",
-    "Haben wir Geld auf der Bank? Was glaubst du, macht die Bank damit, solange es dort liegt? Und warum fühlen sich Menschen mit ihrem Geld auf der Bank sicherer als unter dem Bett?",
-    "Czy trzymamy pieniądze w banku? Jak myślisz, co bank z nimi robi, kiedy tam leżą? I dlaczego ludzie czują się bezpieczniej, trzymając pieniądze w banku niż pod łóżkiem?",
-  ),
+    "Why might a family keep money at a bank instead of under a bed?", "Warum bewahrt eine Familie Geld bei der Bank statt unter dem Bett auf?", "Dlaczego rodzina trzyma pieniądze w banku, a nie pod łóżkiem?"),
   realLife: {
-    title: {
-      en: "Banks in India",
-      de: "Banken in Deutschland",
-      pl: "Banki w Polsce",
-    },
-    body: {
-      en: "In India, the law protects money in bank accounts through DICGC (Deposit Insurance and Credit Guarantee Corporation, an RBI subsidiary). If a bank ever fails, savers get back up to ₹5,00,000 (5 lakh rupees) per person per bank. Banks are supervised by the Reserve Bank of India (RBI).",
-      de: "In Deutschland schützt das Gesetz Geld auf Sparkonten und Girokonten (Einlagensicherung). Geht eine Bank pleite, bekommen Sparer bis zu 100.000 Euro pro Person und Bank zurück. So lautet die EU-Regel im Oktober 2026. Auch die BaFin und die Europäische Zentralbank passen auf die Banken auf.",
-      pl: "W Polsce depozyty na kontach bankowych są chronione przez Bankowy Fundusz Gwarancyjny (BFG). W przypadku upadłości banku środki do równowartości 100 000 euro (w złotych) na osobę w danym banku są w 100% gwarantowane przez państwo. Nadzór nad bankami sprawuje Komisja Nadzoru Finansowego (KNF) i Narodowy Bank Polski (NBP).",
-    },
+    title: T("Banks in Germany", "Banken in Deutschland", "Banki w Niemczech"),
+    body: T(
+      "In Germany, money in many bank accounts is protected by deposit guarantee schemes. If a covered bank fails, the legal protection is up to 100,000 euros per person and bank. The Bundesbank and BaFin help supervise banks.",
+      "In Deutschland schützen Einlagensicherungen Geld auf vielen Bankkonten. Geht eine geschützte Bank pleite, sind bis zu 100.000 Euro pro Person und Bank gesetzlich abgesichert. Bundesbank und BaFin helfen bei der Bankenaufsicht.",
+      "W Niemczech pieniądze na wielu kontach chronią systemy gwarantowania depozytów. Gdy objęty ochroną bank upadnie, ustawowa ochrona wynosi do 100 000 euro na osobę i bank. Bundesbank i BaFin pomagają nadzorować banki.",
+    ),
   },
   factCard: {
     claims: [
-      {
-        text: {
-          en: "A bank's main role is to take in deposits from people who have money, pool them, and lend them to people who need funds. Banks act as financial intermediaries.",
-          de: "Die Hauptaufgabe einer Bank besteht darin, Einlagen anzunehmen, zu bündeln und an Kreditnehmer weiterzuleiten (Finanzintermediation).",
-          pl: "Główną rolą banku jest przyjmowanie depozytów, łączenie ich i udzielanie kredytów podmiotom potrzebującym finansowania (pośrednictwo finansowe).",
-        },
-        source: "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/banks",
-      },
-      {
-        text: {
-          en: "Banks operate with fractional reserves: they keep a fraction of deposits available because depositors rarely withdraw all funds simultaneously.",
-          de: "Banken arbeiten mit Teilreservern: Sie halten nur einen Teil als Barreserve, da Sparer ihr Geld selten gleichzeitig bar abheben.",
-          pl: "Banki działają w systemie rezerwy cząstkowej: utrzymują w gotowości tylko część środków, ponieważ klienci rzadko wypłacają wszystko naraz.",
-        },
-        source:
-          "https://publikationen.bundesbank.de/publikationen-de/schule-bildung/geld-und-geldpolitik-921580?article=3-banken-und-buchgeld-922604",
-      },
-      {
-        text: {
-          en: "A sudden wave of withdrawals where savers rush to pull out funds before liquid assets run dry is called a bank run.",
-          de: "Wenn viele Sparer aus Sorge gleichzeitig ihr Geld abheben wollen, spricht man von einem Bankansturm (Bank Run).",
-          pl: "Masowe i nagłe wycofywanie oszczędności przez zaniepokojonych klientów to panika bankowa (bank run).",
-        },
-        source:
-          "https://www.stlouisfed.org/publications/regional-economist/2023/may/interest-rate-risk-bank-runs",
-      },
-      {
-        text: {
-          en: "Statutory deposit insurance funds protect savers' deposits up to official limits (e.g. 100,000 EUR in the EU, 5 lakh INR in India), preventing panic.",
-          de: "Gesetzliche Einlagensicherungen schützen Bankguthaben bis zu gesetzlichen Höchstgrenzen (z. B. 100.000 EUR in der EU) und beruhigen Sparer.",
-          pl: "Ustawowe systemy gwarantowania depozytów (np. BFG w Polsce, 100 000 EUR) chronią oszczędności obywateli i zapobiegają panice.",
-        },
-        source:
-          "https://www.bundesbank.de/en/tasks/financial-supervision/individual-aspects/deposit-protection-622748",
-      },
-      {
-        text: {
-          en: "Most money today is electronic 'book money' created in the banking system; digital payments and card transfers update accounting ledgers without physical cash.",
-          de: "Das meiste Geld ist heute digitales Buchgeld; Kartenzahlungen und Überweisungen verändern Computereinträge ohne Münzen.",
-          pl: "Większość dzisiejszego pieniądza to pieniądz bezgotówkowy (elektroniczny); płatności kartą i przelewy aktualizują salda na kontach bez fizycznej gotówki.",
-        },
-        source: "https://www.bankofengland.co.uk/explainers/how-is-money-created",
-      },
+      { text: T("Banks take deposits and lend money, connecting savers and borrowers.", "Banken nehmen Einlagen an und verleihen Geld. Sie verbinden Sparer und Kreditnehmer.", "Banki przyjmują depozyty i pożyczają pieniądze. Łączą oszczędzających z pożyczkobiorcami."), source: "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/banks" },
+      { text: T("Banks need liquid funds because customers can withdraw money.", "Banken brauchen liquide Mittel, weil Kunden Geld abheben können.", "Banki potrzebują płynnych środków, ponieważ klienci mogą wypłacać pieniądze."), source: "https://publikationen.bundesbank.de/publikationen-de/schule-bildung/geld-und-geldpolitik-921580?article=3-banken-und-buchgeld-922604" },
+      { text: T("A rush by customers to withdraw deposits is called a bank run.", "Wenn viele Kunden Einlagen abheben wollen, heißt das Bankansturm.", "Gdy wielu klientów chce wypłacić depozyty, nazywa się to paniką bankową."), source: "https://www.stlouisfed.org/publications/regional-economist/2023/may/interest-rate-risk-bank-runs" },
+      { text: T("EU deposit protection covers up to 100,000 euros per depositor at a bank.", "Die EU-Einlagensicherung schützt bis zu 100.000 Euro pro Sparer bei einer Bank.", "Ochrona depozytów w UE obejmuje do 100 000 euro na osobę w banku."), source: "https://www.bundesbank.de/en/tasks/financial-supervision/individual-aspects/deposit-protection-622748" },
+      { text: T("Most money is bank deposits, and payments can change bank records without moving cash.", "Der größte Teil des Geldes sind Bankeinlagen. Zahlungen können Bankeinträge ohne Bargeld ändern.", "Większość pieniędzy to depozyty bankowe. Płatności mogą zmieniać zapisy bez gotówki."), source: "https://www.bankofengland.co.uk/explainers/how-is-money-created" },
     ],
     simplified: [
-      {
-        en: "The story simplifies bank lending as passing along Finn's exact coins; modern banks expand electronic balance sheets.",
-        de: "Die Geschichte vereinfacht die Kreditvergabe als Weitergabe von Finns Münzen; moderne Banken schaffen Buchgeld bei Kreditvergabe.",
-        pl: "Opowieść przedstawia pożyczanie jako przekazanie monet Finna; współczesne banki kreują pieniądz bezgotówkowy.",
-      },
-      {
-        en: "The toy uses simple integer arithmetic to illustrate liquidity reserves and bank runs.",
-        de: "Das Lernspiel nutzt einfache Zahlen, um Barreserven und Anstürme verständlich zu machen.",
-        pl: "Gra edukacyjna stosuje proste liczby, aby zilustrować rezerwy płynności oraz ryzyko paniki bankowej.",
-      },
-      {
-        en: "Official supervision (ECB, BaFin, KNF, RBI) and deposit guarantee schemes prevent historical runs in regulated markets.",
-        de: "Finanzaufsicht und Einlagensicherungsfonds sichern Stabilität in regulierten Bankensektoren.",
-        pl: "Nadzór finansowy (KNF, NBP, EBC) i fundusze gwarancyjne zapewniają stabilność w regulowanym sektorze bankowym.",
-      },
-      {
-        en: "Electronic money is introduced through ledger updates when paying with cards.",
-        de: "Elektronisches Buchgeld wird anhand von Saldenänderungen beim Kartenzahlen greifbar gemacht.",
-        pl: "Pojęcie pieniądza bezgotówkowego wyjaśniono poprzez zmianę zapisów na kontach przy płatności kartą.",
-      },
+      { en: "The story shows lending as moving Finn's coins to Bea. Modern bank lending changes bank balance sheets too.", de: "Die Geschichte zeigt Kreditvergabe als Weitergabe von Finns Münzen. Moderne Kredite verändern auch Bankbilanzen.", pl: "Historia pokazuje pożyczkę jako przekazanie monet Finna Bei. Współczesne kredyty zmieniają też bilanse banków." },
+      { en: "The toy uses a small fixed number of coins to show why a bank keeps funds ready.", de: "Das Lernspiel nutzt wenige feste Münzen, um bereite Mittel zu zeigen.", pl: "Gra używa małej stałej liczby monet, aby pokazać, dlaczego bank trzyma środki w gotowości." },
+      { en: "Deposit protection has eligibility rules and limits. The lesson uses the German legal limit as a simple example.", de: "Einlagensicherung hat Regeln und Grenzen. Die Lektion nutzt die deutsche gesetzliche Grenze als einfaches Beispiel.", pl: "Ochrona depozytów ma zasady i limity. Lekcja wykorzystuje niemiecki limit ustawowy jako prosty przykład." },
     ],
   },
 };

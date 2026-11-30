@@ -1,482 +1,86 @@
-import { CAST, Villager } from "../components/cast";
-import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Coin, NoSign, Person, Tag } from "../components/icons";
+import { CastPerson, Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
+import { NoSign } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
-import {
-  BankBuilding,
-  Bed,
-  Card,
-  Cat,
-  Door,
-  Ledger,
-  Oven,
-  Question,
-  Safe,
-  Shield,
-} from "./banks.icons";
+import bankUrl from "../kit/objects/bank.svg";
+import breadUrl from "../kit/objects/bread.svg";
+import coinUrl from "../kit/objects/coin.svg";
 
-/** Animated diagrams for the Banks lesson, one per story beat. `step` is how many taps so far. */
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-surface)";
+const TEAL = "var(--color-teal)";
+const RED = "var(--color-accent)";
+const SUN = "var(--color-sun)";
+const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) => lang === "pl" ? pl : lang === "de" ? de : en;
 
-const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
-  lang === "pl" ? pl : lang === "de" ? de : en;
-
-const numStyle = {
-  font: "800 30px ui-rounded, 'SF Pro Rounded', Nunito, system-ui, sans-serif",
-} as const;
-
-/** Beat 1: Finn hides coins under his bed. Is that safe? */
-export function BedDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Finn hides spare coins under his bed. A cat sits nearby. A bed is not a safe place.",
-        "Finn versteckt übrige Münzen unter seinem Bett. Eine Katze sitzt in der Nähe. Ein Bett ist kein sicherer Ort.",
-        "Finn chowa wolne monety pod łóżkiem. Kot siedzi obok. Łóżko nie jest bezpiecznym miejscem.",
-        lang,
-      )}
-    >
-      {step >= 1 && <Villager who="Finn" x={20} mood={step >= 3 ? "think" : "happy"} />}
-      {step === 1 && (
-        <>
-          <Pop>
-            <Coin x={170} y={168} size={46} />
-          </Pop>
-          <Pop>
-            <Coin x={224} y={168} size={46} />
-          </Pop>
-          <Pop>
-            <Coin x={278} y={168} size={46} />
-          </Pop>
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Pop x={360} y={70}>
-            <Bed size={200} />
-          </Pop>
-          <Pop>
-            <Coin x={412} y={216} size={34} />
-          </Pop>
-          <Pop>
-            <Coin x={448} y={216} size={34} />
-          </Pop>
-          <Pop>
-            <Coin x={484} y={216} size={34} />
-          </Pop>
-        </>
-      )}
-      {step >= 3 && (
-        <>
-          <Pop>
-            <Cat x={552} y={150} size={84} />
-          </Pop>
-          <Bubble x={44} y={8} w={112} h={66} thought tail="bottom-left">
-            <Question x={26} y={0} size={66} />
-          </Bubble>
-        </>
-      )}
-      {step >= 4 && (
-        <Pop>
-          <NoSign x={420} y={120} size={100} />
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+function Coin({ x, y, size = 48 }: { x: number; y: number; size?: number }) {
+  return <image href={coinUrl} x={x} y={y} width={size} height={size} aria-hidden="true" />;
+}
+function Bank({ x, y, size = 170 }: { x: number; y: number; size?: number }) {
+  return <image href={bankUrl} x={x} y={y} width={size} height={size} aria-hidden="true" />;
+}
+function Oven({ x, y, lit = false }: { x: number; y: number; lit?: boolean }) {
+  return <g transform={`translate(${x} ${y})`}><rect width="116" height="116" rx="22" fill={RED} stroke={INK} strokeWidth="5"/><rect x="25" y="43" width="66" height="55" rx="28" fill={INK}/><path d="M58 88c-18-13-9-33 3-43 0 13 15 18 6 43Z" fill={lit ? SUN : "var(--color-surface-sunken)"}/><path d="M22 23h72" stroke={PAPER} strokeWidth="7" strokeLinecap="round"/><circle cx="32" cy="23" r="5" fill={INK}/><circle cx="58" cy="23" r="5" fill={INK}/><circle cx="84" cy="23" r="5" fill={INK}/></g>;
+}
+function Bed({ x, y }: { x: number; y: number }) {
+  return <g transform={`translate(${x} ${y})`}><rect x="8" y="65" width="184" height="34" rx="12" fill="var(--color-river)" stroke={INK} strokeWidth="5"/><rect x="8" y="32" width="50" height="66" rx="12" fill={TEAL} stroke={INK} strokeWidth="5"/><rect x="58" y="48" width="134" height="27" rx="13" fill={PAPER} stroke={INK} strokeWidth="5"/><path d="M25 99v25m150-25v25" stroke={INK} strokeWidth="8" strokeLinecap="round"/></g>;
+}
+function Safe({ x, y }: { x: number; y: number }) {
+  return <g transform={`translate(${x} ${y})`}><rect width="118" height="118" rx="20" fill={TEAL} stroke={INK} strokeWidth="5"/><circle cx="59" cy="59" r="30" fill={PAPER} stroke={INK} strokeWidth="5"/><circle cx="59" cy="59" r="9" fill={SUN}/><path d="M59 25v68M25 59h68" stroke={INK} strokeWidth="5"/></g>;
+}
+function Card({ x, y }: { x: number; y: number }) {
+  return <g transform={`translate(${x} ${y})`}><rect width="120" height="76" rx="14" fill={TEAL} stroke={INK} strokeWidth="5"/><path d="M4 29h112" stroke={INK} strokeWidth="9"/><rect x="17" y="47" width="28" height="14" rx="4" fill={SUN}/></g>;
 }
 
-/** Beat 2: Bea wants an oven that costs 4 coins and has to borrow them. */
-export function OvenDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Bea wants a new oven that costs 4 coins. She has to borrow them, but who has coins to spare?",
-        "Bea möchte einen neuen Ofen, der 4 Münzen kostet. Sie muss sie sich leihen, aber wer hat Münzen übrig?",
-        "Bea chce nowy piec, który kosztuje 4 monety. Musi je pożyczyć, ale kto ma wolne monety?",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Villager who="Bea" x={20} mood="think" />
-          <Bubble x={44} y={8} w={112} h={66} thought tail="bottom-left">
-            <Oven x={28} y={4} size={58} lit />
-          </Bubble>
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Pop x={196} y={92}>
-            <Tag size={130}>
-              <text
-                x="60"
-                y="62"
-                textAnchor="middle"
-                fill="#23383f"
-                style={{
-                  font: "800 30px ui-rounded, 'SF Pro Rounded', Nunito, system-ui, sans-serif",
-                }}
-              >
-                4
-              </text>
-            </Tag>
-          </Pop>
-          <Pop>
-            <Coin x={336} y={114} size={66} />
-          </Pop>
-        </>
-      )}
-      {step >= 3 && (
-        <>
-          {[410, 480, 550].map((x) => (
-            <Pop key={x} x={x} y={90}>
-              <Door size={90} />
-              <Question x={21} y={37} size={48} color="#fff" />
-            </Pop>
-          ))}
-        </>
-      )}
-    </DiagramCanvas>
-  );
+export function SafeHomeDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Finn hides coins under a bed, which is not a safe home.", "Finn versteckt Münzen unter einem Bett. Das ist kein sicheres Zuhause.", "Finn chowa monety pod łóżkiem. To nie jest bezpieczny dom.", lang)}>
+    {step >= 1 && <Villager who="Finn" x={30} mood={step > 2 ? "think" : "happy"} />}
+    {step >= 2 && <><Pop><Bed x={290} y={98}/></Pop><Pop><Coin x={365} y={210}/><Coin x={418} y={210}/><Coin x={471} y={210}/></Pop></>}
+    {step >= 3 && <Pop x={520} y={140}><CastPerson who="Pip" mood="think" size={88}/><text className="diagram-name" x="44" y="112" textAnchor="middle">?</text></Pop>}
+    {step >= 4 && <Pop><NoSign x={360} y={103} size={110}/></Pop>}
+  </DiagramCanvas>;
 }
-
-/** Beat 3: the bank, the deposit, and the notebook of whose coins are whose. */
-export function DepositDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Finn makes a deposit: he brings his coins to the bank, and the bank writes down that they are Finn's.",
-        "Finn macht eine Einzahlung: Er bringt seine Münzen zur Bank, und die Bank schreibt auf, dass sie Finn gehören.",
-        "Finn robi wpłatę: przynosi swoje monety do banku, a bank zapisuje, że należą do Finna.",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Pop x={430} y={54}>
-            <BankBuilding size={190} />
-          </Pop>
-          <TermChip x={430} y={0} w={190}>
-            {alt("bank", "Bank", "bank", lang)}
-          </TermChip>
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Villager who="Finn" x={10} />
-          <Pop>
-            <Coin x={205} y={112} size={44} />
-          </Pop>
-          <Pop>
-            <Coin x={255} y={112} size={44} />
-          </Pop>
-          <Pop>
-            <Coin x={305} y={112} size={44} />
-          </Pop>
-          <Arrow from={[155, 170]} to={[415, 170]} />
-        </>
-      )}
-      {step >= 3 && (
-        <TermChip x={165} y={196} w={250}>
-          {alt("deposit", "Einzahlung", "wpłata", lang)}
-        </TermChip>
-      )}
-      {step >= 4 && (
-        <Bubble x={215} y={2} w={190} h={78} tail="bottom-right">
-          <Ledger x={20} y={8} size={62} />
-          <Person {...CAST.Finn} x={112} y={6} size={64} />
-        </Bubble>
-      )}
-    </DiagramCanvas>
-  );
-}
-
-/** Beat 4: Bea borrows saved coins from the bank, buys the oven, pays back later. */
 export function LendDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Bea asks the bank for 4 coins. The bank lends her some of the saved coins. She buys her oven and pays the coins back later.",
-        "Bea bittet die Bank um 4 Münzen. Die Bank leiht ihr einige der gesparten Münzen. Sie kauft ihren Ofen und zahlt die Münzen später zurück.",
-        "Bea prosi bank o 4 monety. Bank pożycza jej część zaoszczędzonych monet. Bea kupuje piec i spłaca monety później.",
-        lang,
-      )}
-    >
-      <Pop x={16} y={26}>
-        <BankBuilding size={190} />
-      </Pop>
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <Pop key={i}>
-          <Coin x={22 + i * 32} y={226} size={30} />
-        </Pop>
-      ))}
-      {step >= 1 && (
-        <>
-          <Villager who="Bea" x={490} y={100} size={120} />
-          {step < 3 && (
-            <Bubble x={420} y={4} w={200} h={74} tail="bottom-right">
-              {[0, 1, 2, 3].map((i) => (
-                <Coin key={i} x={14 + i * 42} y={18} size={38} />
-              ))}
-            </Bubble>
-          )}
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          {[0, 1, 2, 3].map((i) => (
-            <Pop key={i}>
-              <Coin x={254 + i * 46} y={90} size={40} />
-            </Pop>
-          ))}
-          <Arrow from={[222, 150]} to={[470, 150]} />
-        </>
-      )}
-      {step >= 3 && (
-        <Pop>
-          <Oven x={500} y={0} size={96} lit />
-        </Pop>
-      )}
-      {step >= 4 && (
-        <>
-          <Arrow from={[470, 204]} to={[222, 204]} color="#1b8a9a" />
-          {[0, 1, 2, 3].map((i) => (
-            <Pop key={i}>
-              <Coin x={254 + i * 46} y={218} size={40} />
-            </Pop>
-          ))}
-        </>
-      )}
-    </DiagramCanvas>
-  );
+  return <DiagramCanvas label={alt("Bea needs four coins for an oven. The bank lends coins, then Bea bakes bread and pays them back.", "Bea braucht vier Münzen für einen Ofen. Die Bank leiht sie und Bea zahlt sie zurück.", "Bea potrzebuje czterech monet na piec. Bank je pożycza, a Bea je oddaje.", lang)}>
+    {step >= 1 && <><Villager who="Bea" x={18} mood="think"/><Pop><Oven x={410} y={52}/></Pop><Pop><Coin x={390} y={185}/><Coin x={440} y={185}/><Coin x={490} y={185}/><Coin x={540} y={185}/></Pop></>}
+    {step >= 2 && <><Pop><Bank x={238} y={60}/></Pop><Arrow from={[250, 162]} to={[165, 162]} color={TEAL}/></>}
+    {step >= 3 && <><Pop><Oven x={410} y={52} lit/></Pop><Pop><image href={breadUrl} x="523" y="104" width="75" height="75" aria-hidden="true"/></Pop></>}
+    {step >= 4 && <Arrow from={[160, 220]} to={[294, 220]} color={TEAL}/>}
+  </DiagramCanvas>;
 }
-
-/** Beat 5: savers may ask any day, so the bank keeps coins ready in its safe. */
+export function DepositDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={alt("Finn brings coins to the bank as a deposit. The bank records that the coins are his.", "Finn bringt Münzen als Einzahlung zur Bank. Die Bank notiert, dass sie ihm gehören.", "Finn przynosi monety do banku jako wpłatę. Bank zapisuje, że należą do niego.", lang)}>
+    {step >= 1 && <><Pop><Bank x={398} y={52}/></Pop><TermChip x={420} y={6} w={180}>{alt("bank", "Bank", "bank", lang)}</TermChip></>}
+    {step >= 2 && <><Villager who="Finn" x={20}/><Pop><Coin x={188} y={145}/><Coin x={240} y={145}/><Coin x={292} y={145}/></Pop><Arrow from={[155, 170]} to={[386, 170]} color={TEAL}/></>}
+    {step >= 3 && <TermChip x={175} y={222} w={230}>{alt("deposit", "Einzahlung", "wpłata", lang)}</TermChip>}
+    {step >= 4 && <Pop x={230} y={34}><rect width="130" height="80" rx="15" fill={PAPER} stroke={INK} strokeWidth="5"/><path d="M22 28h86m-86 20h86m-86 20h54" stroke={TEAL} strokeWidth="6" strokeLinecap="round"/><text x="105" y="69" className="diagram-name">Finn</text></Pop>}
+  </DiagramCanvas>;
+}
 export function ReadyDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Finn may ask for his coins on any day. The bank keeps some coins ready in its safe, so it can hand them back.",
-        "Finn kann an jedem Tag nach seinen Münzen fragen. Die Bank hält einige Münzen im Tresor bereit und kann sie zurückgeben.",
-        "Finn może poprosić o swoje monety w dowolnym dniu. Bank trzyma część monet w skarbcu w gotowości do zwrotu.",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Villager who="Finn" x={10} mood={step >= 3 ? "happy" : "think"} />
-          <Bubble x={44} y={4} w={112} h={66} tail="bottom-left">
-            <Coin x={34} y={10} size={44} />
-          </Bubble>
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Pop x={300} y={46}>
-            <BankBuilding size={190} />
-          </Pop>
-          <Pop x={500} y={110}>
-            <Safe size={124} />
-          </Pop>
-          <Pop>
-            <Coin x={506} y={70} size={36} />
-          </Pop>
-          <Pop>
-            <Coin x={546} y={70} size={36} />
-          </Pop>
-          <Pop>
-            <Coin x={586} y={70} size={36} />
-          </Pop>
-        </>
-      )}
-      {step >= 3 && (
-        <>
-          <Arrow from={[290, 196]} to={[165, 196]} />
-          <Pop>
-            <Coin x={196} y={140} size={46} />
-          </Pop>
-        </>
-      )}
-    </DiagramCanvas>
-  );
+  return <DiagramCanvas label={alt("Finn can ask for coins back, so the bank keeps some ready in a safe.", "Finn kann Münzen zurückfordern. Darum hält die Bank einige im Tresor bereit.", "Finn może poprosić o zwrot monet, więc bank trzyma część w sejfie.", lang)}>
+    {step >= 1 && <Villager who="Finn" x={24} mood="think"/>}
+    {step >= 2 && <><Pop><Bank x={248} y={58}/></Pop><Pop><Safe x={480} y={105}/></Pop><Pop><Coin x={495} y={73}/><Coin x={540} y={73}/><Coin x={585} y={73}/></Pop></>}
+    {step >= 3 && <><Arrow from={[260, 205]} to={[170, 205]} color={TEAL}/><Pop><Coin x={185} y={166}/></Pop></>}
+  </DiagramCanvas>;
 }
-
-/** Beat 6: many savers come at once. That is a bank run. */
 export function RunDiagram({ lang, step }: DiagramProps) {
-  const queue: Array<keyof typeof CAST> = ["Pim", "Pip", "Sam", "Finn"];
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Many savers come to the bank on the same day, but some coins are with Bea. This is called a bank run.",
-        "Viele Sparer kommen am selben Tag zur Bank, aber ein Teil der Münzen ist bei Bea. Das heißt Ansturm auf die Bank.",
-        "Wielu oszczędzających przychodzi do banku tego samego dnia, lecz część monet ma Bea. To panika bankowa.",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Pop x={330} y={70}>
-            <BankBuilding size={170} />
-          </Pop>
-          {queue.map((who, i) => (
-            <Pop key={who} x={4 + i * 80} y={120}>
-              <Person {...CAST[who]} mood={step >= 2 ? "sad" : "think"} size={84} />
-            </Pop>
-          ))}
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Villager who="Bea" x={530} y={110} size={100} name="" />
-          <Pop>
-            <Coin x={518} y={218} size={34} />
-          </Pop>
-          <Pop>
-            <Coin x={554} y={218} size={34} />
-          </Pop>
-          <Pop>
-            <Coin x={590} y={218} size={34} />
-          </Pop>
-        </>
-      )}
-      {step >= 3 && (
-        <TermChip x={130} y={4} w={380}>
-          {alt("bank run", "Ansturm auf die Bank", "panika bankowa", lang)}
-        </TermChip>
-      )}
-    </DiagramCanvas>
-  );
+  return <DiagramCanvas label={alt("Many savers arrive at the bank together. This is a bank run.", "Viele Sparer kommen zusammen zur Bank. Das ist ein Bankansturm.", "Wielu oszczędzających przychodzi razem do banku. To panika bankowa.", lang)}>
+    {step >= 1 && <><Pop><Bank x={275} y={54}/></Pop>{(["Pim", "Pip", "Sam", "Finn"] as const).map((who, index) => <Pop key={who} x={12 + index * 74} y={145}><CastPerson who={who} mood="sad" size={74}/></Pop>)}</>}
+    {step >= 2 && <><Villager who="Bea" x={510} y={128} size={100}/><Pop><Coin x={530} y={220}/><Coin x={574} y={220}/></Pop></>}
+    {step >= 3 && <TermChip x={130} y={4} w={380}>{alt("bank run", "Bankansturm", "panika bankowa", lang)}</TermChip>}
+  </DiagramCanvas>;
 }
-
-/** Beat 7: the law protects savers' money. */
 export function ProtectDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "In real life the law protects the money savers keep in a bank. This is called deposit protection.",
-        "In echt schützt das Gesetz das Geld, das Sparer auf der Bank haben. Das heißt Einlagensicherung.",
-        "W prawdziwym życiu prawo chroni pieniądze oszczędzających w banku. Nazywa się to ochroną depozytów.",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Villager who="Finn" x={10} mood={step >= 3 ? "happy" : "think"} />
-          <Pop x={430} y={54}>
-            <BankBuilding size={190} />
-          </Pop>
-          <Pop>
-            <Coin x={205} y={122} size={44} />
-          </Pop>
-          <Pop>
-            <Coin x={255} y={122} size={44} />
-          </Pop>
-          <Pop>
-            <Coin x={305} y={122} size={44} />
-          </Pop>
-          <Arrow from={[155, 182]} to={[415, 182]} />
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Pop x={276} y={4}>
-            <Shield size={104} />
-          </Pop>
-          <TermChip x={135} y={208} w={290}>
-            {alt("deposit protection", "Einlagensicherung", "ochrona depozytów", lang)}
-          </TermChip>
-        </>
-      )}
-      {step >= 3 && (
-        <Bubble x={44} y={4} w={118} h={70} thought tail="bottom-left">
-          <Shield x={12} y={10} size={50} />
-          <Coin x={68} y={14} size={42} />
-        </Bubble>
-      )}
-    </DiagramCanvas>
-  );
+  return <DiagramCanvas label={alt("Deposit protection shields a saver’s bank money up to a legal limit.", "Einlagensicherung schützt Geld auf der Bank bis zur gesetzlichen Grenze.", "Ochrona depozytów zabezpiecza pieniądze w banku do limitu ustawowego.", lang)}>
+    {step >= 1 && <><Villager who="Finn" x={28}/><Pop><Bank x={400} y={65}/></Pop><Arrow from={[170, 165]} to={[380, 165]} color={TEAL}/></>}
+    {step >= 2 && <><Pop x={252} y={28}><path d="M58 0 112 20v52c0 35-25 62-54 76C29 134 4 107 4 72V20Z" fill={TEAL} stroke={INK} strokeWidth="5"/><path d="m30 73 19 18 37-43" fill="none" stroke={PAPER} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/></Pop><TermChip x={155} y={220} w={300}>{alt("deposit protection", "Einlagensicherung", "ochrona depozytów", lang)}</TermChip></>}
+    {step >= 3 && <Pop><Coin x={284} y={95} size={62}/></Pop>}
+  </DiagramCanvas>;
 }
-
-/** One small number tile: a person's head and a number that changes. */
-function NumberTile({
-  x,
-  who,
-  from,
-  to,
-  step,
-}: {
-  x: number;
-  who: keyof typeof CAST;
-  from: number;
-  to: number;
-  step: number;
-}) {
-  return (
-    <Pop x={x} y={198}>
-      <rect width="170" height="64" rx="16" fill="#fff" stroke="#23383f" strokeWidth="4" />
-      <Person {...CAST[who]} x={6} y={8} size={48} />
-      {step >= 3 ? (
-        <>
-          <text
-            x="84"
-            y="42"
-            textAnchor="middle"
-            fill="#8a97a0"
-            style={{ ...numStyle, textDecoration: "line-through" }}
-          >
-            {from}
-          </text>
-          <text x="118" y="42" textAnchor="middle" fill="#23383f" style={numStyle}>
-            {"\u2192"}
-          </text>
-          <text x="152" y="42" textAnchor="middle" fill="#1b8a9a" style={numStyle}>
-            {to}
-          </text>
-        </>
-      ) : (
-        <text x="118" y="42" textAnchor="middle" fill="#23383f" style={numStyle}>
-          {from}
-        </text>
-      )}
-    </Pop>
-  );
-}
-
-/** Beat 8: Sam pays Bea with a card; the bank only changes numbers. */
 export function CardDiagram({ lang, step }: DiagramProps) {
-  return (
-    <DiagramCanvas
-      label={alt(
-        "Sam pays Bea with a card. No coins move. The bank changes numbers: Sam's goes down, Bea's goes up.",
-        "Sam bezahlt Bea mit einer Karte. Es wandern keine Münzen. Die Bank ändert Zahlen: Sams wird kleiner, Beas wird größer.",
-        "Sam płaci Bei kartą. Żadne monety się nie ruszają. Bank zmienia zapisy: stan konta Sama maleje, a Bei rośnie.",
-        lang,
-      )}
-    >
-      {step >= 1 && (
-        <>
-          <Villager who="Sam" x={10} y={60} size={110} />
-          <Villager who="Bea" x={520} y={60} size={110} />
-          <Arrow from={[135, 150]} to={[510, 150]} width={5} />
-          <Pop>
-            <Card x={282} y={100} size={76} />
-          </Pop>
-        </>
-      )}
-      {step >= 2 && (
-        <>
-          <Pop x={265} y={0}>
-            <BankBuilding size={110} />
-          </Pop>
-          <Pop>
-            <Coin x={410} y={22} size={54} />
-          </Pop>
-          <Pop>
-            <NoSign x={410} y={22} size={54} />
-          </Pop>
-          <NumberTile x={145} who="Sam" from={10} to={8} step={step} />
-          <NumberTile x={325} who="Bea" from={5} to={7} step={step} />
-        </>
-      )}
-    </DiagramCanvas>
-  );
+  return <DiagramCanvas label={alt("Sam pays Bea by card. The bank changes their numbers without moving coins.", "Sam bezahlt Bea mit Karte. Die Bank ändert Zahlen ohne Münzen zu bewegen.", "Sam płaci Bei kartą. Bank zmienia liczby bez przenoszenia monet.", lang)}>
+    {step >= 1 && <><Villager who="Sam" x={20}/><Villager who="Bea" x={488}/><Arrow from={[160, 160]} to={[470, 160]} color={TEAL}/><Pop><Card x={260} y={118}/></Pop></>}
+    {step >= 2 && <Pop><Bank x={250} y={4} size={130}/></Pop>}
+    {step >= 3 && <><Pop x={130} y={212}><rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4"/><text x="20" y="36" className="diagram-name">Sam</text><text x="136" y="37" className="diagram-name">10 → 8</text></Pop><Pop x={340} y={212}><rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4"/><text x="20" y="36" className="diagram-name">Bea</text><text x="132" y="37" className="diagram-name">5 → 7</text></Pop></>}
+  </DiagramCanvas>;
 }
