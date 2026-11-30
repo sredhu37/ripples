@@ -108,7 +108,6 @@
   "Flour costs 1 coin. Firewood for the oven costs 1 coin.": "Flour costs one coin. Firewood for the oven costs one coin.",
   "For 100 coins, Finn pays back 105 at 5 percent. At 10 percent, he pays back 110.": "For one hundred coins, Finn pays back one hundred five at five percent. At ten percent, he pays back one hundred ten.",
   "For her 10 coins, Mira got a 50% share of the ice cream cart.": "For her ten coins, Mira got a fifty percent share of the ice cream cart.",
-  "Four hours with 3 coins each: 4 times 3 makes 12 coins.": "Four hours with three coins each: four times three makes twelve coins.",
   "From those 10 coins, he puts 2 into the pot as taxes.": "From those ten coins, he puts two into the pot as taxes.",
   "Half of 10 scoops is 5 scoops. Look at the scoops next to the price tag. Move the sliders until exactly 5 are bright.": "Half of ten scoops is five scoops. Look at the scoops next to the price tag. Move the sliders until exactly five are bright.",
   "He even has 1 euro left. Same rupees, a better day!": "He even has one euro left. Same rupees, a better day!",
@@ -136,7 +135,6 @@
   "In 1989 at CERN in Switzerland, British scientist Tim Berners-Lee invented the World Wide Web.": "In nineteen eighty-nine at CERN in Switzerland, British scientist Tim Berners-Lee invented the World Wide Web.",
   "In September 1939, aggressive expansion ignited World War 2 across continents.": "In September nineteen thirty-nine, aggressive expansion ignited World War Two across continents.",
   "In a shop he spots a toy car. The price tag says 6 euros.": "In a shop he spots a toy car. The price tag says six euros.",
-  "In every one of those hours she earns 3 coins.": "In every one of those hours she earns three coins.",
   "In the 1840s, English mathematician Ada Lovelace studied Charles Babbage's mechanical engine.": "In the eighteen forties, English mathematician Ada Lovelace studied Charles Babbage's mechanical engine.",
   "In the 1960s, computer scientists invented a clever technique called packet switching.": "In the nineteen sixties, computer scientists invented a clever technique called packet switching.",
   "In the summer of 1914, a political crisis in Sarajevo sparked a chain reaction.": "In the summer of nineteen fourteen, a political crisis in Sarajevo sparked a chain reaction.",
@@ -179,7 +177,6 @@
   "On May 9, 1950, French foreign minister Robert Schuman announced an ingenious plan.": "On May ninth, nineteen fifty, French foreign minister Robert Schuman announced an ingenious plan.",
   "On sunny days, villagers fill the square and buy all 8 fresh loaves.": "On sunny days, villagers fill the square and buy all eight fresh loaves.",
   "One year later, Finn pays the coins back. But he does not pay back only 100 coins. He pays back 105!": "One year later, Finn pays the coins back. But he does not pay back only one hundred coins. He pays back one hundred five!",
-  "Pay is often counted by the hour. Bea gets 3 coins for each hour that she works.": "Pay is often counted by the hour. Bea gets three coins for each hour that she works.",
   "People who earn more usually put in more. Bea earns 20 coins and Finn only 10, so Bea puts more in the pot.": "People who earn more usually put in more. Bea earns twenty coins and Finn only ten, so Bea puts more in the pot.",
   "Pim says: Bea, I can lend you 40 coins. You can give them back to me later.": "Pim says: Bea, I can lend you forty coins. You can give them back to me later.",
   "Pip asks for a fresh trout and hands Finn 3 coins.": "Pip asks for a fresh trout and hands Finn three coins.",
@@ -189,7 +186,6 @@
   "Pip hands over the 4 coins and gets 4 sweets.": "Pip hands over the four coins and gets four sweets.",
   "Pip spends all 4 coins on sweets every week. What happens to the bike?": "Pip spends all four coins on sweets every week. What happens to the bike?",
   "Pip wants a fresh fish and offers 3 coins. Drag the fish to Pip's basket to make the sale.": "Pip wants a fresh fish and offers three coins. Drag the fish to Pip's basket to make the sale.",
-  "Pip wants some, too. Pip gives Bea 3 coins for the bread.": "Pip wants some, too. Pip gives Bea three coins for the bread.",
   "Pip wants the bike in 4 weeks and 1 coin for sweets weekly. Set the bike coins, press Check.": "Pip wants the bike in four weeks and one coin for sweets weekly. Set the bike coins, press Check.",
   "Powered by water wheels and mechanical presses, workers cut 100 leather soles a day.": "Powered by water wheels and mechanical presses, workers cut one hundred leather soles a day.",
   "Print some new coins, but keep a loaf at 2 coins. Use the buttons, then press Check.": "Print some new coins, but keep a loaf at two coins. Use the buttons, then press Check.",
@@ -288,5 +284,9 @@
   "Anjali changes the price tag. Now one apple costs 33 coins.": "Anjali changes the price tag. Now one apple costs thirty-three coins.",
   "If Anjali brings 20 apples but only 5 otters come, what will happen to the price?": "If Anjali brings twenty apples but only five otters come, what will happen to the price?",
   "20 apples, 5 otters: many more apples than otters who want one.": "Twenty apples, five otters: many more apples than otters who want one.",
-  "Before the storm: 10 apples, 10 otters. After the storm: 3 apples, still 10 otters. What happens to the price?": "Before the storm: ten apples, ten otters. After the storm: three apples, still ten otters. What happens to the price?"
+  "Before the storm: 10 apples, 10 otters. After the storm: 3 apples, still 10 otters. What happens to the price?": "Before the storm: ten apples, ten otters. After the storm: three apples, still ten otters. What happens to the price?",
+  "Each of those hours brings 3 coins.": "Each of those hours brings three coins.",
+  "Four hours with 3 coins each: 4 times 3 is 12 coins.": "Four hours with three coins each: four times three is twelve coins.",
+  "Pay is often counted by the hour. Bea gets 3 coins for each hour.": "Pay is often counted by the hour. Bea gets three coins for each hour.",
+  "Pip wants bread, too. Pip gives Bea 3 coins for it.": "Pip wants bread, too. Pip gives Bea three coins for it."
 }
