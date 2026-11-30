@@ -1,15 +1,25 @@
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import type { ReactElement } from "react";
-import { CAST } from "../components/cast";
+import { CastPerson } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, clientToDiagram } from "../components/diagram";
-import { Apple, Bread, Coin, Fish, NoSign, Person, Shoe } from "../components/icons";
+import { NoSign } from "../components/icons";
 import type { Mood } from "../components/icons";
-import { ActionPrompt, Stage, ToyButton } from "../lesson/toolkit";
+import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import { resolveText, type Text } from "../lesson/types";
 import type { Lang } from "../progress";
 import { sfx } from "../sound";
+import { Obj, objUrl, type ObjName } from "./money.kit";
+import "./money.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
+
+/** What a loaf of bread costs in Ripple Town. The story and the pay widget both use it. */
+export const BREAD_PRICE = 2;
+
+/** True when the coins on the counter are exactly the price. */
+export function isExactPrice(placed: number): boolean {
+  return placed === BREAD_PRICE;
+}
 
 type Who = "Bea" | "Sam";
 type Phase = "barter" | "coins" | "sell" | "bread" | "done";
@@ -37,49 +47,39 @@ const START: Board = {
   talk: null,
 };
 
-// Triangle Coordinates (viewBox 640 x 280)
-// Finn: bottom-left
+// Triangle coordinates (viewBox 640 x 280): Finn bottom-left, Bea top-centre, Sam bottom-right.
+// Finn is raised so his 44 high item chip below him stays inside the 280 high scene.
 const FINN_X = 50;
-// Raised so Finn's 44 high item chip below him stays inside the 280 high scene.
 const FINN_Y = 110;
-
-// Bea: top-center
 const BEA_X = 275;
 const BEA_Y = 12;
-
-// Sam: bottom-right
 const SAM_X = 495;
 const SAM_Y = 125;
 
 const PERSON = 92;
 
-function Villager({
+const pick = (lang: Lang, en: string, de: string, pl: string) =>
+  lang === "pl" ? pl : lang === "de" ? de : en;
+
+function Figure({
   x,
   y,
   mood,
-  hat,
-  shirt,
-  name,
+  who,
   isTarget,
   targetLabel,
-  onClick,
 }: {
   x: number;
   y: number;
   mood: Mood;
-  hat: "fisher" | "baker" | "cap";
-  shirt: string;
-  name: string;
+  who: "Finn" | "Bea" | "Sam";
   isTarget?: boolean;
   targetLabel?: string;
-  onClick?: () => void;
 }) {
   return (
     <g
       transform={`translate(${x} ${y})`}
       className={isTarget ? "drop-target active-target" : "drop-target"}
-      onClick={onClick}
-      style={{ cursor: isTarget ? "pointer" : "default" }}
     >
       {isTarget && (
         <rect
@@ -91,20 +91,20 @@ function Villager({
           className="target-glow"
         />
       )}
-      <Person hat={hat} shirt={shirt} mood={mood} y={0} size={PERSON} />
+      <CastPerson who={who} mood={mood} size={PERSON} />
       <text
         className="diagram-name"
-        data-testid={`name-${name}`}
+        data-testid={`name-${who}`}
         x={PERSON / 2}
         y={PERSON + 20}
         textAnchor="middle"
       >
-        {name}
+        {who}
       </text>
       {isTarget && targetLabel && (
         <text
           className="target-badge-text"
-          data-testid={`drop-${name}`}
+          data-testid={`drop-${who}`}
           x={PERSON / 2}
           y={PERSON + 42}
           textAnchor="middle"
@@ -131,24 +131,15 @@ function MiniHasWants({
 }) {
   return (
     <g transform={`translate(${x} ${y})`} className="has-wants-tag">
-      <rect
-        x={0}
-        y={0}
-        width={92}
-        height={52}
-        rx={12}
-        fill="#ffffff"
-        stroke="#cbd5e1"
-        strokeWidth={2}
-      />
-      <g transform="translate(6 6)">{has}</g>
-      <Arrow from={[42, 22]} to={[54, 22]} width={2.5} head={6} />
-      <g transform="translate(56 6)">{wants}</g>
+      <rect x={0} y={0} width={92} height={52} rx={12} className="mn-tag-box" />
+      <g transform="translate(6 8)">{has}</g>
+      <Arrow from={[42, 22]} to={[54, 22]} width={2.5} head={6} color="var(--color-ink)" />
+      <g transform="translate(56 8)">{wants}</g>
       <text className="diagram-tiny" x={21} y={44} textAnchor="middle">
-        {lang === "pl" ? "ma" : lang === "en" ? "has" : "hat"}
+        {pick(lang, "has", "hat", "ma")}
       </text>
       <text className="diagram-tiny" x={71} y={44} textAnchor="middle">
-        {lang === "pl" ? "chce" : lang === "en" ? "wants" : "will"}
+        {pick(lang, "wants", "will", "chce")}
       </text>
     </g>
   );
@@ -186,16 +177,8 @@ function nextAction(phase: Phase): Text | null {
   return null;
 }
 
-/** Interactive drag-and-drop triangle trade toy where kids experience circular exchange. */
-export function TradeBoard({
-  lang,
-  onBread,
-  mode = "toy",
-}: {
-  lang: Lang;
-  onBread?: () => void;
-  mode?: "toy" | "quiz";
-}) {
+/** The drag-and-drop trade toy: barter fails, coins make the trade work. */
+export function TradeBoard({ lang, onBread }: { lang: Lang; onBread?: () => void }) {
   const [b, setB] = useState<Board>(START);
   const [dragging, setDragging] = useState<"fish" | "coins" | null>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
@@ -238,7 +221,7 @@ export function TradeBoard({
       ...b,
       phase: "bread",
       fish: false,
-      coins: 2,
+      coins: BREAD_PRICE,
       talk: { n, who: "Sam", kind: "coins" },
       say: T(
         "Sam buys the fish! He gives Finn 2 shiny coins.",
@@ -288,12 +271,13 @@ export function TradeBoard({
     setDragPos(null);
 
     if (!containerRef.current) return;
+    // clientToDiagram keeps the drop right when CSS shrinks or centres the drawing (#506).
     const at = clientToDiagram(containerRef.current, e.clientX, e.clientY);
     if (!at) return;
     const relX = at.x;
     const relY = at.y;
 
-    // Hit tests for Bea (top-center) and Sam (bottom-right)
+    // Forgiving drop areas around Bea (top-centre) and Sam (bottom-right).
     const hitBea =
       relX >= BEA_X - 25 &&
       relX <= BEA_X + PERSON + 25 &&
@@ -339,19 +323,19 @@ export function TradeBoard({
         : "think";
   const targetBea = (b.phase === "barter" && b.fish) || (b.phase === "bread" && b.coins > 0);
   const targetSam = b.phase === "sell" && b.fish;
+  const dropHere = pick(lang, "Drop here", "Hier ablegen", "Upuść tutaj");
 
   return (
     <Stage
-      label={
-        lang === "pl"
-          ? "Finn, Bea i Sam w Ripple Town"
-          : lang === "de"
-            ? "Finn, Bea und Sam in Ripple Town"
-            : "Finn, Bea and Sam in Ripple Town"
-      }
+      label={pick(
+        lang,
+        "Finn, Bea and Sam in Ripple Town",
+        "Finn, Bea und Sam in Ripple Town",
+        "Finn, Bea i Sam w Ripple Town",
+      )}
     >
       <div
-        className="trade trade-interactive"
+        className="trade trade-interactive mn-board"
         ref={containerRef}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -361,83 +345,68 @@ export function TradeBoard({
         }}
       >
         <DiagramCanvas
-          label={
-            lang === "pl"
-              ? "Finn na dole po lewej ma rybę. Bea u góry na środku ma chleb i chce butów. Sam na dole po prawej ma buty i chce jabłek."
-              : lang === "de"
-                ? "Finn unten links hat Fisch. Bea oben in der Mitte hat Brot und will Schuhe. Sam unten rechts hat Schuhe und will Äpfel."
-                : "Finn at bottom left has fish. Bea at top center has bread and wants shoes. Sam at bottom right has shoes and wants apples."
-          }
+          label={pick(
+            lang,
+            "Finn at bottom left has fish. Bea at top center has bread and wants shoes. Sam at bottom right has shoes and wants apples.",
+            "Finn unten links hat Fisch. Bea oben in der Mitte hat Brot und will Schuhe. Sam unten rechts hat Schuhe und will Äpfel.",
+            "Finn na dole po lewej ma rybę. Bea u góry na środku ma chleb i chce butów. Sam na dole po prawej ma buty i chce jabłek.",
+          )}
         >
-          {/* Subtle triangle guide path in background */}
+          {/* Triangle guide path in the background */}
           <polygon
             points={`${FINN_X + PERSON / 2},${FINN_Y + PERSON / 2} ${BEA_X + PERSON / 2},${BEA_Y + PERSON / 2} ${SAM_X + PERSON / 2},${SAM_Y + PERSON / 2}`}
-            fill="none"
-            stroke="#e2e8f0"
-            strokeWidth={3}
-            strokeDasharray="6 6"
+            className="mn-guide"
           />
 
-          {/* Three Villagers in Triangle Form */}
-          <Villager x={FINN_X} y={FINN_Y} mood={finnMood} {...CAST.Finn} name="Finn" />
-
-          <Villager
+          <Figure x={FINN_X} y={FINN_Y} mood={finnMood} who="Finn" />
+          <Figure
             x={BEA_X}
             y={BEA_Y}
             mood="happy"
-            {...CAST.Bea}
-            name="Bea"
+            who="Bea"
             isTarget={targetBea}
-            targetLabel={
-              lang === "pl" ? "Upuść tutaj" : lang === "de" ? "Hier ablegen" : "Drop here"
-            }
+            targetLabel={dropHere}
           />
-
-          <Villager
+          <Figure
             x={SAM_X}
             y={SAM_Y}
             mood="happy"
-            {...CAST.Sam}
-            name="Sam"
+            who="Sam"
             isTarget={targetSam}
-            targetLabel={
-              lang === "pl" ? "Upuść tutaj" : lang === "de" ? "Hier ablegen" : "Drop here"
-            }
+            targetLabel={dropHere}
           />
 
-          {/* Has / Wants Cards for Bea and Sam */}
           <MiniHasWants
             x={BEA_X + PERSON + 14}
             y={BEA_Y + 12}
             lang={lang}
-            has={<Bread size={32} />}
-            wants={<Shoe size={32} />}
+            has={<Obj name="bread" w={32} />}
+            wants={<Obj name="shoe" w={32} />}
           />
-
           <MiniHasWants
             x={SAM_X - 104}
             y={SAM_Y + 14}
             lang={lang}
-            has={<Shoe size={32} />}
-            wants={<Apple size={32} />}
+            has={<Obj name="shoe" w={32} />}
+            wants={<Obj name="apple" w={28} />}
           />
 
-          {/* Finn's Inventory at Bottom-Left */}
+          {/* Finn's things, bottom-left. The whole chip is the drag handle. */}
           {b.fish && (
             <g
               transform={`translate(${FINN_X - 4} ${FINN_Y + PERSON + 26})`}
               className="draggable-source"
-              data-testid="fish-chip"
               onPointerDown={(e) => handlePointerDown("fish", e)}
               style={{ cursor: "grab" }}
             >
-              <rect x={0} y={0} width={96} height={44} rx={12} className="drag-item-glow" />
-              <g transform="translate(4 2)">
-                <Fish size={38} />
+              <rect x={-14} y={-14} width={124} height={72} className="mn-hit" />
+              <g data-testid="fish-chip">
+                <rect x={0} y={0} width={96} height={44} rx={12} className="drag-item-glow" />
+                <Obj name="fish" x={6} y={9} w={42} />
+                <text className="diagram-tiny-bold" x={72} y={26} textAnchor="middle">
+                  {pick(lang, "Fish", "Fisch", "Ryba")}
+                </text>
               </g>
-              <text className="diagram-tiny-bold" x={54} y={26} textAnchor="middle">
-                {lang === "pl" ? "Ryba" : lang === "en" ? "Fish" : "Fisch"}
-              </text>
             </g>
           )}
 
@@ -448,41 +417,28 @@ export function TradeBoard({
               onPointerDown={(e) => handlePointerDown("coins", e)}
               style={{ cursor: "grab" }}
             >
-              <rect x={0} y={0} width={100} height={44} rx={12} className="drag-item-glow" />
-              <g transform="translate(6 3)">
-                <Coin size={36} />
+              <rect x={-14} y={-14} width={128} height={72} className="mn-hit" />
+              <g data-testid="coins-chip">
+                <rect x={0} y={0} width={100} height={44} rx={12} className="drag-item-glow" />
+                <Obj name="coin" x={6} y={6} w={32} />
+                <Obj name="coin" x={36} y={6} w={32} />
+                <text className="diagram-tiny-bold" x={82} y={26} textAnchor="middle">
+                  {b.coins}
+                </text>
               </g>
-              <g transform="translate(32 3)">
-                <Coin size={36} />
-              </g>
-              <text className="diagram-tiny-bold" x={76} y={26} textAnchor="middle">
-                2
-              </text>
             </g>
           )}
 
           {b.bread && (
             <g transform={`translate(${FINN_X + 6} ${FINN_Y + PERSON + 26})`}>
-              <rect
-                x={0}
-                y={0}
-                width={80}
-                height={44}
-                rx={12}
-                fill="#eef8ef"
-                stroke="#38a169"
-                strokeWidth={2}
-              />
-              <g transform="translate(4 3)">
-                <Bread size={38} />
-              </g>
-              <text className="diagram-tiny-bold" x={52} y={26} textAnchor="middle">
-                {lang === "pl" ? "Chleb" : lang === "en" ? "Bread" : "Brot"}
+              <rect x={0} y={0} width={80} height={44} rx={12} className="mn-chip-done" />
+              <Obj name="bread" x={6} y={6} w={44} />
+              <text className="diagram-tiny-bold" x={62} y={26} textAnchor="middle">
+                {pick(lang, "Bread", "Brot", "Chleb")}
               </text>
             </g>
           )}
 
-          {/* Villager Speech Bubbles */}
           {b.talk && (
             <Bubble
               key={b.talk.n}
@@ -494,18 +450,18 @@ export function TradeBoard({
             >
               {b.talk.kind === "no" && (
                 <>
-                  <Fish x={8} y={6} size={36} />
-                  <NoSign x={8} y={6} size={36} />
-                  <Shoe x={56} y={5} size={38} />
+                  <Obj name="fish" x={8} y={14} w={42} />
+                  <NoSign x={8} y={7} size={36} />
+                  <Obj name="shoe" x={58} y={11} w={40} />
                 </>
               )}
               {b.talk.kind === "coins" && (
                 <>
-                  <Coin x={12} y={6} size={36} />
-                  <Coin x={52} y={6} size={36} />
+                  <Obj name="coin" x={16} y={7} w={36} />
+                  <Obj name="coin" x={56} y={7} w={36} />
                 </>
               )}
-              {b.talk.kind === "bread" && <Bread x={32} y={5} size={38} />}
+              {b.talk.kind === "bread" && <Obj name="bread" x={26} y={8} w={56} />}
             </Bubble>
           )}
         </DiagramCanvas>
@@ -522,8 +478,12 @@ export function TradeBoard({
               zIndex: 9999,
             }}
           >
-            {dragging === "fish" && <Fish size={56} />}
-            {dragging === "coins" && <Coin size={56} />}
+            <img
+              src={objUrl(dragging === "fish" ? "fish" : "coin")}
+              width={56}
+              alt=""
+              aria-hidden="true"
+            />
           </div>
         )}
 
@@ -536,31 +496,113 @@ export function TradeBoard({
             <ActionPrompt lang={lang}>{resolveText(prompt, lang)}</ActionPrompt>
             {b.phase === "coins" && (
               <ToyButton onClick={doBringCoins}>
-                {lang === "pl"
-                  ? "Wprowadź monety do miasta"
-                  : lang === "de"
-                    ? "Münzen in die Stadt bringen"
-                    : "Bring coins to town"}
+                {pick(
+                  lang,
+                  "Bring coins to town",
+                  "Münzen in die Stadt bringen",
+                  "Wprowadź monety do miasta",
+                )}
               </ToyButton>
             )}
           </div>
         ) : (
           <div className="guided-done">
-            <span>
-              {lang === "pl"
-                ? "Finn ma chleb!"
-                : lang === "de"
-                  ? "Finn hat Brot!"
-                  : "Finn has bread!"}
-            </span>
-            {mode === "toy" && (
-              <button type="button" className="restart-link" onClick={() => setB(START)}>
-                {lang === "pl" ? "Jeszcze raz" : lang === "de" ? "Noch einmal" : "Try again"}
-              </button>
-            )}
+            <span>{pick(lang, "Finn has bread!", "Finn hat Brot!", "Finn ma chleb!")}</span>
+            <button type="button" className="restart-link" onClick={() => setB(START)}>
+              {pick(lang, "Try again", "Noch einmal", "Jeszcze raz")}
+            </button>
           </div>
         )}
       </div>
     </Stage>
+  );
+}
+
+const PURSE = 5;
+
+function CoinButton({ lang, on, onClick }: { lang: Lang; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      className="mn-coin"
+      aria-label={
+        on
+          ? pick(lang, "Take coin back", "Münze zurücknehmen", "Zabierz monetę")
+          : pick(
+              lang,
+              "Put coin on the counter",
+              "Münze auf den Tresen legen",
+              "Połóż monetę na ladzie",
+            )
+      }
+      onClick={() => {
+        sfx.tap();
+        onClick();
+      }}
+    >
+      <img src={objUrl("coin" as ObjName)} alt="" aria-hidden="true" />
+    </button>
+  );
+}
+
+/**
+ * Widget question: Bea's bread costs BREAD_PRICE coins. The child moves coins from Finn's
+ * purse to the counter and presses Check. A coin tap can always be undone, so nothing locks.
+ */
+export function PayWidget({
+  lang,
+  onAnswer,
+}: {
+  lang: Lang;
+  onAnswer: (correct: boolean) => void;
+}) {
+  const [onCounter, setOnCounter] = useState<boolean[]>(() => Array(PURSE).fill(false));
+  const placed = onCounter.filter(Boolean).length;
+  const toggle = (i: number) => setOnCounter((c) => c.map((v, k) => (k === i ? !v : v)));
+  return (
+    <div className="mn-pay">
+      <div className="mn-pay-top">
+        <svg viewBox="0 0 100 100" className="mn-pay-person" aria-hidden="true">
+          <CastPerson who="Bea" size={100} />
+        </svg>
+        <div
+          className="mn-price"
+          role="img"
+          aria-label={pick(
+            lang,
+            "Bread costs 2 coins",
+            "Brot kostet 2 Münzen",
+            "Chleb kosztuje 2 monety",
+          )}
+        >
+          <img src={objUrl("bread")} alt="" width={64} />
+          <span aria-hidden="true">=</span>
+          {Array.from({ length: BREAD_PRICE }, (_, i) => (
+            <img key={i} src={objUrl("coin")} alt="" width={36} />
+          ))}
+        </div>
+      </div>
+      <div className="mn-pay-row">
+        <span className="mn-pay-label">
+          {pick(lang, "On the counter", "Auf dem Tresen", "Na ladzie")}
+        </span>
+        <div className="mn-pay-coins mn-counter">
+          {onCounter.map((on, i) =>
+            on ? <CoinButton key={i} lang={lang} on onClick={() => toggle(i)} /> : null,
+          )}
+        </div>
+      </div>
+      <div className="mn-pay-row">
+        <span className="mn-pay-label">
+          {pick(lang, "Finn's coins", "Finns Münzen", "Monety Finna")}
+        </span>
+        <div className="mn-pay-coins">
+          {onCounter.map((on, i) =>
+            on ? null : <CoinButton key={i} lang={lang} on={false} onClick={() => toggle(i)} />,
+          )}
+        </div>
+      </div>
+      {placed > 0 && <CheckButton lang={lang} onClick={() => onAnswer(isExactPrice(placed))} />}
+    </div>
   );
 }
