@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LABEL, fakeFamily, openTrail, steps, type Lang } from "./evidence";
+import { LABEL, fakeFamily, openLessonFromMap, openTrail, steps, type Lang } from "./evidence";
 
 // CI passes the ids of lessons whose src/content/<id>.* files changed.
 const fromEnv = (process.env.LESSON_IDS ?? "")
@@ -17,7 +17,7 @@ test("lesson header: sound switch, steady Start over, one progress bar, fits 360
   await page.setViewportSize({ width: 360, height: 780 });
   await fakeFamily(page, { kids: [{ lang: "en", badges: ["money"], muted: true }] });
   await openTrail(page);
-  await page.locator(".trail .stop-done button.place").click();
+  await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
 
   // Start over is in the DOM from the first step, disabled there.
@@ -53,7 +53,7 @@ for (const width of [360, 390, 1366]) {
     await page.setViewportSize({ width, height: 900 });
     await fakeFamily(page, { kids: [{ lang: "en", badges: ["money"], muted: true }] });
     await openTrail(page);
-    await page.locator(".trail .stop-done button.place").click();
+    await openLessonFromMap(page);
     const next = page.getByRole("button", { name: "Next", exact: true });
     const toy = page.locator(".lesson-body .stage-wrap").first();
     for (let i = 0; i < MAX_STORY_STEPS && (await toy.count()) === 0; i += 1) {
@@ -93,11 +93,10 @@ for (const id of LESSON_IDS) {
       await fakeFamily(page, { kids: [{ lang, badges: [id] }] });
       await openTrail(page);
 
-      const stop = page.locator(".trail .stop-done button.place");
-      await expect(stop).toHaveCount(1);
-      await stop.scrollIntoViewIfNeeded();
+      await expect(page.locator(".map-stone-done")).toHaveCount(1);
+      await page.locator(".map-stone-done").scrollIntoViewIfNeeded();
       await step();
-      await stop.click();
+      await openLessonFromMap(page);
 
       await expect(page.locator(".lesson-title")).toBeVisible();
       await expect(

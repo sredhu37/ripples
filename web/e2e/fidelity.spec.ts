@@ -46,7 +46,7 @@ test("fidelity: river trail map and lesson 4 scenario screens", async ({ page })
   await page.waitForTimeout(800);
 
   // Scroll to show the river map wrap with landmarks and trail stops
-  await page.locator(".river-map-wrap").scrollIntoViewIfNeeded();
+  await page.locator(".map-frame").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await step();
 

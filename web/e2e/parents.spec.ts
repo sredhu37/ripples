@@ -19,7 +19,7 @@ test("parents: a Paused lesson is missing from the lesson list", async ({ page }
 test("parents: settings opened from a kid's trail change that kid's lessons", async ({ page }) => {
   const api = await fakeFamily(page, { kids: [{ nickname: "Ava" }, { nickname: "Ben" }] });
   await openTrail(page, "Ben");
-  const stops = page.locator(".trail button.place");
+  const stops = page.locator(".map-stone");
   await expect(stops.first()).toContainText("1. What is money?");
 
   await passParentGate(page, async () => {});
@@ -43,7 +43,7 @@ test("parents: family settings sit behind the maths gate and control the trail",
   const step = await steps(page, "parents");
   const api = await fakeFamily(page);
   await openTrail(page);
-  const stops = page.locator(".trail button.place");
+  const stops = page.locator(".map-stone");
   await expect(stops.first()).toContainText("1. What is money?");
   await step();
 

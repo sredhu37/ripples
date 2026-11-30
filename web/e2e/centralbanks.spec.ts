@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { LABEL, fakeFamily, openTrail, steps } from "./evidence";
+import { LABEL, fakeFamily, openLessonFromMap, openTrail, steps } from "./evidence";
 
 test("centralbanks: say no to the mayor, then lend only against collateral", async ({ page }) => {
   const step = await steps(page, "centralbanks-toy");
   await fakeFamily(page, { kids: [{ lang: "en", badges: ["centralbanks"] }] });
   await openTrail(page);
-  await page.locator(".trail .stop-done button.place").click();
+  await openLessonFromMap(page);
 
   const toy = page.locator(".lesson-body .stage-wrap");
   const next = page.getByRole("button", { name: LABEL.next.en, exact: true });

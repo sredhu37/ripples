@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import manifestDe from "../src/voice/manifest.de.json" with { type: "json" };
 import manifestEn from "../src/voice/manifest.en.json" with { type: "json" };
 import { lineKey } from "../src/voice/key";
-import { fakeFamily, openTrail, steps } from "./evidence";
+import { fakeFamily, openLessonFromMap, openTrail, steps } from "./evidence";
 
 const MANIFEST: Record<string, Record<string, string>> = { en: manifestEn, de: manifestDe };
 
@@ -55,7 +55,7 @@ test("voice: Otto's greeting plays its voice file, also offline after the first 
   // The greeting shows the kid's name; its voice file says the line without it.
   const speaker = page.getByRole("button", { name: "Read aloud" });
   const first = await fileFor(page, () => speaker.click());
-  const id = MANIFEST.en[lineKey("Hi! Pick a place on the trail.")];
+  const id = MANIFEST.en[lineKey("Hi! Tap the red stone to start.")];
   expect(first.url()).toContain(`/audio/en/${id}.m4a`);
   expect(first.status()).toBe(200);
   await expect.poll(async () => (await played(page)).files, { timeout: 10_000 }).toBe(1);
@@ -79,7 +79,7 @@ test("voice: a German kid hears Kerstin's file for the German greeting", async (
   const response = await fileFor(page, () =>
     page.getByRole("button", { name: "Vorlesen" }).click(),
   );
-  const id = MANIFEST.de[lineKey("Hallo! Such dir einen Ort auf dem Pfad aus.")];
+  const id = MANIFEST.de[lineKey("Hallo! Tippe auf den roten Stein, um zu starten.")];
   expect(response.url()).toContain(`/audio/de/${id}.m4a`);
   await expect.poll(async () => (await played(page)).files, { timeout: 10_000 }).toBe(1);
 });
@@ -96,7 +96,7 @@ test("voice: a line without a voice file falls back to the device voice", async 
   await page.getByRole("button", { name: "Read aloud" }).click();
   await expect
     .poll(async () => (await played(page)).device, { timeout: 10_000 })
-    .toEqual(["Hi Ava! Pick a place on the trail."]);
+    .toEqual(["Hi Ava! Tap the red stone to start."]);
   expect((await played(page)).files).toBe(0);
 });
 
@@ -107,7 +107,7 @@ test("voice: inside a lesson Otto reads each new line by himself", async ({ page
   // The trail map stays tap to hear: nothing played yet.
   expect((await played(page)).files).toBe(0);
 
-  await page.locator(".trail .stop-done button.place").click();
+  await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
   const lines = async () => {
     const p = await played(page);
@@ -127,7 +127,7 @@ test("voice: Sound off plays nothing inside a lesson", async ({ page }) => {
   await spyOnSound(page);
   await fakeFamily(page, { kids: [{ badges: ["money"], muted: true }] });
   await openTrail(page);
-  await page.locator(".trail .stop-done button.place").click();
+  await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();

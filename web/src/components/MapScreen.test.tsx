@@ -17,7 +17,11 @@ function changeInput(input: HTMLInputElement, value: string) {
   input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
-async function renderMap(progress: Progress, paused?: ReadonlySet<string>) {
+async function renderMap(
+  progress: Progress,
+  paused?: ReadonlySet<string>,
+  onOpenLesson: (id: string) => void = () => {},
+) {
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -30,7 +34,7 @@ async function renderMap(progress: Progress, paused?: ReadonlySet<string>) {
         returning={false}
         onLang={() => {}}
         onToggleMute={() => {}}
-        onOpenLesson={() => {}}
+        onOpenLesson={onOpenLesson}
         onParents={() => {}}
         onTimeline={() => {}}
         avatar="Finn"
@@ -156,6 +160,119 @@ describe("MapScreen kid switch", () => {
     const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
     const labels = Array.from(container.querySelectorAll(".labeled-btn")).map((b) => b.textContent);
     expect(labels).toEqual(["Sound", "Timeline", "Parents"]);
+    done();
+  });
+});
+
+const stoneButton = (container: HTMLElement, n: number) =>
+  container.querySelectorAll<HTMLButtonElement>(".map-stone")[n - 1];
+const cardText = (container: HTMLElement) =>
+  container.querySelector(".map-stone-card")?.textContent ?? "";
+
+describe("MapScreen stone card", () => {
+  it("opens on the open stone with its number, title and a Start button", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    const card = container.querySelector(".map-stone-card")!;
+    expect(card.querySelector(".map-card-count")?.textContent).toBe("Lesson 1 of 12");
+    expect(card.querySelector("h2")?.textContent).toBe("What is money?");
+    expect(card.querySelector("button")?.textContent).toBe("Start");
+    // Only the number, the title and the action: no place name, no summary.
+    expect(card.children).toHaveLength(3);
+    expect(card.getAttribute("aria-live")).toBe("polite");
+    done();
+  });
+
+  it("names the open lesson on a locked stone, whichever locked stone is tapped", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    for (const n of [2, 5]) {
+      await act(async () => stoneButton(container, n).click());
+      expect(cardText(container)).toContain(`Lesson ${n} of 12`);
+      expect(cardText(container)).toContain("Finish lesson 1 first");
+      expect(container.querySelector(".map-stone-card button")).toBeNull();
+    }
+    done();
+  });
+
+  it("points at the red stone, not the one before the tapped stone", async () => {
+    const progress: Progress = { ...emptyProgress(), name: "Ava", badges: ["money", "work"] };
+    const { container, done } = await renderMap(progress);
+    await act(async () => stoneButton(container, 6).click());
+    expect(cardText(container)).toContain("Finish lesson 3 first");
+    done();
+  });
+
+  it("opens a done lesson only from the card button, not from the stone", async () => {
+    const onOpenLesson = vi.fn();
+    const progress: Progress = { ...emptyProgress(), name: "Ava", badges: ["money"] };
+    const { container, done } = await renderMap(progress, undefined, onOpenLesson);
+    await act(async () => stoneButton(container, 1).click());
+    expect(onOpenLesson).not.toHaveBeenCalled();
+    const button = container.querySelector<HTMLButtonElement>(".map-stone-card button")!;
+    expect(button.textContent).toBe("Play again");
+    await act(async () => button.click());
+    expect(onOpenLesson).toHaveBeenCalledWith("money");
+    done();
+  });
+
+  it("counts only the lessons left on the map", async () => {
+    const progress: Progress = { ...emptyProgress(), name: "Ava", disabledLessons: ["work"] };
+    const { container, done } = await renderMap(progress);
+    await act(async () => stoneButton(container, 2).click());
+    expect(cardText(container)).toContain("Lesson 2 of 11");
+    expect(cardText(container)).toContain("Finish lesson 1 first");
+    done();
+  });
+
+  it("speaks German and Polish", async () => {
+    const de = await renderMap({ ...emptyProgress(), name: "Ava", lang: "de" });
+    await act(async () => stoneButton(de.container, 2).click());
+    expect(cardText(de.container)).toContain("Lektion 2 von 12");
+    expect(cardText(de.container)).toContain("Schließe zuerst Lektion 1 ab");
+    de.done();
+    const pl = await renderMap({ ...emptyProgress(), name: "Ava", lang: "pl" });
+    expect(pl.container.querySelector(".map-stone-card button")?.textContent).toBe("Zacznij");
+    await act(async () => stoneButton(pl.container, 3).click());
+    expect(cardText(pl.container)).toContain("Najpierw ukończ lekcję 1");
+    pl.done();
+  });
+});
+
+describe("MapScreen Otto", () => {
+  it("is the only Otto, says what to tap and points while a stone is open", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    expect(container.querySelectorAll(".otto")).toHaveLength(1);
+    expect(container.querySelector(".hello")).toBeNull();
+    expect(container.querySelector(".map-otto .bubble")?.textContent).toBe(
+      "Hi Ava! Tap the red stone to start.",
+    );
+    expect(container.querySelector(".otto")?.getAttribute("data-pose")).toBe("point");
+    done();
+  });
+
+  it("welcomes a returning kid and waves when every lesson is done", async () => {
+    const all = {
+      ...emptyProgress(),
+      name: "Ava",
+      badges: CURRICULUM_GROUPS.flatMap((g) => g.lessonIds),
+    };
+    const { container, done } = await renderMap(all);
+    expect(container.querySelector(".map-otto .bubble")?.textContent).toBe(
+      "You earned every badge on this trail!",
+    );
+    expect(container.querySelector(".otto")?.getAttribute("data-pose")).toBe("wave");
+    done();
+  });
+});
+
+describe("MapScreen place names", () => {
+  it("are plain text: no icon, not focusable", async () => {
+    const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    const labels = container.querySelectorAll<HTMLElement>(".map-place-label");
+    expect(labels.length).toBeGreaterThan(5);
+    for (const label of labels) {
+      expect(label.querySelector("svg, img, button, .kit-icon")).toBeNull();
+      expect(label.tabIndex).toBe(-1);
+    }
     done();
   });
 });

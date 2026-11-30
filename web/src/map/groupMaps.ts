@@ -28,6 +28,8 @@ export type MapLayout = {
   size: { width: number; height: number };
   labels: MapLabel[];
   overlayZones: Record<string, unknown>;
+  /** Phone map: on open, scroll so the current stone sits this far from the top of the screen. */
+  scrollCurrentStoneToScreenY?: number;
 };
 export type GroupMap = {
   id: string;

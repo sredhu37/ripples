@@ -138,10 +138,10 @@ test("family settings: lessons are chosen per profile", async ({ page }) => {
   await page.getByRole("button", { name: "Back to kids" }).click();
   await page.locator(".back-btn").click();
   await page.getByRole("button", { name: "Ava", exact: true }).click();
-  await expect(page.locator(".trail button.place").first()).toContainText("1. Work and pay");
+  await expect(page.locator(".map-stone").first()).toContainText("1. Work and pay");
   await page.getByRole("button", { name: "Switch profile: Ava" }).click();
   await page.getByRole("button", { name: "Ben", exact: true }).click();
-  await expect(page.locator(".trail button.place").first()).toContainText("1. What is money?");
+  await expect(page.locator(".map-stone").first()).toContainText("1. What is money?");
   await step();
 });
 
