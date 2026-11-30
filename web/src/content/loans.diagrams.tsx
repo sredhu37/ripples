@@ -1,7 +1,8 @@
-import { CAST, Villager } from "../components/cast";
+import { CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Bread, Clock, Coin, NoSign, Person, Tag } from "../components/icons";
+import { Clock, NoSign, Tag } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
+import { Bread, Coin } from "./loans.objects";
 import { Coat, DownTrend, Jar, Oven, Plus, Tick, Warning } from "./loans.icons";
 
 /** Animated diagrams for the Loans lesson, one per story beat. `step` is how many taps so far. */
@@ -86,7 +87,7 @@ export function BigOvenDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Bea" x={20} mood={step >= 4 ? "sad" : "think"} />
           {step < 2 && (
-            <Bubble x={90} y={2} w={110} h={72} thought tail="bottom-left">
+            <Bubble x={90} y={8} w={110} h={72} thought tail="bottom-left">
               <Oven x={18} y={4} size={64} />
             </Bubble>
           )}
@@ -108,7 +109,14 @@ export function BigOvenDiagram({ lang, step }: DiagramProps) {
         <Pop x={450} y={60}>
           <Tag size={150}>
             <Coin x={44} y={18} size={38} />
-            <text x="62" y="73" textAnchor="middle" fontSize="26" fontWeight="800" fill="#23383f">
+            <text
+              x="62"
+              y="73"
+              textAnchor="middle"
+              fontSize="26"
+              fontWeight="800"
+              fill="var(--color-ink)"
+            >
               40
             </text>
           </Tag>
@@ -149,9 +157,9 @@ export function LoanDiagram({ lang, step }: DiagramProps) {
       {step >= 2 && (
         <>
           <Villager who="Bea" x={500} y={80} size={120} />
-          <Bubble x={30} y={0} w={140} h={64} tail="bottom-left">
+          <Bubble x={30} y={8} w={140} h={64} tail="bottom-left">
             <Coin x={14} y={6} size={50} />
-            <text x="82" y="44" fontSize="30" fontWeight="800" fill="#23383f">
+            <text x="82" y="44" fontSize="30" fontWeight="800" fill="var(--color-ink)">
               40
             </text>
           </Bubble>
@@ -219,7 +227,7 @@ export function BuyOvenDiagram({ lang, step }: DiagramProps) {
       {step >= 3 && (
         <>
           <Villager who="Finn" x={540} y={110} size={90} />
-          <Arrow from={[456, 140]} to={[526, 140]} color="#1b8a9a" />
+          <Arrow from={[456, 140]} to={[526, 140]} color="var(--color-teal)" />
           <Bubble x={500} y={10} w={116} h={60} tail="bottom-right">
             <Coin x={12} y={8} size={42} />
             <Coin x={60} y={8} size={42} />
@@ -258,7 +266,7 @@ export function PayBackDiagram({ lang, step }: DiagramProps) {
         </>
       )}
       {step >= 2 && (
-        <Bubble x={40} y={0} w={150} h={52} thought tail="bottom-left">
+        <Bubble x={40} y={8} w={150} h={52} thought tail="bottom-left">
           <Bread x={14} y={2} size={46} />
           <Arrow from={[68, 26]} to={[92, 26]} width={4} head={9} />
           <Coin x={98} y={4} size={44} />
@@ -268,12 +276,18 @@ export function PayBackDiagram({ lang, step }: DiagramProps) {
         <>
           {[0, 1, 2, 3, 4].map((i) => (
             <Pop key={i} x={190 + i * 58} y={196}>
-              <rect width="50" height="62" rx="10" fill="#fff" stroke="#23383f" strokeWidth="3.5" />
-              <rect width="50" height="16" rx="8" fill="#1b8a9a" />
+              <rect
+                width="50"
+                height="62"
+                rx="10"
+                fill="var(--color-surface)"
+                stroke="var(--color-ink)"
+                strokeWidth="3.5"
+              />
+              <rect width="50" height="16" rx="8" fill="var(--color-teal)" />
               <Coin x={7} y={20} size={36} />
             </Pop>
           ))}
-          \n{" "}
         </>
       )}
     </DiagramCanvas>
@@ -284,7 +298,7 @@ export function PayBackDiagram({ lang, step }: DiagramProps) {
 export function ReasonsDiagram({ lang, step }: DiagramProps) {
   const badge = (x: number, n: number) => (
     <g>
-      <circle cx={x} cy={44} r={20} fill="#1b8a9a" />
+      <circle cx={x} cy={44} r={20} fill="var(--color-teal)" />
       <text x={x} y={53} textAnchor="middle" className="chip-text" style={{ fontSize: 24 }}>
         {n}
       </text>
@@ -297,8 +311,8 @@ export function ReasonsDiagram({ lang, step }: DiagramProps) {
       width={140}
       height={244}
       rx={22}
-      fill="#fff"
-      stroke="#23383f"
+      fill="var(--color-surface)"
+      stroke="var(--color-ink)"
       strokeWidth="3.5"
     />
   );
@@ -314,9 +328,9 @@ export function ReasonsDiagram({ lang, step }: DiagramProps) {
       {step >= 1 && (
         <>
           <Villager who="Pim" x={14} y={80} size={120} mood="think" />
-          <Bubble x={24} y={0} w={126} h={58} thought tail="bottom-left">
+          <Bubble x={24} y={8} w={126} h={58} thought tail="bottom-left">
             <Coin x={10} y={6} size={46} />
-            <text x="60" y="42" fontSize="28" fontWeight="800" fill="#23383f">
+            <text x="60" y="42" fontSize="28" fontWeight="800" fill="var(--color-ink)">
               40+
             </text>
           </Bubble>
@@ -335,7 +349,7 @@ export function ReasonsDiagram({ lang, step }: DiagramProps) {
         <Pop>
           {panel(325)}
           {badge(395, 2)}
-          <Person {...CAST.Bea} mood="sad" x={336} y={84} size={70} />
+          <CastPerson who="Bea" mood="sad" x={324} y={62} size={116} />
           <Coin x={412} y={104} size={44} />
           <NoSign x={406} y={98} size={56} />
           <TermChip x={335} y={196} w={120}>
@@ -371,7 +385,7 @@ export function ExtraDiagram({ lang, step }: DiagramProps) {
           <Villager who="Pim" x={500} y={80} size={120} />
           <Villager who="Bea" x={20} y={80} size={120} />
           {step === 1 && (
-            <Bubble x={400} y={0} w={92} h={56} tail="bottom-right">
+            <Bubble x={400} y={8} w={92} h={56} tail="bottom-right">
               <Plus x={8} y={10} size={34} />
               <Coin x={44} y={7} size={40} />
             </Bubble>
@@ -408,7 +422,7 @@ export function ExtraDiagram({ lang, step }: DiagramProps) {
               height="74"
               rx="37"
               fill="none"
-              stroke="#f08a2e"
+              stroke="var(--color-accent)"
               strokeWidth="5"
               strokeDasharray="12 8"
             />
@@ -453,18 +467,18 @@ export function CarefulDiagram({ lang, step }: DiagramProps) {
       {step >= 2 && (
         <Pop>
           <Coin x={290} y={6} size={50} />
-          <rect x="290" y={62} width="60" height="170" rx="10" fill="#f08a2e" />
+          <rect x="290" y={62} width="60" height="170" rx="10" fill="var(--color-accent)" />
           <Bread x={360} y={116} size={50} />
-          <rect x="360" y="172" width="60" height="60" rx="10" fill="#4fa75a" />
+          <rect x="360" y="172" width="60" height="60" rx="10" fill="var(--color-teal)" />
         </Pop>
       )}
       {step >= 3 && (
         <Pop>
           <Tick x={494} y={40} size={64} />
           <Coin x={470} y={134} size={50} />
-          <rect x={470} y={190} width="60" height="42" rx="10" fill="#f08a2e" />
+          <rect x={470} y={190} width="60" height="42" rx="10" fill="var(--color-accent)" />
           <Bread x={540} y={116} size={50} />
-          <rect x={540} y={172} width="60" height="60" rx="10" fill="#4fa75a" />
+          <rect x={540} y={172} width="60" height="60" rx="10" fill="var(--color-teal)" />
         </Pop>
       )}
     </DiagramCanvas>

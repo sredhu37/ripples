@@ -37,28 +37,33 @@ function PayMoreWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "work",
+  takeaway: T(
+    "A job pays more when it takes long to learn, when few people can do it, or when the town needs it a lot.",
+    "Ein Beruf zahlt mehr, wenn man ihn lange lernt, wenn nur wenige ihn können oder wenn die Stadt ihn sehr braucht.",
+    "Zawód płaci więcej, gdy długo się go uczy, gdy niewielu go potrafi albo gdy miasto bardzo go potrzebuje.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Everybody in Ripple Town does some kind of work. Finn is a fisherman. That means he catches fish.",
-          "Alle in Ripple Town arbeiten. Finn ist Fischer. Das heißt, er fängt Fische.",
-          "Każdy w Ripple Town wykonuje jakąś pracę. Finn jest rybakiem. To znaczy, że łowi ryby.",
+          "Everybody in Ripple Town does some work. Finn is a fisherman. He catches fish.",
+          "Alle in Ripple Town arbeiten. Finn ist Fischer. Er fängt Fische.",
+          "Wszyscy w Ripple Town pracują. Finn jest rybakiem. Łowi ryby.",
         ),
         T(
-          "Bea is a baker. That means she bakes bread.",
-          "Bea ist Bäckerin. Das heißt, sie backt Brot.",
-          "Bea jest piekarzem. To znaczy, że piecze chleb.",
+          "Bea is a baker. She bakes bread.",
+          "Bea ist Bäckerin. Sie backt Brot.",
+          "Bea jest piekarką. Piecze chleb.",
         ),
         T(
-          "Sam is a shoemaker. That means he makes shoes.",
-          "Sam ist Schuhmacher. Das heißt, er macht Schuhe.",
-          "Sam jest szewcem. To znaczy, że robi buty.",
+          "Sam is a shoemaker. He makes shoes.",
+          "Sam ist Schuhmacher. Er macht Schuhe.",
+          "Sam jest szewcem. Robi buty.",
         ),
         T(
-          "The work a person does every day has a name. It is called a *job*.",
-          "Die Arbeit, die ein Mensch jeden Tag macht, hat einen Namen. Sie heißt *Beruf*.",
-          "Praca, którą człowiek wykonuje codziennie, ma nazwę. Nazywa się to *zawód*.",
+          "The work a person does every day is called a *job*.",
+          "Die Arbeit, die ein Mensch jeden Tag macht, heißt *Beruf*.",
+          "Praca, którą ktoś wykonuje codziennie, to *zawód*.",
         ),
       ],
       JobsDiagram,
@@ -66,24 +71,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Bea bakes bread, and lots of people in town want it.",
-          "Bea backt Brot, und viele Leute in der Stadt wollen es haben.",
-          "Bea piecze chleb i wielu ludzi w mieście go potrzebuje.",
+          "Bea bakes bread, and lots of people in town want some.",
+          "Bea backt Brot, und viele Leute in der Stadt wollen etwas davon.",
+          "Bea piecze chleb i wielu ludzi w mieście chce go kupić.",
         ),
         T(
-          "Pip wants some, too. Pip gives Bea 3 coins for the bread.",
-          "Pip möchte auch welches. Pip gibt Bea 3 Münzen für das Brot.",
-          "Pip też go chce. Pip daje Bei 3 monety za chleb.",
+          "Pip wants bread, too. Pip gives Bea 3 coins for it.",
+          "Pip möchte auch Brot. Pip gibt Bea 3 Münzen dafür.",
+          "Pip też chce chleb. Pip daje Bei za niego 3 monety.",
         ),
         T(
-          "Coins that you get for your work have a name. They are called *pay*.",
-          "Münzen, die du für deine Arbeit bekommst, haben einen Namen. Sie heißen *Lohn*.",
-          "Monety, które dostajesz za swoją pracę, mają nazwę. To jest *płaca*.",
+          "Coins you get for your work are called *pay*.",
+          "Münzen, die du für deine Arbeit bekommst, heißen *Lohn*.",
+          "Monety, które dostajesz za swoją pracę, to *płaca*.",
         ),
         T(
-          "Pip pays Bea because her bread is worth something to Pip. So pay is coins for work that other people value.",
-          "Pip bezahlt Bea, weil ihr Brot für Pip etwas wert ist. Lohn sind also Münzen für Arbeit, die anderen etwas wert ist.",
-          "Pip płaci Bei, bo jej chleb ma dla niego wartość. Płaca to monety za pracę cenioną przez innych.",
+          "Pip pays because the bread is worth something. People pay for work they value.",
+          "Pip bezahlt, weil das Brot etwas wert ist. Menschen zahlen für Arbeit, die ihnen wichtig ist.",
+          "Pip płaci, bo chleb jest coś wart. Ludzie płacą za pracę, którą cenią.",
         ),
       ],
       PayDiagram,
@@ -91,24 +96,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Pay is often counted by the hour. Bea gets 3 coins for each hour that she works.",
-          "Lohn wird oft nach Stunden gezählt. Bea bekommt 3 Münzen für jede Stunde, die sie arbeitet.",
-          "Płacę często liczy się na godziny. Bea dostaje 3 monety za każdą godzinę pracy.",
+          "Pay is often counted by the hour. Bea gets 3 coins for each hour.",
+          "Lohn wird oft pro Stunde gezählt. Bea bekommt 3 Münzen für jede Stunde.",
+          "Płacę często liczy się za godzinę. Bea dostaje 3 monety za każdą godzinę.",
         ),
         T(
           "Today Bea works for 4 hours.",
           "Heute arbeitet Bea 4 Stunden.",
-          "Dzisiaj Bea pracuje przez 4 godziny.",
+          "Dzisiaj Bea pracuje 4 godziny.",
         ),
         T(
-          "In every one of those hours she earns 3 coins.",
-          "In jeder dieser Stunden verdient sie 3 Münzen.",
-          "W każdej z tych godzin zarabia 3 monety.",
+          "Each of those hours brings 3 coins.",
+          "Jede dieser Stunden bringt 3 Münzen.",
+          "Każda z tych godzin daje 3 monety.",
         ),
         T(
-          "Four hours with 3 coins each: 4 times 3 makes 12 coins.",
+          "Four hours with 3 coins each: 4 times 3 is 12 coins.",
           "Vier Stunden mit je 3 Münzen: 4 mal 3 sind 12 Münzen.",
-          "Cztery godziny po 3 monety: 4 razy 3 daje 12 monet.",
+          "Cztery godziny po 3 monety: 4 razy 3 to 12 monet.",
         ),
       ],
       HoursDiagram,
@@ -126,9 +131,9 @@ export const lesson: Lesson = {
           "Ale Sam dostaje 5 monet za każdą godzinę. To więcej niż Bea!",
         ),
         T(
-          "Why does one job pay more than another? There are three reasons. Let's find them.",
-          "Warum zahlt ein Beruf mehr als ein anderer? Dafür gibt es drei Gründe. Wir suchen sie gemeinsam.",
-          "Dlaczego za jeden zawód płaci się więcej niż za inny? Są trzy powody. Odkryjmy je.",
+          "Why does one job pay more than another? There are three reasons.",
+          "Warum zahlt ein Beruf mehr als ein anderer? Dafür gibt es drei Gründe.",
+          "Dlaczego jeden zawód płaci więcej niż inny? Są trzy powody.",
         ),
       ],
       WhyDiagram,
@@ -137,19 +142,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The first reason is learning time. Some jobs take a long time to learn.",
-          "Der erste Grund ist die Lernzeit. Manche Berufe muss man lange lernen.",
-          "Pierwszym powodem jest czas nauki. Niektórych zawodów trzeba uczyć się bardzo długo.",
+          "Reason one: learning time. Some jobs take a long time to learn.",
+          "Grund eins: die Lernzeit. Manche Berufe muss man lange lernen.",
+          "Powód pierwszy: czas nauki. Niektórych zawodów uczy się bardzo długo.",
         ),
         T(
           "Sam practiced for three years to make good shoes.",
           "Sam hat drei Jahre lang geübt, um gute Schuhe zu machen.",
-          "Sam ćwiczył przez trzy lata, aby robić dobre buty.",
+          "Sam ćwiczył trzy lata, żeby robić dobre buty.",
         ),
         T(
           "The longer a job takes to learn, the more it usually pays.",
           "Je länger man einen Beruf lernt, desto mehr zahlt er meistens.",
-          "Im dłużej trwa nauka zawodu, tym wyższe jest zazwyczaj wynagrodzenie.",
+          "Im dłużej uczy się zawodu, tym więcej zwykle za niego płacą.",
         ),
       ],
       LearnDiagram,
@@ -157,19 +162,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The second reason is how many people can do a job. Let's look at people who fix boats. They make broken boats work again.",
-          "Der zweite Grund ist, wie viele Leute einen Beruf können. Schauen wir uns Leute an, die Boote reparieren. Sie machen kaputte Boote wieder heil.",
-          "Drugim powodem jest to, ile osób potrafi wykonywać daną pracę. Zobaczmy naprawiaczy łodzi. Sprawiają, że zepsute łodzie znów pływają.",
+          "Reason two: how many people can do a job. Anjali fixes broken boats.",
+          "Grund zwei: wie viele Leute einen Beruf können. Lena repariert kaputte Boote.",
+          "Powód drugi: ile osób umie wykonywać zawód. Maja naprawia zepsute łodzie.",
         ),
         T(
-          "Only a few people can fix boats. Then the town pays each of them more coins.",
-          "Wenn nur wenige Leute Boote reparieren können, zahlt die Stadt jedem von ihnen mehr Münzen.",
-          "Jeśli tylko nieliczni potrafią naprawiać łodzie, miasto płaci każdemu z nich więcej monet.",
+          "If only Anjali can do it, the town pays her more coins.",
+          "Wenn nur Lena das kann, zahlt die Stadt ihr mehr Münzen.",
+          "Jeśli tylko Maja to potrafi, miasto płaci jej więcej monet.",
         ),
         T(
-          "If many people can fix boats, each one of them gets fewer coins.",
-          "Wenn viele Leute Boote reparieren können, bekommt jeder von ihnen weniger Münzen.",
-          "Jeśli wielu ludzi potrafi naprawiać łodzie, każdy z nich dostaje mniej monet.",
+          "If many people can fix boats, each one gets fewer coins.",
+          "Wenn viele Leute Boote reparieren können, bekommt jeder weniger Münzen.",
+          "Jeśli wielu ludzi umie naprawiać łodzie, każdy dostaje mniej monet.",
         ),
       ],
       FewManyDiagram,
@@ -177,14 +182,14 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The third reason is how much people need the work. At the moment, only one boat in town needs fixing.",
-          "Der dritte Grund ist, wie sehr die Leute die Arbeit brauchen. Im Moment muss in der Stadt nur ein Boot repariert werden.",
-          "Trzecim powodem jest to, jak bardzo ludzie potrzebują danej pracy. W tej chwili w mieście tylko jedna łódź wymaga naprawy.",
+          "Reason three: how much people need the work. Today only one boat needs fixing.",
+          "Grund drei: wie sehr die Leute die Arbeit brauchen. Heute muss nur ein Boot repariert werden.",
+          "Powód trzeci: jak bardzo ludzie potrzebują tej pracy. Dziś tylko jedna łódź wymaga naprawy.",
         ),
         T(
-          "How much people want or need something has a name. It is called *demand*.",
-          "Wie sehr die Leute etwas wollen oder brauchen, hat einen Namen. Es heißt *Nachfrage*.",
-          "To, jak bardzo ludzie czegoś chcą lub potrzebują, ma swoją nazwę. To jest *popyt*.",
+          "How much people want or need something is called *demand*.",
+          "Wie sehr Leute etwas wollen oder brauchen, heißt *Nachfrage*.",
+          "To, jak bardzo ludzie czegoś chcą lub potrzebują, to *popyt*.",
         ),
         T(
           "Now lots of boats are broken. The demand for boat fixing is high!",
@@ -221,25 +226,25 @@ export const lesson: Lesson = {
     ),
   ],
   toyIntro: T(
-    "Boat fixing is a job in Ripple Town. Move the three sliders and watch the pay change.",
-    "Boote reparieren ist ein Beruf in Ripple Town. Schiebe die drei Regler und schau, wie sich der Lohn verändert.",
-    "Naprawa łodzi to zawód w Ripple Town. Przesuwaj trzy suwaki i obserwuj, jak zmienia się płaca.",
+    "Anjali fixes boats in Ripple Town. Move the three sliders and watch her pay change.",
+    "Lena repariert Boote in Ripple Town. Schiebe die drei Regler und schau, wie sich ihr Lohn verändert.",
+    "Maja naprawia łodzie w Ripple Town. Przesuwaj trzy suwaki i obserwuj, jak zmienia się jej płaca.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Sam spent three years learning to make shoes. Tim's job took an afternoon to learn. Which pays more per hour?",
-        "Sam lernte drei Jahre, Schuhe zu machen. Tims Beruf lernt man an einem Nachmittag. Welcher zahlt meist mehr pro Stunde?",
-        "Sam uczył się robić buty trzy lata. Tim uczył się pracy jedno popołudnie. Który zawód zwykle płaci więcej na godzinę?",
+        "Sam trained for three years. Karan's job took one afternoon to learn. Which usually pays more per hour?",
+        "Sam hat drei Jahre gelernt. Jonas' Beruf lernt man an einem Nachmittag. Was zahlt meist mehr pro Stunde?",
+        "Sam uczył się trzy lata. Jan uczył się swojej pracy jedno popołudnie. Który zawód zwykle płaci więcej za godzinę?",
       ),
       options: [
         {
           text: T(
-            "Tim's job, learned in one afternoon",
-            "Tims Beruf, an einem Nachmittag gelernt",
-            "Zawód Tima, poznany w jedno popołudnie",
+            "Karan's job, learned in one afternoon",
+            "Jonas' Beruf, an einem Nachmittag gelernt",
+            "Zawód Jana, poznany w jedno popołudnie",
           ),
         },
         {
@@ -254,14 +259,14 @@ export const lesson: Lesson = {
           text: T(
             "They always pay exactly the same",
             "Sie zahlen immer genau gleich viel",
-            "Oba przynoszą zawsze dokładnie tyle samo",
+            "Oba płacą zawsze dokładnie tyle samo",
           ),
         },
       ],
       hint: T(
         "A job that takes years to learn is harder to find people for. So it usually pays more per hour.",
         "Für einen Beruf, den man Jahre lernt, findet man schwerer Leute. Darum zahlt er meistens mehr pro Stunde.",
-        "Trudniej znaleźć ludzi do pracy, której nauka trwa latami. Dlatego zazwyczaj płaci się za nią więcej na godzinę.",
+        "Trudniej znaleźć ludzi do pracy, której nauka trwa latami. Dlatego zwykle płaci się za nią więcej za godzinę.",
       ),
     },
     {
@@ -269,13 +274,13 @@ export const lesson: Lesson = {
       prompt: T(
         "Boat fixers get only 1 coin an hour. Move the sliders so boat fixing pays more. Then press Check.",
         "Wer Boote repariert, bekommt gerade nur 1 Münze pro Stunde. Verschiebe die Regler, damit der Lohn steigt. Drücke dann Prüfen.",
-        "Naprawiacze łodzi dostają teraz tylko 1 monetę na godzinę. Przesuń suwaki, aby zarobek był większy. Naciśnij Sprawdź.",
+        "Naprawiacze łodzi dostają teraz tylko 1 monetę na godzinę. Przesuń suwaki, aby płaca była większa. Naciśnij Sprawdź.",
       ),
       Widget: PayMoreWidget,
       hint: T(
         "The pay is still 1 coin. It goes up when fewer people can do the job, when it takes longer to learn, or when the town needs it more.",
         "Der Lohn ist noch 1 Münze. Er steigt, wenn weniger Leute den Beruf können, wenn man ihn länger lernt oder wenn die Stadt ihn mehr braucht.",
-        "Płaca wynosi nadal 1 monetę. Wzrasta, gdy mniej ludzi potrafi wykonywać tę pracę, gdy nauka trwa dłużej lub gdy miasto bardziej jej potrzebuje.",
+        "Płaca wynosi nadal 1 monetę. Rośnie, gdy mniej ludzi potrafi wykonywać tę pracę, gdy nauka trwa dłużej lub gdy miasto bardziej jej potrzebuje.",
       ),
     },
     {
@@ -286,7 +291,6 @@ export const lesson: Lesson = {
         "Nagle całe miasto potrzebuje naprawy swoich łodzi. Ale nadal jest tylko 3 naprawiaczy. Co stanie się z ich płacą?",
       ),
       options: [
-        { text: T("It goes up", "Er steigt", "Wzrasta"), correct: true },
         { text: T("It goes down", "Er sinkt", "Spada") },
         {
           text: T(
@@ -295,6 +299,7 @@ export const lesson: Lesson = {
             "Pozostaje dokładnie taka sama",
           ),
         },
+        { text: T("It goes up", "Er steigt", "Rośnie"), correct: true },
       ],
       hint: T(
         "Lots of work and only a few people who can do it. So the town has to pay more coins to get a boat fixed.",

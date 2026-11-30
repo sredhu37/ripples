@@ -38,28 +38,33 @@ function PayWeeklyWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "loans",
+  takeaway: T(
+    "Bea borrows 40 coins from Pim for an oven. She pays them back every week, plus a little extra.",
+    "Bea leiht sich 40 Münzen von Pim für einen Ofen. Sie zahlt jede Woche zurück, dazu ein kleines Extra.",
+    "Bea pożycza od Pim 40 monet na piec. Co tydzień je oddaje i dodaje jeszcze mały dodatek.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Let's visit Bea again. Bea is the baker of Ripple Town.",
-          "Besuchen wir Bea noch einmal. Bea ist die Bäckerin von Ripple Town.",
-          "Odwiedźmy znowu Beę. Bea jest piekarzem w Ripple Town.",
+          "This is Bea. Bea is a baker. That means her job is to bake bread.",
+          "Das ist Bea. Bea ist Bäckerin. Das heißt, ihr Beruf ist Brotbacken.",
+          "To Bea. Bea jest piekarką. To znaczy, że jej praca to pieczenie chleba.",
         ),
         T(
-          "Bea bakes her bread in an oven. But her oven is tiny.",
-          "Bea backt ihr Brot in einem Ofen. Aber ihr Ofen ist winzig.",
-          "Bea piecze chleb w piecu. Ale jej piec jest malutki.",
+          "Bea bakes her bread in a tiny oven.",
+          "Bea backt ihr Brot in einem winzigen Ofen.",
+          "Bea piecze chleb w malutkim piecu.",
         ),
         T(
-          "It bakes only a few loaves a day.",
-          "Er backt nur ein paar Brote am Tag.",
-          "Piecze tylko kilka bochenków dziennie.",
+          "The tiny oven bakes only a few loaves a day.",
+          "Der winzige Ofen backt nur ein paar Brote am Tag.",
+          "Malutki piec piecze tylko kilka bochenków dziennie.",
         ),
         T(
-          "Lots of people in Ripple Town keep asking for more bread.",
-          "Viele Leute in Ripple Town wollen immer mehr Brot.",
-          "Wielu mieszkańców Ripple Town prosi o więcej chleba.",
+          "Finn and Sam want more bread, but there is not enough.",
+          "Finn und Sam wollen mehr Brot, aber es reicht nicht.",
+          "Finn i Sam chcą więcej chleba, ale go brakuje.",
         ),
       ],
       TinyOvenDiagram,
@@ -67,24 +72,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Bea has a dream. She would love a big oven.",
-          "Bea hat einen Traum. Sie hätte so gern einen großen Ofen.",
-          "Bea ma marzenie. Bardzo chciałaby mieć duży piec.",
+          "Bea has a dream. She wants a big oven.",
+          "Bea hat einen Traum. Sie wünscht sich einen großen Ofen.",
+          "Bea ma marzenie. Chce mieć duży piec.",
         ),
         T(
-          "A big oven bakes lots more bread, so Bea could sell much more.",
-          "Ein großer Ofen backt viel mehr Brot, und Bea könnte viel mehr verkaufen.",
-          "W dużym piecu upiecze o wiele więcej chleba, więc mogłaby sprzedawać znacznie więcej.",
+          "A big oven bakes lots of bread. Bea could sell much more.",
+          "Ein großer Ofen backt viel Brot. Bea könnte viel mehr verkaufen.",
+          "Duży piec piecze mnóstwo chleba. Bea mogłaby sprzedawać dużo więcej.",
         ),
         T(
           "But a big oven costs 40 coins.",
           "Aber ein großer Ofen kostet 40 Münzen.",
-          "Lecz duży piec kosztuje 40 monet.",
+          "Ale duży piec kosztuje 40 monet.",
         ),
         T(
-          "Bea has only 5 coins. That is far too few, so she cannot buy the oven.",
-          "Bea hat nur 5 Münzen. Das ist viel zu wenig, also kann sie den Ofen nicht kaufen.",
-          "Bea ma tylko 5 monet. To o wiele za mało, więc nie może kupić pieca.",
+          "Bea has only 5 coins. That is far too few.",
+          "Bea hat nur 5 Münzen. Das ist viel zu wenig.",
+          "Bea ma tylko 5 monet. To znacznie za mało.",
         ),
       ],
       BigOvenDiagram,
@@ -95,22 +100,22 @@ export const lesson: Lesson = {
         T(
           "This is Pim. Pim has saved lots of coins in a jar.",
           "Das ist Pim. Pim hat viele Münzen in einem Glas gespart.",
-          "To jest Pim. Pim zaoszczędziła mnóstwo monet w słoiku.",
+          "To Pim. Pim zaoszczędziła mnóstwo monet w słoiku.",
         ),
         T(
-          "Pim says: Bea, I can lend you 40 coins. You can give them back to me later.",
-          "Pim sagt: Bea, ich kann dir 40 Münzen leihen. Du kannst sie mir später zurückgeben.",
+          "Pim says: Bea, I can lend you 40 coins. Give them back later.",
+          "Pim sagt: Bea, ich kann dir 40 Münzen leihen. Gib sie mir später zurück.",
           "Pim mówi: Bea, mogę ci pożyczyć 40 monet. Oddasz mi je później.",
         ),
         T(
-          "Bea takes the coins and promises to give them back. Taking something for a while like this is called *borrowing*.",
-          "Bea nimmt die Münzen und verspricht, sie zurückzugeben. Etwas auf diese Weise für eine Zeit zu nehmen, nennt man *leihen*.",
-          "Bea bierze monety i obiecuje je oddać. Wzięcie czegoś na pewien czas w ten sposób nazywa się *pożyczaniem*.",
+          "Bea takes the coins and promises to give them back. That is called *borrowing*.",
+          "Bea nimmt die Münzen und verspricht, sie zurückzugeben. Das nennt man *leihen*.",
+          "Bea bierze monety i obiecuje je oddać. To się nazywa *pożyczanie*.",
         ),
         T(
-          "What Bea gets from Pim has a name too. It is called a *loan*. A loan is money that you must give back.",
-          "Das, was Bea von Pim bekommt, hat auch einen Namen: *Darlehen*. Ein Darlehen ist Geld, das man zurückgeben muss.",
-          "To, co Bea otrzymuje od Pim, również ma swoją nazwę: to *pożyczka*. Pożyczka to pieniądze, które musisz oddać.",
+          "What Bea gets is a *loan*. A loan is money you must give back.",
+          "Was Bea bekommt, ist ein *Darlehen*. Ein Darlehen ist Geld, das man zurückgeben muss.",
+          "To, co dostaje Bea, to *pożyczka*. Pożyczka to pieniądze, które trzeba oddać.",
         ),
       ],
       LoanDiagram,
@@ -118,14 +123,14 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Bea uses the 40 coins to buy the big oven.",
-          "Bea kauft von den 40 Münzen den großen Ofen.",
+          "Bea buys the big oven with the 40 coins.",
+          "Bea kauft den großen Ofen mit den 40 Münzen.",
           "Bea kupuje duży piec za 40 monet.",
         ),
         T(
           "Now she bakes lots more bread every day.",
           "Jetzt backt sie jeden Tag viel mehr Brot.",
-          "Teraz piecze codziennie o wiele więcej chleba.",
+          "Teraz piecze codziennie dużo więcej chleba.",
         ),
         T(
           "She sells the bread to the people of Ripple Town and earns coins.",
@@ -141,16 +146,16 @@ export const lesson: Lesson = {
         T(
           "Every week Bea pays some coins back to Pim.",
           "Jede Woche zahlt Bea ein paar Münzen an Pim zurück.",
-          "Co tydzień Bea oddaje Pim część monet.",
+          "Co tydzień Bea oddaje Pim trochę monet.",
         ),
         T(
-          "She pays them from the coins that she earns with her bread.",
-          "Sie zahlt sie von den Münzen, die sie mit ihrem Brot verdient.",
-          "Płaci nimi z monet, które zarabia na chlebie.",
+          "She pays with the coins her bread earns.",
+          "Sie zahlt mit den Münzen, die ihr Brot einbringt.",
+          "Płaci monetami, które zarabia na chlebie.",
         ),
         T(
           "Little by little, she gives back everything she borrowed.",
-          "Nach und nach gibt sie alles zurück, was sie sich geliehen hat.",
+          "Nach und nach gibt sie alles zurück, was sie geliehen hat.",
           "Krok po kroku oddaje wszystko, co pożyczyła.",
         ),
       ],
@@ -159,24 +164,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "But Pim wants back a little more than 40 coins. She has three reasons.",
-          "Aber Pim will etwas mehr als 40 Münzen zurückhaben. Dafür hat sie drei Gründe.",
-          "Ale Pim chce z powrotem trochę więcej niż 40 monet. Ma ku temu trzy powody.",
+          "Pim wants back a little more than 40 coins. She has three reasons.",
+          "Pim möchte etwas mehr als 40 Münzen zurück. Dafür hat sie drei Gründe.",
+          "Pim chce odzyskać trochę więcej niż 40 monet. Ma trzy powody.",
         ),
         T(
-          "Reason one: Pim has to wait. She does not have her coins back for many weeks.",
-          "Grund eins: Pim muss warten. Viele Wochen lang hat sie ihre Münzen nicht zurück.",
-          "Powód pierwszy: Pim musi czekać. Przez wiele tygodni nie ma swoich monet.",
+          "One: Pim has to wait. Her coins are away for many weeks.",
+          "Eins: Pim muss warten. Ihre Münzen sind viele Wochen weg.",
+          "Pierwszy: Pim musi czekać. Jej monety są z dala przez wiele tygodni.",
         ),
         T(
-          "Reason two: Bea might not be able to pay. That is a *risk* for Pim. It means that things could go wrong.",
-          "Grund zwei: Vielleicht kann Bea nicht zahlen. Das ist ein *Risiko* für Pim. Es heißt, dass etwas schiefgehen kann.",
-          "Powód drugi: Bea może nie zdołać zapłacić. To *ryzyko* dla Pim. Oznacza to, że sprawy mogą pójść nie tak.",
+          "Two: Bea might not be able to pay. That is a *risk*. Things could go wrong.",
+          "Zwei: Bea kann vielleicht nicht zahlen. Das ist ein *Risiko*. Es kann etwas schiefgehen.",
+          "Drugi: Bea może nie dać rady zapłacić. To jest *ryzyko*. Coś może pójść nie tak.",
         ),
         T(
-          "Reason three: Pim could have spent her coins on a warm coat.",
-          "Grund drei: Pim hätte ihre Münzen selbst nutzen können, zum Beispiel für einen warmen Mantel.",
-          "Powód trzeci: Pim mogła sama wydać swoje monety, na przykład na ciepły płaszcz.",
+          "Three: Pim could have bought a warm coat with her coins.",
+          "Drei: Pim hätte mit ihren Münzen einen warmen Mantel kaufen können.",
+          "Trzeci: Pim mogła za swoje monety kupić ciepły płaszcz.",
         ),
       ],
       ReasonsDiagram,
@@ -187,17 +192,17 @@ export const lesson: Lesson = {
         T(
           "So Pim asks for a little extra when Bea pays back.",
           "Darum bittet Pim um ein kleines Extra, wenn Bea zurückzahlt.",
-          "Dlatego Pim prosi o mały dodatek przy spłacie.",
+          "Dlatego Pim prosi o mały dodatek, gdy Bea spłaca pożyczkę.",
         ),
         T(
-          "Bea gives back the 40 coins she borrowed, plus a few extra coins on top.",
-          "Bea gibt die 40 geliehenen Münzen zurück und noch ein paar Münzen obendrauf.",
-          "Bea oddaje 40 pożyczonych monet oraz kilka dodatkowych monet na górkę.",
+          "Bea gives back the 40 coins, plus a few extra coins.",
+          "Bea gibt die 40 Münzen zurück und noch ein paar Münzen dazu.",
+          "Bea oddaje 40 monet i jeszcze kilka monet ekstra.",
         ),
         T(
-          "The extra is the price of the loan. It is what Bea pays for being allowed to use Pim's coins.",
-          "Das Extra ist der Preis für das Darlehen. Den zahlt Bea dafür, dass sie Pims Münzen nutzen darf.",
-          "Ten dodatek to cena pożyczki. Bea płaci go za to, że mogła skorzystać z monet Pim.",
+          "The extra is the price of the loan. Bea pays it for using Pim's coins.",
+          "Das Extra ist der Preis für das Darlehen. Bea zahlt es dafür, dass sie Pims Münzen nutzt.",
+          "Ten dodatek to cena pożyczki. Bea płaci go za to, że używa monet Pim.",
         ),
       ],
       ExtraDiagram,
@@ -206,19 +211,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Careful! Bea must pay back every week, even in a week when bread sells badly.",
-          "Vorsicht! Bea muss jede Woche zurückzahlen, auch wenn sich das Brot schlecht verkauft.",
-          "Ostrożnie! Bea musi spłacać co tydzień, nawet gdy chleb sprzedaje się słabiej.",
+          "Careful! Bea must pay every week, even when bread sells badly.",
+          "Vorsicht! Bea muss jede Woche zahlen, auch wenn sich das Brot schlecht verkauft.",
+          "Uwaga! Bea musi płacić co tydzień, nawet gdy chleb sprzedaje się słabo.",
         ),
         T(
-          "If Bea borrows too much, the weekly payments get too big for her bread money.",
-          "Wenn Bea zu viel leiht, werden die Zahlungen pro Woche zu groß für ihr Brotgeld.",
-          "Gdyby Bea pożyczyła za dużo, cotygodniowe raty przerosłyby jej dochody ze sprzedaży chleba.",
+          "If Bea borrows too much, each payment is too big for her bread money.",
+          "Wenn Bea zu viel leiht, ist jede Zahlung zu groß für ihr Brotgeld.",
+          "Gdyby Bea pożyczyła za dużo, każda rata byłaby za duża na jej zarobek z chleba.",
         ),
         T(
-          "So borrow only what you need, and only what you can pay back.",
-          "Darum leih dir nur, was du brauchst und was du zurückzahlen kannst.",
-          "Dlatego pożyczaj tylko tyle, ile potrzebujesz i ile zdołasz spłacić.",
+          "So borrow only what you need and can pay back.",
+          "Darum leih dir nur, was du brauchst und zurückzahlen kannst.",
+          "Dlatego pożyczaj tylko to, czego potrzebujesz i co możesz oddać.",
         ),
       ],
       CarefulDiagram,
@@ -226,26 +231,27 @@ export const lesson: Lesson = {
     ),
   ],
   toyIntro: T(
-    "Help Bea plan her loan! Pick the coins and the weeks. Orange is what she pays each week. Green is what her bread earns. Is green big enough?",
-    "Hilf Bea, ihr Darlehen zu planen! Wähle Münzen und Wochen. Orange ist, was sie jede Woche zahlt. Grün ist, was ihr Brot einbringt. Reicht das Grün?",
-    "Pomóż Bei zaplanować pożyczkę! Wybierz liczbę monet i tygodni. Kolor pomarańczowy to tygodniowa rata. Kolor zielony to zarobek na chlebie. Czy zielony pasek wystarczy?",
+    "Pick the coins and the weeks. Red is what Bea pays each week. Blue is what her bread earns. Is blue big enough?",
+    "Wähle Münzen und Wochen. Rot ist, was Bea jede Woche zahlt. Blau ist, was ihr Brot einbringt. Reicht das Blau?",
+    "Wybierz monety i tygodnie. Czerwony to rata Bei na każdy tydzień. Niebieski to jej zarobek na chlebie. Czy niebieski wystarczy?",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Which one is NOT a reason why Pim wants a little extra back?",
-        "Was ist KEIN Grund dafür, dass Pim ein kleines Extra zurückhaben will?",
-        "Co NIE jest powodem, dla którego Pim chce odzyskać dodatkową kwotę?",
+        "Why does Pim ask for a little extra back?",
+        "Warum bittet Pim um ein kleines Extra?",
+        "Dlaczego Pim prosi o mały dodatek?",
       ),
       options: [
         {
           text: T(
-            "Pim has to wait for her coins",
-            "Pim muss auf ihre Münzen warten",
-            "Pim musi czekać na swoje monety",
+            "Her coins are away for many weeks",
+            "Ihre Münzen sind viele Wochen weg",
+            "Jej monety są z dala przez wiele tygodni",
           ),
+          correct: true,
         },
         {
           text: T(
@@ -253,41 +259,33 @@ export const lesson: Lesson = {
             "Bea hat jetzt einen glänzenden neuen Ofen",
             "Bea ma teraz błyszczący nowy piec",
           ),
-          correct: true,
         },
         {
           text: T(
-            "Bea might not be able to pay",
-            "Bea kann vielleicht nicht zahlen",
-            "Bea może nie być w stanie zapłacić",
-          ),
-        },
-        {
-          text: T(
-            "Pim could have used the coins herself",
-            "Pim hätte die Münzen selbst nutzen können",
-            "Pim mogła sama wykorzystać monety",
+            "Pim likes to count coins twice",
+            "Pim zählt gern Münzen doppelt",
+            "Pim lubi liczyć monety dwa razy",
           ),
         },
       ],
       hint: T(
-        "Remember Pim's three reasons: she waits, Bea might not pay (a risk), and Pim could have used the coins herself. Bea's oven is not a reason.",
-        "Weißt du noch, Pims drei Gründe? Sie wartet, Bea zahlt vielleicht nicht (ein Risiko) und Pim hätte die Münzen selbst nutzen können. Beas Ofen ist kein Grund.",
-        "Przypomnij sobie trzy powody Pim: musi czekać, istnieje ryzyko braku spłaty, mogła sama wydać te monety. Nowy piec Bei nie jest powodem dla Pim.",
+        "Remember Pim's three reasons: she waits, Bea might not pay, and Pim could have used the coins herself. The oven is not a reason.",
+        "Weißt du noch, Pims drei Gründe? Sie wartet, Bea zahlt vielleicht nicht, und Pim hätte die Münzen selbst nutzen können. Der Ofen ist kein Grund.",
+        "Przypomnij sobie trzy powody Pim: czeka, Bea może nie zapłacić i Pim mogła sama użyć tych monet. Piec nie jest powodem.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Bea needs exactly 40 coins and earns 8 a week. Set coins and weeks so she can pay. Press Check.",
-        "Bea braucht genau 40 Münzen und verdient 8 pro Woche. Wähle Münzen und Wochen, die sie zahlen kann. Drücke Prüfen.",
-        "Bea potrzebuje dokładnie 40 monet i zarabia 8 tygodniowo. Ustaw monety i tygodnie tak, by rata się zmieściła. Naciśnij Sprawdź.",
+        "The oven costs 40 coins. Bea earns 8 a week. Set coins and weeks so she can pay. Press Check.",
+        "Der Ofen kostet 40 Münzen. Bea verdient 8 pro Woche. Wähle Münzen und Wochen, die passen. Drücke Prüfen.",
+        "Piec kosztuje 40 monet. Bea zarabia 8 tygodniowo. Ustaw monety i tygodnie tak, by mogła płacić. Naciśnij Sprawdź.",
       ),
       Widget: PayWeeklyWidget,
       hint: T(
-        "Bea needs exactly 40 coins for the oven. Then the weekly payment must be no bigger than her bread sales. More weeks make each payment smaller.",
-        "Bea braucht genau 40 Münzen für den Ofen. Dann darf die Zahlung pro Woche nicht größer sein als ihr Brotverkauf. Mehr Wochen machen jede Zahlung kleiner.",
-        "Bea potrzebuje dokładnie 40 monet na piec. Wtedy tygodniowa spłata nie może przekraczać zarobku ze sprzedaży chleba. Więcej tygodni zmniejsza pojedynczą ratę.",
+        "Bea needs exactly 40 coins for the oven. Each weekly payment must be no bigger than her bread money. More weeks make each payment smaller.",
+        "Bea braucht genau 40 Münzen für den Ofen. Jede Zahlung pro Woche darf nicht größer sein als ihr Brotgeld. Mehr Wochen machen jede Zahlung kleiner.",
+        "Bea potrzebuje dokładnie 40 monet na piec. Każda tygodniowa rata nie może być większa niż jej zarobek z chleba. Więcej tygodni zmniejsza każdą ratę.",
       ),
     },
     {
@@ -300,16 +298,16 @@ export const lesson: Lesson = {
       options: [
         {
           text: T(
-            "Nothing. Losing the coins is Pim's problem now",
-            "Nichts. Dass die Münzen weg sind, ist jetzt Pims Problem",
-            "Nic. Strata monet to teraz problem Pim",
+            "Nothing. The lost coins are Pim's problem now",
+            "Nichts. Die fehlenden Münzen sind jetzt Pims Problem",
+            "Nic. Brakujące monety to teraz problem Pim",
           ),
         },
         {
           text: T(
             "Pay back only what the bread earned that week",
             "Nur zurückzahlen, was das Brot in der Woche gebracht hat",
-            "Oddać tylko tyle, ile zarobiła w tym tygodniu",
+            "Oddać tylko tyle, ile chleb przyniósł w tym tygodniu",
           ),
         },
         {
@@ -322,9 +320,9 @@ export const lesson: Lesson = {
         },
       ],
       hint: T(
-        "A loan is a promise. Bea agreed to pay back every week, even when bread sells badly. That is why we borrow only what we can pay back.",
-        "Ein Darlehen ist ein Versprechen. Bea hat ausgemacht, jede Woche zurückzuzahlen, auch wenn sich das Brot schlecht verkauft. Darum leiht man sich nur, was man zurückzahlen kann.",
-        "Pożyczka to obietnica. Bea zobowiązała się płacić co tydzień, nawet jeśli sprzedaż idzie gorzej. Dlatego pożyczamy tylko tyle, ile możemy spłacić.",
+        "A loan is a promise. Bea agreed to pay every week, even when bread sells badly. That is why we borrow only what we can pay back.",
+        "Ein Darlehen ist ein Versprechen. Bea hat ausgemacht, jede Woche zu zahlen, auch wenn sich das Brot schlecht verkauft. Darum leiht man sich nur, was man zurückzahlen kann.",
+        "Pożyczka to obietnica. Bea zobowiązała się płacić co tydzień, nawet gdy chleb sprzedaje się słabo. Dlatego pożyczamy tylko tyle, ile możemy oddać.",
       ),
     },
   ],
