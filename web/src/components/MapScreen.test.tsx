@@ -26,6 +26,7 @@ async function renderMap(
   document.body.appendChild(container);
   const root = createRoot(container);
   const onSwitchProfile = vi.fn();
+  const onHome = vi.fn();
   await act(async () => {
     root.render(
       <MapScreen
@@ -39,12 +40,14 @@ async function renderMap(
         onTimeline={() => {}}
         avatar="Finn"
         onSwitchProfile={onSwitchProfile}
+        onHome={onHome}
       />,
     );
   });
   return {
     container,
     onSwitchProfile,
+    onHome,
     done: () => {
       root.unmount();
       container.remove();
@@ -149,6 +152,19 @@ describe("MapScreen fresh profile", () => {
   });
 });
 
+describe("MapScreen logo", () => {
+  it("is a named button that calls onHome", async () => {
+    const { container, onHome, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
+    const button = container.querySelector<HTMLButtonElement>(".map-logo button")!;
+    expect(button.getAttribute("aria-label")).toBe("Ripples, back to the map");
+    await act(async () => {
+      button.click();
+    });
+    expect(onHome).toHaveBeenCalledTimes(1);
+    done();
+  });
+});
+
 describe("MapScreen kid switch", () => {
   it("shows the kid's villager and name as the profile switch", async () => {
     const { container, onSwitchProfile, done } = await renderMap({
@@ -211,6 +227,7 @@ describe("MapScreen sheets", () => {
           onTimeline={() => {}}
           avatar="Finn"
           onSwitchProfile={() => {}}
+          onHome={() => {}}
         />,
       );
     });
