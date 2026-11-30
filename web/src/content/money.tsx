@@ -8,20 +8,25 @@ import {
   SearchDiagram,
   SwapWithCoinsDiagram,
 } from "./money.diagrams";
-import { TradeBoard } from "./money.toy";
+import { PayWidget, TradeBoard } from "./money.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
 function Toy({ lang, onDone }: ToyProps) {
-  return <TradeBoard lang={lang} mode="toy" onBread={onDone} />;
+  return <TradeBoard lang={lang} onBread={onDone} />;
 }
 
-function GetBreadWidget({ lang, onAnswer }: WidgetProps) {
-  return <TradeBoard lang={lang} mode="quiz" onBread={() => onAnswer(true)} />;
+function PayForBreadWidget({ lang, onAnswer }: WidgetProps) {
+  return <PayWidget lang={lang} onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "money",
+  takeaway: T(
+    "Finn sold his fish for coins and bought bread with them. With money, nobody has to want fish.",
+    "Finn hat seinen Fisch für Münzen verkauft und damit Brot gekauft. Mit Geld muss niemand Fisch wollen.",
+    "Finn sprzedał rybę za monety i kupił za nie chleb. Z pieniędzmi nikt nie musi chcieć ryb.",
+  ),
   story: [
     animatedBeat(
       [
@@ -48,7 +53,7 @@ export const lesson: Lesson = {
         T(
           "Bea is a baker. That means she bakes bread, and she has lots of it!",
           "Bea ist Bäckerin. Das heißt, sie backt Brot, und sie hat jede Menge davon!",
-          "Bea jest piekarzem. To znaczy, że piecze chleb i ma go pod dostatkiem!",
+          "Bea jest piekarką. To znaczy, że piecze chleb i ma go pod dostatkiem!",
         ),
       ],
       MeetDiagram,
@@ -173,18 +178,18 @@ export const lesson: Lesson = {
       options: [
         {
           text: T(
+            "Finn had no fish left",
+            "Finn hatte keinen Fisch mehr",
+            "Finnowi skończyły się ryby",
+          ),
+        },
+        {
+          text: T(
             "Bea wanted shoes, not fish",
             "Bea wollte Schuhe, keinen Fisch",
             "Bea chciała buty, a nie rybę",
           ),
           correct: true,
-        },
-        {
-          text: T(
-            "Finn had no fish left",
-            "Finn hatte keinen Fisch mehr",
-            "Finnowi skończyły się ryby",
-          ),
         },
         { text: T("Bea does not like bread", "Bea mag kein Brot", "Bea nie lubi chleba") },
       ],
@@ -197,59 +202,36 @@ export const lesson: Lesson = {
     {
       kind: "widget",
       prompt: T(
-        "Help Finn get his bread. Read each card and press the button until he has bread.",
-        "Hilf Finn, an sein Brot zu kommen. Folge den Kärtchen und tippe auf die Knöpfe.",
-        "Pomóż Finnowi zdobyć chleb. Czytaj wskazówki i naciskaj przyciski, aż zdobędzie chleb.",
+        "Bread costs 2 coins. Tap Finn's coins to pay Bea exactly the price, then press Check.",
+        "Brot kostet 2 Münzen. Tippe auf Finns Münzen und bezahle Bea genau den Preis. Dann tippe auf Prüfen.",
+        "Chleb kosztuje 2 monety. Dotknij monet Finna i zapłać Bei dokładnie tyle, ile kosztuje. Potem naciśnij Sprawdź.",
       ),
-      Widget: GetBreadWidget,
+      Widget: PayForBreadWidget,
       hint: T(
-        "Read what to do now, then tap the action button.",
-        "Lies, was du tun kannst, und tippe auf den Knopf.",
-        "Przeczytaj instrukcję i naciśnij przycisk działania.",
+        "Look at the price tag: bread costs 2 coins. Put exactly 2 coins on the counter.",
+        "Schau auf das Preisschild: Brot kostet 2 Münzen. Leg genau 2 Münzen auf den Tresen.",
+        "Spójrz na cenę: chleb kosztuje 2 monety. Połóż na ladzie dokładnie 2 monety.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Which of these is NOT a job of money?",
-        "Was kann Geld NICHT?",
-        "Co NIE jest zadaniem pieniędzy?",
+        "Finn keeps coins in his piggy bank for later. Which job of money is that?",
+        "Finn hebt Münzen in seinem Sparschwein für später auf. Welche Aufgabe von Geld ist das?",
+        "Finn trzyma monety w skarbonce na później. Które zadanie pieniędzy to jest?",
       ),
       options: [
+        { text: T("Helping us swap", "Beim Tauschen helfen", "Pomaganie w wymianie") },
+        { text: T("Showing the price", "Den Preis zeigen", "Pokazywanie ceny") },
         {
-          text: T(
-            "Helps us swap things",
-            "Uns beim Tauschen helfen",
-            "Pomaganie w wymianie rzeczy",
-          ),
-        },
-        {
-          text: T(
-            "Shows the price of things",
-            "Zeigen, was etwas kostet",
-            "Pokazywanie, ile coś kosztuje",
-          ),
-        },
-        {
-          text: T(
-            "Makes more fish by itself",
-            "Von allein mehr Fische machen",
-            "Tworzenie nowych ryb samych z siebie",
-          ),
+          text: T("Keeping it for later", "Für später aufheben", "Zachowanie na później"),
           correct: true,
-        },
-        {
-          text: T(
-            "Lets us keep value for later",
-            "Wert für später aufheben",
-            "Zachowywanie wartości na później",
-          ),
         },
       ],
       hint: T(
-        "Money can't make fish! It helps us swap, shows prices, and lets us keep value for later.",
-        "Geld kann keine Fische machen! Es hilft beim Tauschen, zeigt Preise und hebt Wert für später auf.",
-        "Pieniądze nie potrafią stworzyć ryb! Pomagają wymieniać rzeczy, pokazują ceny i pozwalają oszczędzać na później.",
+        "Keeping coins for later is saving. Swapping and showing the price are the other two jobs.",
+        "Münzen für später aufheben heißt sparen. Tauschen und den Preis zeigen sind die anderen beiden Aufgaben.",
+        "Odkładanie monet na później to oszczędzanie. Wymiana i pokazywanie ceny to dwa pozostałe zadania.",
       ),
     },
   ],
