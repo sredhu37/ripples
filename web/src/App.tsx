@@ -23,6 +23,7 @@ import { getLesson } from "./content";
 import { NO_LESSONS, fetchFeatures, pausedLessons } from "./features";
 import { t } from "./i18n";
 import { LessonRunner } from "./lesson/LessonRunner";
+import { unlockedAfterCompletion } from "./lesson/completion";
 import { LESSONS } from "./lessons";
 import { LessonPlaceholder } from "./components/LessonPlaceholder";
 import { MapScreen } from "./components/MapScreen";
@@ -307,6 +308,8 @@ export function App() {
             meta={meta}
             lang={progress.lang}
             alreadyDone={progress.badges.includes(screen.id)}
+            bestShellScore={progress.shells[screen.id] ?? 0}
+            unlocked={unlockedAfterCompletion(screen.id, progress, paused)}
             onBadge={() => awardBadge(screen.id)}
             onShells={(score) => awardShells(screen.id, score)}
             onExit={() => setScreen({ kind: "map" })}

@@ -8,7 +8,15 @@ const LANG_OPTIONS: { lang: Lang; label: string }[] = [
   { lang: "pl", label: "PL" },
 ];
 
-export function LangSwitch({ lang, onLang }: { lang: Lang; onLang: (l: Lang) => void }) {
+export function LangSwitch({
+  lang,
+  onLang,
+  detailed = false,
+}: {
+  lang: Lang;
+  onLang: (l: Lang) => void;
+  detailed?: boolean;
+}) {
   return (
     <div className="seg" role="group" aria-label={t(lang, "language")}>
       {LANG_OPTIONS.map(({ lang: l, label }) => (
@@ -17,12 +25,14 @@ export function LangSwitch({ lang, onLang }: { lang: Lang; onLang: (l: Lang) => 
           type="button"
           className={l === lang ? "seg-on" : ""}
           aria-pressed={l === lang}
+          aria-label={label}
           onClick={() => {
             sfx.tap();
             onLang(l);
           }}
         >
           {label}
+          {detailed && <small>{{ en: "English", de: "Deutsch", pl: "Polski" }[l]}</small>}
         </button>
       ))}
     </div>

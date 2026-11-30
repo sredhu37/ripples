@@ -81,6 +81,8 @@ export interface FactCard {
 export interface Lesson {
   /** Must match the id in src/lessons.ts */
   id: string;
+  /** Reviewed takeaway, omitted when a lesson has none yet. */
+  takeaway?: Text;
   /** 5 to 8 beats */
   story: Beat[];
   /** Otto line shown above the toy */

@@ -78,6 +78,7 @@ describe("MeanwhileCard", () => {
         meta={meta}
         lang="en"
         alreadyDone={false}
+        bestShellScore={0}
         onBadge={() => {}}
         onShells={() => {}}
         onExit={() => {}}
