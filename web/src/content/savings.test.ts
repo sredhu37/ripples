@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plan } from "./savings";
+import { lesson, plan } from "./savings";
 
 describe("savings planner", () => {
   it("buys the bike after 4 weeks when saving 3 coins a week", () => {
@@ -39,5 +39,32 @@ describe("savings planner", () => {
 
   it("limits saving to 3 coins when the rainy-day jar takes 1", () => {
     expect(plan(4, true, false).saved).toBe(3);
+  });
+
+  it("has a takeaway in all three languages", () => {
+    for (const lang of ["en", "de", "pl"] as const) {
+      expect(lesson.takeaway?.[lang].length).toBeGreaterThan(10);
+    }
+  });
+
+  it("tells the story in 5 to 8 beats", () => {
+    expect(lesson.story.length).toBeGreaterThanOrEqual(5);
+    expect(lesson.story.length).toBeLessThanOrEqual(8);
+  });
+
+  it("has the same number of starred terms in EN, DE and PL on every line", () => {
+    const stars = (t: string) => (t.match(/\*[^*]+\*/g) ?? []).length;
+    for (const beat of lesson.story) {
+      for (const line of beat.lines ?? []) {
+        expect(stars(line.de)).toBe(stars(line.en));
+        expect(stars(line.pl)).toBe(stars(line.en));
+      }
+    }
+  });
+
+  it("keeps the old Pip story numbers: 12 coin bike, 4 coin pocket money", () => {
+    const all = lesson.story.map((b) => b.text.en).join(" ");
+    expect(all).toContain("12 coins");
+    expect(all).toContain("4 coins");
   });
 });

@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
-import { CAST } from "../components/cast";
-import { Coin, InlineIcon, Person } from "../components/icons";
+import { illustrationUrl } from "../components/illustrations";
+import { InlineIcon } from "../components/icons";
 import { Slider, Stage, ToyButton } from "../lesson/toolkit";
 import { resolveText, type Text } from "../lesson/types";
 import type { Lang } from "../progress";
-import { Bike, BikePiggy, Calendar, Candy, RainCloud, RainyJar } from "./savings.icons";
+import { Bike, BikePiggy, Calendar, Candy, KitCoin, RainCloud, RainyJar } from "./savings.icons";
 import "./savings.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
@@ -113,13 +113,13 @@ function statusText(p: Plan, rain: boolean): Text {
         `Deszcz w tygodniu ${RAIN_WEEK}! Słoik na czarną godzinę pokrywa ${RAIN_COST} monety. Plan na rower jest bezpieczny.`,
       ),
       mix: T(
-        `Rain in week ${RAIN_WEEK}! The rainy-day jar is too small, so the bike jar helps. The bike comes later.`,
-        `Regen in Woche ${RAIN_WEEK}! Das Regentag-Glas ist zu klein, also hilft das Fahrrad-Glas. Das Fahrrad kommt später.`,
+        `Rain in week ${RAIN_WEEK}! The rainy-day jar is too small, so the bike piggy bank helps. The bike comes later.`,
+        `Regen in Woche ${RAIN_WEEK}! Das Regentag-Glas ist zu klein, also hilft das Fahrrad-Sparschwein. Das Fahrrad kommt später.`,
         `Deszcz w tygodniu ${RAIN_WEEK}! Słoik na czarną godzinę jest za mały, więc skarbonka na rower pomaga. Rower kupisz później.`,
       ),
       bike: T(
-        `Rain in week ${RAIN_WEEK}! The bike jar pays ${RAIN_COST} coins, so the bike comes later.`,
-        `Regen in Woche ${RAIN_WEEK}! Das Fahrrad-Glas zahlt ${RAIN_COST} Münzen, darum kommt das Fahrrad später.`,
+        `Rain in week ${RAIN_WEEK}! The bike piggy bank pays ${RAIN_COST} coins, so the bike comes later.`,
+        `Regen in Woche ${RAIN_WEEK}! Das Fahrrad-Sparschwein zahlt ${RAIN_COST} Münzen, darum kommt das Fahrrad später.`,
         `Deszcz w tygodniu ${RAIN_WEEK}! Skarbonka na rower płaci ${RAIN_COST} monety, więc rower kupisz później.`,
       ),
       short: T(
@@ -217,12 +217,12 @@ export function Planner({
         <div className="sv-facts">
           <span className="sv-fact">
             <Ico>
-              <Person {...CAST.Pip} />
+              <image href={illustrationUrl("Pip", "happy", true)} width={100} height={100} />
             </Ico>
             {lang === "pl" ? "Kieszonkowe" : lang === "de" ? "Taschengeld" : "Pocket money"}:{" "}
             {POCKET}
             <Ico size={24}>
-              <Coin />
+              <KitCoin size={100} />
             </Ico>
             {lang === "pl" ? "tygodniowo" : lang === "de" ? "pro Woche" : "a week"}
           </span>
@@ -232,7 +232,7 @@ export function Planner({
             </Ico>
             {lang === "pl" ? "Rower" : lang === "de" ? "Fahrrad" : "Bike"}: {BIKE}
             <Ico size={24}>
-              <Coin />
+              <KitCoin size={100} />
             </Ico>
           </span>
         </div>
@@ -329,16 +329,10 @@ export function Planner({
                     <RainyJar />
                   </Ico>
                   {lang === "pl"
-                    ? cushion
-                      ? "Wkładaj monety do słoika na czarną godzinę"
-                      : "Otwórz słoik na czarną godzinę"
+                    ? "Słoik na czarną godzinę"
                     : lang === "de"
-                      ? cushion
-                        ? "Münzen ins Regentag-Glas legen"
-                        : "Regentag-Glas öffnen"
-                      : cushion
-                        ? "Put coins in rainy-day jar"
-                        : "Open rainy-day jar"}
+                      ? "Regentag-Glas"
+                      : "Rainy-day jar"}
                 </span>
               </ToyButton>
               <ToyButton pressed={rain} onClick={() => setRain(!rain)}>
@@ -347,16 +341,10 @@ export function Planner({
                     <RainCloud />
                   </Ico>
                   {lang === "pl"
-                    ? rain
-                      ? "Wywołaj deszczowy 4. tydzień"
-                      : "Przegoń deszcz w 4. tygodniu"
+                    ? "Deszcz w 4. tygodniu"
                     : lang === "de"
-                      ? rain
-                        ? "Woche 4 verregnen lassen"
-                        : "Regen in Woche 4 beenden"
-                      : rain
-                        ? "Make it a rainy week 4"
-                        : "Clear rain in week 4"}
+                      ? "Regen in Woche 4"
+                      : "Rain in week 4"}
                 </span>
               </ToyButton>
             </div>
