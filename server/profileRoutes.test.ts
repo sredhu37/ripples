@@ -105,6 +105,7 @@ describe.skipIf(!adminUrl)("profile routes on a real Postgres", () => {
       muted: false,
       badges: [],
       disabledLessons: [],
+      shells: {},
     });
 
     const patched = await call(cookie, "PATCH", `/profiles/${mia.id}`, {

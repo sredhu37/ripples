@@ -157,7 +157,7 @@ describe.skipIf(!adminUrl)("the avatar migration on a database that holds data",
       await db.query("INSERT INTO kid_profile (family_id, nickname) VALUES ($1, 'Old')", [
         fam[0].id,
       ]);
-      expect(((await testDb.migrate()) as unknown[]).length).toBe(1);
+      expect(((await testDb.migrate()) as unknown[]).length).toBe(2);
       expect(await testDb.migrate()).toEqual([]);
       const { rows } = await db.query("SELECT avatar FROM kid_profile WHERE nickname = 'Old'");
       expect(rows[0].avatar).toBe("Finn");
