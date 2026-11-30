@@ -177,28 +177,14 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
           />
           <Person {...CAST.Finn} x={44} y={10} size={86} />
           <text x="89" y="138" textAnchor="middle" className="diagram-name">
-            {lang === "pl"
-              ? "Oszczędzający"
-              : lang === "de"
-                ? "Sparer"
-                : "Savers"}
+            {lang === "pl" ? "Oszczędzający" : lang === "de" ? "Sparer" : "Savers"}
           </text>
           <Coin x={28} y={152} size={38} />
           <text x="76" y="182" fill="var(--color-ink)" style={big}>
             {s.saved}
           </text>
-          <text
-            x="89"
-            y="208"
-            textAnchor="middle"
-            fill="var(--color-ink-muted)"
-            style={small}
-          >
-            {lang === "pl"
-              ? "zaoszczędzone"
-              : lang === "de"
-                ? "Münzen gespart"
-                : "coins saved"}
+          <text x="89" y="208" textAnchor="middle" fill="var(--color-ink-muted)" style={small}>
+            {lang === "pl" ? "zaoszczędzone" : lang === "de" ? "Münzen gespart" : "coins saved"}
           </text>
 
           {/* arrows */}
@@ -254,13 +240,7 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             Bea
           </text>
           <CoinGrid n={s.lent} x={472} y={116} size={20} perRow={7} />
-          <text
-            x="551"
-            y="208"
-            textAnchor="middle"
-            fill="var(--color-ink-muted)"
-            style={small}
-          >
+          <text x="551" y="208" textAnchor="middle" fill="var(--color-ink-muted)" style={small}>
             {lang === "pl"
               ? `pożyczono ${s.lent}`
               : lang === "de"
@@ -269,9 +249,7 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
           </text>
         </svg>
         <div className="bk-says" role="status">
-          <p className={`bk-say${trouble ? " bk-say-bad" : ""}`}>
-            {resolveText(saverSay, lang)}
-          </p>
+          <p className={`bk-say${trouble ? " bk-say-bad" : ""}`}>{resolveText(saverSay, lang)}</p>
           <p className="bk-say">{resolveText(beaSay, lang)}</p>
         </div>
       </div>
@@ -279,48 +257,25 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
   );
 }
 
-export function Controls({
-  lang,
-  s,
-  set,
-}: {
-  lang: Lang;
-  s: Board;
-  set: (b: Board) => void;
-}) {
+export function Controls({ lang, s, set }: { lang: Lang; s: Board; set: (b: Board) => void }) {
   return (
     <div className="bk-controls">
       <Slider
-        label={
-          lang === "pl"
-            ? "Zaoszczędzone monety"
-            : lang === "de"
-              ? "Gespart"
-              : "Coins saved"
-        }
+        label={lang === "pl" ? "Zaoszczędzone monety" : lang === "de" ? "Gespart" : "Coins saved"}
         value={s.saved}
         min={0}
         max={MAX_SAVED}
         onChange={(v) => set({ ...s, saved: v, lent: Math.min(s.lent, v) })}
       />
       <Slider
-        label={
-          lang === "pl"
-            ? "Pożyczone Bei"
-            : lang === "de"
-              ? "An Bea verliehen"
-              : "Lent to Bea"
-        }
+        label={lang === "pl" ? "Pożyczone Bei" : lang === "de" ? "An Bea verliehen" : "Lent to Bea"}
         value={s.lent}
         min={0}
         max={s.saved}
         onChange={(v) => set({ ...s, lent: v })}
       />
       <div className="row wrap bk-buttons">
-        <ToyButton
-          pressed={s.rush}
-          onClick={() => set({ ...s, rush: !s.rush })}
-        >
+        <ToyButton pressed={s.rush} onClick={() => set({ ...s, rush: !s.rush })}>
           <span className="btn-icons">
             <InlineIcon size={30}>
               <Crowd />
@@ -340,11 +295,7 @@ export function Controls({
         </ToyButton>
         <ToyButton onClick={() => set(START)}>
           <span className="sr-only">
-            {lang === "pl"
-              ? "Od początku"
-              : lang === "de"
-                ? "Von vorn"
-                : "Start again"}
+            {lang === "pl" ? "Od początku" : lang === "de" ? "Von vorn" : "Start again"}
           </span>
           <span aria-hidden="true">↺</span>
         </ToyButton>

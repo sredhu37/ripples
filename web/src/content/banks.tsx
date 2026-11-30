@@ -39,10 +39,7 @@ function BalanceWidget({ lang, onAnswer }: WidgetProps) {
       <BankBoard lang={lang} s={board} />
       <Controls lang={lang} s={board} set={setBoard} />
       <div className="row nav">
-        <CheckButton
-          lang={lang}
-          onClick={() => onAnswer(bankIsBalanced(board))}
-        />
+        <CheckButton lang={lang} onClick={() => onAnswer(bankIsBalanced(board))} />
       </div>
     </>
   );
@@ -98,22 +95,14 @@ export const lesson: Lesson = {
           "Bea hat heute keine Münzen übrig.",
           "Bea nie ma dziś wolnych monet.",
         ),
-        T(
-          "She needs to borrow coins.",
-          "Sie muss sich Münzen leihen.",
-          "Musi pożyczyć monety.",
-        ),
+        T("She needs to borrow coins.", "Sie muss sich Münzen leihen.", "Musi pożyczyć monety."),
       ],
       LendDiagram,
       "think",
     ),
     animatedBeat(
       [
-        T(
-          "Ripple Town has a *bank*.",
-          "Ripple Town hat eine *Bank*.",
-          "Ripple Town ma *bank*.",
-        ),
+        T("Ripple Town has a *bank*.", "Ripple Town hat eine *Bank*.", "Ripple Town ma *bank*."),
         T(
           "A bank keeps people's coins safe.",
           "Eine Bank bewahrt die Münzen der Leute sicher auf.",
@@ -124,11 +113,7 @@ export const lesson: Lesson = {
           "Finn bringt seine übrigen Münzen dorthin.",
           "Finn przynosi tam swoje wolne monety.",
         ),
-        T(
-          "This is a *deposit*.",
-          "Das ist eine *Einzahlung*.",
-          "To jest *wpłata*.",
-        ),
+        T("This is a *deposit*.", "Das ist eine *Einzahlung*.", "To jest *wpłata*."),
         T(
           "The bank records that the coins are Finn's.",
           "Die Bank notiert, dass die Münzen Finn gehören.",
@@ -201,11 +186,7 @@ export const lesson: Lesson = {
           "Die Bank kann nicht alle Münzen sofort zurückgeben.",
           "Bank nie może od razu oddać wszystkich monet.",
         ),
-        T(
-          "This is a *bank run*.",
-          "Das ist ein *Bankansturm*.",
-          "To jest *panika bankowa*.",
-        ),
+        T("This is a *bank run*.", "Das ist ein *Bankansturm*.", "To jest *panika bankowa*."),
       ],
       RunDiagram,
       "think",
@@ -233,11 +214,7 @@ export const lesson: Lesson = {
     ),
     animatedBeat(
       [
-        T(
-          "Sam pays Bea with a card.",
-          "Sam bezahlt Bea mit einer Karte.",
-          "Sam płaci Bei kartą.",
-        ),
+        T("Sam pays Bea with a card.", "Sam bezahlt Bea mit einer Karte.", "Sam płaci Bei kartą."),
         T(
           "No coins travel between their homes.",
           "Keine Münzen wandern zwischen ihren Häusern.",
@@ -374,8 +351,7 @@ export const lesson: Lesson = {
           "Banken nehmen Einlagen an und verleihen Geld. Sie verbinden Sparer und Kreditnehmer.",
           "Banki przyjmują depozyty i pożyczają pieniądze. Łączą oszczędzających z pożyczkobiorcami.",
         ),
-        source:
-          "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/banks",
+        source: "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/banks",
       },
       {
         text: T(
@@ -410,8 +386,7 @@ export const lesson: Lesson = {
           "Der größte Teil des Geldes sind Bankeinlagen. Zahlungen können Bankeinträge ohne Bargeld ändern.",
           "Większość pieniędzy to depozyty bankowe. Płatności mogą zmieniać zapisy bez gotówki.",
         ),
-        source:
-          "https://www.bankofengland.co.uk/explainers/how-is-money-created",
+        source: "https://www.bankofengland.co.uk/explainers/how-is-money-created",
       },
     ],
     simplified: [

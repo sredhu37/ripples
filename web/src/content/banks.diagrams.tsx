@@ -15,51 +15,21 @@ const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
 
 function Coin({ x, y, size = 48 }: { x: number; y: number; size?: number }) {
-  return (
-    <image
-      href={coinUrl}
-      x={x}
-      y={y}
-      width={size}
-      height={size}
-      aria-hidden="true"
-    />
-  );
+  return <image href={coinUrl} x={x} y={y} width={size} height={size} aria-hidden="true" />;
 }
 function Bank({ x, y, size = 170 }: { x: number; y: number; size?: number }) {
-  return (
-    <image
-      href={bankUrl}
-      x={x}
-      y={y}
-      width={size}
-      height={size}
-      aria-hidden="true"
-    />
-  );
+  return <image href={bankUrl} x={x} y={y} width={size} height={size} aria-hidden="true" />;
 }
 function Oven({ x, y, lit = false }: { x: number; y: number; lit?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect
-        width="116"
-        height="116"
-        rx="22"
-        fill={RED}
-        stroke={INK}
-        strokeWidth="5"
-      />
+      <rect width="116" height="116" rx="22" fill={RED} stroke={INK} strokeWidth="5" />
       <rect x="25" y="43" width="66" height="55" rx="28" fill={INK} />
       <path
         d="M58 88c-18-13-9-33 3-43 0 13 15 18 6 43Z"
         fill={lit ? SUN : "var(--color-surface-sunken)"}
       />
-      <path
-        d="M22 23h72"
-        stroke={PAPER}
-        strokeWidth="7"
-        strokeLinecap="round"
-      />
+      <path d="M22 23h72" stroke={PAPER} strokeWidth="7" strokeLinecap="round" />
       <circle cx="32" cy="23" r="5" fill={INK} />
       <circle cx="58" cy="23" r="5" fill={INK} />
       <circle cx="84" cy="23" r="5" fill={INK} />
@@ -79,16 +49,7 @@ function Bed({ x, y }: { x: number; y: number }) {
         stroke={INK}
         strokeWidth="5"
       />
-      <rect
-        x="8"
-        y="32"
-        width="50"
-        height="66"
-        rx="12"
-        fill={TEAL}
-        stroke={INK}
-        strokeWidth="5"
-      />
+      <rect x="8" y="32" width="50" height="66" rx="12" fill={TEAL} stroke={INK} strokeWidth="5" />
       <rect
         x="58"
         y="48"
@@ -99,34 +60,15 @@ function Bed({ x, y }: { x: number; y: number }) {
         stroke={INK}
         strokeWidth="5"
       />
-      <path
-        d="M25 99v25m150-25v25"
-        stroke={INK}
-        strokeWidth="8"
-        strokeLinecap="round"
-      />
+      <path d="M25 99v25m150-25v25" stroke={INK} strokeWidth="8" strokeLinecap="round" />
     </g>
   );
 }
 function Safe({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect
-        width="118"
-        height="118"
-        rx="20"
-        fill={TEAL}
-        stroke={INK}
-        strokeWidth="5"
-      />
-      <circle
-        cx="59"
-        cy="59"
-        r="30"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="5"
-      />
+      <rect width="118" height="118" rx="20" fill={TEAL} stroke={INK} strokeWidth="5" />
+      <circle cx="59" cy="59" r="30" fill={PAPER} stroke={INK} strokeWidth="5" />
       <circle cx="59" cy="59" r="9" fill={SUN} />
       <path d="M59 25v68M25 59h68" stroke={INK} strokeWidth="5" />
     </g>
@@ -135,14 +77,7 @@ function Safe({ x, y }: { x: number; y: number }) {
 function Card({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect
-        width="120"
-        height="76"
-        rx="14"
-        fill={TEAL}
-        stroke={INK}
-        strokeWidth="5"
-      />
+      <rect width="120" height="76" rx="14" fill={TEAL} stroke={INK} strokeWidth="5" />
       <path d="M4 29h112" stroke={INK} strokeWidth="9" />
       <rect x="17" y="47" width="28" height="14" rx="4" fill={SUN} />
     </g>
@@ -159,9 +94,7 @@ export function SafeHomeDiagram({ lang, step }: DiagramProps) {
         lang,
       )}
     >
-      {step >= 1 && (
-        <Villager who="Finn" x={30} mood={step > 2 ? "think" : "happy"} />
-      )}
+      {step >= 1 && <Villager who="Finn" x={30} mood={step > 2 ? "think" : "happy"} />}
       {step >= 2 && (
         <>
           <Pop>
@@ -228,14 +161,7 @@ export function LendDiagram({ lang, step }: DiagramProps) {
             <Oven x={410} y={52} lit />
           </Pop>
           <Pop>
-            <image
-              href={breadUrl}
-              x="523"
-              y="104"
-              width="75"
-              height="75"
-              aria-hidden="true"
-            />
+            <image href={breadUrl} x="523" y="104" width="75" height="75" aria-hidden="true" />
           </Pop>
         </>
       )}
@@ -281,14 +207,7 @@ export function DepositDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 4 && (
         <Pop x={230} y={34}>
-          <rect
-            width="130"
-            height="80"
-            rx="15"
-            fill={PAPER}
-            stroke={INK}
-            strokeWidth="5"
-          />
+          <rect width="130" height="80" rx="15" fill={PAPER} stroke={INK} strokeWidth="5" />
           <path
             d="M22 28h86m-86 20h86m-86 20h54"
             stroke={TEAL}
@@ -417,12 +336,7 @@ export function ProtectDiagram({ lang, step }: DiagramProps) {
             />
           </Pop>
           <TermChip x={155} y={220} w={300}>
-            {alt(
-              "deposit protection",
-              "Einlagensicherung",
-              "ochrona depozytów",
-              lang,
-            )}
+            {alt("deposit protection", "Einlagensicherung", "ochrona depozytów", lang)}
           </TermChip>
         </>
       )}
@@ -462,14 +376,7 @@ export function CardDiagram({ lang, step }: DiagramProps) {
       {step >= 3 && (
         <>
           <Pop x={130} y={212}>
-            <rect
-              width="170"
-              height="55"
-              rx="16"
-              fill={PAPER}
-              stroke={INK}
-              strokeWidth="4"
-            />
+            <rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
             <text x="20" y="36" className="diagram-name">
               Sam
             </text>
@@ -478,14 +385,7 @@ export function CardDiagram({ lang, step }: DiagramProps) {
             </text>
           </Pop>
           <Pop x={340} y={212}>
-            <rect
-              width="170"
-              height="55"
-              rx="16"
-              fill={PAPER}
-              stroke={INK}
-              strokeWidth="4"
-            />
+            <rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
             <text x="20" y="36" className="diagram-name">
               Bea
             </text>
