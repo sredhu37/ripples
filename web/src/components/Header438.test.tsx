@@ -26,6 +26,7 @@ describe("map header and picture choices", () => {
           onParents={() => {}}
           onTimeline={() => {}}
           onSwitchProfile={() => {}}
+          onHome={() => {}}
         />,
       ),
     );
