@@ -16,23 +16,59 @@ import parts
 from parts import LESSONS, POSE_INFO, STROKE_ICONS
 from screens import SHEET_H
 import worlds
+from lesson_content import LESSON, MEANWHILE
+from screens import ROWS, TITLES, artboard
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, PROJECT = ROOT / "source", ROOT / "design"
 DIST = ROOT / "dist"
 KIT = DIST / "ripples-design-kit"
-DEVICES = [  # folder, label, viewport, (map, lesson, celebration) stems
-    ("phone", "Phone (390 x 844)", (390, 844), ("MapPhone", "LessonPhone", "CelebrationPhone")),
-    ("tablet-portrait", "Tablet portrait (834 x 1194)", (834, 1194),
-     ("MapTabletPortrait", "LessonTabletPortrait", "CelebrationTabletPortrait")),
-    ("tablet-landscape", "Tablet landscape (1194 x 834)", (1194, 834), ("Main", "Lesson", "Celebration")),
-    ("desktop", "Desktop (1440 x 900)", (1440, 900), ("MapDesktop", "LessonDesktop", "CelebrationDesktop")),
+DEVICES = [  # folder, label, viewport, artboard suffix
+    ("phone", "Phone (390 x 844)", (390, 844), "Phone"),
+    ("tablet-portrait", "Tablet portrait (834 x 1194)", (834, 1194), "TabletPortrait"),
+    ("tablet-landscape", "Tablet landscape (1194 x 834)", (1194, 834), ""),
+    ("desktop", "Desktop (1440 x 900)", (1440, 900), "Desktop"),
 ]
-SCREENS = [stem for *_, stems in DEVICES for stem in stems] + ["OttoSheet"]
+SCREENS = [artboard(base, sfx)[:-8] for *_, sfx in DEVICES for _, bases in ROWS for base in bases] + ["OttoSheet"]
 GROUP_SCREENS = [name.replace(".dc.html", "") for name in worlds.builders()]
-FONTS = {
-    "Fredoka-latin.woff2": ("https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89U.woff2", "Fredoka", "300 700"),
-    "Nunito-latin.woff2": ("https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2", "Nunito", "200 1000"),
+RENDERS = [  # file name, artboard base, clicks; numbered in the order the screens were added to the kit
+    ("01-map", "Map", []),
+    ("02-map-locked-stone", "Map", ['button[aria-label^="Lesson 5:"]']),
+    ("03-lesson-question", "Lesson", []),
+    ("04-lesson-wrong-answer", "Lesson", ['button:has-text("It goes down")']),
+    ("05-lesson-right-answer", "Lesson", ['button:has-text("It goes up")']),
+    ("06-lesson-complete", "Celebration", []),
+    ("07-map-done-stone", "Map", ['button[aria-label^="Lesson 2:"]']),
+    ("08-map-settings", "MapSettings", []),
+    ("09-map-badges", "MapBadges", []),
+    ("10-map-badges-empty", "MapBadgesEmpty", []),
+    ("11-story-early-beat", "Story", []),
+    ("12-story-late-beat", "StoryLate", []),
+    ("13-toy-not-tried", "Toy", []),
+    ("14-toy-tried", "ToyTried", []),
+    ("15-question-2", "Lesson", ['button:has-text("It goes up")', 'button:has-text("Next")']),
+    ("16-question-3-waiting", "Question3", []),
+    ("17-question-3-hint", "Question3Hint", []),
+    ("18-question-3-right", "Question3Right", []),
+    ("19-in-real-life", "RealLife", []),
+    ("20-meanwhile", "Meanwhile", []),
+    ("21-meanwhile-empty", "MeanwhileEmpty", []),
+    ("22-ask-dad", "AskDad", []),
+    ("23-lesson-settings", "LessonSettings", []),
+    ("24-lesson-complete-replay-new-best", "CelebrationBest", []),
+    ("25-lesson-complete-replay", "CelebrationAgain", []),
+    ("26-lesson-complete-map-end", "CelebrationMapEnd", []),
+    ("27-parent-facts", "ParentFacts", []),
+]
+LATIN = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, "
+         "U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD")
+LATIN_EXT = ("U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, "
+             "U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF")
+FONTS = {  # latin-ext carries the Polish letters (ą ę ł ś ż ź ć ń) and German umlauts beyond Latin-1
+    "Fredoka-latin.woff2": ("https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89U.woff2", "Fredoka", "300 700", "latin"),
+    "Fredoka-latin-ext.woff2": ("https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XyHw.woff2", "Fredoka", "300 700", "ext"),
+    "Nunito-latin.woff2": ("https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2", "Nunito", "200 1000", "latin"),
+    "Nunito-latin-ext.woff2": ("https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBXso.woff2", "Nunito", "200 1000", "ext"),
 }
 
 
@@ -57,12 +93,12 @@ def build_design():
 
 def build_fonts():
     css = []
-    for name, (url, family, weight) in FONTS.items():
+    for name, (url, family, weight, subset) in FONTS.items():
         dest = KIT / "fonts" / name
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         dest.write_bytes(urllib.request.urlopen(req).read())
         css.append(f"@font-face{{font-family:'{family}';font-style:normal;font-weight:{weight};"
-                   f"font-display:swap;src:url('{name}') format('woff2')}}")
+                   f"font-display:swap;src:url('{name}') format('woff2');unicode-range:{LATIN if subset == 'latin' else LATIN_EXT}}}")
     write(KIT / "fonts" / "fonts.css", "\n".join(css) + "\n")
 
 
@@ -74,10 +110,13 @@ def build_prototype():
         html = html.replace('<script src="./support.js"></script>', '<script src="./dc-mini.js"></script>')
         html = html.replace(parts.FONTS_LINK, '<link rel="stylesheet" href="../fonts/fonts.css">')
         write(out / f"{s}.html", html)
-    names = ["River trail map", "Lesson (lesson 4)", "Lesson complete"]
-    links = "\n".join(
-        f'<h2>{label}</h2><ul>' + "".join(f'<li><a href="{stem}.html">{n}</a></li>' for stem, n in zip(stems, names)) + '</ul>'
-        for _, label, _, stems in DEVICES) + '<h2>Character</h2><ul><li><a href="OttoSheet.html">Otto character sheet</a></li></ul>'
+    links = ""
+    for _, label, _, sfx in DEVICES:
+        links += f"<h2>{label}</h2>"
+        for row_title, bases in ROWS:
+            links += f"<h3>{row_title}</h3><ul>" + "".join(
+                f'<li><a href="{artboard(b, sfx)[:-8]}.html">{TITLES[b]}</a></li>' for b in bases) + "</ul>"
+    links += '<h2>Character</h2><ul><li><a href="OttoSheet.html">Otto character sheet</a></li></ul>'
     links += '<h2>Group maps</h2><ul>' + "".join(
         f'<li>Group {g.NUMBER}: {g.TITLE}: <a href="{worlds.board_name(g)[:-8]}.html">landscape</a>, '
         f'<a href="{worlds.board_name(g, True)[:-8]}.html">phone</a></li>' for g, *_ in worlds.GROUPS) + '</ul>'
@@ -85,10 +124,10 @@ def build_prototype():
 <html lang="en"><head><meta charset="utf-8"><title>Ripples prototype</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>body{{margin:0;padding:48px;background:#F3EAD2;color:#2B2118;font-family:Nunito,sans-serif;font-size:20px}}
-h1{{font-family:Fredoka,sans-serif;font-size:44px;margin:0 0 8px}}h2{{font-family:Fredoka,sans-serif;font-size:26px;margin:28px 0 4px}}
+h1{{font-family:Fredoka,sans-serif;font-size:44px;margin:0 0 8px}}h2{{font-family:Fredoka,sans-serif;font-size:30px;margin:36px 0 4px}}h3{{font-family:Fredoka,sans-serif;font-size:22px;margin:18px 0 4px}}
 a{{color:#1F6B7A;font-weight:800}}li{{margin:8px 0}}</style>
 </head><body><h1>Ripples prototype</h1>
-<p>Flow on every device: map, tap stone 4, Let's go, answer, Next, lesson complete, back to the trail.</p>
+<p>Flow on every device: map, Let's go, Story (Next through 7 beats), Toy, Questions 1 to 3, In real life, Ask Dad, Finish, Lesson complete. The gear opens Settings; on the map the medal opens My badges.</p>
 <p><a id="auto" href="Main.html">Open the layout for this screen size</a></p>
 {links}
 <script>
@@ -146,7 +185,11 @@ def build_data():
             "stoneLocked": "#DDD4C3", "stoneLockedShadow": "#B3A890",
             "river": "#7CC6D3", "riverLight": "#A3D9E2", "sea": "#3E93A6", "meadow": "#E4ECC6",
             "choiceBorder": "#E3D3AE", "choiceShadow": "#D6C49B", "disabled": "#E9E0CC",
+            "hintBorder": "#B8860B", "hintShadow": "#D6B15A", "hintInk": "#7A4B00",
+            "scrim": "rgba(43,33,24,0.48)", "parentsGround": "#F6F1E6", "parentsLine": "#E8E0CE",
         },
+        "groupColor": {"money": "#F2C14E", "business": "#C24E2E", "markets": "#1F6B7A",
+                       "government": "#6E4AA8", "history": "#9A5F2A", "technology": "#3F8A5C"},
         "font": {
             "heading": "Fredoka, 'Trebuchet MS', sans-serif",
             "body": "Nunito, 'Segoe UI', sans-serif",
@@ -157,12 +200,17 @@ def build_data():
                    "stone": "48% 52% 46% 54% / 55% 48% 52% 45%"},
         "shadow": {"raised": "0 4px 0 rgba(43,33,24,0.12)", "card": "0 6px 0 rgba(43,33,24,0.14)",
                    "pressable": "0 6px 0 <colorShadow>", "choice": "0 8px 0 <colorShadow>"},
-        "size": {"touchMin": 44, "buttonHeight": 64, "buttonHeightPhone": 56, "pillHeight": 56, "pillHeightPhone": 48,
+        "size": {"touchMin": 44, "touchMinLesson": 48, "safeAreaBottomPhone": 34, "buttonHeight": 64, "buttonHeightPhone": 56, "pillHeight": 56, "pillHeightPhone": 48,
                  "choiceHeight": 116, "stone": 64, "stoneCurrent": 84, "stonePhone": 56, "stoneCurrentPhone": 68},
         "breakpoint": {"phone": "0-599", "tabletPortrait": "600-1023", "tabletLandscape": "1024-1279", "desktop": "1280+"},
         "motion": {"stonePulse": "2.4s ease-out infinite, scale 1 to 1.7, fade out",
                    "confetti": "3s ease-in-out infinite, drift 6px x 14px",
-                   "reducedMotion": "disable both animations"},
+                   "storyPartIn": "0.45s cubic-bezier(.2,.9,.3,1.3), rise 10px and scale .92 to 1",
+                   "priceTagSwing": "0.6s ease-out, rotate -7deg to 5deg to 0 from the string",
+                   "storyRain": "0.9s linear infinite dash offset",
+                   "sheetIn": "phone: 0.28s rise 40px with a small overshoot; panel: 0.24s scale .96 to 1",
+                   "rewardShells": "0.45s pop per filled shell, 0.25s apart; +n chip 0.5s after 0.85s; medal 0.7s spin-in",
+                   "reducedMotion": "disable every animation and transition"},
     }
     write(KIT / "tokens" / "tokens.json", json.dumps(tokens, indent=2) + "\n")
 
@@ -216,6 +264,9 @@ def build_data():
         },
     }
     write(KIT / "content" / "lesson-04.json", json.dumps(lesson4, indent=2, ensure_ascii=False) + "\n")
+    write(KIT / "content" / "lesson-markets-11.json",
+          json.dumps(dict(LESSON, meanwhileExample=dict(MEANWHILE, entries={str(k): v for k, v in MEANWHILE["entries"].items()})),
+                     indent=2, ensure_ascii=False) + "\n")
 
 
 def render_screens():
@@ -223,26 +274,22 @@ def render_screens():
     shots = KIT / "screens"
     shots.mkdir(parents=True, exist_ok=True)
     plan = []
-    for folder, _, size, (m, l, c) in DEVICES:
-        plan += [(f"{folder}/01-map.png", m, None, size),
-                 (f"{folder}/02-map-locked-stone.png", m, 'button[aria-label^="Lesson 5"]', size),
-                 (f"{folder}/03-lesson-question.png", l, None, size),
-                 (f"{folder}/04-lesson-wrong-answer.png", l, 'button:has-text("It goes down")', size),
-                 (f"{folder}/05-lesson-right-answer.png", l, 'button:has-text("It goes up")', size),
-                 (f"{folder}/06-lesson-complete.png", c, None, size)]
-    plan.append(("otto-character-sheet.png", "OttoSheet", None, (1440, SHEET_H)))
+    for folder, _, size, sfx in DEVICES:
+        plan += [(f"{folder}/{name}.png", artboard(base, sfx)[:-8], clicks, size) for name, base, clicks in RENDERS]
+    plan.append(("otto-character-sheet.png", "OttoSheet", [], (1440, SHEET_H)))
     for g, *_ in worlds.GROUPS:
         tag = f"group-{g.NUMBER}-{g.ID}"
-        plan += [(f"maps/{tag}-landscape.png", worlds.board_name(g)[:-8], None, (1194, 834)),
-                 (f"maps/{tag}-phone.png", worlds.board_name(g, True)[:-8], None, (390, 844))]
+        plan += [(f"maps/{tag}-landscape.png", worlds.board_name(g)[:-8], [], (1194, 834)),
+                 (f"maps/{tag}-phone.png", worlds.board_name(g, True)[:-8], [], (390, 844))]
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for name, screen, click, (w, h) in plan:
+        for name, screen, clicks, (w, h) in plan:
             page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             page.goto(f"{proto}/{screen}.html")
             page.evaluate("document.fonts.ready")
-            if click:
+            for click in clicks or []:
                 page.click(click)
+                page.wait_for_timeout(60)
             page.wait_for_timeout(150)
             (shots / name).parent.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=str(shots / name), animations="disabled")
@@ -262,8 +309,7 @@ if __name__ == "__main__":
     build_data()
     render_screens()
     (KIT / "source").mkdir()
-    for f in ["parts.py", "components.py", "screens.py", "responsive.py", "scenery.py", "scenery_story.py", "world_screens.py", "worlds.py",
-              "world_markets.py", "world_money.py", "world_business.py", "world_government.py", "world_history.py", "world_technology.py", "export.py", "dc-mini.js", "KIT_README.md"]:
+    for f in sorted(p.name for p in SRC.glob("*.py")) + ["dc-mini.js", "KIT_README.md"]:
         shutil.copy(SRC / f, KIT / "source" / f)
     if (SRC / "KIT_README.md").exists():
         shutil.copy(SRC / "KIT_README.md", KIT / "README.md")

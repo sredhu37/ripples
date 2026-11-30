@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ripples: river trail map</title>
+<script src="./dc-mini.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#1F6B7A}a:hover{color:#174F5A}
+@keyframes ripple-out{0%{transform:scale(1);opacity:0.7}100%{transform:scale(1.7);opacity:0}}
+.ripple{animation:ripple-out 2.4s ease-out infinite}
+.ripple-late{animation-delay:1.2s}
+@media (prefers-reduced-motion: reduce){.ripple{animation:none;opacity:0.35}}
+@keyframes sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheet-pop{from{transform:translate(-50%,-46%) scale(0.96);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+.sheet-up{animation:sheet-up .28s cubic-bezier(.2,.9,.3,1.2)}
+.sheet-pop{animation:sheet-pop .24s ease-out}
+@keyframes badge-wait{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.badge-wait{animation:badge-wait 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.sheet-up,.sheet-pop,.badge-wait{animation:none}}
+button:focus-visible,a:focus-visible{outline:4px solid #1F6B7A;outline-offset:3px}
+</style>
+</helmet>
+<div style="position: relative; width: 1194px; height: 834px; overflow: hidden; background: #F3EAD2; font-family: Nunito, 'Segoe UI', sans-serif; color: #2B2118">
+<svg width="1194" height="834" viewBox="0 0 1194 834" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<rect width="1194" height="834" fill="#F3EAD2"/>
+<ellipse cx="200" cy="700" rx="300" ry="160" fill="#E4ECC6"/>
+<ellipse cx="1080" cy="210" rx="210" ry="130" fill="#E4ECC6"/>
+<ellipse cx="770" cy="405" rx="170" ry="100" fill="#E4ECC6"/>
+<ellipse cx="260" cy="420" rx="230" ry="120" fill="#E9EDCB"/>
+<path d="M 0 96 C 110 70, 240 96, 300 136 C 200 150, 90 140, 0 150 Z" fill="#C6DDA4"/>
+<ellipse cx="740" cy="200" rx="160" ry="28" fill="#E8D5AC"/><rect x="614" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="672" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="610" y="186" width="70" height="26" rx="4" fill="#C98B5A"/><rect x="610" y="200" width="70" height="12" rx="3" fill="#A9703F"/><rect x="604.0" y="138" width="20.5" height="24" fill="#C24E2E"/><circle cx="614.25" cy="162" r="10.25" fill="#C24E2E"/><rect x="624.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="634.75" cy="162" r="10.25" fill="#FBF5E6"/><rect x="645.0" y="138" width="20.5" height="24" fill="#C24E2E"/><circle cx="655.25" cy="162" r="10.25" fill="#C24E2E"/><rect x="665.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="675.75" cy="162" r="10.25" fill="#FBF5E6"/><circle cx="627" cy="179" r="7" fill="#D2453A"/><circle cx="645" cy="179" r="7" fill="#D2453A"/><circle cx="663" cy="179" r="7" fill="#D2453A"/><rect x="709" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="767" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="705" y="186" width="70" height="26" rx="4" fill="#C98B5A"/><rect x="705" y="200" width="70" height="12" rx="3" fill="#A9703F"/><rect x="699.0" y="138" width="20.5" height="24" fill="#E0A23B"/><circle cx="709.25" cy="162" r="10.25" fill="#E0A23B"/><rect x="719.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="729.75" cy="162" r="10.25" fill="#FBF5E6"/><rect x="740.0" y="138" width="20.5" height="24" fill="#E0A23B"/><circle cx="750.25" cy="162" r="10.25" fill="#E0A23B"/><rect x="760.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="770.75" cy="162" r="10.25" fill="#FBF5E6"/><circle cx="722" cy="179" r="7" fill="#F2C14E"/><circle cx="740" cy="179" r="7" fill="#F2C14E"/><circle cx="758" cy="179" r="7" fill="#F2C14E"/><rect x="804" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="862" y="150" width="4" height="46" fill="#8A5A3B"/><rect x="800" y="186" width="70" height="26" rx="4" fill="#C98B5A"/><rect x="800" y="200" width="70" height="12" rx="3" fill="#A9703F"/><rect x="794.0" y="138" width="20.5" height="24" fill="#1F6B7A"/><circle cx="804.25" cy="162" r="10.25" fill="#1F6B7A"/><rect x="814.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="824.75" cy="162" r="10.25" fill="#FBF5E6"/><rect x="835.0" y="138" width="20.5" height="24" fill="#1F6B7A"/><circle cx="845.25" cy="162" r="10.25" fill="#1F6B7A"/><rect x="855.5" y="138" width="20.5" height="24" fill="#FBF5E6"/><circle cx="865.75" cy="162" r="10.25" fill="#FBF5E6"/><circle cx="817" cy="179" r="7" fill="#9FD7E0"/><circle cx="835" cy="179" r="7" fill="#9FD7E0"/><circle cx="853" cy="179" r="7" fill="#9FD7E0"/>
+<path d="M 760 834 C 860 790, 960 720, 1060 650 C 1120 610, 1160 570, 1194 550 L 1194 834 Z" fill="none" stroke="#EFDDAE" stroke-width="40"/>
+<path d="M -20 175 C 110 140, 220 255, 340 240 C 450 225, 520 280, 640 270 C 770 258, 880 250, 930 340 C 975 420, 900 500, 790 520 C 680 540, 560 520, 540 600 C 520 680, 610 740, 740 740 C 850 740, 900 700, 990 730 C 1060 752, 1120 800, 1220 850" fill="none" stroke="#E6D3A3" stroke-width="84" stroke-linecap="round"/>
+<path d="M -20 175 C 110 140, 220 255, 340 240 C 450 225, 520 280, 640 270 C 770 258, 880 250, 930 340 C 975 420, 900 500, 790 520 C 680 540, 560 520, 540 600 C 520 680, 610 740, 740 740 C 850 740, 900 700, 990 730 C 1060 752, 1120 800, 1220 850" fill="none" stroke="#7CC6D3" stroke-width="60" stroke-linecap="round"/>
+<path d="M -20 175 C 110 140, 220 255, 340 240 C 450 225, 520 280, 640 270 C 770 258, 880 250, 930 340 C 975 420, 900 500, 790 520 C 680 540, 560 520, 540 600 C 520 680, 610 740, 740 740 C 850 740, 900 700, 990 730 C 1060 752, 1120 800, 1220 850" fill="none" stroke="#A3D9E2" stroke-width="24" stroke-linecap="round" opacity="0.7"/>
+<path d="M -20 175 C 110 140, 220 255, 340 240 C 450 225, 520 280, 640 270 C 770 258, 880 250, 930 340 C 975 420, 900 500, 790 520 C 680 540, 560 520, 540 600 C 520 680, 610 740, 740 740 C 850 740, 900 700, 990 730 C 1060 752, 1120 800, 1220 850" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 52" stroke-linecap="round" opacity="0.75"/>
+<path d="M 760 834 C 860 790, 960 720, 1060 650 C 1120 610, 1160 570, 1194 550 L 1194 834 Z" fill="#3E93A6"/>
+<path d="M 1000 790 q 10 -8 20 0 t 20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 1110 720 q 10 -8 20 0 t 20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 1140 800 q 10 -8 20 0 t 20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 900 815 q 10 -8 20 0 t 20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 1060 690 q 10 -8 20 0 t 20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M 20 300 C 30 236, 150 236, 166 300 Z" fill="#A8CF8A"/>
+<path d="M 74 300 L 74 280 A 19 19 0 0 1 112 280 L 112 300 Z" fill="#6B4A33"/>
+<ellipse cx="93" cy="301" rx="80" ry="6" fill="#2B2118" opacity="0.08"/>
+<ellipse cx="92" cy="415" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="70" y="380" width="44" height="34" fill="#FBF5E6"/><path d="M 64 382 L 92 358 L 120 382 Z" fill="#C24E2E"/><rect x="96" y="394" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="77" y="390" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="202" cy="385" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="180" y="350" width="44" height="34" fill="#FBF5E6"/><path d="M 174 352 L 202 328 L 230 352 Z" fill="#1F6B7A"/><rect x="206" y="364" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="187" y="360" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="322" cy="365" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="300" y="330" width="44" height="34" fill="#FBF5E6"/><path d="M 294 332 L 322 308 L 350 332 Z" fill="#E0A23B"/><rect x="326" y="344" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="307" y="340" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="132" cy="515" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="110" y="480" width="44" height="34" fill="#FBF5E6"/><path d="M 104 482 L 132 458 L 160 482 Z" fill="#1F6B7A"/><rect x="136" y="494" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="117" y="490" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="272" cy="505" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="250" y="470" width="44" height="34" fill="#FBF5E6"/><path d="M 244 472 L 272 448 L 300 472 Z" fill="#C24E2E"/><rect x="276" y="484" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="257" y="480" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="402" cy="445" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="380" y="410" width="44" height="34" fill="#FBF5E6"/><path d="M 374 412 L 402 388 L 430 412 Z" fill="#C24E2E"/><rect x="406" y="424" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="387" y="420" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="432" cy="540" rx="30" ry="5" fill="#2B2118" opacity="0.08"/><rect x="410" y="505" width="44" height="34" fill="#FBF5E6"/><path d="M 404 507 L 432 483 L 460 507 Z" fill="#E0A23B"/><rect x="436" y="519" width="11" height="20" rx="2" fill="#8A5A3B"/><rect x="417" y="515" width="10" height="10" rx="2" fill="#9FD7E0"/>
+<ellipse cx="40" cy="464" rx="16" ry="4" fill="#2B2118" opacity="0.08"/><rect x="37" y="450" width="6" height="14" fill="#8A5A3B"/><circle cx="40" cy="446" r="16" fill="#6FA765"/><circle cx="34.7" cy="440.7" r="6.2" fill="#93C47D"/>
+<ellipse cx="230" cy="326" rx="13" ry="4" fill="#2B2118" opacity="0.08"/><rect x="227" y="312" width="6" height="14" fill="#8A5A3B"/><circle cx="230" cy="308" r="13" fill="#6FA765"/><circle cx="225.7" cy="303.7" r="5.0" fill="#93C47D"/>
+<ellipse cx="470" cy="354" rx="15" ry="4" fill="#2B2118" opacity="0.08"/><rect x="467" y="340" width="6" height="14" fill="#8A5A3B"/><circle cx="470" cy="336" r="15" fill="#6FA765"/><circle cx="465.0" cy="331.0" r="5.8" fill="#93C47D"/>
+<ellipse cx="340" cy="539" rx="14" ry="4" fill="#2B2118" opacity="0.08"/><rect x="337" y="525" width="6" height="14" fill="#8A5A3B"/><circle cx="340" cy="521" r="14" fill="#6FA765"/><circle cx="335.3" cy="516.3" r="5.4" fill="#93C47D"/>
+<ellipse cx="30" cy="554" rx="14" ry="4" fill="#2B2118" opacity="0.08"/><rect x="27" y="540" width="6" height="14" fill="#8A5A3B"/><circle cx="30" cy="536" r="14" fill="#6FA765"/><circle cx="25.3" cy="531.3" r="5.4" fill="#93C47D"/>
+<ellipse cx="1010" cy="164" rx="18" ry="4" fill="#2B2118" opacity="0.08"/><rect x="1007" y="150" width="6" height="14" fill="#8A5A3B"/><circle cx="1010" cy="146" r="18" fill="#6FA765"/><circle cx="1004.0" cy="140.0" r="6.9" fill="#93C47D"/>
+<ellipse cx="1090" cy="136" rx="15" ry="4" fill="#2B2118" opacity="0.08"/><rect x="1087" y="122" width="6" height="14" fill="#8A5A3B"/><circle cx="1090" cy="118" r="15" fill="#6FA765"/><circle cx="1085.0" cy="113.0" r="5.8" fill="#93C47D"/>
+<ellipse cx="1160" cy="196" rx="17" ry="4" fill="#2B2118" opacity="0.08"/><rect x="1157" y="182" width="6" height="14" fill="#8A5A3B"/><circle cx="1160" cy="178" r="17" fill="#6FA765"/><circle cx="1154.3" cy="172.3" r="6.5" fill="#93C47D"/>
+<ellipse cx="1130" cy="266" rx="14" ry="4" fill="#2B2118" opacity="0.08"/><rect x="1127" y="252" width="6" height="14" fill="#8A5A3B"/><circle cx="1130" cy="248" r="14" fill="#6FA765"/><circle cx="1125.3" cy="243.3" r="5.4" fill="#93C47D"/>
+<ellipse cx="965" cy="229" rx="12" ry="4" fill="#2B2118" opacity="0.08"/><rect x="962" y="215" width="6" height="14" fill="#8A5A3B"/><circle cx="965" cy="211" r="12" fill="#6FA765"/><circle cx="961.0" cy="207.0" r="4.6" fill="#93C47D"/>
+<ellipse cx="560" cy="134" rx="14" ry="4" fill="#2B2118" opacity="0.08"/><rect x="557" y="120" width="6" height="14" fill="#8A5A3B"/><circle cx="560" cy="116" r="14" fill="#6FA765"/><circle cx="555.3" cy="111.3" r="5.4" fill="#93C47D"/>
+<ellipse cx="520" cy="194" rx="11" ry="4" fill="#2B2118" opacity="0.08"/><rect x="517" y="180" width="6" height="14" fill="#8A5A3B"/><circle cx="520" cy="176" r="11" fill="#6FA765"/><circle cx="516.3" cy="172.3" r="4.2" fill="#93C47D"/>
+<ellipse cx="450" cy="484" rx="12" ry="4" fill="#2B2118" opacity="0.08"/><rect x="447" y="470" width="6" height="14" fill="#8A5A3B"/><circle cx="450" cy="466" r="12" fill="#6FA765"/><circle cx="446.0" cy="462.0" r="4.6" fill="#93C47D"/>
+<path d="M 150 300 l -4 -9 M 150 300 l 0 -11 M 150 300 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 420 300 l -4 -9 M 420 300 l 0 -11 M 420 300 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 500 420 l -4 -9 M 500 420 l 0 -11 M 500 420 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 980 560 l -4 -9 M 980 560 l 0 -11 M 980 560 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 1060 560 l -4 -9 M 1060 560 l 0 -11 M 1060 560 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 620 610 l -4 -9 M 620 610 l 0 -11 M 620 610 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 700 640 l -4 -9 M 700 640 l 0 -11 M 700 640 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 880 600 l -4 -9 M 880 600 l 0 -11 M 880 600 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 600 420 l -4 -9 M 600 420 l 0 -11 M 600 420 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 860 420 l -4 -9 M 860 420 l 0 -11 M 860 420 l 4 -9" stroke="#8DBA74" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="790" cy="463" rx="96" ry="8" fill="#2B2118" opacity="0.1"/><line x1="790" y1="318" x2="790" y2="336" stroke="#5E3A24" stroke-width="2"/><path d="M 790 318 L 808 322 L 790 327 Z" fill="#F2C14E"/><rect x="776" y="350" width="28" height="32" fill="#F7F0DE"/><path d="M 772 352 L 790 334 L 808 352 Z" fill="#1F6B7A"/><circle cx="790" cy="365" r="8" fill="#FFFFFF" stroke="#2B2118" stroke-width="2"/><path d="M 790 360 L 790 365 L 794 367" stroke="#2B2118" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M 716 392 L 790 368 L 864 392 Z" fill="#C24E2E"/><rect x="716" y="390" width="148" height="8" fill="#E5D8BA"/><rect x="722" y="398" width="136" height="52" fill="#F7F0DE"/><rect x="732" y="400" width="9" height="48" fill="#E5D8BA"/><rect x="754" y="400" width="9" height="48" fill="#E5D8BA"/><rect x="817" y="400" width="9" height="48" fill="#E5D8BA"/><rect x="839" y="400" width="9" height="48" fill="#E5D8BA"/><path d="M 780 450 L 780 424 A 10 10 0 0 1 800 424 L 800 450 Z" fill="#8A5A3B"/><rect x="710" y="448" width="160" height="8" fill="#D8C7A2"/><rect x="702" y="455" width="176" height="8" fill="#CDBB93"/>
+<rect x="1012" y="650" width="22" height="128" fill="#B9875A"/>
+<line x1="1012" y1="664" x2="1034" y2="664" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="678" x2="1034" y2="678" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="692" x2="1034" y2="692" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="706" x2="1034" y2="706" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="720" x2="1034" y2="720" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="734" x2="1034" y2="734" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="748" x2="1034" y2="748" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="762" x2="1034" y2="762" stroke="#8A5A3B" stroke-width="2"/>
+<line x1="1012" y1="776" x2="1034" y2="776" stroke="#8A5A3B" stroke-width="2"/>
+<rect x="1006" y="770" width="6" height="16" fill="#8A5A3B"/>
+<rect x="1034" y="770" width="6" height="16" fill="#8A5A3B"/>
+<path d="M 1052 742 L 1116 742 L 1104 760 L 1062 760 Z" fill="#8A5A3B"/>
+<line x1="1082" y1="742" x2="1082" y2="696" stroke="#5E3A24" stroke-width="3"/>
+<path d="M 1085 700 L 1085 738 L 1112 738 Z" fill="#FBF5E6"/>
+<path d="M 1082 696 L 1096 700 L 1082 704 Z" fill="#C24E2E"/>
+<path d="M 904 806 L 956 806 L 946 820 L 914 820 Z" fill="#8A5A3B"/>
+<line x1="928" y1="806" x2="928" y2="772" stroke="#5E3A24" stroke-width="3"/>
+<path d="M 931 776 L 931 803 L 952 803 Z" fill="#F2C14E"/>
+<ellipse cx="1150" cy="700" rx="32" ry="10" fill="#8E8676"/>
+<path d="M 1138 698 L 1142 640 L 1158 640 L 1162 698 Z" fill="#FBF5E6"/>
+<path d="M 1140.5 676 L 1141.5 660 L 1158.5 660 L 1159.5 676 Z" fill="#C24E2E"/>
+<rect x="1141" y="628" width="18" height="13" fill="#F2C14E"/>
+<path d="M 1137 630 L 1150 617 L 1163 630 Z" fill="#C24E2E"/>
+</svg>
+<div style="position: absolute; left: 30px; top: 310px; padding: 6px 14px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(43,33,24,0.12); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 18px; font-weight: 600; color: #2B2118; white-space: nowrap">Otto's Den</div>
+<div style="position: absolute; left: 672px; top: 96px; padding: 6px 14px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(43,33,24,0.12); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 18px; font-weight: 600; color: #2B2118; white-space: nowrap">Market Square</div>
+<div style="position: absolute; left: 588px; top: 380px; padding: 6px 14px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(43,33,24,0.12); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 18px; font-weight: 600; color: #2B2118; white-space: nowrap">Town Hall</div>
+<div style="position: absolute; left: 884px; top: 626px; padding: 6px 14px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 3px 0 rgba(43,33,24,0.12); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 18px; font-weight: 600; color: #2B2118; white-space: nowrap">Harbor</div>
+<button aria-label="Lesson 1: What is money?, up next" onClick="{{ pick1 }}" style="position: absolute; left: 141px; top: 165px; width: 84px; height: 84px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: {{accent}}; box-shadow: {{ ring1 }}; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 36px; font-weight: 700; color: #FFFFFF"><span class="ripple" style="position: absolute; inset: -6px; border-radius: 50%; border: 4px solid {{accent}}" aria-hidden="true"></span><span class="ripple ripple-late" style="position: absolute; inset: -6px; border-radius: 50%; border: 4px solid {{accent}}" aria-hidden="true"></span>1</button>
+<button aria-label="Lesson 2: Swap it!, locked" onClick="{{ pick2 }}" style="position: absolute; left: 355px; top: 206px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring2 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 3: Needs or wants?, locked" onClick="{{ pick3 }}" style="position: absolute; left: 656px; top: 234px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring3 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 4: Why do prices change?, locked" onClick="{{ pick4 }}" style="position: absolute; left: 859px; top: 263px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring4 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 5: Who pays for the bridge?, locked" onClick="{{ pick5 }}" style="position: absolute; left: 805px; top: 475px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring5 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 6: The very first coins, locked" onClick="{{ pick6 }}" style="position: absolute; left: 622px; top: 502px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring6 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 7: Ships full of spices, locked" onClick="{{ pick7 }}" style="position: absolute; left: 571px; top: 679px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring7 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<button aria-label="Lesson 8: Everyone is good at something, locked" onClick="{{ pick8 }}" style="position: absolute; left: 798px; top: 699px; width: 64px; height: 64px; border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #DDD4C3; box-shadow: {{ ring8 }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+<div style="position: absolute; left: 990px; top: 300px; width: 104px; height: 117px">
+<svg width="104" height="117" viewBox="0 0 160 180" role="img" aria-label="Otto the otter waving"><path d="M 118 150 C 150 140, 158 110, 146 92 C 140 112, 128 128, 108 134 Z" fill="#7A4B2E"/><ellipse cx="80" cy="128" rx="46" ry="44" fill="#8A5A3B"/><ellipse cx="80" cy="138" rx="30" ry="31" fill="#EBCFA6"/><ellipse cx="60" cy="170" rx="14" ry="8" fill="#7A4B2E"/><ellipse cx="100" cy="170" rx="14" ry="8" fill="#7A4B2E"/><ellipse cx="38" cy="118" rx="10" ry="20" fill="#7A4B2E" transform="rotate(25 38 118)"/><ellipse cx="128" cy="86" rx="10" ry="20" fill="#7A4B2E" transform="rotate(-35 128 86)"/><path d="M 48 94 L 112 94 L 80 124 Z" fill="{{accent}}"/><circle cx="44" cy="30" r="12" fill="#8A5A3B"/><circle cx="44" cy="30" r="6" fill="#5E3A24"/><circle cx="116" cy="30" r="12" fill="#8A5A3B"/><circle cx="116" cy="30" r="6" fill="#5E3A24"/><ellipse cx="80" cy="60" rx="46" ry="40" fill="#8A5A3B"/><ellipse cx="80" cy="74" rx="34" ry="23" fill="#EBCFA6"/><circle cx="62" cy="56" r="6" fill="#2B2118"/><circle cx="64" cy="54" r="2" fill="#FFFFFF"/><circle cx="98" cy="56" r="6" fill="#2B2118"/><circle cx="100" cy="54" r="2" fill="#FFFFFF"/><ellipse cx="80" cy="68" rx="8" ry="5.5" fill="#2B2118"/><path d="M 72 77 Q 80 85 88 77" stroke="#2B2118" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="54" cy="76" r="6" fill="#E89A80" opacity="0.6"/><circle cx="106" cy="76" r="6" fill="#E89A80" opacity="0.6"/><path d="M 58 72 L 36 68 M 58 77 L 36 81 M 102 72 L 124 68 M 102 77 L 124 81" stroke="#5E3A24" stroke-width="1.6" stroke-linecap="round"/></svg>
+</div>
+<div style="position: relative; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12); font-size: 17px; font-weight: 800; line-height: 1.35; position: absolute; left: 972px; top: 424px; width: 206px">
+<div style="position: absolute; left: 60px; top: -10px; width: 20px; height: 20px; background: #FFFDF7; transform: rotate(45deg)" aria-hidden="true"></div>
+<p style="position: relative; margin: 0">Hi, I'm Otto! Tap the first stone to start.</p>
+</div>
+<div style="position: absolute; left: 24px; top: 20px; right: 24px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="display: flex; align-items: center;  gap: 10px; height: 56px; padding: 0 20px 0 12px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12)">
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="5" fill="#1F6B7A"/><circle cx="18" cy="18" r="10.5" stroke="#1F6B7A" stroke-width="3" opacity="0.6"/><circle cx="18" cy="18" r="16" stroke="#1F6B7A" stroke-width="2.5" opacity="0.3"/></svg>
+<span style="font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 28px; font-weight: 700; color: #1F6B7A">Ripples</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 20px 0 14px; border-radius: 999px; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12)">
+<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 L3.5 9.5 C 6.5 3.5, 17.5 3.5, 20.5 9.5 Z" fill="#F2C14E" stroke="#2B2118" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 20.5 L8 6.2 M12 20.5 L12 5 M12 20.5 L16 6.2" stroke="#2B2118" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span style="font-size: 20px; font-weight: 800; white-space: nowrap">0 shells</span>
+</div>
+<span style="flex: 1"></span>
+<div style="display: flex; align-items: center; gap: 10px">
+<button aria-label="Timeline" style="display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 999px; border: none; padding: 0; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12); color: #2B2118; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/><path d="M12 14V4l6 2.5-6 2.5"/></svg></button>
+<button aria-label="My badges" onClick="{{ openMedals }}" style="display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 999px; border: none; padding: 0; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12); color: #2B2118; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.6 10.1L6 3h4.2l1.8 4.6M15.4 10.1L18 3h-4.2"/><path d="M12 12.6l.9 1.6 1.7.3-1.2 1.2.3 1.7-1.7-.8-1.7.8.3-1.7-1.2-1.2 1.7-.3z"/></svg></button>
+<button aria-label="Settings" onClick="{{ openSettings }}" style="display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 999px; border: none; padding: 0; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12); color: #2B2118; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<button aria-label="Mia, your profile" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 6px; border-radius: 999px; border: none; background: #FFFDF7; box-shadow: 0 4px 0 rgba(43,33,24,0.12); font-family: Nunito, 'Segoe UI', sans-serif; font-size: 19px; font-weight: 800; color: #2B2118; cursor: pointer; white-space: nowrap"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#E3F1F3"/><circle cx="16" cy="16" r="6.5" fill="#6FA765"/><circle cx="32" cy="16" r="6.5" fill="#6FA765"/><ellipse cx="24" cy="28" rx="15" ry="11.5" fill="#6FA765"/><circle cx="16" cy="15.5" r="3.6" fill="#FFFFFF"/><circle cx="32" cy="15.5" r="3.6" fill="#FFFFFF"/><circle cx="16.6" cy="16" r="1.9" fill="#2B2118"/><circle cx="32.6" cy="16" r="1.9" fill="#2B2118"/><path d="M17 29 Q 24 35 31 29" stroke="#2B2118" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="13" cy="28" r="2.4" fill="#E89A80" opacity="0.7"/><circle cx="35" cy="28" r="2.4" fill="#E89A80" opacity="0.7"/></svg>Mia</button>
+</div>
+</div>
+</div>
+<section aria-label="Selected stepping stone" style="position: absolute; left: 24px; bottom: 24px; width: 430px; box-sizing: border-box; padding: 24px 26px; border-radius: 28px; background: #FFFDF7; box-shadow: 0 6px 0 rgba(43,33,24,0.14); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #E3F1F3; font-size: 15px; font-weight: 800; color: #1F6B7A; white-space: nowrap">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F6B7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+{{ sel.place }}
+</span>
+<span style="font-size: 15px; font-weight: 800; color: #6B5A48; white-space: nowrap">Lesson {{ sel.n }} of 8</span>
+</div>
+<h2 style="margin: 0; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1; text-wrap: balance">{{ sel.title }}</h2>
+<p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; color: #5B4C3C; text-wrap: pretty">{{ sel.blurb }}</p>
+<sc-if value="{{ sel.isCurrent }}" hint-placeholder-val="{{ true }}">
+<a href="Story.dc.html" style="margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; border-radius: 20px; background: {{accent}}; box-shadow: 0 6px 0 #7E3119; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 26px; font-weight: 600; color: #FFFFFF; text-decoration: none">Let's go!
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+</sc-if>
+<sc-if value="{{ sel.isDone }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 12px">
+<span role="img" aria-label="Finished. Your best: {{ sel.best }} of 3 shells" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 64px; padding: 0 14px; border-radius: 20px; background: #FBEFCB">
+<span style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 800; color: #6B5A48"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B5A48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your best</span>
+<span style="display: flex; align-items: center; gap: 4px"><sc-for list="{{ sel.slots }}" as="sl" hint-placeholder-count="3"><sc-if value="{{ sl.full }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 L3.5 9.5 C 6.5 3.5, 17.5 3.5, 20.5 9.5 Z" fill="#F2C14E" stroke="#2B2118" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 20.5 L8 6.2 M12 20.5 L12 5 M12 20.5 L16 6.2" stroke="#2B2118" stroke-width="1.4" stroke-linecap="round"/></svg></sc-if><sc-if value="{{ sl.empty }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 L3.5 9.5 C 6.5 3.5, 17.5 3.5, 20.5 9.5 Z" fill="#FFFDF7" stroke="#9C8B6E" stroke-width="1.6" stroke-dasharray="2.6 2" stroke-linejoin="round"/></svg></sc-if></sc-for></span>
+</span>
+<button style="flex: 1; height: 64px; border-radius: 20px; border: none; background: #1F6B7A; box-shadow: 0 6px 0 #134650; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 22px; font-weight: 600; color: #FFFFFF; cursor: pointer">Play again</button>
+</div>
+</sc-if>
+<sc-if value="{{ sel.isLocked }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 6px; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 18px; border-radius: 20px; background: #EFE7D6; font-size: 18px; font-weight: 800; color: #5B4C3C">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B4C3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+Finish lesson 1 to open this stone
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{ sheet.settings }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20">
+<div onClick="{{ closeSheet }}" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(43,33,24,0.48)"></div>
+<section role="dialog" aria-modal="true" aria-label="Settings" class="sheet-pop" style="position: absolute; left: 50%; top: 50%; width: 600px; max-height: calc(100% - 64px); box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 32px 32px; border-radius: 32px; background: #FFFDF7; box-shadow: 0 10px 0 rgba(43,33,24,0.16), 0 20px 50px rgba(43,33,24,0.25); transform: translate(-50%, -50%)">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-shrink: 0">
+<h2 style="flex: 1; margin: 0; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 32px; font-weight: 600">Settings</h2>
+<button onClick="{{ closeSheet }}" style="height: 52px; padding: 0 22px; border-radius: 999px; border: none; background: #E3F1F3; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 22px; font-weight: 600; color: #1F6B7A; cursor: pointer; flex-shrink: 0">Done</button>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 2px solid #EFE7D6">
+<span style="width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F7F1E2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 23px; font-weight: 600">Language</span></span>
+<div role="group" aria-label="Language" style="display: flex; gap: 6px; flex-shrink: 0">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="width: 92px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 16px; cursor: pointer; font-family: Nunito, 'Segoe UI', sans-serif; {{ l.style }}"><span style="display: flex; align-items: center; gap: 3px; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 21px; font-weight: 600; line-height: 1"><sc-if value="{{ l.on }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>{{ l.code }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.1">{{ l.name }}</span></button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 2px solid #EFE7D6">
+<span style="width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F7F1E2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 23px; font-weight: 600">Sound</span></span>
+<button role="switch" aria-checked="{{ soundOn }}" aria-label="Sound" onClick="{{ toggleSound }}" style="display: flex; align-items: center; gap: 10px; padding: 0; border: none; background: none; cursor: pointer; font-family: Nunito, 'Segoe UI', sans-serif; flex-shrink: 0"><span style="font-size: 18px; font-weight: 800; color: #2B2118; width: 34px; text-align: right">{{ soundText }}</span><span style="position: relative; width: 76px; height: 44px; border-radius: 999px; {{ soundTrack }}"><span style="position: absolute; top: 4px; width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 4px rgba(43,33,24,0.25); display: flex; align-items: center; justify-content: center; {{ soundKnob }}"><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6B7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 10l4 4M20 10l-4 4"/></svg></sc-if></span></span></button>
+</div>
+<a href="ParentFacts.dc.html" style="display: block; color: inherit; text-decoration: none"><div style="display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 2px solid #EFE7D6">
+<span style="width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F7F1E2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 23px; font-weight: 600">Parents</span><span style="font-size: 15px; font-weight: 700; color: #6B5A48">For grown-ups</span></span>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B5A48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</div></a>
+</div>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{ sheet.medals }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20">
+<div onClick="{{ closeSheet }}" aria-hidden="true" style="position: absolute; inset: 0; background: rgba(43,33,24,0.48)"></div>
+<section role="dialog" aria-modal="true" aria-label="My badges" class="sheet-pop" style="position: absolute; left: 50%; top: 50%; width: 820px; max-height: calc(100% - 64px); box-sizing: border-box; display: flex; flex-direction: column; padding: 28px 32px 32px; border-radius: 32px; background: #FFFDF7; box-shadow: 0 10px 0 rgba(43,33,24,0.16), 0 20px 50px rgba(43,33,24,0.25); transform: translate(-50%, -50%)">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-shrink: 0">
+<h2 style="flex: 1; margin: 0; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 32px; font-weight: 600">My badges</h2>
+<span style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: #FBEFCB; font-size: 18px; font-weight: 800; white-space: nowrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.6 10.1L6 3h4.2l1.8 4.6M15.4 10.1L18 3h-4.2"/><path d="M12 12.6l.9 1.6 1.7.3-1.2 1.2.3 1.7-1.7-.8-1.7.8.3-1.7-1.2-1.2 1.7-.3z"/></svg>0 of 60</span>
+<button onClick="{{ closeSheet }}" style="height: 52px; padding: 0 22px; border-radius: 999px; border: none; background: #E3F1F3; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 22px; font-weight: 600; color: #1F6B7A; cursor: pointer; flex-shrink: 0">Done</button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 12px 8px; text-align: center">
+<div class="badge-wait"><svg width="110" height="124" viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="30" r="25" fill="#F7F1E2" stroke="#9C8B6E" stroke-width="2.4" stroke-dasharray="5 4"/><text x="32" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="600" fill="#6B5A48">1</text></svg></div>
+<p style="margin: 0; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 30px; font-weight: 600">Your first badge is waiting</p>
+<p style="margin: 0; max-width: 380px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #6B5A48">Finish a stone on the map, and its badge lands here.</p>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 6px"><svg width="52" height="52" viewBox="20 6 120 120" aria-hidden="true"><circle cx="80" cy="66" r="60" fill="#F2C14E"/><g transform="translate(0 8)"><circle cx="44" cy="30" r="12" fill="#8A5A3B"/><circle cx="44" cy="30" r="6" fill="#5E3A24"/><circle cx="116" cy="30" r="12" fill="#8A5A3B"/><circle cx="116" cy="30" r="6" fill="#5E3A24"/><ellipse cx="80" cy="60" rx="46" ry="40" fill="#8A5A3B"/><ellipse cx="80" cy="74" rx="34" ry="23" fill="#EBCFA6"/><circle cx="62" cy="56" r="6" fill="#2B2118"/><circle cx="64" cy="54" r="2" fill="#FFFFFF"/><circle cx="98" cy="56" r="6" fill="#2B2118"/><circle cx="100" cy="54" r="2" fill="#FFFFFF"/><ellipse cx="80" cy="68" rx="8" ry="5.5" fill="#2B2118"/><path d="M 72 77 Q 80 85 88 77" stroke="#2B2118" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="54" cy="76" r="6" fill="#E89A80" opacity="0.6"/><circle cx="106" cy="76" r="6" fill="#E89A80" opacity="0.6"/><path d="M 58 72 L 36 68 M 58 77 L 36 81 M 102 72 L 124 68 M 102 77 L 124 81" stroke="#5E3A24" stroke-width="1.6" stroke-linecap="round"/></g></svg><span style="font-size: 16px; font-weight: 800; color: #1F6B7A">Otto saves a spot for every badge.</span></div>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#C24E2E", "options": ["#C24E2E", "#1F6B7A", "#6E4AA8"]}, "$preview": {"width": 1194, "height": 834}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sheet: 'medals', sound: true, lang: 'EN', selected: 1 };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#C24E2E';
+    const mods = [{"n": 1, "title": "What is money?", "place": "Otto\u0027s Den", "status": "current", "blurb": "Why shells, coins and paper money help us get the things we need.", "best": 0}, {"n": 2, "title": "Swap it!", "place": "Otto\u0027s Den", "status": "locked", "blurb": "How people traded with each other before money existed.", "best": 0}, {"n": 3, "title": "Needs or wants?", "place": "Market Square", "status": "locked", "blurb": "Sort the things we must have from the things we would like to have.", "best": 0}, {"n": 4, "title": "Why do prices change?", "place": "Market Square", "status": "locked", "blurb": "A storm hits the apple orchard. What happens at the market?", "best": 0}, {"n": 5, "title": "Who pays for the bridge?", "place": "Town Hall", "status": "locked", "blurb": "How a town shares money to build things that everyone uses.", "best": 0}, {"n": 6, "title": "The very first coins", "place": "Town Hall", "status": "locked", "blurb": "Travel back in time to see how the very first coins were made.", "best": 0}, {"n": 7, "title": "Ships full of spices", "place": "Harbor", "status": "locked", "blurb": "Why boats carried goods across the sea a long time ago.", "best": 0}, {"n": 8, "title": "Everyone is good at something", "place": "Harbor", "status": "locked", "blurb": "How trading helps two towns end up with more than they could make alone.", "best": 0}];
+    const shadow = { done: '#C9962A', locked: '#B3A890', current: '#7E3119' };
+    const vals = { accent: accent };
+    mods.forEach((m) => {
+      const base = '0 6px 0 ' + shadow[m.status];
+      const on = this.state.selected === m.n;
+      vals['ring' + m.n] = on ? base + ', 0 0 0 6px #FFFDF7, 0 0 0 10px #2B2118' : base;
+      vals['pick' + m.n] = () => this.setState({ selected: m.n });
+    });
+    const s = mods[this.state.selected - 1];
+    vals.sel = Object.assign({}, s, {
+      slots: [1, 2, 3].map((i) => ({ full: i <= (s.best || 0), empty: i > (s.best || 0) })),
+      isDone: s.status === 'done',
+      isCurrent: s.status === 'current',
+      isLocked: s.status === 'locked'
+    });
+    Object.assign(vals, this.sheetVals());
+    return vals;
+  }
+  sheetVals() {
+    const s = this.state;
+    const on = s.sound !== false;
+    return {
+      sheet: { settings: s.sheet === 'settings', medals: s.sheet === 'medals' },
+      openSettings: () => this.setState({ sheet: 'settings' }),
+      openMedals: () => this.setState({ sheet: 'medals' }),
+      closeSheet: () => this.setState({ sheet: null }),
+      soundOn: on,
+      soundOff: !on,
+      soundText: on ? 'On' : 'Off',
+      soundTrack: on ? 'background: #1F6B7A' : 'background: #DDD4C3',
+      soundKnob: on ? 'left: 36px' : 'left: 4px',
+      toggleSound: () => this.setState({ sound: !on }),
+      langs: [['EN', 'English'], ['DE', 'Deutsch'], ['PL', 'Polski']].map((p) => ({
+        code: p[0], name: p[1], on: s.lang === p[0],
+        style: s.lang === p[0] ? 'border: 3px solid #1F6B7A; background: #1F6B7A; color: #FFFFFF; box-shadow: 0 4px 0 #134650;'
+                               : 'border: 3px solid #E3D3AE; background: #FFFFFF; color: #2B2118; box-shadow: 0 4px 0 #D6C49B;',
+        pick: () => this.setState({ lang: p[0] })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

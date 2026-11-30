@@ -5,10 +5,9 @@ the story shows through the objects (Finn's fish, Bea's bread, Sam's boots, Pip'
 """
 import math
 
-from parts import ACCENT, INK, _stall, _town_hall
-from scenery import (AMBER, CREAM, LEAF, LEAF_LIGHT, STONE, STONE_DARK, SUN, TEAL, WATER, WOOD, WOOD_DARK, barn,
-                     bicycle, coins, domed_bank, fence, flowers, house, sacks, shadow, shop, tall_ship, toy_boat, tree,
-                     veg_rows)
+from parts import ACCENT, INK, _stall
+from scenery import (AMBER, CREAM, LEAF, STONE, SUN, TEAL, WATER, WOOD, WOOD_DARK, bicycle, coins, domed_bank,
+                     flowers, sacks, shadow, shop)
 
 FISH = "#7FA8B8"
 BREAD = "#E0A23B"
