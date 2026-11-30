@@ -81,9 +81,12 @@ test("kit: Otto points at the next stone on the map, then at a question, encoura
 
   const next = page.getByRole("button", { name: "Next", exact: true });
   for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
-  const less = page.getByRole("button", { name: "- Less", exact: true });
-  if (await less.isVisible()) await less.click();
-  await page.getByRole("button", { name: "I'm ready for questions" }).click();
+  const ready = page.getByRole("button", { name: "I'm ready for questions" });
+  await expect(ready).toBeDisabled();
+  await page.getByRole("button", { name: "Fewer", exact: true }).first().click();
+  await expect(page.getByText("Not enough apples: price goes up!")).toBeVisible();
+  await expect(ready).toBeEnabled();
+  await ready.click();
 
   const otto = page.locator(".lesson-body .otto");
   await expect(otto).toHaveAttribute("data-pose", "point");
