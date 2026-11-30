@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import type { ReactElement } from "react";
 import { CAST } from "../components/cast";
-import { Arrow, Bubble, DiagramCanvas } from "../components/diagram";
+import { Arrow, Bubble, DiagramCanvas, clientToDiagram } from "../components/diagram";
 import { Apple, Bread, Coin, Fish, NoSign, Person, Shoe } from "../components/icons";
 import type { Mood } from "../components/icons";
 import { ActionPrompt, Stage, ToyButton } from "../lesson/toolkit";
@@ -288,9 +288,10 @@ export function TradeBoard({
     setDragPos(null);
 
     if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const relX = ((e.clientX - rect.left) / rect.width) * 640;
-    const relY = ((e.clientY - rect.top) / rect.height) * 280;
+    const at = clientToDiagram(containerRef.current, e.clientX, e.clientY);
+    if (!at) return;
+    const relX = at.x;
+    const relY = at.y;
 
     // Hit tests for Bea (top-center) and Sam (bottom-right)
     const hitBea =
