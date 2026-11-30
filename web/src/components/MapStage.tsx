@@ -8,6 +8,7 @@ import {
 } from "../lessons";
 import { lessonState, nextLessonId, type Lang, type Progress } from "../progress";
 import { sfx } from "../sound";
+import { tPlural } from "../i18n";
 import { KitIcon } from "./KitIcon";
 import { Otto } from "./Otto";
 import { SpeechBubble } from "./SpeechBubble";
@@ -152,13 +153,14 @@ interface CardProps {
   total: number;
   title: string;
   state: "done" | "next" | "locked";
+  shells: number;
   /** Number of the open (red) stone on this map, when there is one. */
   openNumber: number | null;
   onOpen: () => void;
 }
 
 /** The card for the selected stone: where it is in the group, its title, then what to do. */
-function StoneCard({ lang, n, total, title, state, openNumber, onOpen }: CardProps) {
+function StoneCard({ lang, n, total, title, state, shells, openNumber, onOpen }: CardProps) {
   const text = labels[lang];
   return (
     <aside className="map-stone-card" aria-live="polite">
@@ -166,6 +168,19 @@ function StoneCard({ lang, n, total, title, state, openNumber, onOpen }: CardPro
         {text.lesson} {n} {text.of} {total}
       </div>
       <h2>{title}</h2>
+      {state === "done" && (
+        <div
+          className="shell-slots"
+          role="img"
+          aria-label={`${shells} / 3 ${tPlural(lang, "shellWord", 3)}`}
+        >
+          {Array.from({ length: 3 }, (_, i) => (
+            <span key={i} className={`shell-slot${i < shells ? " shell-slot-filled" : ""}`}>
+              <KitIcon name="shell" size={24} />
+            </span>
+          ))}
+        </div>
+      )}
       {state === "locked" ? (
         <p className="map-locked-copy">
           <KitIcon name="lock" size={22} />
@@ -248,6 +263,7 @@ export function MapStage({ progress, paused, greeting, greetingVoice, onOpenLess
       total={displayLessons.length}
       title={lessonTitle(selected.id, lang)}
       state={state}
+      shells={progress.shells[selected.id] ?? 0}
       openNumber={openIndex >= 0 ? openIndex + 1 : null}
       onOpen={() => onOpenLesson(selected.id)}
     />

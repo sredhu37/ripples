@@ -552,7 +552,7 @@ function StallWidget({ lang, onAnswer }: WidgetProps) {
         <CheckButton
           lang={lang}
           onClick={() => {
-            setChecked(true);
+            setChecked(answered === "up");
             onAnswer(answered === "up");
           }}
         />
@@ -563,6 +563,11 @@ function StallWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "supply_demand",
+  takeaway: T(
+    "Anjali asks for more coins because she has fewer apples to sell.",
+    "Lena verlangt mehr Münzen, weil sie weniger Äpfel zu verkaufen hat.",
+    "Maja prosi o więcej monet, bo ma mniej jabłek na sprzedaż.",
+  ),
   story: [
     animatedBeat(
       [

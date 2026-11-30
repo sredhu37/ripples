@@ -7,6 +7,7 @@ interface Props {
   /** The button that opened the sheet: focus goes back to it on close. */
   returnFocusTo?: RefObject<HTMLElement | null>;
   children: ReactNode;
+  className?: string;
 }
 
 const FOCUSABLE = "button:not([disabled]), [href], input:not([disabled]), select, textarea";
@@ -16,7 +17,14 @@ const FOCUSABLE = "button:not([disabled]), [href], input:not([disabled]), select
  * Closes with its button, a tap outside or Escape. Focus starts inside, stays inside while it
  * is open and goes back to the opener. Same dialog pattern as `ConfirmDialog`.
  */
-export function Sheet({ title, closeLabel, onClose, returnFocusTo, children }: Props) {
+export function Sheet({
+  title,
+  closeLabel,
+  onClose,
+  returnFocusTo,
+  children,
+  className = "",
+}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -64,7 +72,13 @@ export function Sheet({ title, closeLabel, onClose, returnFocusTo, children }: P
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div ref={box} className="sheet" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <div
+        ref={box}
+        className={`sheet ${className}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
         <div className="sheet-head">
           <h2 id={titleId}>{title}</h2>
           <button

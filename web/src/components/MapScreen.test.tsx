@@ -297,6 +297,20 @@ const cardText = (container: HTMLElement) =>
   container.querySelector(".map-stone-card")?.textContent ?? "";
 
 describe("MapScreen stone card", () => {
+  it("shows the saved best shell score on a done stone", async () => {
+    const progress: Progress = {
+      ...emptyProgress(),
+      name: "Ava",
+      badges: ["money"],
+      shells: { money: 2 },
+    };
+    const { container, done } = await renderMap(progress);
+    await act(async () => stoneButton(container, 1).click());
+    const slots = container.querySelectorAll(".map-stone-card .shell-slot");
+    expect(slots).toHaveLength(3);
+    expect(container.querySelectorAll(".map-stone-card .shell-slot-filled")).toHaveLength(2);
+    done();
+  });
   it("opens on the open stone with its number, title and a Start button", async () => {
     const { container, done } = await renderMap({ ...emptyProgress(), name: "Ava" });
     const card = container.querySelector(".map-stone-card")!;

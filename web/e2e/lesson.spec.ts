@@ -11,16 +11,14 @@ const LANGS: Lang[] = ["en", "de", "pl"];
 // A story has far fewer lines than this; the cap only stops an endless loop.
 const MAX_STORY_STEPS = 80;
 
-test("lesson header: sound switch, steady Start over, one progress bar, fits 360px", async ({
-  page,
-}) => {
+test("lesson header: settings controls and progress fit 360px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await fakeFamily(page, { kids: [{ lang: "en", badges: ["money"], muted: true }] });
   await openTrail(page);
   await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
 
-  // Start over is in the DOM from the first step, disabled there.
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   const restart = page.getByRole("button", { name: "Start over", exact: true });
   await expect(restart).toBeDisabled();
 
@@ -30,12 +28,15 @@ test("lesson header: sound switch, steady Start over, one progress bar, fits 360
     "aria-pressed",
     "false",
   );
+  await page.getByRole("button", { name: "Done", exact: true }).click();
 
   // One progress indicator: no in-scene step dots, and the bar fills during the story.
   await expect(page.locator(".steps")).toHaveCount(0);
   const next = page.getByRole("button", { name: "Next", exact: true });
   await next.click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   await expect(restart).toBeEnabled();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
   const fill = await page.locator(".dots .dot-now").getAttribute("data-fill");
   expect(Number(fill)).toBeGreaterThanOrEqual(0);
 
@@ -99,9 +100,16 @@ for (const id of LESSON_IDS) {
       await openLessonFromMap(page);
 
       await expect(page.locator(".lesson-title")).toBeVisible();
+      await page
+        .getByRole("button", {
+          name: ({ en: "Settings", de: "Einstellungen", pl: "Ustawienia" } as const)[lang],
+          exact: true,
+        })
+        .click();
       await expect(
         page.getByRole("button", { name: lang.toUpperCase(), exact: true }),
       ).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("Escape");
       const dots = page.locator(".dots");
       await expect(dots).toHaveAttribute("aria-label", /^1 \/ \d+$/);
       await step();
