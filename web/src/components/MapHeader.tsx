@@ -24,6 +24,8 @@ interface Props {
   onParents: () => void;
   onTimeline: () => void;
   onSwitchProfile: () => void;
+  /** The logo: home is the map, so on the map it only brings the page back to the top. */
+  onHome: () => void;
 }
 
 type Open = "settings" | "medals" | null;
@@ -43,8 +45,17 @@ export function MapHeader(props: Props) {
   return (
     <header className="map-header">
       <h1 className="map-logo">
-        <KitIcon name="ripples-logo" size={36} />
-        <span className="map-logo-text">{t(lang, "appName")}</span>
+        <button
+          type="button"
+          className="map-logo-btn"
+          aria-label={t(lang, "logoHome")}
+          onClick={props.onHome}
+        >
+          <KitIcon name="ripples-logo" size={36} />
+          <span className="map-logo-text" aria-hidden="true">
+            {t(lang, "appName")}
+          </span>
+        </button>
       </h1>
 
       <div className="map-pill map-shells" role="img" aria-label={shellText}>
