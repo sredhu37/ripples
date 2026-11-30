@@ -1108,8 +1108,8 @@
           "place": "Tax Pot",
           "summary": "The town wants a school, a road, a park and a harbour wall, but the tax pot is too small.",
           "map": {
-            "x": 864,
-            "y": 687
+            "x": 842,
+            "y": 708
           },
           "mapPortrait": {
             "x": 299,

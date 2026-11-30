@@ -31,7 +31,7 @@ test("picker: each kid keeps their own badges, language and mute", async ({ page
   // Switch profile: the picker is back. Ben has no badge, English, sound off.
   await page.getByRole("button", { name: "Profil wechseln: Ava" }).click();
   await page.getByRole("button", { name: "Ben", exact: true }).click();
-  await expect(page.getByText("Hi Ben! Pick a place on the trail.")).toBeVisible();
+  await expect(page.getByText("Hi Ben! Tap the red stone to start.")).toBeVisible();
   await expect(page.locator(".shelf-row .medal-on")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Sound on" })).toBeVisible();
   await step();

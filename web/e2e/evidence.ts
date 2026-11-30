@@ -182,6 +182,24 @@ export async function openTrail(page: Page, nickname = "Ava") {
   await page.getByRole("button", { name: nickname, exact: true }).click();
 }
 
+/**
+ * Opens a lesson from the map: taps its stone, then the button on the stone card ("Start" on the
+ * open stone, "Play again" on a done one). A stone tap only selects it. With no title it takes the
+ * one done stone, which is how the per-lesson specs get in: a badge for the lesson makes it the
+ * only done stone. The selectors of the map markup live here and nowhere else.
+ */
+export async function openLessonFromMap(page: Page, title?: string) {
+  const stone = title
+    ? page.getByRole("button", {
+        name: new RegExp(`^\\S+ \\d+: ${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}, `),
+      })
+    : page.locator(".map-stone-done");
+  await expect(stone).toHaveCount(1);
+  await stone.scrollIntoViewIfNeeded();
+  await stone.click();
+  await page.locator(".map-stone-card .continue").click();
+}
+
 /** Labels from src/i18n.ts that the specs click or check. */
 export const LABEL = {
   parents: { en: "For parents", de: "Für Eltern", pl: "Rodzice" },

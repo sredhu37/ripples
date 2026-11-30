@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LABEL, fakeFamily, openTrail, steps } from "./evidence";
+import { LABEL, fakeFamily, openLessonFromMap, openTrail, steps } from "./evidence";
 
 test("fx: the same coins afford the toy on day 1 and come up short on day 2", async ({ page }) => {
   const step = await steps(page, "fx-toy");
@@ -7,10 +7,7 @@ test("fx: the same coins afford the toy on day 1 and come up short on day 2", as
   await openTrail(page);
 
   // A done stop holds still; the next stop nudges forever, so Playwright never sees it as stable.
-  const stop = page.locator(".trail .stop-done button.place");
-  await expect(stop).toHaveCount(1);
-  await stop.scrollIntoViewIfNeeded();
-  await stop.click();
+  await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
 
   const toy = page.locator(".lesson-body .stage-wrap");

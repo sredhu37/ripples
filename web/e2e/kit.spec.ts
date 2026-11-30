@@ -58,7 +58,7 @@ test("kit: fonts come from the app and draw every Polish letter in Fredoka and N
   await step();
 });
 
-test("kit: Otto waves on the trail, points at a question, encourages and cheers", async ({
+test("kit: Otto points at the next stone on the map, then at a question, encourages and cheers", async ({
   page,
 }) => {
   const step = await steps(page, "kit-otto");
@@ -68,7 +68,8 @@ test("kit: Otto waves on the trail, points at a question, encourages and cheers"
     kids: [{ nickname: "Ava", lang: "en", badges: PRIOR_BADGES, muted: true }],
   });
   await openTrail(page);
-  await expect(page.locator('.otto[data-pose="wave"]').first()).toBeVisible();
+  await expect(page.locator('.otto[data-pose="point"]')).toHaveCount(1);
+  await expect(page.locator(".otto")).toHaveCount(1);
   await step();
 
   await page.locator(".continue").click();

@@ -8,9 +8,7 @@ import { LessonIcon, UiIcon } from "./appIcons";
 import { CAST } from "./cast";
 import { Person } from "./icons";
 import { LangSwitch } from "./LangSwitch";
-import { Otto } from "./Otto";
 import { MapStage } from "./MapStage";
-import { SpeechBubble } from "./SpeechBubble";
 
 interface Props {
   progress: Progress;
@@ -104,11 +102,13 @@ export function MapScreen({
         <LangSwitch lang={lang} onLang={onLang} />
       </header>
 
-      <MapStage progress={progress} paused={paused} onOpenLesson={onOpenLesson} />
-      <section className="hello">
-        <Otto size={120} />
-        <SpeechBubble text={greeting} voiceText={greetingVoice} lang={lang} />
-      </section>
+      <MapStage
+        progress={progress}
+        paused={paused}
+        greeting={greeting}
+        greetingVoice={greetingVoice}
+        onOpenLesson={onOpenLesson}
+      />
 
       <section aria-label={t(lang, "badges")} className="shelf">
         <h2>

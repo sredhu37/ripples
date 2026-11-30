@@ -80,6 +80,6 @@ test("timeline: German and the back button", async ({ page }) => {
   // The back button is the first button, names the trail and goes there.
   await expect(page.locator("button").first()).toHaveText(/Alle Lektionen/);
   await page.getByRole("button", { name: "Alle Lektionen" }).click();
-  await expect(page.locator(".trail")).toBeVisible();
+  await expect(page.locator(".map-frame")).toBeVisible();
   await step();
 });

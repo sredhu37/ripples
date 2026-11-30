@@ -1,15 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { LABEL, fakeFamily, openTrail, steps } from "./evidence";
+import { LABEL, fakeFamily, openLessonFromMap, openTrail, steps } from "./evidence";
 
 test("bailouts: a big enough buffer stops the dominoes before the shops", async ({ page }) => {
   const step = await steps(page, "bailouts-toy");
   await fakeFamily(page, { kids: [{ lang: "en", badges: ["bailouts"] }] });
   await openTrail(page);
 
-  const stop = page.locator(".trail .stop-done button.place");
-  await expect(stop).toHaveCount(1);
-  await stop.scrollIntoViewIfNeeded();
-  await stop.click();
+  await openLessonFromMap(page);
   await expect(page.locator(".lesson-title")).toBeVisible();
 
   // Walk the story until the toy shows up.

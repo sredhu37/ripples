@@ -67,6 +67,9 @@ RIVER_L = [(-30, 170), ((120, 150), (200, 230), (320, 220)), ((440, 210), (500, 
            ((520, 390), (470, 480), (540, 560)), ((610, 640), (700, 700), (830, 690)),
            ((960, 680), (1060, 640), (1230, 660))]
 STONES_L = points_along(RIVER_L, [0.05 + i * (0.87 / 11) for i in range(12)])
+# Stone 11 (deficit): the island art covers the river line here, so the stone sits on sand.
+# Moved to the nearest point where the centre and a 24 px ring are all water.
+STONES_L[10] = (842, 708)
 LABELS_L = [("Village Well", 62, 412), ("Voting Square", 298, 352), ("Castle Island", 618, 350), ("Far Harbor", 802, 232),
             ("Market Square", 924, 236), ("High Valley", 1070, 236), ("Three Houses", 606, 462), ("Central Bank", 642, 792),
             ("Tax Pot", 982, 594), ("Tally Hill", 940, 772)]

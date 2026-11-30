@@ -53,7 +53,6 @@ h4,
 .btn,
 .choice,
 .logo,
-.place-title,
 .lesson-title {
   font-family: var(--font-heading);
   font-weight: 600;
@@ -815,229 +814,6 @@ p {
   100% {
     transform: scale(1);
   }
-}
-
-/* River Trail Landscape */
-.river-map-wrap {
-  position: relative;
-  background: #fcf9f2;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 24px 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.river-svg-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* trail */
-.trail {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.trail-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.trail-heading {
-  font-size: 1.1rem;
-  color: var(--teal-deep);
-  font-weight: 800;
-  margin: 0;
-}
-
-.trail-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.trail-more {
-  margin: 0;
-  padding: 8px 4px;
-  color: var(--ink-muted);
-  font-weight: 700;
-  list-style: none;
-}
-
-.trail-group-muted .trail-heading {
-  color: var(--ink-muted);
-}
-
-.stop {
-  display: flex;
-}
-
-.stop.left {
-  justify-content: flex-start;
-  padding-right: 12%;
-}
-
-.stop.right {
-  justify-content: flex-end;
-  padding-left: 12%;
-}
-
-.place {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  min-height: 84px;
-  padding: 14px 20px;
-  border: 2px solid var(--color-choice-border);
-  border-bottom: 5px solid var(--color-choice-shadow);
-  border-radius: 20px;
-  background: var(--surface);
-  font: inherit;
-  text-align: left;
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: 0 4px 0 rgba(195, 185, 165, 0.65);
-  transition:
-    transform 0.08s ease,
-    box-shadow 0.08s ease;
-}
-
-.place:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 rgba(195, 185, 165, 0.65);
-}
-
-.place:active:not(:disabled) {
-  transform: translateY(3px);
-  border-bottom-width: 2px;
-  box-shadow: 0 1px 0 rgba(195, 185, 165, 0.65);
-}
-
-.place:disabled {
-  background: #f8f6f0;
-  border-color: #e5dfd5;
-  border-bottom-color: var(--color-choice-border);
-  color: #94a3b8;
-  cursor: not-allowed;
-  box-shadow: 0 2px 0 rgba(195, 185, 165, 0.4);
-}
-
-.stop-next .place {
-  background: var(--surface);
-  border-color: var(--color-accent);
-  border-bottom-color: var(--color-accent-shadow);
-  box-shadow: 0 4px 0 rgba(196, 69, 37, 0.25);
-  animation: nudge 2.4s ease-in-out infinite;
-}
-
-.stop-done .place {
-  background: var(--surface);
-  border-color: #f2a838;
-  border-bottom-color: #c87a1e;
-  box-shadow: 0 4px 0 rgba(222, 156, 53, 0.25);
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-.place-icon {
-  flex: none;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  position: relative;
-  transition: transform 0.15s ease;
-}
-
-/* Stepping stone 3D disc styling matching PDF */
-.stop-done .place-icon {
-  background: #f2a838;
-  border: 2px solid #deb052;
-  border-bottom: 5px solid #c87a1e;
-  color: var(--color-ink);
-  box-shadow: 0 3px 0 rgba(195, 185, 165, 0.65);
-}
-
-.stop-next .place-icon {
-  background: var(--color-accent);
-  border: 2px solid #d45939;
-  border-bottom: 5px solid var(--color-accent-shadow);
-  color: #ffffff;
-  box-shadow: 0 4px 0 rgba(195, 185, 165, 0.65);
-}
-
-.stop-next .place-icon::before,
-.stop-next .place-icon::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 3px solid var(--color-accent);
-  opacity: 0.65;
-  animation: riverStonePulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-  pointer-events: none;
-}
-
-.stop-next .place-icon::after {
-  inset: -14px;
-  opacity: 0.35;
-  animation: riverStonePulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite 0.4s;
-}
-
-@keyframes riverStonePulse {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-.stop-locked .place-icon {
-  background: #ded7cc;
-  border: 2px solid #eae4dc;
-  border-bottom: 5px solid #b8af9f;
-  color: #7a6f68;
-  box-shadow: 0 2px 0 rgba(195, 185, 165, 0.45);
-}
-
-.place-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.place-title {
-  font-weight: 800;
-}
-
-.place-tag {
-  font-size: 0.85rem;
-  opacity: 0.8;
 }
 
 /* lessons */
@@ -2683,16 +2459,14 @@ mark.term {
   font-size: 1.05rem;
 }
 
-/* Claude Design river map */
+/* River map (design kit, ADR 0018). The stage is the kit picture in kit pixels; the whole stage is
+   scaled with one transform, so stones, labels, Otto and the card never move on their own. */
 .map-screen {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  align-items: start;
 }
 .map-group-switcher {
-  grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2701,70 +2475,67 @@ mark.term {
   border-radius: var(--radius-pill);
   box-shadow: 0 3px 0 rgba(43, 33, 24, 0.12);
 }
-.map-stage-scroll {
+.map-slot {
   min-width: 0;
-  overflow: auto;
-  border-radius: var(--radius-card);
 }
-.map-stage {
+.map-frame {
   position: relative;
   width: 100%;
-  min-width: 640px;
+  max-width: 100%;
+  margin: 0 auto;
   overflow: hidden;
   background: var(--canvas);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px var(--color-choice-border);
+}
+.map-stage-box {
+  position: relative;
+  overflow: hidden;
+}
+.map-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: var(--canvas);
 }
 .map-background {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
 }
+/* A place name is plain text on the map: it does nothing when tapped, so it must not look like a button. */
 .map-place-label {
   position: absolute;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  transform: translate(-8px, -50%);
   white-space: nowrap;
+  pointer-events: none;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 18px;
   font-weight: 600;
-  background: var(--surface);
-  border-radius: 999px;
-  box-shadow: 0 3px 0 rgba(43, 33, 24, 0.12);
-}
-.map-stage .stop {
-  position: absolute;
-  z-index: 3;
-  transform: translate(-50%, -50%);
-}
-.map-stage .stop .map-stone {
-  position: relative;
-  left: 0 !important;
-  top: 0 !important;
-  transform: none;
+  line-height: 1.2;
+  background: none;
+  box-shadow: none;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 6px var(--canvas);
+  stroke-linejoin: round;
 }
 .map-stone {
   position: absolute;
   z-index: 3;
-  width: 64px;
-  height: 64px;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   padding: 0;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 24px;
   font-weight: 700;
   border: 0;
-  border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%;
+  border-radius: var(--radius-stone);
   cursor: pointer;
   box-shadow: 0 5px 0 var(--color-sun-shadow);
 }
@@ -2779,7 +2550,7 @@ mark.term {
 .map-stone-locked {
   color: var(--ink-muted);
   background: var(--color-disabled);
-  box-shadow: 0 5px 0 var(--color-disabled-shadow);
+  box-shadow: 0 5px 0 var(--color-stone-locked-shadow);
 }
 .map-stone-selected {
   outline: 4px solid var(--surface);
@@ -2811,82 +2582,196 @@ mark.term {
     opacity: 0;
   }
 }
+
+/* Otto and his bubble: the one Otto on the screen, saying what to tap. */
 .map-otto {
-  position: absolute;
-  z-index: 4;
-  right: 2%;
-  top: 36%;
-  width: 29%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  pointer-events: none;
+  gap: 14px;
 }
-.map-otto .map-teaser {
+.map-otto .bubble {
   width: 100%;
-  padding: 14px 16px;
-  color: var(--ink);
-  background: var(--surface);
-  border-radius: var(--radius-card);
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 20px;
   box-shadow: var(--shadow-raised);
-  font-size: 0.92rem;
+  font-size: 18px;
+  line-height: 1.3;
 }
+.map-otto .bubble p {
+  flex: 1;
+}
+.map-otto .bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+.map-otto .icon-btn {
+  width: clamp(44px, var(--map-tap, 44px), 64px);
+  height: clamp(44px, var(--map-tap, 44px), 64px);
+}
+
+/* The stone card: where the stone is in the group, its title, then what to do. */
 .map-stone-card {
-  min-height: 250px;
-  padding: 20px;
+  padding: 20px 22px 22px;
   background: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
-.map-card-place,
 .map-card-count {
   color: var(--ink-muted);
-  font-size: 0.9rem;
-}
-.map-card-place {
-  display: flex;
-  align-items: center;
-  gap: 4px;
   font-family: var(--font-heading);
+  font-size: 18px;
 }
 .map-stone-card h2 {
-  margin: 8px 0;
-  font-size: 1.55rem;
+  margin: 4px 0 14px;
+  font-size: 28px;
+  line-height: 1.15;
 }
-.map-stone-card p {
-  margin: 0 0 16px;
+.map-stone-card .continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  font-size: 22px;
 }
 .map-locked-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink-muted);
+  font-size: 18px;
+}
+
+/* Landscape (desktop and tablet landscape): Otto and the card sit in the kit's overlay zones. */
+.map-zone-otto {
+  position: absolute;
+  z-index: 4;
+  left: 954px;
+  top: 286px;
+  width: 232px;
+}
+.map-zone-card {
+  position: absolute;
+  z-index: 4;
+  left: 24px;
+  bottom: 24px;
+  width: 430px;
+}
+
+/* Tablet portrait: a panel docked under the map, inside the same rounded frame. */
+.map-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+}
+.map-panel .map-stone-card {
+  flex: 1 1 58%;
+}
+.map-panel .map-otto {
+  flex: 0 1 38%;
+}
+
+/* Phone: the map runs edge to edge and the card is a bottom sheet with Otto on its top edge. */
+.map-sheet {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 18px 20px max(20px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: 0 -4px 0 rgba(43, 33, 24, 0.1);
+}
+.map-sheet::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  background: var(--color-disabled);
+  border-radius: 3px;
+  transform: translateX(-50%);
+}
+.map-sheet .map-otto {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% - 10px);
+  left: 12px;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.map-sheet .map-otto .bubble {
+  width: auto;
+  max-width: 230px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  font-size: 16px;
+  pointer-events: auto;
+}
+.map-sheet .map-otto .bubble::after {
+  top: auto;
+  right: auto;
+  bottom: 12px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+}
+.map-sheet .map-stone-card {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.map-sheet .map-card-count {
+  font-size: 15px;
+}
+.map-sheet .map-stone-card h2 {
+  margin: 2px 0 12px;
+  font-size: 22px;
+}
+.map-sheet .map-stone-card .continue {
+  min-height: 52px;
+  font-size: 20px;
+}
+.map-sheet .map-locked-copy {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+@media (max-width: 599.98px) {
+  /* The screen has 16px of margin and 20px of padding on each side: the map takes them back. */
+  .map-slot {
+    margin-inline: -36px;
+  }
+  .map-frame {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* The sheet covers the bottom of the window: leave room under the badge shelf. */
+  .screen:has(.map-sheet) {
+    padding-bottom: 220px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .map-stone-next::before,
   .map-stone-next::after {
     animation: none;
     opacity: 0.25;
-  }
-}
-@media (max-width: 900px) {
-  .map-screen {
-    grid-template-columns: 1fr;
-  }
-  .map-stone-card {
-    order: 3;
-  }
-  .map-stage {
-    min-width: 720px;
-  }
-}
-@media (max-width: 600px) {
-  .map-stage {
-    min-width: 900px;
-  }
-  .map-place-label {
-    font-size: 16px;
-  }
-  .map-otto {
-    right: 1%;
-    width: 30%;
   }
 }

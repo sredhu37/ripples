@@ -36,12 +36,16 @@ describe("voice keys", () => {
 
   it("says greetings without the kid's name", () => {
     expect(withoutName(t("en", "welcome", { name: "{name}" }))).toBe(
-      "Hi! Pick a place on the trail.",
+      "Hi! Tap the red stone to start.",
     );
-    expect(withoutName(t("en", "welcomeBack", { name: "{name}" }))).toBe("Welcome back!");
-    expect(withoutName(t("de", "welcomeBack", { name: "{name}" }))).toBe("Willkommen zurück!");
+    expect(withoutName(t("en", "welcomeBack", { name: "{name}" }))).toBe(
+      "Welcome back! Tap the red stone to go on.",
+    );
+    expect(withoutName(t("de", "welcomeBack", { name: "{name}" }))).toBe(
+      "Willkommen zurück! Tippe auf den roten Stein, um weiterzumachen.",
+    );
     expect(withoutName(t("pl", "welcome", { name: "{name}" }))).toBe(
-      "Cześć! Wybierz miejsce na ścieżce.",
+      "Cześć! Dotknij czerwonego kamienia, żeby zacząć.",
     );
   });
 
