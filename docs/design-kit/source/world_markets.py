@@ -127,7 +127,7 @@ def portrait_illustration():
          '<rect x="0" y="1612" width="210" height="96" rx="20" fill="#E8D5AC"/>',
          river(d, 44)]
     # Town Pier and Grain Silo
-    s += [f'<rect x="96" y="180" width="48" height="20" fill="#B9875A"/>', fish_table(14, 168), grain_silo(236, 152),
+    s += ['<rect x="96" y="180" width="48" height="20" fill="#B9875A"/>', fish_table(14, 168), grain_silo(236, 152),
           wheat(220, 280, 130, 40), logs(300, 382)]
     # Shell Vault
     s += [vault(20, 392), coins(140, 462, 3), coins(150, 470, 2)]

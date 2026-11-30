@@ -8,50 +8,68 @@ Live design canvas: https://claude.ai/artifact/CiHmCq7yVmQ75zaDTa5SDS (pages: Ph
 
 | Folder | Contents |
 |---|---|
-| `screens/` | PNG renders (@2x) of every screen and state, one subfolder per breakpoint. Start here. |
+| `screens/` | PNG renders (@2x) of every screen and state, one subfolder per breakpoint, numbered `01` to `27`. Start here. |
 | `prototype/` | Clickable offline prototype. Open `prototype/index.html`; "Open the layout for this screen size" picks the breakpoint from the window width. |
 | `design/` | Source of all artboards (`.dc.html`) and the canvas layout. Source of truth for layout, copy and states. |
 | `assets/otto/` | Otto in 5 poses plus avatar, as SVG and PNG (1024 px, transparent). |
 | `assets/icons/` | UI icons (SVG). Stroke icons use `currentColor`; illustrated ones (shell, apple, otter-buyer, storm, logo) carry their own colors. |
 | `assets/illustrations/` | River map backgrounds as SVG and PNG: the original map (landscape and phone) and one pair per lesson group (`map-<group>.svg`, `map-<group>-portrait.svg`). Stones, labels and Otto are UI layered on top. |
-| `tokens/` | Colors, type, radii, shadows, sizes, breakpoints as `tokens.json` and CSS variables in `tokens.css`. |
-| `content/` | `lessons.json` (the original 8 stones, plus `groups`: every group's lessons with stone and label positions on both maps) and `lesson-04.json` (full script for the built lesson). |
-| `fonts/` | Fredoka and Nunito, Latin subset, variable weight (SIL Open Font License, from Google Fonts). |
+| `tokens/` | Colors, group colors, type, radii, shadows, sizes, motion and breakpoints as `tokens.json` and CSS variables in `tokens.css`. |
+| `content/` | `lessons.json` (the original 8 stones, plus `groups`: every group's lessons with stone and label positions on both maps), `lesson-markets-11.json` (the full 5-step sample lesson: story beats, toy, 3 questions, in real life, Ask Dad, completion, parent facts with sources, and a Meanwhile example) and `lesson-04.json` (the first single-question script, kept for reference). |
+| `fonts/` | Fredoka and Nunito, Latin and Latin Extended subsets (Polish ą ę ł ś ż ź ć ń), variable weight (SIL Open Font License, from Google Fonts). |
 | `source/` | Python scripts that generate everything above. See "Rebuilding". |
 
 ## Breakpoints
 
-Pick the layout by viewport width. Reference sizes are the artboard sizes; between references, layouts stretch (cards, grids) while the map scales as one picture.
+Pick the layout by viewport width. Reference sizes are the artboard sizes; between references, layouts stretch (cards, grids) while maps and the story picture scale as one picture.
 
-| Breakpoint | Width | Reference | Artboards |
+| Breakpoint | Width | Reference | Artboard suffix |
 |---|---|---|---|
-| Phone | < 600 | 390 x 844 | `MapPhone`, `LessonPhone`, `CelebrationPhone` |
-| Tablet portrait | 600 to 1023 | 834 x 1194 | `MapTabletPortrait`, `LessonTabletPortrait`, `CelebrationTabletPortrait` |
-| Tablet landscape | 1024 to 1279 | 1194 x 834 | `Main`, `Lesson`, `Celebration` (the original reference design) |
-| Desktop | 1280 and up | 1440 x 900 | `MapDesktop`, `LessonDesktop`, `CelebrationDesktop` |
+| Phone | < 600 | 390 x 844 | `Phone` (for example `StoryPhone`) |
+| Tablet portrait | 600 to 1023 | 834 x 1194 | `TabletPortrait` |
+| Tablet landscape | 1024 to 1279 | 1194 x 834 | none (`Story`; the landscape map is `Main`) |
+| Desktop | 1280 and up | 1440 x 900 | `Desktop` |
+
+Every screen exists at all four breakpoints:
+
+| Screen | Artboards (landscape name) | Render |
+|---|---|---|
+| Map | `Main`; done stone selected | 01, 02, 07 |
+| Map with Settings / My badges / My badges before the first badge | `MapSettings`, `MapBadges`, `MapBadgesEmpty` | 08 to 10 |
+| 1 Story, early and late beat | `Story`, `StoryLate` | 11, 12 |
+| 2 Toy, not tried and tried | `Toy`, `ToyTried` | 13, 14 |
+| 3 Questions 1 and 2 (choice) | `Lesson` | 03 to 05, 15 |
+| 3 Question 3 (toy question): waiting, hint, right | `Question3`, `Question3Hint`, `Question3Right` | 16 to 18 |
+| 4 In real life | `RealLife` | 19 |
+| 4 Meanwhile (History lessons only), with and without entries | `Meanwhile`, `MeanwhileEmpty` | 20, 21 |
+| 5 Ask Dad | `AskDad` | 22 |
+| Settings in a lesson | `LessonSettings` | 23 |
+| Lesson complete: first time 2 of 3, replay raised 2 to 3, replay without a new best, last stone of a map | `Celebration`, `CelebrationBest`, `CelebrationAgain`, `CelebrationMapEnd` | 06, 24 to 26 |
+| Parents: lesson facts | `ParentFacts` | 27 |
 
 ### How each screen adapts
 
 **Map**
 
 - The map is a fixed coordinate picture (the "stage") with stones and labels placed in its coordinates (`content/lessons.json`). Scale the whole stage with `transform: scale()` to fit; never move stones independently.
-- Phone: a separate portrait map (390 x 1500) that scrolls vertically, trail running top to bottom from Otto's Den to the Harbor. Stones 56 px (current 68). Top bar collapses to logo mark, "3 of 8" progress, shell count and an icon-only Grown-ups button. The selected-stone card becomes a bottom sheet. On open, scroll so the current stone sits above the sheet.
-- Tablet portrait: landscape stage scaled to the full width (0.7), top bar above it, Otto with his teaser and a large stone card below.
-- Tablet landscape: stage at 1:1, top bar, Otto and card float over the map.
+- Header, left to right: logo, shell pill, Timeline, My badges (medal), Settings (gear), and the child's avatar and name at the far right. On phone the logo shrinks to its mark, the shell pill to the number, the icons to 44 px, and a long name truncates.
+- Phone: a separate portrait map (390 x 1500) that scrolls vertically. Stones 56 px (current 68). The selected-stone card is a bottom sheet with 34 px under its button for the home indicator.
+- Tablet portrait: landscape stage scaled to the full width (0.7), header above it, Otto with his teaser and a large stone card below.
+- Tablet landscape: stage at 1:1; header, Otto and card float over the map.
 - Desktop: stage scaled to 0.84 inside a rounded frame on the left; Otto, teaser and stone card in a side column on the right.
-- Scaled stages use 21 px landmark labels (18 px at 1:1) so labels stay readable. Stones must never render smaller than 44 px.
+- Scaled stages use 21 px landmark labels (18 px at 1:1). Stones never render smaller than 44 px.
 
-**Lesson**
+**Lesson (every step)**
 
-- Phone: compact header (icon-only back and Read to me), full-width step bar, small Otto beside his bubble, compact story diagram (22 px icons). Answers are three square tiles pinned to the bottom with Next under them; the story area scrolls if needed.
-- Tablet portrait: Otto and bubble in a row, story diagram fills the middle, three answers in a row, full-width Next.
-- Tablet landscape and desktop: Otto column on the left, diagram on the right, answers and Next in one row. Desktop adds side margins and slightly larger diagram icons.
+- One frame for all steps: header (Map, lesson title with its place and stone number, Read to me, gear), the step bar under it, Otto with his line, one card, and the bottom actions.
+- Tablet landscape and desktop: Otto column on the left (bubble above Otto), the card on the right, actions bottom right.
+- Tablet portrait and phone: Otto and his bubble in a row above the card, actions full width at the bottom. Phone: icon-only Map and Read to me, kicker shortened to "Place · Stone n", step bar as five thin bars with "Step n of 5 · Name" under them, 34 px kept free under the actions for the home indicator.
 
 **Lesson complete**
 
-- Phone: everything stacks; reward and unlocked stone side by side; buttons stacked full width with Back to the trail first.
-- Tablet portrait: stacked and centered; takeaway card full width, reward and unlocked stone side by side.
-- Tablet landscape and desktop: takeaway, Otto and rewards in three columns.
+- Phone: everything stacks: Otto, reward card, unlocked card, what you learned, then Back to the trail and Play again full width.
+- Tablet portrait: stacked and centered.
+- Tablet landscape and desktop: what you learned, Otto and the two reward cards in three columns.
 
 ## Behavior (all breakpoints)
 
@@ -63,20 +81,36 @@ Pick the layout by viewport width. Reference sizes are the artboard sizes; betwe
   - **locked**: `stoneLocked` fill, lock icon.
   - **selected** (any state): adds a 6 px surface ring and a 4 px ink ring outside it.
 - Stone shape: `border-radius: 48% 52% 46% 54% / 55% 48% 52% 45%` (pebble). Shadows are hard offsets without blur, for a tactile "press me" feel.
-- Tapping a stone selects it and updates the card: current shows **Let's go!**; done shows "Finished" and **Play again**; locked explains which lesson opens it. Default selection is the current stone.
-- Grown-ups opens a parent gate (not designed yet).
+- Tapping a stone selects it and updates the card: current shows **Let's go!** (opens Story); done shows "Your best" with 3 shell slots (filled up to the best score, dashed outline for the rest) and **Play again**; locked explains which lesson opens it.
+- **My badges** opens the badge sheet; **Settings** opens the settings sheet with Language, Sound and Parents. Timeline has no design yet.
 
-### Lesson
+### Sheets
 
-- Otto's line and pose follow the answer state: no answer, **point** pose and intro line; right answer, **cheer** and the explanation; wrong answer, **encourage** and a hint specific to that wrong choice.
-- Wrong pick: coral border and tint plus "Not quite, try again" ("Try again" on phone). The child can pick again.
-- Right pick: teal border and tint plus "Yes, that is right!" ("Right!" on phone); other choices fade to 50%; Next turns accent and leads to Lesson complete; step 2 turns done.
-- Next is disabled until the right answer. **Read to me** reads Otto's current line aloud.
-- All lines and feedback are in `content/lesson-04.json`.
+- Same shape everywhere: a bottom sheet on phones (grabber, up to 88 % of the height, scrolls inside), a centred panel on tablets and desktop, over a 48 % ink scrim. Tapping the scrim or **Done** closes it.
+- **Settings**: Language is a three-way switch (EN English, DE Deutsch, PL Polski); the chosen one is filled teal with a tick. Sound is a switch with the words On or Off and a speaker icon. On the map the third row is **Parents** (lock icon, opens the Parents area behind a parent gate); in a lesson it is **Start over**, which goes back to step 1.
+- **My badges**: the count ("5 of 60") and every map's badges in lesson order. Earned badges are round, in the group's color with the group's symbol and a ribbon; not yet earned ones are dashed outlines showing the stone number. Empty state: one dashed badge gently rocking and "Your first badge is waiting".
+
+### Lesson flow
+
+- Five steps in the step bar: Story, Toy, Questions, In real life, Ask Dad. Done steps: sun fill with a tick; current: accent fill, white text; to come: pale. Lesson complete follows step 5 and is outside the bar.
+- **1 Story**: 5 to 8 beats. Each Next shows Otto's next line and adds the next part of the picture (stall, apples, otters, price tag, storm, apples gone, price unknown). New parts pop in (0.45 s rise and scale); the storm rains gently. Beat dots under the picture show "n of N". Back steps back a beat; on beat 1 it is a dashed, disabled outline. Next on the last beat opens the Toy.
+- **2 Toy**: free play, no score. Two steppers (Apples left, Otters who want one; 1 to 10) change the picture live; the price tag swings when the price changes and "One apple costs n" shows the price with n shells. Price rule: `min(10, ceil(2 * otters / apples))`. **Ready!** stays disabled with the hint "Try the toy first" until the child changes a stepper.
+- **3 Questions**: exactly 3, shown as "Question n of 3" with three dots on the question card. Questions 1 and 2 are the choice screen. A right pick turns teal with "Yes, that is right!"; a wrong pick turns sun-yellow with a dashed border and "Not quite, try again", and Otto gives a hint for that choice. Next leads from question 1 to 2, and from 2 to the toy question.
+- **Question 3 (toy question)**: the picture starts after the storm (3 apples, 10 otters, price hidden). Check stays disabled with "Change the picture first" until the child changes something. Check reveals the price: if it went down, the panel turns teal with a tick and "Yes! The price went down", Otto cheers, and Next appears; if not, the panel turns sun-yellow with a bulb and a hint, Otto encourages, and **Try again** resets the picture. No red, no cross, no word "wrong".
+- **The badge and shells are saved the moment question 3 is answered right** ("Your badge is saved" appears next to Next), so a child who leaves before Lesson complete keeps them.
+- **4 In real life**: one card with a picture, a title and a short paragraph. History lessons add the **Meanwhile** card after it: a year stepper with a timeline (years with stories are teal dots), six place chips (filled dot: a story this year; outline: none) and the stories for that year, or a dashed empty card with Otto thinking.
+- **5 Ask Dad**: Otto asks the child to talk with a grown-up; the question is large and centred. **Finish** opens Lesson complete.
+- **Read to me** reads Otto's current line aloud; the gear opens Settings on every step.
 
 ### Lesson complete
 
-- Ripple rings and drifting confetti (3 s loop). **Play again** returns to the lesson; **Back to the trail** returns to the map, where stone 4 should now be done and stone 5 current.
+- Only celebrates; nothing is saved here. Reward card: the lesson's badge (spins in), "Badge earned!" (replays: "Badge earned again!"), 3 shell slots showing the best score after this run (filled shells pop in one by one), and a teal "+n" chip only when this run raised the best. "Your best: n of 3 shells" repeats it in words.
+- The unlocked card shows the next lesson's stone. On the last stone of a map it says "New map unlocked" and shows the first stone of the next map with that map's name. After lesson 60 the card is left out.
+- Ripple rings and drifting confetti (3 s loop). **Play again** returns to step 1; **Back to the trail** returns to the map.
+
+### Parents: lesson facts
+
+- Part of the Parents area, not a lesson step. Calmer than the child screens: lighter ground, hairline borders instead of hard shadows, no Otto, smaller type. Lists the claims behind the lesson with a source link each, "What we simplified for a child", and the Ask Dad question so the grown-up knows what is coming.
 
 ### Otto
 
@@ -190,27 +224,41 @@ The last stretch of the river, from the first machines to AI, ending at the sea.
 ## Implementation notes
 
 - **Prototype runtime**: `prototype/dc-mini.js` is a tiny interpreter so the design files run as-is. Review only; build the real app in your own framework from the screens, tokens and content files.
-- **Touch targets**: at least 48 px on phone, 56 px elsewhere (hard minimum 44 px).
+- **Touch targets**: at least 48 px on phone, 56 px elsewhere (hard minimum 44 px, used only in the phone map header).
+- **Icon-only buttons** (Map on phone, Read to me on phone, gear, Timeline, My badges, steppers) carry a spoken name (`aria-label`) and show a 4 px teal focus ring with 3 px offset on keyboard focus.
 - **Contrast**: all text meets WCAG AA (4.5:1). White on `accent` is 4.6:1; do not lighten the accent.
-- **Motion**: respect `prefers-reduced-motion` (stone pulse and confetti stop).
+- **Color is never the only signal**: right and wrong also differ in words, icon (tick or bulb) and border (solid or dashed); done, current and to-come steps differ in tick, fill and text; earned badges differ in shape (ribbon, symbol) from the dashed not-yet badges.
+- **Motion**: respect `prefers-reduced-motion`: every animation and transition stops (`tokens.json` lists them).
+- **Room for German and Polish**: German runs about 30 % longer. Buttons, pills and step names size to their text; titles and labels wrap instead of truncating (only the phone kicker and the child's name truncate). Ship the Latin Extended font files for Polish.
 - **Audio**: every Otto line needs a recorded voice clip for Read to me.
-- **Color is never the only signal**: right and wrong answers also differ in text.
-- **Phone safe areas**: keep the bottom sheet and answer bar above the home indicator (`env(safe-area-inset-bottom)`); the designs do not draw device status bars.
+- **Phone safe areas**: bottom actions and sheets keep 34 px (`env(safe-area-inset-bottom)`) above the home indicator; the designs do not draw device status bars.
 - **Accent**: `#C24E2E` (coral) is the default; teal `#1F6B7A` and purple `#6E4AA8` are alternatives.
 
 ## Placeholders to decide
 
-- Lesson titles 1 to 3 and 5 to 8, their summaries, and the 5-step structure of a lesson (only step 2 of lesson 4 is designed).
-- Shell rewards (+3 per lesson) and the starting balance (12).
-- The Grown-ups area, sign-in and settings are not designed.
+- Lesson copy beyond the sample lesson (Markets 11) and the copy for the original 8-stone map.
+- How a run's score (0 to 3 shells) is counted, and the starting balance (12).
+- The Timeline button, the parent gate and the rest of the Parents area are not designed.
+- Meanwhile stories exist for 1600 only; the other years show the empty state.
 
 ## Rebuilding
 
 Requires Python 3, Playwright for Python with Chromium, and `rsvg-convert`. From the kit folder:
 
 ```
-python3 source/screens.py   # regenerate design/*.dc.html (screens.py: tablet landscape, responsive.py: other breakpoints, worlds.py: group maps)
+python3 source/screens.py   # regenerate design/*.dc.html and canvas.json
 python3 source/export.py    # rebuild prototype, assets, renders and zip into dist/
 ```
 
-Otto, icons and the original maps are drawn in `source/parts.py`; group map scenery in `source/scenery.py` and `source/world_<group>.py`; shared screen pieces live in `source/components.py`. Change them there and rebuild so every breakpoint and asset stays in sync.
+Where things live in `source/`:
+
+- `parts.py`: Otto, icons, palette and the original maps.
+- `components.py`: map stones, labels, stone card and the before/after story diagram.
+- `ui.py`: breakpoints, buttons, lesson header and step bar, map header, badges, the child's avatar and both sheets.
+- `scene.py`: the apple stall picture used by Story, Toy and Question 3.
+- `flow.py` (Story, Toy, Questions) and `flow_more.py` (In real life, Meanwhile, Ask Dad, Lesson complete, Parents).
+- `maps.py`: the original map at four breakpoints; `world_screens.py`, `worlds.py`, `world_<group>.py`, `scenery.py` and `scenery_story.py`: the group maps.
+- `lesson_content.py`: the sample lesson copy, also written to `content/lesson-markets-11.json`.
+- `screens.py`: page wrapper, Otto sheet and the canvas layout.
+
+Change a piece there and rebuild so every breakpoint and asset stays in sync.

@@ -24,6 +24,12 @@
   --color-choice-border: #E3D3AE;
   --color-choice-shadow: #D6C49B;
   --color-disabled: #E9E0CC;
+  --color-hint-border: #B8860B;
+  --color-hint-shadow: #D6B15A;
+  --color-hint-ink: #7A4B00;
+  --color-scrim: rgba(43,33,24,0.48);
+  --color-parents-ground: #F6F1E6;
+  --color-parents-line: #E8E0CE;
   --font-heading: Fredoka, 'Trebuchet MS', sans-serif;
   --font-body: Nunito, 'Segoe UI', sans-serif;
   --text-display: 60px;
@@ -41,6 +47,8 @@
   --shadow-raised: 0 4px 0 rgba(43,33,24,0.12);
   --shadow-card: 0 6px 0 rgba(43,33,24,0.14);
   --size-touch-min: 44px;
+  --size-touch-min-lesson: 48px;
+  --size-safe-area-bottom-phone: 34px;
   --size-button-height: 64px;
   --size-button-height-phone: 56px;
   --size-pill-height: 56px;
