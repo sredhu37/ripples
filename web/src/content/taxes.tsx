@@ -48,6 +48,11 @@ function BudgetWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "taxes",
+  takeaway: T(
+    "Taxes are coins everyone puts into one pot. Moss pays for the road, the school and the park from it.",
+    "Steuern sind Münzen, die alle in einen Topf legen. Moss bezahlt daraus die Straße, die Schule und den Park.",
+    "Podatki to monety, które wszyscy wrzucają do jednego garnka. Moss płaci z niego za drogę, szkołę i park.",
+  ),
   story: [
     animatedBeat(
       [

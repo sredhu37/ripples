@@ -1,6 +1,7 @@
 import { t } from "../i18n";
 import { MAX_PROFILES, type Profile } from "../api";
 import type { Lang } from "../progress";
+import { KitIcon } from "./KitIcon";
 import { LangSwitch } from "./LangSwitch";
 import { LegalLinks } from "./LegalLinks";
 import type { LegalPage } from "../legal/texts";
@@ -28,14 +29,14 @@ export function ProfilePicker({
   onLegal,
 }: Props) {
   return (
-    <main className="screen center">
-      <div className="lang-row">
-        <LangSwitch lang={lang} onLang={onLang} />
+    <main className="profile-screen picker">
+      <div className="profile-lang">
+        <LangSwitch lang={lang} onLang={onLang} ticked />
       </div>
-      <Otto size={140} />
+      <Otto fluid />
       <h1>{t(lang, "pickerTitle")}</h1>
-      {profiles.length === 0 && <p>{t(lang, "pickerNone")}</p>}
-      <ul className="tile-grid tile-grid-picker">
+      {profiles.length === 0 && <p className="picker-none">{t(lang, "pickerNone")}</p>}
+      <ul className="picker-grid">
         {profiles.map((p) => (
           <li key={p.id}>
             <ProfileTile nickname={p.nickname} avatar={p.avatar} onClick={() => onPick(p.id)} />
@@ -43,17 +44,26 @@ export function ProfilePicker({
         ))}
         {profiles.length < MAX_PROFILES && (
           <li>
-            <button type="button" className="tile tile-btn tile-add" onClick={onAddKid}>
-              <span className="tile-face tile-plus" aria-hidden="true">
-                +
+            <button
+              type="button"
+              className="kid-tile kid-tile-add"
+              aria-label={t(lang, "addKidAria")}
+              onClick={onAddKid}
+            >
+              <span className="kid-add-face">
+                <KitIcon name="plus" size="40%" />
+                <span className="kid-add-lock">
+                  <KitIcon name="lock" size="55%" />
+                </span>
               </span>
-              <span className="tile-name">{t(lang, "addKid")}</span>
+              <span className="kid-name">{t(lang, "addKid")}</span>
             </button>
           </li>
         )}
       </ul>
-      <button className="btn btn-quiet" type="button" onClick={onParents}>
-        {t(lang, "parents")}
+      <button className="picker-grownups" type="button" onClick={onParents}>
+        <KitIcon name="lock" size="1.1em" />
+        {t(lang, "grownUps")}
       </button>
       <LegalLinks lang={lang} onOpen={onLegal} />
     </main>

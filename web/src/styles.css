@@ -717,20 +717,6 @@ p {
 }
 
 /* Parent Panel Lesson Selection */
-.parent-screen {
-  align-items: center;
-  min-height: 100vh;
-}
-
-.parent-panel {
-  width: min(560px, 100%);
-  margin: 0 auto;
-}
-
-.parent-panel .row {
-  flex-wrap: wrap;
-}
-
 .curriculum-groups {
   display: flex;
   flex-direction: column;
@@ -2260,117 +2246,782 @@ mark.term {
   accent-color: var(--terracotta);
 }
 
-/* Profile picker, profile tiles and family settings */
-.tile-grid {
+/* Profile screens from the kit (ADR 0018, renders 28 to 34): first kid, picker, family settings.
+   Sizes per breakpoint follow docs/design-kit/source/profiles.py.
+   phone: up to 599 px. tablet portrait: 600 to 1023. tablet landscape: 1024 to 1319. desktop: 1320 up. */
+:root {
+  --pf-cols: 4;
+  --pf-cell: 72px;
+  --pf-gap: 12px;
+  --pf-ring: 3px;
+  --pf-ring-ink: 3px;
+  --pf-tick: 24px;
+  --pf-pad: 16px;
+  --pf-radius: 24px;
+  --pf-field: 56px;
+  --pf-font: 22px;
+  --pf-label: 18px;
+  --pf-hint: 14px;
+  --pf-prev: 56px;
+  --pf-fgap: 14px;
+  --pf-btn-h: 56px;
+  --pf-btn-font: 22px;
+  --pf-action-h: 48px;
+  --pf-tile: 156px;
+  --pf-tile-pad: 14px;
+  --pf-tile-name: 22px;
+  --pf-lock: 30px;
+  --pf-title: 30px;
+  --pf-flow-gap: 16px;
+  --pf-page-pad: 16px 16px 34px;
+  --pf-list-face: 38px;
+  --pf-list-name: 20px;
+  --pf-list-pad: 6px 14px;
+  --pf-list-gap: 8px;
+  --pf-head-gap: 12px;
+  --pf-seg-h: 44px;
+  --pf-seg-font: 17px;
+  --pf-lang-top: 16px;
+  --pf-lang-side: 16px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --pf-cell: 104px;
+    --pf-gap: 18px;
+    --pf-ring: 4px;
+    --pf-ring-ink: 4px;
+    --pf-tick: 32px;
+    --pf-pad: 30px;
+    --pf-radius: 32px;
+    --pf-field: 68px;
+    --pf-font: 26px;
+    --pf-label: 21px;
+    --pf-hint: 17px;
+    --pf-prev: 88px;
+    --pf-fgap: 18px;
+    --pf-btn-h: 72px;
+    --pf-btn-font: 28px;
+    --pf-action-h: 52px;
+    --pf-tile: 172px;
+    --pf-tile-pad: 18px;
+    --pf-tile-name: 26px;
+    --pf-lock: 36px;
+    --pf-title: 50px;
+    --pf-flow-gap: 24px;
+    --pf-page-pad: 32px 56px 40px;
+    --pf-list-face: 56px;
+    --pf-list-name: 24px;
+    --pf-list-pad: 12px 16px;
+    --pf-list-gap: 12px;
+    --pf-head-gap: 18px;
+    --pf-seg-h: 52px;
+    --pf-seg-font: 19px;
+    --pf-lang-top: 28px;
+    --pf-lang-side: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pf-cols: 6;
+    --pf-cell: 84px;
+    --pf-gap: 14px;
+    --pf-tick: 28px;
+    --pf-pad: 28px;
+    --pf-field: 64px;
+    --pf-font: 24px;
+    --pf-label: 20px;
+    --pf-hint: 16px;
+    --pf-prev: 72px;
+    --pf-fgap: 16px;
+    --pf-tile: 200px;
+    --pf-title: 44px;
+    --pf-page-pad: 28px 48px 32px;
+  }
+}
+
+@media (min-width: 1320px) {
+  :root {
+    --pf-cell: 96px;
+    --pf-gap: 16px;
+    --pf-tick: 30px;
+    --pf-pad: 32px;
+    --pf-field: 68px;
+    --pf-font: 26px;
+    --pf-label: 21px;
+    --pf-hint: 17px;
+    --pf-prev: 80px;
+    --pf-fgap: 18px;
+    --pf-btn-h: 76px;
+    --pf-tile: 224px;
+    --pf-title: 54px;
+    --pf-page-pad: 36px 120px 40px;
+  }
+}
+
+.profile-screen button:focus-visible,
+.settings-page button:focus-visible,
+.dialog-calm button:focus-visible,
+.profile-input:focus-visible {
+  outline: 4px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+/* The kit sizes Otto by width (160 x 180 pose), so these heights are 9/8 of the kit widths. */
+.otto-fluid {
+  height: var(--otto-h);
+  width: calc(var(--otto-h) * 160 / 180);
+}
+
+/* The kit's language pill */
+.seg.seg-kit {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--pf-seg-h);
+  padding: 0 4px;
+  border: 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+.seg-kit button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: calc(var(--pf-seg-h) + 6px);
+  height: calc(var(--pf-seg-h) - 8px);
+  min-height: 0;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: var(--pf-seg-font);
+  font-weight: 600;
+}
+.seg-kit .seg-on {
+  background: var(--color-teal);
+  color: var(--white);
+}
+
+/* Shared screen frame: first kid and picker */
+.profile-screen {
+  --otto-h: 112px;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pf-page-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--pf-flow-gap);
+}
+.profile-screen h1 {
+  margin: 0;
+  font-size: var(--pf-title);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.profile-lang {
+  position: absolute;
+  top: var(--pf-lang-top);
+  right: var(--pf-lang-side);
+  z-index: 2;
+}
+
+/* Picker: kid tiles, the dashed add tile, Grown-ups */
+.picker {
+  justify-content: center;
+}
+.picker-grid {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 6px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
+  max-width: calc(var(--pf-tile) * 2 + 16px);
 }
-.tile {
+.picker-none {
+  max-width: 420px;
+  color: var(--color-ink-muted);
+}
+.kid-tile {
+  width: var(--pf-tile);
+  box-sizing: border-box;
+  padding: var(--pf-tile-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  min-width: 96px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  color: inherit;
+  gap: 10px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
   font: inherit;
-  font-weight: 700;
-  box-shadow: 0 3px 0 var(--border);
-  transition:
-    transform 0.1s ease,
-    box-shadow 0.1s ease,
-    border-color 0.1s ease;
-}
-.tile-btn {
   cursor: pointer;
 }
-.tile-btn:active {
+.kid-tile:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--border);
 }
-.tile {
+.kid-face {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.kid-name {
+  max-width: 100%;
+  font-family: var(--font-heading);
+  font-size: var(--pf-tile-name);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kid-tile-add {
+  padding: calc(var(--pf-tile-pad) - 3px);
+  border: 3px dashed var(--color-stone-locked-shadow);
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  box-shadow: none;
+}
+.kid-add-face {
   position: relative;
-}
-.tile-btn:hover {
-  border-color: var(--teal-deep);
-}
-.tile-on,
-.tile-on:hover {
-  border-color: var(--teal-deep);
-  box-shadow:
-    0 0 0 2px var(--teal-deep),
-    0 3px 0 var(--teal-deep);
-}
-.tile-check {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--teal-deep);
-  color: var(--surface);
-  font-size: 16px;
-  line-height: 24px;
-  text-align: center;
-}
-.tile-face {
-  width: 80px;
-  height: 80px;
-}
-.tile-grid .tile-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-.tile-plus {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: calc(100% - 6px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px dashed var(--teal-deep);
-  color: var(--teal-deep);
   background: var(--color-surface-sunken);
-  font-size: 2.5rem;
-  line-height: 1;
-  box-sizing: border-box;
 }
-.tile-grid-small .tile {
-  min-width: 72px;
+.kid-add-lock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pf-lock);
+  height: var(--pf-lock);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
 }
-.tile-grid-small .tile-name {
-  font-size: 1rem;
-}
-.tile-grid-small .tile-face {
-  width: 56px;
-  height: 56px;
-}
-/* Picker: tiles shrink so three kids and the add tile fit a 360 px phone. */
-.tile-grid-picker {
+.picker-grownups {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
+  height: var(--pf-action-h);
+  padding: 0 26px;
+  box-sizing: border-box;
+  border: 3px solid var(--color-choice-border);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 6px 0 var(--color-choice-shadow);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.profile-screen .legal-links {
+  gap: 0 18px;
+}
+.profile-screen .legal-links button {
+  color: var(--color-ink-subtle);
+  font-size: 13px;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+@media (min-width: 600px) {
+  .picker-grownups {
+    height: 56px;
+    font-size: 22px;
+  }
+  .picker-grid {
+    gap: 24px;
+    max-width: 1100px;
+  }
+  .profile-screen .legal-links {
+    gap: 0 28px;
+  }
+  .profile-screen .legal-links button {
+    font-size: 15px;
+  }
+}
+.picker {
+  --otto-h: 112px;
+}
+@media (min-width: 600px) {
+  .picker {
+    --otto-h: 191px;
+  }
+}
+@media (min-width: 1024px) {
+  .picker {
+    --otto-h: 169px;
+  }
+}
+@media (min-width: 1320px) {
+  .picker {
+    --otto-h: 214px;
+  }
+}
+
+/* First kid */
+.first-kid {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 10px;
+  --otto-h: 104px;
+}
+.first-kid-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 44px;
+  text-align: center;
+}
+.first-kid-head h1 {
+  font-size: 28px;
+  text-wrap: balance;
+}
+.first-kid-intro {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  text-wrap: balance;
+}
+.first-kid-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.first-kid-later {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-ink-subtle);
+  text-align: center;
+}
+@media (min-width: 600px) {
+  .first-kid {
+    --otto-h: 146px;
+    justify-content: center;
+    gap: 28px;
+    padding-inline: 96px;
+  }
+  .first-kid-head {
+    gap: 14px;
+    padding-top: 0;
+  }
+  .first-kid-head h1 {
+    font-size: 46px;
+  }
+  .first-kid-intro {
+    font-size: 24px;
+  }
+  .first-kid-later {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .first-kid {
+    --otto-h: 248px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 40px;
+  }
+  .first-kid-head {
+    width: 420px;
+    flex: none;
+  }
+  .first-kid-intro {
+    max-width: 420px;
+    font-size: 23px;
+  }
+  .first-kid-card {
+    width: 640px;
+    gap: 14px;
+  }
+  .first-kid-later {
+    font-size: 19px;
+  }
+}
+@media (min-width: 1320px) {
+  .first-kid {
+    --otto-h: 281px;
+    gap: 80px;
+  }
+  .first-kid-head {
+    width: 460px;
+  }
+  .first-kid-head h1 {
+    font-size: 54px;
+  }
+  .first-kid-intro {
+    font-size: 25px;
+  }
+  .first-kid-card {
+    width: 720px;
+  }
+  .first-kid-later {
+    font-size: 21px;
+  }
+}
+
+/* The add and edit form, child and parent looks */
+.profile-form {
+  --pf-ground: var(--color-surface);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-fgap);
   width: 100%;
+  padding: var(--pf-pad);
+  border-radius: var(--pf-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  /* The kit renders with the browser default line height. */
+  line-height: normal;
 }
-.tile-grid-picker .tile {
+.profile-form-parent {
+  --pf-ground: var(--white);
+  --pf-cols: 4;
+  --pf-cell: 64px;
+  --pf-gap: 10px;
+  --pf-ring: 3px;
+  --pf-ring-ink: 3px;
+  --pf-tick: 22px;
+  padding: 16px;
+  border: 1.5px solid var(--color-parents-line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: none;
+}
+@media (min-width: 600px) {
+  .profile-form-parent {
+    --pf-cols: 6;
+    --pf-cell: 88px;
+    --pf-gap: 16px;
+    --pf-tick: 28px;
+    padding: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .profile-form-parent {
+    --pf-cell: 84px;
+    --pf-gap: 14px;
+  }
+}
+@media (min-width: 1320px) {
+  .profile-form-parent {
+    --pf-cell: 96px;
+    --pf-gap: 16px;
+  }
+}
+.profile-form-heading {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+@media (min-width: 600px) {
+  .profile-form-heading {
+    font-size: 26px;
+  }
+}
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profile-field label,
+.profile-pick-label {
+  margin: 0;
+  font-size: var(--pf-label);
+}
+.profile-form-child .profile-field label,
+.profile-form-child .profile-pick-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+.profile-form-parent .profile-field label,
+.profile-form-parent .profile-pick-label {
+  font-weight: 800;
+}
+.profile-field-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-fgap);
+}
+.profile-preview {
+  display: block;
+  flex: none;
+  width: var(--pf-prev);
+  height: var(--pf-prev);
+}
+.profile-input {
+  flex: 1;
   min-width: 0;
-  width: 96px;
-  min-height: 44px;
+  height: var(--pf-field);
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 3px solid var(--color-choice-border);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--pf-font);
+  font-weight: 800;
 }
-.tile-add {
-  background: var(--surface);
-  border: 1px dashed var(--teal-deep);
-  box-shadow: 0 2px 0 var(--border);
+.profile-form-parent .profile-input {
+  border: 1.5px solid var(--color-parents-line);
 }
-.tile-add:hover {
-  background: var(--color-surface-sunken);
+.profile-input::placeholder {
+  color: var(--color-ink-subtle);
+  opacity: 0.75;
+}
+.profile-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.profile-hint,
+.profile-count {
+  margin: 0;
+  font-size: var(--pf-hint);
+  font-weight: 800;
+  color: var(--color-ink-subtle);
+}
+.profile-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile-count {
+  white-space: nowrap;
+}
+.profile-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.picture-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pf-gap);
+  width: calc(var(--pf-cols) * var(--pf-cell) + (var(--pf-cols) - 1) * var(--pf-gap));
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 0 14px;
+}
+.picture {
+  position: relative;
+  width: var(--pf-cell);
+  height: var(--pf-cell);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+}
+.picture .kid-face {
+  height: 100%;
+  border-radius: 50%;
+}
+.picture[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 var(--pf-ring) var(--pf-ground),
+    0 0 0 calc(var(--pf-ring) + var(--pf-ring-ink)) var(--color-ink);
+}
+.picture-tick {
+  position: absolute;
+  right: calc(var(--pf-tick) * -0.2);
+  bottom: calc(var(--pf-tick) * -0.2);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pf-tick);
+  height: var(--pf-tick);
+  padding: 3px;
+  border: 3px solid var(--pf-ground);
+  border-radius: 50%;
+  background: var(--color-teal);
+  color: var(--white);
+}
+.profile-failed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border: 3px dashed var(--color-hint-border);
+  border-radius: 18px;
+  background: var(--color-sun-tint);
+  color: var(--color-hint-ink);
+  font-size: calc(var(--pf-hint) + 1px);
+  font-weight: 800;
+}
+.profile-failed .kit-icon {
+  flex: none;
+}
+@media (min-width: 600px) {
+  .profile-failed {
+    padding: 14px 16px;
+  }
+}
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-submit,
+.profile-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--pf-action-h);
+  box-sizing: border-box;
+  padding: 0 28px;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.profile-submit {
+  border: 0;
+  background: var(--color-accent);
+  color: var(--white);
+}
+.profile-submit:disabled {
+  background: var(--color-disabled);
+  color: var(--color-ink-subtle);
+  cursor: not-allowed;
+}
+.profile-cancel {
+  padding: 0 22px;
+  border: 1.5px solid var(--color-parents-line);
+  background: var(--white);
+  color: var(--color-ink);
+}
+.profile-form-child .profile-actions {
+  justify-content: flex-end;
+  padding-bottom: 6px;
+}
+.profile-form-child .profile-submit {
+  width: 100%;
+  gap: 10px;
+  height: var(--pf-btn-h);
+  padding: 0 32px;
+  border-radius: 24px;
+  box-shadow: 0 7px 0 var(--color-accent-shadow);
+  font-family: var(--font-heading);
+  font-size: var(--pf-btn-font);
+  font-weight: 600;
+}
+.profile-form-child .profile-submit:disabled {
+  box-shadow: none;
+}
+@media (min-width: 600px) {
+  .profile-form-child .profile-submit {
+    width: auto;
+    /* The kit draws the button this wide up to landscape, and at its natural width on desktop. */
+    min-width: 240px;
+  }
+}
+@media (min-width: 1320px) {
+  .profile-form-child .profile-submit {
+    min-width: 0;
+  }
+}
+
+/* Family settings: calm, the parent ground and hairlines */
+.settings-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pf-page-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-flow-gap);
+  background: var(--color-parents-ground);
+}
+.settings-head {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-head-gap);
+  flex: none;
+  line-height: normal;
+}
+.settings-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid var(--color-parents-line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.settings-back-label,
+.settings-kicker {
+  display: none;
+}
+.settings-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.settings-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.settings-kids h2 {
+  line-height: normal;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.settings-kid-count {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-ink-subtle);
 }
 .profile-list {
   list-style: none;
@@ -2378,24 +3029,123 @@ mark.term {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--pf-list-gap);
 }
 .profile-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 0;
-}
-.profile-row .tile {
-  flex-direction: row;
-  min-width: 0;
-  flex: 1;
-  overflow-wrap: anywhere;
+  gap: 14px;
+  line-height: normal;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--pf-list-pad);
+  border: 1.5px solid var(--color-parents-line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--color-ink);
+  font: inherit;
   text-align: left;
+  cursor: pointer;
 }
-.btn-text,
-.btn-text-danger {
+.profile-row-face {
+  display: block;
+  flex: none;
+  width: var(--pf-list-face);
+  height: var(--pf-list-face);
+}
+.profile-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading);
+  font-size: var(--pf-list-name);
+  font-weight: 600;
+}
+.profile-row-edit {
+  display: none;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--color-parents-line);
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.profile-row-chevron {
+  display: flex;
+  color: var(--color-ink-subtle);
+}
+.settings-stack,
+.settings-detail {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.settings-stack {
+  gap: var(--pf-flow-gap);
+}
+.settings-cols {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-flow-gap);
+}
+.settings-add-area {
+  min-width: 0;
+}
+.settings-add {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: var(--pf-action-h);
+  padding: 0 28px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-accent);
+  color: var(--white);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.delete-link {
+  align-self: flex-start;
+  padding: 12px 4px;
+  border: 0;
+  background: none;
+  color: var(--color-accent-shadow);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+.settings-section h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.settings-section p {
+  max-width: 60ch;
+  color: var(--color-ink-muted);
+}
+.settings-section .curriculum-groups {
+  width: 100%;
+}
+.account-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--color-parents-line);
+}
+.btn-text {
   align-self: flex-start;
   min-height: var(--tap);
   padding: 0 8px;
@@ -2407,18 +3157,102 @@ mark.term {
   cursor: pointer;
   color: var(--teal-dark);
 }
-.btn-text-danger {
-  color: #b3261e;
-  margin-top: 14px;
+@media (min-width: 600px) {
+  .settings-back {
+    width: auto;
+    height: 52px;
+    gap: 6px;
+    padding: 0 18px 0 12px;
+    border-radius: var(--radius-pill);
+  }
+  .settings-back-label {
+    display: inline;
+  }
+  .settings-kicker {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-teal);
+  }
+  .settings-title h1 {
+    font-size: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .settings-kids h2 {
+    font-size: 24px;
+  }
+  .profile-row-edit {
+    display: flex;
+  }
+  .profile-row-chevron {
+    display: none;
+  }
 }
-.account-section {
+.settings-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  gap: var(--pf-flow-gap);
 }
+@media (min-width: 1024px) {
+  .settings-cols {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .settings-cols .settings-kids {
+    width: 340px;
+    flex: none;
+  }
+  .settings-cols .settings-add-area {
+    flex: 1;
+  }
+  .settings-stack:not(.settings-cols),
+  .settings-detail {
+    max-width: 760px;
+  }
+  .settings-body-wide .settings-stack {
+    max-width: none;
+    margin: 0;
+  }
+}
+@media (min-width: 1320px) {
+  .settings-cols .settings-kids {
+    width: 400px;
+  }
+  .settings-stack:not(.settings-cols),
+  .settings-detail {
+    max-width: 820px;
+  }
+  .settings-body-wide .settings-stack {
+    max-width: none;
+  }
+}
+
+/* Delete confirm: same calm look as the settings (not drawn in the kit) */
+.dialog-calm {
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1.5px solid var(--color-parents-line);
+  border-radius: 22px;
+  background: var(--white);
+  text-align: left;
+}
+.dialog-calm h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.dialog-calm .row {
+  flex-wrap: wrap;
+}
+
 .dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -2432,11 +3266,6 @@ mark.term {
 }
 .dialog {
   width: min(420px, 100%);
-}
-.profile-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 .save-notice {
   position: fixed;
