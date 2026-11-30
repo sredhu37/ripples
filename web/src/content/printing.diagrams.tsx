@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { CAST, Villager } from "../components/cast";
+import { CAST, CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Bread, Coin, NoSign, Person } from "../components/icons";
+import { Bread, Coin, NoSign } from "../components/icons";
 import type { Mood } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import {
@@ -199,7 +199,7 @@ function Crowd({
 }) {
   return (
     <Pop x={x} y={y}>
-      <Person {...CAST[who]} mood={mood} size={size} />
+      <CastPerson who={who} mood={mood} size={size} />
     </Pop>
   );
 }

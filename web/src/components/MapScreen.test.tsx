@@ -159,6 +159,8 @@ describe("MapScreen kid switch", () => {
     expect(button.textContent).toBe("Ava");
     expect(button.getAttribute("aria-label")).toBe("Switch profile: Ava");
     expect(button.querySelector(".profile-face")?.getAttribute("data-avatar")).toBe("Finn");
+    const picture = button.querySelector(".profile-face image")!;
+    expect(picture.getAttribute("href")).toMatch(/finn/i);
     await act(async () => {
       button.click();
     });
