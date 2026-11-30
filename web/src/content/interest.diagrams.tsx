@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Clock, Coin, Person, Tag } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import type { Lang } from "../progress";
-import { Bank, Boat } from "./interest.icons";
+import { Boat } from "./interest.icons";
+import { Coin, KitObj } from "./interest.kit";
+import "./interest.css";
 
 /** Animated diagrams for the Interest lesson, one per story beat. `step` is how many taps so far. */
 
@@ -24,7 +25,7 @@ const who = { y: PY, size: PS } as const;
 function BankPlace({ x = MID, y = PY }: { x?: number; y?: number }) {
   return (
     <Pop x={x} y={y}>
-      <Bank size={PS} />
+      <KitObj name="bank" x={-10} w={140} h={PS} />
       <text className="diagram-name" x={PS / 2} y={PS + 30} textAnchor="middle">
         Bank
       </text>
@@ -63,7 +64,7 @@ function Num({
   y,
   children,
   size = 30,
-  fill = "#23383f",
+  fill = "var(--color-ink)",
   anchor = "middle",
 }: {
   x: number;
@@ -106,14 +107,14 @@ function PercentPill({
 }) {
   return (
     <Pop x={x} y={y}>
-      <rect width={w} height={h} rx={h / 2} fill="#1b8a9a" />
+      <rect className="ig-fill-teal" width={w} height={h} rx={h / 2} />
       <text
         x={w / 2}
         y={h / 2 + 9}
         textAnchor="middle"
         style={{
           font: '800 26px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-          fill: "#fff",
+          fill: "var(--color-surface)",
         }}
       >
         {children}
@@ -202,7 +203,7 @@ export function InterestDiagram({ lang, step }: DiagramProps) {
             textAnchor="middle"
             style={{
               font: '800 26px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-              fill: "#c0392b",
+              fill: "var(--color-accent)",
             }}
           >
             +5
@@ -242,7 +243,7 @@ export function PercentDiagram({ lang, step }: DiagramProps) {
                 width={cell - 3}
                 height={cell - 3}
                 rx="4"
-                fill="#1b8a9a"
+                className="ig-fill-teal"
               />
             ))}
           </Pop>
@@ -267,7 +268,7 @@ export function PercentDiagram({ lang, step }: DiagramProps) {
                 width={cell - 3}
                 height={cell - 3}
                 rx="4"
-                fill="#f08a2e"
+                className="ig-fill-accent"
               />
             ))}
           </Pop>
@@ -277,7 +278,7 @@ export function PercentDiagram({ lang, step }: DiagramProps) {
         </>
       )}
       {step >= 3 && (
-        <Num x={470} y={254} size={64} fill="#146a77">
+        <Num x={470} y={254} size={64} fill="var(--color-teal-shadow)">
           {pct(5, lang)}
         </Num>
       )}
@@ -356,16 +357,28 @@ export function SplitDiagram({ lang, step }: DiagramProps) {
         <>
           <Arrow from={[280, 36]} to={[232, 36]} width={5} head={13} />
           <Pop x={36} y={6}>
-            <rect width="190" height="64" rx="22" fill="#fff" stroke="#23383f" strokeWidth="4" />
-            <Person hat="hardhat" shirt="#6f858c" x={59} y={0} size={72} />
+            <rect className="ig-card" width="190" height="64" rx="22" />
+            <Gear x={69} y={6} size={52} />
           </Pop>
           <Arrow from={[386, 36]} to={[434, 36]} width={5} head={13} />
           <Pop x={440} y={6}>
-            <rect width="190" height="64" rx="22" fill="#fff" stroke="#23383f" strokeWidth="4" />
-            <Coin x={64} y={4} size={56} />
-            <g transform="translate(64 4) scale(0.56)">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#d6403a" strokeWidth="9" />
-              <path d="M22 22 L78 78" stroke="#d6403a" strokeWidth="9" strokeLinecap="round" />
+            <rect className="ig-card" width="190" height="64" rx="22" />
+            <Coin x={67} y={4} size={56} />
+            <g transform="translate(67 4) scale(0.56)">
+              <circle
+                cx="50"
+                cy="50"
+                r="40"
+                fill="none"
+                className="ig-stroke-accent"
+                strokeWidth="9"
+              />
+              <path
+                d="M22 22 L78 78"
+                className="ig-stroke-accent"
+                strokeWidth="9"
+                strokeLinecap="round"
+              />
             </g>
           </Pop>
         </>
@@ -379,27 +392,23 @@ export function CompoundDiagram({ lang, step }: DiagramProps) {
   const base = 70;
   const unit = 3;
   const floorY = 236;
-  const bar = (x: number, parts: { h: number; fill: string; label?: string }[], total: string) => {
+  const bar = (
+    x: number,
+    parts: { h: number; fill: string; ink: string; label?: string }[],
+    total: string,
+  ) => {
     let top = floorY;
     const rects = parts.map((p, i) => {
       top -= p.h;
       return (
         <g key={i}>
-          <rect
-            x={x}
-            y={top}
-            width={130}
-            height={p.h}
-            fill={p.fill}
-            stroke="#23383f"
-            strokeWidth="2.5"
-          />
+          <rect x={x} y={top} width={130} height={p.h} className={p.fill} />
           {p.label && (
             <text
               x={x + 65}
               y={top + p.h / 2 + 8}
               textAnchor="middle"
-              style={{ font: "800 22px ui-rounded, system-ui, sans-serif", fill: "#23383f" }}
+              style={{ font: "800 22px ui-rounded, system-ui, sans-serif", fill: p.ink }}
             >
               {p.label}
             </text>
@@ -414,7 +423,10 @@ export function CompoundDiagram({ lang, step }: DiagramProps) {
           x={x + 65}
           y={top - 10}
           textAnchor="middle"
-          style={{ font: "800 30px ui-rounded, system-ui, sans-serif", fill: "#146a77" }}
+          style={{
+            font: "800 30px ui-rounded, system-ui, sans-serif",
+            fill: "var(--color-teal-shadow)",
+          }}
         >
           {total}
         </text>
@@ -439,7 +451,11 @@ export function CompoundDiagram({ lang, step }: DiagramProps) {
     >
       {step >= 1 && (
         <>
-          {bar(40, [{ h: base, fill: "#1b8a9a", label: "100" }], "100")}
+          {bar(
+            40,
+            [{ h: base, fill: "ig-bar ig-fill-teal", ink: "var(--color-surface)", label: "100" }],
+            "100",
+          )}
           {year(40, 0)}
         </>
       )}
@@ -448,8 +464,8 @@ export function CompoundDiagram({ lang, step }: DiagramProps) {
           {bar(
             255,
             [
-              { h: base, fill: "#1b8a9a", label: "100" },
-              { h: 10 * unit, fill: "#4fa75a", label: "+10" },
+              { h: base, fill: "ig-bar ig-fill-teal", ink: "var(--color-surface)", label: "100" },
+              { h: 10 * unit, fill: "ig-bar ig-fill-sea", ink: "var(--color-ink)", label: "+10" },
             ],
             "110",
           )}
@@ -461,9 +477,9 @@ export function CompoundDiagram({ lang, step }: DiagramProps) {
           {bar(
             470,
             [
-              { h: base, fill: "#1b8a9a", label: "100" },
-              { h: 10 * unit, fill: "#4fa75a", label: "+10" },
-              { h: 11 * unit, fill: "#e3a91a", label: "+11" },
+              { h: base, fill: "ig-bar ig-fill-teal", ink: "var(--color-surface)", label: "100" },
+              { h: 10 * unit, fill: "ig-bar ig-fill-sea", ink: "var(--color-ink)", label: "+10" },
+              { h: 11 * unit, fill: "ig-bar ig-fill-sun", ink: "var(--color-ink)", label: "+11" },
             ],
             "121",
           )}
@@ -545,5 +561,58 @@ export function LoanCostDiagram({ lang, step }: DiagramProps) {
           "259",
         )}
     </DiagramCanvas>
+  );
+}
+
+/** A price tag, flat, in the kit colours. Same 100 unit box as the other icons. */
+function Tag({ size = 100 }: { size?: number }) {
+  return (
+    <g transform={`scale(${size / 100})`}>
+      <path
+        className="ig-card"
+        strokeWidth="5"
+        strokeLinejoin="round"
+        d="M8 50 L30 20 H90 V80 H30 Z"
+      />
+      <circle className="ig-fill-teal-tint ig-stroke-ink" cx="28" cy="50" r="6" strokeWidth="4" />
+    </g>
+  );
+}
+
+function Clock({ size = 100 }: { size?: number }) {
+  return (
+    <g transform={`scale(${size / 100})`}>
+      <circle className="ig-card" cx="50" cy="50" r="40" strokeWidth="6" />
+      <path
+        className="ig-stroke-ink"
+        d="M50 24 V50 L68 60"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </g>
+  );
+}
+
+/** A gear: the bank's work. */
+function Gear({ x = 0, y = 0, size = 52 }: { x?: number; y?: number; size?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size / 100})`}>
+      {[0, 45, 90, 135].map((a) => (
+        <rect
+          key={a}
+          className="ig-fill-teal"
+          x="42"
+          y="2"
+          width="16"
+          height="96"
+          rx="4"
+          transform={`rotate(${a} 50 50)`}
+        />
+      ))}
+      <circle className="ig-fill-teal ig-stroke-ink" cx="50" cy="50" r="32" strokeWidth="5" />
+      <circle className="ig-fill-surface" cx="50" cy="50" r="12" />
+    </g>
   );
 }

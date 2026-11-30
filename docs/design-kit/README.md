@@ -8,7 +8,7 @@ Live design canvas: https://claude.ai/artifact/CiHmCq7yVmQ75zaDTa5SDS (pages: Ph
 
 | Folder | Contents |
 |---|---|
-| `screens/` | PNG renders (@2x) of every screen and state, one subfolder per breakpoint, numbered `01` to `27`. Start here. |
+| `screens/` | PNG renders (@2x) of every screen and state, one subfolder per breakpoint, numbered `01` to `34`. Start here. |
 | `prototype/` | Clickable offline prototype. Open `prototype/index.html`; "Open the layout for this screen size" picks the breakpoint from the window width. |
 | `design/` | Source of all artboards (`.dc.html`) and the canvas layout. Source of truth for layout, copy and states. |
 | `assets/otto/` | Otto in 5 poses plus avatar, as SVG and PNG (1024 px, transparent). |
@@ -46,6 +46,7 @@ Every screen exists at all four breakpoints:
 | Settings in a lesson | `LessonSettings` | 23 |
 | Lesson complete: first time 2 of 3, replay raised 2 to 3, replay without a new best, last stone of a map | `Celebration`, `CelebrationBest`, `CelebrationAgain`, `CelebrationMapEnd` | 06, 24 to 26 |
 | Parents: lesson facts | `ParentFacts` | 27 |
+| Profiles: first kid (empty, filled, could not save), picker with one and three kids, family settings add and edit a kid | `FirstKid`, `FirstKidFilled`, `FirstKidError`, `Picker1`, `Picker3`, `ProfileAdd`, `ProfileEdit` | 28 to 34 |
 
 ### How each screen adapts
 
@@ -111,6 +112,17 @@ Every screen exists at all four breakpoints:
 ### Parents: lesson facts
 
 - Part of the Parents area, not a lesson step. Calmer than the child screens: lighter ground, hairline borders instead of hard shadows, no Otto, smaller type. Lists the claims behind the lesson with a source link each, "What we simplified for a child", and the Ask Dad question so the grown-up knows what is coming.
+
+### Profiles (draft, waiting for approval)
+
+Three screens, drawn in `source/profiles.py`, for review before any app code (issue #439).
+
+- **Picking a picture**: a grid of the 11 round portraits (`assets/illustrations/people/`, happy expression), 4 per row on phone and tablet portrait, 6 per row on tablet landscape and desktop. No names are shown; each button is named "Picture n of 11" for screen readers. The stored value stays the character name (Finn, Bea, Sam, Pim, Moss, Pip, Clara, Luca, Leo, Maya, Mira), in that order. Otto is not a choice: he is the guide.
+- **Selected**: the kit's selected ring (surface ring, 4 px ink ring) plus a teal tick badge, so the choice does not rely on colour. The first picture is preselected on the first-kid screen; a new kid in family settings gets the first picture no sibling uses. A larger copy of the chosen picture sits left of the nickname field and smiles wide.
+- **Nickname**: label, field (20 characters, counter), hint "A real name is not needed." The button stays disabled until there is a nickname. A save that fails shows a sun-yellow dashed panel (bulb, no red) and Otto encourages.
+- **First kid**: Otto, "Who is learning with Otto?", one card with the form. Tablet landscape and desktop put Otto and the title left and the card right.
+- **Picker**: Otto, "Who is playing?", one tile per kid (picture and nickname), a dashed "Add a kid" tile with a lock badge (a grown-up helps) while fewer than 6 kids exist, a "Grown-ups" button with a lock, and the legal links.
+- **Family settings** (Parents area, calmer style like Parents: lesson facts): kid list with "2 of 6", then the same form with hairline borders and no Otto. Edit adds Save and a quiet "Delete Skye" link; the lesson list below the form is unchanged and not drawn.
 
 ### Otto
 
