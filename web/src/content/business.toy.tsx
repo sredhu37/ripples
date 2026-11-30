@@ -153,7 +153,10 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
             marginTop: "4px",
           }}
         >
-          <strong className={isProfit ? "business-income" : "business-cost"} style={{ fontSize: "16px" }}>
+          <strong
+            className={isProfit ? "business-income" : "business-cost"}
+            style={{ fontSize: "16px" }}
+          >
             {isProfit
               ? `${txt("Owner's Profit", "Finns Gewinn", "Zysk właściciela", lang)}: +${netProfit} ${txt("coins", "Münzen", "monet", lang)}`
               : `${txt("Owner's Loss", "Finns Verlust", "Strata właściciela", lang)}: ${netProfit} ${txt("coins", "Münzen", "monet", lang)}`}

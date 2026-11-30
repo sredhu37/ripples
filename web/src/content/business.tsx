@@ -30,14 +30,143 @@ export const lesson: Lesson = {
     "Finn otwiera wózek z lodami. Właściciel może zatrzymać zysk albo ponieść stratę.",
   ),
   story: [
-    animatedBeat([T("Finn saved ten coins from jobs around Ripple Town.", "Finn sparte zehn Münzen durch Jobs in Ripple Town.", "Finn odłożył dziesięć monet z prac w Ripple Town."), T("Finn wants to use them to make something useful.", "Finn möchte damit etwas Nützliches machen.", "Finn chce użyć ich do stworzenia czegoś przydatnego.")], FinnSavingsDiagram),
-    animatedBeat([T("Finn buys wood, wheels, ice, and cream.", "Finn kauft Holz, Räder, Eis und Sahne.", "Finn kupuje drewno, koła, lód i śmietankę."), T("Finn builds an ice cream cart.", "Finn baut einen Eiswagen.", "Finn buduje wózek z lodami."), T("A person who runs a business is an *owner*.", "Wer ein Geschäft führt, ist ein *Inhaber*.", "Osoba prowadząca firmę to *właściciel*.")], BuildCartDiagram),
-    animatedBeat([T("The park is busy and sunny.", "Der Park ist voll und sonnig.", "Park jest pełny i słoneczny."), T("Finn asks Leo to scoop ice cream.", "Finn bittet Leo, Eis zu verkaufen.", "Finn prosi Lea o nakładanie lodów."), T("Leo is an *employee* with agreed pay.", "Leo ist ein *Angestellter* mit vereinbartem Lohn.", "Leo jest *pracownikiem* z ustaloną wypłatą.")], HireLeoDiagram),
-    animatedBeat([T("They sell thirty scoops and collect thirty coins.", "Sie verkaufen dreißig Kugeln und sammeln dreißig Münzen.", "Sprzedają trzydzieści gałek i zbierają trzydzieści monet."), T("Cream costs six coins. Leo earns four coins.", "Sahne kostet sechs Münzen. Leo verdient vier Münzen.", "Śmietanka kosztuje sześć monet. Leo dostaje cztery monety."), T("Twenty coins remain. That is *profit*.", "Zwanzig Münzen bleiben übrig. Das ist *Gewinn*.", "Zostaje dwadzieścia monet. To jest *zysk*.")], SunnySalesDiagram),
-    animatedBeat([T("Leo gets the agreed pay for helping.", "Leo bekommt den vereinbarten Lohn fürs Helfen.", "Leo dostaje ustaloną wypłatę za pomoc."), T("Finn keeps the profit because Finn owns the cart.", "Finn behält den Gewinn, weil Finn den Wagen besitzt.", "Finn zatrzymuje zysk, bo jest właścicielem wózka.")], ProfitScaleDiagram),
-    animatedBeat([T("The next day is cold and rainy.", "Am nächsten Tag ist es kalt und regnerisch.", "Następnego dnia jest zimno i deszczowo."), T("Nobody buys ice cream. The cream goes bad.", "Niemand kauft Eis. Die Sahne wird schlecht.", "Nikt nie kupuje lodów. Śmietanka się psuje.")], RainStormDiagram, "think"),
-    animatedBeat([T("Finn still pays Leo four coins.", "Finn zahlt Leo trotzdem vier Münzen.", "Finn nadal płaci Leowi cztery monety."), T("Finn loses six coins. That is a *loss*.", "Finn verliert sechs Münzen. Das ist ein *Verlust*.", "Finn traci sześć monet. To jest *strata*.")], RainyLossDiagram, "think"),
-    animatedBeat([T("An *employee* gets agreed pay for work.", "Ein *Angestellter* bekommt vereinbarten Lohn für Arbeit.", "*Pracownik* dostaje ustaloną zapłatę za pracę."), T("An *owner* takes the risk of *loss* and can keep *profit*.", "Ein *Inhaber* trägt das Risiko eines *Verlusts* und kann *Gewinn* behalten.", "*Właściciel* ryzykuje *stratę* i może zatrzymać *zysk*.")], OwnerRiskSummaryDiagram),
+    animatedBeat(
+      [
+        T(
+          "Finn saved ten coins from jobs around Ripple Town.",
+          "Finn sparte zehn Münzen durch Jobs in Ripple Town.",
+          "Finn odłożył dziesięć monet z prac w Ripple Town.",
+        ),
+        T(
+          "Finn wants to use them to make something useful.",
+          "Finn möchte damit etwas Nützliches machen.",
+          "Finn chce użyć ich do stworzenia czegoś przydatnego.",
+        ),
+      ],
+      FinnSavingsDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Finn buys wood, wheels, ice, and cream.",
+          "Finn kauft Holz, Räder, Eis und Sahne.",
+          "Finn kupuje drewno, koła, lód i śmietankę.",
+        ),
+        T(
+          "Finn builds an ice cream cart.",
+          "Finn baut einen Eiswagen.",
+          "Finn buduje wózek z lodami.",
+        ),
+        T(
+          "A person who runs a business is an *owner*.",
+          "Wer ein Geschäft führt, ist ein *Inhaber*.",
+          "Osoba prowadząca firmę to *właściciel*.",
+        ),
+      ],
+      BuildCartDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "The park is busy and sunny.",
+          "Der Park ist voll und sonnig.",
+          "Park jest pełny i słoneczny.",
+        ),
+        T(
+          "Finn asks Leo to scoop ice cream.",
+          "Finn bittet Leo, Eis zu verkaufen.",
+          "Finn prosi Lea o nakładanie lodów.",
+        ),
+        T(
+          "Leo is an *employee* with agreed pay.",
+          "Leo ist ein *Angestellter* mit vereinbartem Lohn.",
+          "Leo jest *pracownikiem* z ustaloną wypłatą.",
+        ),
+      ],
+      HireLeoDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "They sell thirty scoops and collect thirty coins.",
+          "Sie verkaufen dreißig Kugeln und sammeln dreißig Münzen.",
+          "Sprzedają trzydzieści gałek i zbierają trzydzieści monet.",
+        ),
+        T(
+          "Cream costs six coins. Leo earns four coins.",
+          "Sahne kostet sechs Münzen. Leo verdient vier Münzen.",
+          "Śmietanka kosztuje sześć monet. Leo dostaje cztery monety.",
+        ),
+        T(
+          "Twenty coins remain. That is *profit*.",
+          "Zwanzig Münzen bleiben übrig. Das ist *Gewinn*.",
+          "Zostaje dwadzieścia monet. To jest *zysk*.",
+        ),
+      ],
+      SunnySalesDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Leo gets the agreed pay for helping.",
+          "Leo bekommt den vereinbarten Lohn fürs Helfen.",
+          "Leo dostaje ustaloną wypłatę za pomoc.",
+        ),
+        T(
+          "Finn keeps the profit because Finn owns the cart.",
+          "Finn behält den Gewinn, weil Finn den Wagen besitzt.",
+          "Finn zatrzymuje zysk, bo jest właścicielem wózka.",
+        ),
+      ],
+      ProfitScaleDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "The next day is cold and rainy.",
+          "Am nächsten Tag ist es kalt und regnerisch.",
+          "Następnego dnia jest zimno i deszczowo.",
+        ),
+        T(
+          "Nobody buys ice cream. The cream goes bad.",
+          "Niemand kauft Eis. Die Sahne wird schlecht.",
+          "Nikt nie kupuje lodów. Śmietanka się psuje.",
+        ),
+      ],
+      RainStormDiagram,
+      "think",
+    ),
+    animatedBeat(
+      [
+        T(
+          "Finn still pays Leo four coins.",
+          "Finn zahlt Leo trotzdem vier Münzen.",
+          "Finn nadal płaci Leowi cztery monety.",
+        ),
+        T(
+          "Finn loses six coins. That is a *loss*.",
+          "Finn verliert sechs Münzen. Das ist ein *Verlust*.",
+          "Finn traci sześć monet. To jest *strata*.",
+        ),
+      ],
+      RainyLossDiagram,
+      "think",
+    ),
+    animatedBeat(
+      [
+        T(
+          "An *employee* gets agreed pay for work.",
+          "Ein *Angestellter* bekommt vereinbarten Lohn für Arbeit.",
+          "*Pracownik* dostaje ustaloną zapłatę za pracę.",
+        ),
+        T(
+          "An *owner* takes the risk of *loss* and can keep *profit*.",
+          "Ein *Inhaber* trägt das Risiko eines *Verlusts* und kann *Gewinn* behalten.",
+          "*Właściciel* ryzykuje *stratę* i może zatrzymać *zysk*.",
+        ),
+      ],
+      OwnerRiskSummaryDiagram,
+    ),
   ],
   toyIntro: T(
     "Test Finn's ice cream cart in sunshine and rain. Watch how profit and loss change!",
@@ -115,8 +244,16 @@ export const lesson: Lesson = {
     "Tato, czym różni się stała comiesięczna pensja na etacie od ryzyka i zysków z prowadzenia własnej firmy?",
   ),
   realLife: {
-    title: T("Small businesses in Germany", "Kleine Unternehmen in Deutschland", "Małe firmy w Niemczech"),
-    body: T("People in Germany can start a small business, such as a shop or a food stand. They must register it with the local trade office. Owners pay business costs and keep any profit after costs.", "Menschen in Deutschland können ein kleines Geschäft eröffnen, etwa einen Laden oder Imbissstand. Sie melden es beim Gewerbeamt an. Inhaber zahlen Kosten und behalten möglichen Gewinn.", "W Niemczech można założyć małą firmę, na przykład sklep lub stoisko z jedzeniem. Trzeba ją zgłosić w urzędzie działalności gospodarczej. Właściciele płacą koszty i zatrzymują ewentualny zysk."),
+    title: T(
+      "Small businesses in Germany",
+      "Kleine Unternehmen in Deutschland",
+      "Małe firmy w Niemczech",
+    ),
+    body: T(
+      "People in Germany can start a small business, such as a shop or a food stand. They must register it with the local trade office. Owners pay business costs and keep any profit after costs.",
+      "Menschen in Deutschland können ein kleines Geschäft eröffnen, etwa einen Laden oder Imbissstand. Sie melden es beim Gewerbeamt an. Inhaber zahlen Kosten und behalten möglichen Gewinn.",
+      "W Niemczech można założyć małą firmę, na przykład sklep lub stoisko z jedzeniem. Trzeba ją zgłosić w urzędzie działalności gospodarczej. Właściciele płacą koszty i zatrzymują ewentualny zysk.",
+    ),
   },
   factCard: {
     claims: [
