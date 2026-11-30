@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LessonIcon, UiIcon } from "../components/appIcons";
 import { BackButton } from "../components/BackButton";
+import { KitIcon } from "../components/KitIcon";
 import { LangSwitch } from "../components/LangSwitch";
 import { Otto } from "../components/Otto";
 import { SpeechBubble } from "../components/SpeechBubble";
@@ -20,6 +21,8 @@ interface Props {
   /** true when the badge was already earned before this run */
   alreadyDone: boolean;
   onBadge: () => void;
+  /** called with the number of first-try correct answers (0-3) when all questions are done */
+  onShells: (score: number) => void;
   onExit: () => void;
   onLang?: (l: Lang) => void;
   muted?: boolean;
@@ -41,6 +44,7 @@ export function LessonRunner({
   lang,
   alreadyDone,
   onBadge,
+  onShells,
   onExit,
   onLang,
   muted = false,
@@ -50,6 +54,8 @@ export function LessonRunner({
   const [toyCompleted, setToyCompleted] = useState(false);
   // Reported by StoryView: how far through the current beat, and whether it is step one.
   const [storyView, setStoryView] = useState({ fill: 0, first: true });
+  // Track how many questions were answered correctly on the first try.
+  const [shellScore, setShellScore] = useState(0);
   const wasDone = useRef(alreadyDone);
   const total = lesson.story.length + 1 + lesson.questions.length;
 
@@ -160,13 +166,15 @@ export function LessonRunner({
           q={lesson.questions[phase.i]}
           lang={lang}
           last={phase.i + 1 === lesson.questions.length}
-          onDone={() =>
-            setPhase(
-              phase.i + 1 < lesson.questions.length
-                ? { k: "quiz", i: phase.i + 1 }
-                : { k: "badge" },
-            )
-          }
+          onDone={(firstTry) => {
+            if (firstTry) setShellScore((s) => s + 1);
+            if (phase.i + 1 < lesson.questions.length) {
+              setPhase({ k: "quiz", i: phase.i + 1 });
+            } else {
+              onShells(shellScore + (firstTry ? 1 : 0));
+              setPhase({ k: "badge" });
+            }
+          }}
         />
       )}
 
@@ -175,8 +183,15 @@ export function LessonRunner({
           meta={meta}
           lang={lang}
           again={wasDone.current}
+          shellScore={shellScore}
           onBadge={onBadge}
+          onPlayAgain={() => {
+            setPhase({ k: "story", i: 0 });
+            setToyCompleted(false);
+            setShellScore(0);
+          }}
           onNext={() => setPhase({ k: "real" })}
+          onExit={onExit}
         />
       )}
 
@@ -346,10 +361,12 @@ function QuestionView({
   q: Question;
   lang: Lang;
   last: boolean;
-  onDone: () => void;
+  /** called when the child advances; true when first answer was correct */
+  onDone: (firstTry: boolean) => void;
 }) {
   const [state, setState] = useState<AnswerState>("ask");
   const [tried, setTried] = useState<number[]>([]);
+  const firstTryRef = useRef(true);
 
   const say =
     state === "right"
@@ -363,6 +380,7 @@ function QuestionView({
       sfx.pop();
       setState("right");
     } else {
+      firstTryRef.current = false;
       sfx.hint();
       setState("wrong");
     }
@@ -413,7 +431,7 @@ function QuestionView({
 
       {state === "right" && (
         <div className="row nav">
-          <button type="button" className="btn" onClick={onDone}>
+          <button type="button" className="btn" onClick={() => onDone(firstTryRef.current)}>
             {last ? t(lang, "getBadge") : t(lang, "next")}
           </button>
         </div>
@@ -426,14 +444,20 @@ function BadgeView({
   meta,
   lang,
   again,
+  shellScore,
   onBadge,
+  onPlayAgain,
   onNext,
+  onExit,
 }: {
   meta: LessonMeta;
   lang: Lang;
   again: boolean;
+  shellScore: number;
   onBadge: () => void;
+  onPlayAgain: () => void;
   onNext: () => void;
+  onExit: () => void;
 }) {
   const fired = useRef(false);
   useEffect(() => {
@@ -443,6 +467,8 @@ function BadgeView({
     sfx.badge();
   }, [onBadge]);
 
+  const shells = Math.max(0, Math.min(3, shellScore));
+
   return (
     <section className="lesson-body center-text">
       <div className="big-medal" aria-hidden="true">
@@ -450,9 +476,24 @@ function BadgeView({
       </div>
       <h3>{again ? t(lang, "badgeAgain") : t(lang, "badgeEarned")}</h3>
       <p>{getLessonTitle(meta, lang)}</p>
+      <div className="shell-slots" aria-label={`${shells} of 3 shells`}>
+        {Array.from({ length: 3 }, (_, i) => (
+          <span key={i} className={`shell-slot${i < shells ? " shell-slot-filled" : ""}`}>
+            <KitIcon name="shell" size={28} />
+          </span>
+        ))}
+      </div>
       <div className="row nav">
+        <button type="button" className="btn btn-quiet" onClick={onPlayAgain}>
+          {t(lang, "playAgain")}
+        </button>
         <button type="button" className="btn" onClick={onNext}>
           {t(lang, "next")}
+        </button>
+      </div>
+      <div className="row nav">
+        <button type="button" className="btn btn-quiet" onClick={onExit}>
+          {t(lang, "toTrail")}
         </button>
       </div>
     </section>

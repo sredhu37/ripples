@@ -24,6 +24,7 @@ function profile(n: number, extra: Partial<Profile> = {}): Profile {
     muted: false,
     badges: [],
     disabledLessons: [],
+    shells: {},
     ...extra,
   };
 }

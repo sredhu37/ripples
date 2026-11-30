@@ -38,6 +38,7 @@ export interface FakeKid {
   muted?: boolean;
   badges?: string[];
   disabledLessons?: string[];
+  shells?: Record<string, number>;
 }
 
 export interface FakeProfile {
@@ -48,6 +49,7 @@ export interface FakeProfile {
   muted: boolean;
   badges: string[];
   disabledLessons: string[];
+  shells: Record<string, number>;
 }
 
 /** One recorded call to /api/family or /api/profiles. */
@@ -110,6 +112,7 @@ export async function fakeFamily(
       muted: kid.muted ?? true,
       badges: kid.badges ?? [],
       disabledLessons: kid.disabledLessons ?? [],
+      shells: kid.shells ?? {},
     });
   };
   for (const kid of options.kids ?? [{}]) addKid(kid);
@@ -160,6 +163,12 @@ export async function fakeFamily(
     if (method === "POST" && rest === "badges") {
       const lessonId = b.lessonId as string;
       if (!profile.badges.includes(lessonId)) profile.badges.push(lessonId);
+      return json(200, profile);
+    }
+    if (method === "POST" && rest === "shells") {
+      const lessonId = b.lessonId as string;
+      const score = b.score as number;
+      profile.shells[lessonId] = Math.max(profile.shells[lessonId] ?? 0, score);
       return json(200, profile);
     }
     if (method === "PATCH") {

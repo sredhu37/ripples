@@ -11,6 +11,8 @@ export interface Profile {
   muted: boolean;
   badges: string[];
   disabledLessons: string[];
+  /** Best shell score per lesson: 0 to 3. Absent key means 0. */
+  shells: Record<string, number>;
 }
 
 /** The parts of a profile that a PATCH can change. */
@@ -68,6 +70,10 @@ export async function changeProfile(id: string, changes: ProfileChanges): Promis
 
 export async function saveBadge(id: string, lessonId: string): Promise<void> {
   await call("POST", `/profiles/${id}/badges`, { lessonId });
+}
+
+export async function saveShells(id: string, lessonId: string, score: number): Promise<void> {
+  await call("POST", `/profiles/${id}/shells`, { lessonId, score });
 }
 
 export async function removeProfile(id: string): Promise<void> {

@@ -1,230 +1,564 @@
 import { useState } from "react";
-import { animatedBeat } from "../lesson/toolkit";
+import { animatedBeat, CheckButton, ToyButton } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
-import { AppleStallScenario } from "../components/AppleStallScenario";
+import { KitIcon } from "../components/KitIcon";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
-function MarketScaleDiagram({ step }: { step: number }) {
+const SKY = "#DDF0F2";
+const GROUND = "#EFE3C4";
+const STALL_STRIPE_A = "#E8735A";
+const STALL_STRIPE_B = "#FFF6E8";
+const WOOD = "#8A5A3B";
+const COUNTER = "#C98B4E";
+const APPLE_RED = "#D2453A";
+const FUR = "#C8A882";
+const MUZZLE = "#E8D2B0";
+const INK = "#2E231C";
+
+const OTTER_X = [44, 96, 148, 200, 252, 304, 356, 408, 460, 512];
+const OTTER_Y = 230;
+const APPLE_X = [130, 158, 186, 214, 242, 130, 158, 186, 214, 242];
+const APPLE_Y = [130, 130, 130, 130, 130, 148, 148, 148, 148, 148];
+
+function Apple({ x, y, gone = false }: { x: number; y: number; gone?: boolean }) {
+  if (gone) {
+    return (
+      <circle
+        cx={x}
+        cy={y}
+        r={12}
+        fill="none"
+        stroke="#B5A47C"
+        strokeWidth={2}
+        strokeDasharray="4 3"
+      />
+    );
+  }
+  return (
+    <g>
+      <circle cx={x} cy={y} r={12} fill={APPLE_RED} />
+      <path
+        d={`M${x + 1} ${y - 10} C${x + 4} ${y - 15} ${x + 9} ${y - 14} ${x + 10} ${y - 11} C${x + 7} ${y - 8} ${x + 3} ${y - 9} ${x + 1} ${y - 10}Z`}
+        fill="#6FA765"
+      />
+      <ellipse cx={x - 4} cy={y - 2} rx={2.5} ry={4} fill="white" opacity={0.3} />
+    </g>
+  );
+}
+
+function Otter({ x, y, flip = false }: { x: number; y: number; flip?: boolean }) {
+  const mir = flip ? `translate(${x * 2 + 28} 0) scale(-1 1)` : "";
+  return (
+    <g transform={`translate(${x} ${y}) ${mir}`}>
+      <ellipse cx={14} cy={22} rx={12} ry={8} fill={FUR} />
+      <ellipse cx={14} cy={13} rx={11} ry={9} fill={FUR} />
+      <circle cx={6} cy={4} r={4} fill={FUR} />
+      <circle cx={22} cy={4} r={4} fill={FUR} />
+      <ellipse cx={14} cy={17} rx={7} ry={5} fill={MUZZLE} />
+      <circle cx={10} cy={11} r={1.6} fill={INK} />
+      <circle cx={18} cy={11} r={1.6} fill={INK} />
+      <ellipse cx={14} cy={15} rx={2.4} ry={1.6} fill={INK} />
+    </g>
+  );
+}
+
+function Stall() {
+  return (
+    <g>
+      {Array.from({ length: 6 }, (_, i) => {
+        const x = 110 + i * 24;
+        const c = i % 2 === 0 ? STALL_STRIPE_A : STALL_STRIPE_B;
+        return (
+          <g key={i}>
+            <rect x={x} y={80} width={24.5} height={22} fill={c} />
+            <path d={`M${x} 102 a12 10 0 0 0 24 0 Z`} fill={c} />
+          </g>
+        );
+      })}
+      <rect x={108} y={76} width={150} height={8} rx={4} fill="#B8452A" />
+      <rect x={108} y={76} width={6} height={130} rx={3} fill={WOOD} />
+      <rect x={252} y={76} width={6} height={130} rx={3} fill={WOOD} />
+      <rect x={108} y={156} width={150} height={9} rx={4} fill="#A86B32" />
+      <rect x={112} y={165} width={142} height={46} rx={6} fill={COUNTER} />
+      <line x1={112} y1={180} x2={254} y2={180} stroke="#B07640" strokeWidth={2} />
+      <line x1={112} y1={196} x2={254} y2={196} stroke="#B07640" strokeWidth={2} />
+    </g>
+  );
+}
+
+function SellerOtter() {
+  return (
+    <g transform="translate(170 88) scale(1.5)">
+      <ellipse cx={14} cy={14} rx={11} ry={9} fill={FUR} />
+      <circle cx={6} cy={6} r={4} fill={FUR} />
+      <circle cx={22} cy={6} r={4} fill={FUR} />
+      <ellipse cx={14} cy={18} rx={8} ry={5} fill={MUZZLE} />
+      <circle cx={10} cy={12} r={1.6} fill={INK} />
+      <circle cx={18} cy={12} r={1.6} fill={INK} />
+      <ellipse cx={14} cy={16} rx={2.4} ry={1.6} fill={INK} />
+      <path d="M20 4 C22 0 28 1 29 3 C26 6 22 6 20 4Z" fill="#6FA765" />
+    </g>
+  );
+}
+
+function PriceTag({ coins, arrow }: { coins: number; arrow?: "up" | "down" }) {
+  return (
+    <g>
+      <line x1={310} y1={88} x2={320} y2={108} stroke={INK} strokeWidth={1.5} />
+      <rect
+        x={278}
+        y={108}
+        width={84}
+        height={52}
+        rx={10}
+        fill="#FFFDF7"
+        stroke={INK}
+        strokeWidth={2}
+      />
+      <circle cx={318} cy={116} r={3} fill={INK} />
+      <text
+        x={318}
+        y={148}
+        textAnchor="middle"
+        fontFamily="Fredoka, sans-serif"
+        fontSize={20}
+        fontWeight={700}
+        fill={INK}
+      >
+        {coins}
+      </text>
+      <text
+        x={318}
+        y={163}
+        textAnchor="middle"
+        fontFamily="Fredoka, sans-serif"
+        fontSize={11}
+        fill="#5A4A3A"
+      >
+        coins
+      </text>
+      {arrow === "up" && (
+        <g>
+          <circle cx={372} cy={130} r={18} fill="#FBEFCB" stroke={INK} strokeWidth={1.5} />
+          <path
+            d="M372 141 V119 M364 127 l8 -9 8 9"
+            stroke={INK}
+            strokeWidth={2.5}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+      {arrow === "down" && (
+        <g>
+          <circle cx={372} cy={130} r={18} fill="#E3F1F3" stroke="#1F6B7A" strokeWidth={1.5} />
+          <path
+            d="M372 119 V141 M364 133 l8 9 8 -9"
+            stroke="#1F6B7A"
+            strokeWidth={2.5}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+    </g>
+  );
+}
+
+function StormCloud() {
+  return (
+    <g>
+      <rect x={0} y={0} width={580} height={270} fill="#3E4F6E" opacity={0.28} />
+      <circle cx={560} cy={56} r={14} fill="#FFF6E8" />
+      <circle cx={566} cy={50} r={13} fill="#7E8FA8" />
+      <path
+        d="M82 98 C62 98 58 76 74 72 C76 52 102 46 110 60 C118 46 144 48 146 66 C166 62 174 86 156 98Z"
+        fill="#8E9AA6"
+      />
+      <path
+        d="M124 94 L116 110 L123 110 L117 124 L131 106 L123 106 L127 94Z"
+        fill="#F2C14E"
+        stroke={INK}
+        strokeWidth={1}
+        strokeLinejoin="round"
+      />
+      {[112, 132, 152, 172, 192].map((x, i) => (
+        <path
+          key={x}
+          d={`M${x} ${72 + (i % 2) * 6} l -6 20`}
+          stroke="#6E9BBE"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeDasharray="6 8"
+        />
+      ))}
+    </g>
+  );
+}
+
+interface SceneState {
+  showStall: boolean;
+  apples: number;
+  ghostSpots: number;
+  otters: number;
+  price: number | null;
+  arrow?: "up" | "down";
+  storm?: boolean;
+  supplyLabel?: boolean;
+  demandLabel?: boolean;
+}
+
+function StallScene({ state }: { state: SceneState }) {
+  const { showStall, apples, ghostSpots, otters, price, arrow, storm, supplyLabel, demandLabel } =
+    state;
   return (
     <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
+      viewBox="0 0 580 270"
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: "block", width: "100%", height: "100%" }}
       role="img"
-      aria-label="Supply and demand scale diagram"
+      aria-label="Apple stall scene"
     >
-      <rect
-        x="10"
-        y="10"
-        width="380"
-        height="220"
-        rx="14"
-        fill="#f8fafc"
-        stroke="#1d3f47"
-        strokeWidth="2"
+      <rect width={580} height={270} fill={SKY} />
+      <g fill="white" opacity={0.8}>
+        <ellipse cx={280} cy={40} rx={36} ry={13} />
+        <ellipse cx={300} cy={30} rx={22} ry={13} />
+        <ellipse cx={440} cy={62} rx={28} ry={10} />
+      </g>
+      {!storm && <circle cx={520} cy={48} r={24} fill="#F2C14E" opacity={0.9} />}
+      <path
+        d="M0 190 C100 174 220 184 320 188 C420 192 510 180 580 184 L580 270 L0 270Z"
+        fill={GROUND}
       />
-      {/* Central Fulcrum */}
-      <polygon points="200,170 180,210 220,210" fill="#64748b" />
-      <circle cx="200" cy="170" r="5" fill="#0f172a" />
-
-      {step === 0 && (
-        <g>
-          {/* Level beam */}
-          <line
-            x1="80"
-            y1="165"
-            x2="320"
-            y2="165"
-            stroke="#334155"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <rect x="90" y="125" width="60" height="40" rx="6" fill="#38bdf8" />
-          <text x="120" y="150" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0c4a7e">
-            Supply
-          </text>
-          <rect x="250" y="125" width="60" height="40" rx="6" fill="#f472b6" />
-          <text x="280" y="150" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#831843">
-            Demand
-          </text>
-          <text x="200" y="60" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#0f172a">
-            Market Balance (Fair Price)
-          </text>
-        </g>
+      {showStall && <Stall />}
+      {showStall && <SellerOtter />}
+      {showStall &&
+        Array.from({ length: 10 }, (_, i) => {
+          if (i < apples) return <Apple key={i} x={APPLE_X[i]} y={APPLE_Y[i]} />;
+          if (i < apples + ghostSpots) return <Apple key={i} x={APPLE_X[i]} y={APPLE_Y[i]} gone />;
+          return null;
+        })}
+      {showStall && price !== null && <PriceTag coins={price} arrow={arrow} />}
+      {supplyLabel && (
+        <text
+          x={183}
+          y={158}
+          textAnchor="middle"
+          fontFamily="Fredoka, sans-serif"
+          fontSize={13}
+          fontWeight={700}
+          fill="#1F6B7A"
+        >
+          supply
+        </text>
       )}
-
-      {step === 1 && (
-        <g>
-          {/* Tilted beam: high demand sinks right, low supply rises left */}
-          <line
-            x1="80"
-            y1="130"
-            x2="320"
-            y2="200"
-            stroke="#334155"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <rect x="90" y="90" width="60" height="40" rx="6" fill="#38bdf8" />
-          <text x="120" y="115" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0c4a7e">
-            Few Items
-          </text>
-          <rect x="250" y="160" width="60" height="40" rx="6" fill="#f472b6" />
-          <text x="280" y="185" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#831843">
-            Many Kids!
-          </text>
-          <rect
-            x="130"
-            y="40"
-            width="140"
-            height="40"
-            rx="8"
-            fill="#fef08a"
-            stroke="#ca8a04"
-            strokeWidth="2"
-          />
-          <text x="200" y="65" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#854d0e">
-            Price Shoots UP!
-          </text>
-        </g>
+      {demandLabel && (
+        <text
+          x={280}
+          y={260}
+          textAnchor="middle"
+          fontFamily="Fredoka, sans-serif"
+          fontSize={13}
+          fontWeight={700}
+          fill="#C44525"
+        >
+          demand
+        </text>
       )}
-
-      {step >= 2 && (
-        <g>
-          {/* Tilted beam: surplus supply sinks left, demand rises right */}
-          <line
-            x1="80"
-            y1="200"
-            x2="320"
-            y2="130"
-            stroke="#334155"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <rect x="90" y="160" width="60" height="40" rx="6" fill="#38bdf8" />
-          <text x="120" y="185" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0c4a7e">
-            Too Many
-          </text>
-          <rect x="250" y="90" width="60" height="40" rx="6" fill="#f472b6" />
-          <text x="280" y="115" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#831843">
-            Few Buyers
-          </text>
-          <rect
-            x="130"
-            y="40"
-            width="140"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="200" y="65" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#166534">
-            Clearance Sale!
-          </text>
-        </g>
-      )}
+      {Array.from({ length: otters }, (_, i) => (
+        <Otter key={i} x={OTTER_X[i]} y={OTTER_Y} flip={i % 3 === 1} />
+      ))}
+      {storm && <StormCloud />}
     </svg>
   );
 }
 
-function Toy({ onDone }: ToyProps) {
-  const [supply, setSupply] = useState(5);
-  const [demand, setDemand] = useState(5);
-
-  const price = Math.round(10 * (demand / supply));
-  const isShortage = demand > supply;
-  const isSurplus = supply > demand;
-
+function Beat1Diagram({ step }: { step: number }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px", alignItems: "center" }}>
-      <p style={{ margin: 0, fontWeight: 700, fontSize: "1.05rem" }}>
-        Market Price: {price} Coins{" "}
-        {isShortage ? "(Scarcity Spike!)" : isSurplus ? "(Clearance Discount!)" : "(Balanced)"}
-      </p>
+    <StallScene
+      state={{ showStall: true, apples: step >= 2 ? 10 : 0, ghostSpots: 0, otters: 0, price: null }}
+    />
+  );
+}
 
-      <div style={{ display: "flex", gap: "24px", justifyContent: "center" }}>
+function Beat2Diagram({ step }: { step: number }) {
+  return (
+    <StallScene
+      state={{
+        showStall: true,
+        apples: 10,
+        ghostSpots: 0,
+        otters: step >= 2 ? 10 : 0,
+        price: step >= 3 ? 10 : null,
+      }}
+    />
+  );
+}
+
+function Beat3Diagram({ step }: { step: number }) {
+  if (step <= 2)
+    return (
+      <StallScene
+        state={{ showStall: false, apples: 0, ghostSpots: 0, otters: 0, price: null, storm: true }}
+      />
+    );
+  return (
+    <StallScene
+      state={{ showStall: true, apples: 3, ghostSpots: 7, otters: step >= 5 ? 10 : 0, price: null }}
+    />
+  );
+}
+
+function Beat4Diagram({ step }: { step: number }) {
+  return (
+    <StallScene
+      state={{
+        showStall: true,
+        apples: 3,
+        ghostSpots: step >= 2 ? 7 : 0,
+        otters: 10,
+        price: step >= 4 ? 33 : null,
+        arrow: step >= 4 ? "up" : undefined,
+        supplyLabel: step >= 2,
+        demandLabel: step >= 3,
+      }}
+    />
+  );
+}
+
+function Beat5Diagram({ step }: { step: number }) {
+  return (
+    <StallScene
+      state={{
+        showStall: true,
+        apples: step >= 2 ? 6 : 3,
+        ghostSpots: step >= 2 ? 4 : 7,
+        otters: 10,
+        price: step >= 2 ? 17 : 33,
+        arrow: step >= 2 ? "down" : "up",
+      }}
+    />
+  );
+}
+
+function Toy({ lang, onDone }: ToyProps) {
+  const [apples, setApples] = useState(10);
+  const [otters, setOtters] = useState(10);
+  const price = Math.round(10 * (otters / apples));
+  const isShortage = otters > apples;
+  const isSurplus = apples > otters;
+  const tl: Record<
+    string,
+    { a: string; o: string; shortage: string; surplus: string; balanced: string }
+  > = {
+    en: {
+      a: "Apples at the stall",
+      o: "Otters who want an apple",
+      shortage: "Not enough apples: price goes up!",
+      surplus: "More than enough apples: price comes down.",
+      balanced: "One apple for every otter. Price is steady.",
+    },
+    de: {
+      a: "\u00c4pfel am Stand",
+      o: "Otter, die einen Apfel wollen",
+      shortage: "Zu wenig \u00c4pfel: Preis steigt!",
+      surplus: "Mehr als genug \u00c4pfel: Preis sinkt.",
+      balanced: "Ein Apfel pro Otter. Preis stabil.",
+    },
+    pl: {
+      a: "Jab\u0142ka na straganie",
+      o: "Wydry chc\u0105ce jab\u0142ko",
+      shortage: "Za ma\u0142o jab\u0142ek: cena ro\u015bnie!",
+      surplus: "Wi\u0119cej ni\u017c wystarczy: cena spada.",
+      balanced: "Jedno jab\u0142ko na wydr\u0119. Cena stabilna.",
+    },
+  };
+  const lab = tl[lang] ?? tl.en;
+  const coinWord: Record<string, string> = { en: "coins", de: "M\u00fcnzen", pl: "monet" };
+  const statusText = isShortage ? lab.shortage : isSurplus ? lab.surplus : lab.balanced;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px",
+        alignItems: "center",
+        padding: "0 8px",
+      }}
+    >
+      <p style={{ margin: 0, fontWeight: 700, fontSize: "1.1rem" }}>
+        {price} {coinWord[lang] ?? "coins"}
+      </p>
+      <div style={{ display: "flex", gap: "24px", flexWrap: "wrap", justifyContent: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
           <span style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-            Supply (Toys in Shop): {supply}
+            {lab.a}: {apples}
           </span>
           <div style={{ display: "flex", gap: "8px" }}>
-            <button
-              type="button"
-              className="btn btn-quiet"
+            <ToyButton
               onClick={() => {
-                const next = Math.max(2, supply - 2);
-                setSupply(next);
-                if (demand > next) onDone?.();
+                const n = Math.max(1, apples - 1);
+                setApples(n);
+                if (otters > n) onDone?.();
               }}
             >
-              - Less
-            </button>
-            <button
-              type="button"
-              className="btn btn-quiet"
+              <KitIcon name="minus" size={16} label="Fewer" />
+            </ToyButton>
+            <ToyButton
               onClick={() => {
-                const next = Math.min(18, supply + 2);
-                setSupply(next);
-                if (next > demand) onDone?.();
+                const n = Math.min(15, apples + 1);
+                setApples(n);
+                if (n > otters) onDone?.();
               }}
             >
-              + More
-            </button>
+              <KitIcon name="plus" size={16} label="More" />
+            </ToyButton>
           </div>
         </div>
-
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
           <span style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-            Demand (Eager Kids): {demand}
+            {lab.o}: {otters}
           </span>
           <div style={{ display: "flex", gap: "8px" }}>
-            <button
-              type="button"
-              className="btn btn-quiet"
+            <ToyButton
               onClick={() => {
-                const next = Math.max(2, demand - 2);
-                setDemand(next);
-                if (supply > next) onDone?.();
+                const n = Math.max(1, otters - 1);
+                setOtters(n);
+                if (apples > n) onDone?.();
               }}
             >
-              - Fewer
-            </button>
-            <button
-              type="button"
-              className="btn btn-quiet"
+              <KitIcon name="minus" size={16} label="Fewer" />
+            </ToyButton>
+            <ToyButton
               onClick={() => {
-                const next = Math.min(18, demand + 2);
-                setDemand(next);
-                if (next > supply) onDone?.();
+                const n = Math.min(15, otters + 1);
+                setOtters(n);
+                if (n > apples) onDone?.();
               }}
             >
-              + More
-            </button>
+              <KitIcon name="plus" size={16} label="More" />
+            </ToyButton>
           </div>
         </div>
       </div>
-
       <div
         style={{
           padding: "10px 14px",
-          background: isShortage ? "#fff3bf" : isSurplus ? "#e3f2fd" : "#d3f9d8",
-          borderRadius: "10px",
+          background: isShortage ? "#FFF3BF" : isSurplus ? "#E3F1F3" : "#D3F9D8",
+          borderRadius: 10,
           textAlign: "center",
           fontSize: "0.9rem",
-          maxWidth: "360px",
+          maxWidth: 360,
         }}
       >
-        {isShortage && "Scarcity: When toys are scarce, buyers offer higher prices to win one!"}
-        {isSurplus && "Surplus: When too many toys sit on shelves, shops drop prices to sell them!"}
-        {!isShortage && !isSurplus && "Balance: Supply matches demand at a stable, fair price."}
+        {statusText}
       </div>
     </div>
   );
 }
 
-function SupplyDemandWidget({ lang, onAnswer }: WidgetProps) {
-  return <AppleStallScenario lang={lang} onAnswer={onAnswer} />;
+function StallWidget({ lang, onAnswer }: WidgetProps) {
+  const [answered, setAnswered] = useState<"up" | "down" | "same" | null>(null);
+  const [checked, setChecked] = useState(false);
+  const tl: Record<
+    string,
+    { q: string; before: string; after: string; up: string; down: string; same: string }
+  > = {
+    en: {
+      q: "What happens to the price of an apple?",
+      before: "Before the storm",
+      after: "After the storm",
+      up: "It goes up",
+      down: "It goes down",
+      same: "It stays the same",
+    },
+    de: {
+      q: "Was passiert mit dem Preis eines Apfels?",
+      before: "Vor dem Sturm",
+      after: "Nach dem Sturm",
+      up: "Er steigt",
+      down: "Er sinkt",
+      same: "Er bleibt gleich",
+    },
+    pl: {
+      q: "Co dzieje si\u0119 z cen\u0105 jab\u0142ka?",
+      before: "Przed burz\u0105",
+      after: "Po burzy",
+      up: "Ro\u015bnie",
+      down: "Spada",
+      same: "Pozostaje bez zmian",
+    },
+  };
+  const lab = tl[lang] ?? tl.en;
+  const apples: Record<string, string> = { en: "apples", de: "\u00c4pfel", pl: "jab\u0142ek" };
+  const otters: Record<string, string> = { en: "otters", de: "Otter", pl: "wyder" };
+  const coins: Record<string, string> = { en: "coins", de: "M\u00fcnzen", pl: "monet" };
+  return (
+    <div className="apple-stall-scenario">
+      <p style={{ fontWeight: 700, textAlign: "center", margin: "0 0 10px" }}>{lab.q}</p>
+      <div
+        style={{
+          display: "flex",
+          gap: 12,
+          justifyContent: "center",
+          marginBottom: 12,
+          flexWrap: "wrap",
+        }}
+      >
+        <div style={{ textAlign: "center", minWidth: 90 }}>
+          <div style={{ fontSize: "0.78rem", fontWeight: 600, marginBottom: 4 }}>{lab.before}</div>
+          <div style={{ fontWeight: 600, fontSize: "0.82rem" }}>10 {apples[lang] ?? "apples"}</div>
+          <div style={{ fontSize: "0.78rem" }}>10 {otters[lang] ?? "otters"}</div>
+          <div style={{ fontWeight: 700, fontSize: "0.82rem", marginTop: 4 }}>
+            10 {coins[lang] ?? "coins"}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 20 }}>&#10132;</div>
+        <div style={{ textAlign: "center", minWidth: 90 }}>
+          <div style={{ fontSize: "0.78rem", fontWeight: 600, marginBottom: 4 }}>{lab.after}</div>
+          <div style={{ fontWeight: 600, fontSize: "0.82rem" }}>3 {apples[lang] ?? "apples"}</div>
+          <div style={{ fontSize: "0.78rem" }}>10 {otters[lang] ?? "otters"}</div>
+          <div style={{ fontWeight: 700, fontSize: "0.82rem", marginTop: 4 }}>
+            ? {coins[lang] ?? "coins"}
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          gap: 8,
+          justifyContent: "center",
+          marginBottom: 12,
+          flexWrap: "wrap",
+        }}
+      >
+        {(["up", "down", "same"] as const).map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            className={`choice${answered === choice ? " choice-tried" : ""}${checked && choice === "up" ? " choice-right" : ""}`}
+            disabled={checked}
+            onClick={() => setAnswered(choice)}
+            aria-pressed={answered === choice}
+          >
+            {lab[choice]}
+          </button>
+        ))}
+      </div>
+      {!checked && answered !== null && (
+        <CheckButton
+          lang={lang}
+          onClick={() => {
+            setChecked(true);
+            onAnswer(answered === "up");
+          }}
+        />
+      )}
+    </div>
+  );
 }
 
 export const lesson: Lesson = {
@@ -233,225 +567,225 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Imagine your favorite toy shop receives just five shiny dragon trading cards.",
-          "Stell dir vor, dein Lieblingsladen bekommt nur fünf seltene Drachenkarten.",
-          "Wyobraź sobie, że twój ulubiony sklep z zabawkami dostaje tylko pięć błyszczących kart ze smokami.",
+          "Meet Anjali. She sells apples.",
+          "Das ist Lena. Sie verkauft \u00c4pfel.",
+          "To Maja. Sprzedaje jab\u0142ka.",
         ),
         T(
-          "Outside the door, fifty excited kids are waiting in line, each clutching pocket money.",
-          "Draußen warten fünfzig aufgeregte Kinder mit ihrem Taschengeld.",
-          "Przed drzwiami w kolejce stoi pięćdziesięcioro dzieci z kieszonkowym w dłoniach.",
+          "This morning, she has 10 apples to sell.",
+          "Heute Morgen hat sie 10 \u00c4pfel zu verkaufen.",
+          "Dzi\u015b rano ma 10 jab\u0142ek na sprzeda\u017c.",
         ),
         T(
-          "When *demand* is huge and *supply* is tiny, buyers gladly pay more to get one.",
-          "Wenn die *Nachfrage* riesig ist und das *Angebot* winzig, zahlen Käufer mehr.",
-          "Gdy *popyt* jest olbrzymi, a *podaż* znikoma, kupujący chętnie płacą więcej.",
-        ),
-        T(
-          "The seller can raise the price tag because people compete for the few available cards.",
-          "Der Verkäufer kann den Preis erhöhen, weil alle um die wenigen Karten wetteifern.",
-          "Sprzedawca może podnieść cenę, bo wszyscy rywalizują o nieliczne dostępne karty.",
+          "Ten otters line up. Each wants one apple.",
+          "Zehn Otter stellen sich an. Jeder m\u00f6chte einen Apfel.",
+          "Dziesi\u0119\u0107 wyder ustawia si\u0119 w kolejce. Ka\u017cda chce jedno jab\u0142ko.",
         ),
       ],
-      MarketScaleDiagram,
+      Beat1Diagram,
     ),
     animatedBeat(
       [
         T(
-          "Now consider the opposite situation: a toy maker crafts ten thousand robotic frogs.",
-          "Nun das Gegenteil: Ein Spielzeughersteller baut zehntausend Roboterfrösche.",
-          "A teraz odwrotna sytuacja: producent zabawek tworzy dziesięć tysięcy robotów-żabek.",
+          "Is there an apple for every otter?",
+          "Ist f\u00fcr jeden Otter ein Apfel da?",
+          "Czy dla ka\u017cdej wydry wystarczy jab\u0142ek?",
         ),
         T(
-          "After a week, only three children have bought one. Huge cardboard boxes fill the aisles.",
-          "Nach einer Woche haben erst drei Kinder einen Frosch gekauft, Kisten stapeln sich.",
-          "Po tygodniu tylko troje dzieci kupiło żabkę, a wielkie kartony zagracają alejki.",
+          "Yes! There is one apple for each otter.",
+          "Ja! F\u00fcr jeden Otter ist ein Apfel da.",
+          "Tak! Dla ka\u017cdej wydry jest po jednym jab\u0142ku.",
         ),
         T(
-          "When *supply* is much higher than *demand*, the shop faces an unsold *surplus*.",
-          "Ist das *Angebot* viel größer als die *Nachfrage*, entsteht ein unverkaufter *Überschuss*.",
-          "Gdy *podaż* znacznie przewyższa *popyt*, w sklepie powstaje niesprzedana *nadwyżka*.",
-        ),
-        T(
-          "To make room and get cash, the owner slashes prices with a discount sticker.",
-          "Um Platz zu schaffen und Geld zu retten, senkt der Ladenbesitzer die Preise drastisch.",
-          "Aby zwolnić miejsce na półkach i odzyskać gotówkę, właściciel obniża ceny wyprzedażą.",
+          "One apple costs 10 coins.",
+          "Ein Apfel kostet 10 M\u00fcnzen.",
+          "Jedno jab\u0142ko kosztuje 10 monet.",
         ),
       ],
-      MarketScaleDiagram,
+      Beat2Diagram,
     ),
     animatedBeat(
       [
         T(
-          "When the quantity sellers offer equals the quantity buyers want, prices steady out.",
-          "Wenn angebotene Menge und gewünschte Menge übereinstimmen, stabilisiert sich der Preis.",
-          "Gdy oferowana ilość zabawek odpowiada potrzebom kupujących, ceny się stabilizują.",
+          "That night, a storm blows through Anjali's orchard.",
+          "In der Nacht zieht ein Sturm durch Lenas Obstgarten.",
+          "W nocy przez sad Mai przechodzi burza.",
         ),
         T(
-          "Economists call this point *market balance* or the clearing price.",
-          "Fachleute nennen diesen Punkt *Marktgleichgewicht* oder Räumungspreis.",
-          "Eksperci nazywają ten stan *równowagą rynkową* lub ceną czyszczącą rynek.",
+          "The wind knocks apples off the trees.",
+          "Der Wind rei\u00dft \u00c4pfel von den B\u00e4umen.",
+          "Wiatr str\u0105ca jab\u0142ka z drzew.",
         ),
         T(
-          "Nobody walks away empty-handed, and no unwanted boxes gather dust in the warehouse.",
-          "Niemand geht leer aus und keine Kisten verstauben ungenutzt im Lager.",
-          "Nikt nie odchodzi z pustymi rękami, a w magazynie nie zalegają niechciane kartony.",
+          "Many of the fallen apples are too bruised to sell.",
+          "Viele \u00c4pfel sind jetzt kaputt. Lena kann sie nicht mehr verkaufen.",
+          "Wiele jab\u0142ek si\u0119 poobi\u017ca\u0142o. Maja nie mo\u017ce ich sprzeda\u0107.",
+        ),
+        T(
+          "The next morning, Anjali has only 3 apples to sell.",
+          "Am n\u00e4chsten Morgen hat Lena nur noch 3 \u00c4pfel zu verkaufen.",
+          "Nast\u0119pnego ranka Maja ma na sprzeda\u017c tylko 3 jab\u0142ka.",
+        ),
+        T(
+          "The same ten otters come back. They each want an apple again.",
+          "Dieselben zehn Otter kommen wieder. Jeder m\u00f6chte wieder einen Apfel.",
+          "Te same wydry wracaj\u0105. Ka\u017cda znowu chce jedno jab\u0142ko.",
         ),
       ],
-      MarketScaleDiagram,
+      Beat3Diagram,
     ),
     animatedBeat(
       [
         T(
-          "Some companies restrict supply on purpose: this is called *artificial scarcity*.",
-          "Manche Firmen verknappen Waren absichtlich: Das heißt *künstliche Verknappung*.",
-          "Niektóre firmy celowo ograniczają dostawy towaru: to *sztuczna rzadkość*.",
+          "Three apples aren't enough for ten otters.",
+          "Drei \u00c4pfel reichen nicht f\u00fcr zehn Otter.",
+          "Trzy jab\u0142ka nie wystarczą dla dziesi\u0119ciu wyder.",
         ),
         T(
-          "Diamond cartels keep gemstones locked in vaults so diamonds feel scarce and costly.",
-          "Diamantenkartelle halten Edelsteine in Tresoren, damit sie selten und teuer bleiben.",
-          "Kartele diamentowe trzymają kamienie w skarbcach, aby sprawiały wrażenie rzadkich i drogich.",
+          "Anjali has fewer apples to sell. That's less *supply*.",
+          "Lena hat weniger \u00c4pfel zu verkaufen. Das *Angebot* ist kleiner.",
+          "Maja ma mniej jab\u0142ek na sprzeda\u017c. To mniejsza *poda\u017c*.",
         ),
         T(
-          "Luxury fashion brands produce tiny batches of designer sneakers so collectors pay thousands.",
-          "Luxusmarken stellen nur Miniauflagen von Sneakern her, damit Sammler Tausende zahlen.",
-          "Luksusowe marki tworzą limitowane serie butów, by kolekcjonerzy płacili fortunę.",
+          "Just as many otters still want apples. The *demand* hasn't changed.",
+          "Genauso viele Otter wollen noch immer \u00c4pfel. Die *Nachfrage* bleibt gleich.",
+          "Nadal tyle samo wyder chce jab\u0142ek. *Popyt* si\u0119 nie zmieni\u0142.",
+        ),
+        T(
+          "Anjali changes the price tag. Now one apple costs 33 coins.",
+          "Lena tauscht das Preisschild aus. Jetzt kostet ein Apfel 33 M\u00fcnzen.",
+          "Maja zmienia cen\u0119 na tabliczce. Jab\u0142ko kosztuje teraz 33 monety.",
         ),
       ],
-      MarketScaleDiagram,
+      Beat4Diagram,
     ),
     animatedBeat(
       [
         T(
-          "Smart savers understand the dance of supply and demand before opening their wallets.",
-          "Kluge Sparer verstehen das Spiel von Angebot und Nachfrage, bevor sie Geld ausgeben.",
-          "Mądrzy oszczędzający rozumieją grę podaży i popytu, zanim wyciągną portfel.",
+          "Anjali asks for more coins because she has fewer apples to sell.",
+          "Lena verlangt mehr M\u00fcnzen, weil sie weniger \u00c4pfel zu verkaufen hat.",
+          "Maja prosi o wi\u0119cej monet, bo ma mniej jab\u0142ek na sprzeda\u017c.",
         ),
         T(
-          "Waiting for the initial craze to fade often rewards you with fair, sensible prices.",
-          "Wartet man ab, bis der Hype verfliegt, bekommt man oft faire Preise.",
-          "Czekając, aż opadnie pierwszy szał, często zyskujesz uczciwą, rozsądną cenę.",
-        ),
-        T(
-          "Recognizing artificial scarcity helps you see through hype and protect your piggy bank.",
-          "Künstliche Verknappung zu erkennen schützt dein Sparschwein vor teuren Modetrends.",
-          "Dostrzeganie sztucznej rzadkości chroni twoją skarbonkę przed drogimi modami.",
+          "What might happen to the price if Anjali finds more apples?",
+          "Was k\u00f6nnte mit dem Preis passieren, wenn Lena mehr \u00c4pfel findet?",
+          "Co mo\u017ce si\u0119 sta\u0107 z cen\u0105, je\u015bli Maja znajdzie wi\u0119cej jab\u0142ek?",
         ),
       ],
-      MarketScaleDiagram,
+      Beat5Diagram,
     ),
   ],
   toyIntro: T(
-    "Slide supply and demand to see how prices climb with scarcity and drop with surplus.",
-    "Bewege Angebot und Nachfrage, um zu sehen, wie Preise bei Knappheit steigen und bei Überschuss fallen.",
-    "Przesuwaj suwaki podaży i popytu, aby zobaczyć, jak ceny rosną przy rzadkości i spadają przy nadwyżce.",
+    "Change the number of apples or otters and watch the price move.",
+    "Ver\u00e4ndere die Anzahl der \u00c4pfel oder Otter und beobachte, wie sich der Preis \u00e4ndert.",
+    "Zmieniaj liczb\u0119 jab\u0142ek lub wyder i obserwuj, jak zmienia si\u0119 cena.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What typically happens to the price of an item when many people want it, but very few exist?",
-        "Was passiert typischerweise mit dem Preis, wenn viele etwas wollen, es aber kaum Exemplare gibt?",
-        "Co zazwyczaj dzieje się z ceną przedmiotu, gdy wielu ludzi go chce, ale jest go bardzo mało?",
+        "What happens to the price when fewer apples are available but the same otters want one?",
+        "Was passiert mit dem Preis, wenn es weniger \u00c4pfel gibt, aber genauso viele Otter einen wollen?",
+        "Co dzieje si\u0119 z cen\u0105, gdy jab\u0142ek jest mniej, ale tyle samo wyder chce je kupi\u0107?",
       ),
       options: [
         {
           text: T(
-            "The price rises because buyers compete for the scarce items",
-            "Der Preis steigt, weil Käufer um die knappen Exemplare konkurrieren",
-            "Cena rośnie, ponieważ kupujący rywalizują o rzadkie egzemplarze",
+            "The price goes up because not everyone can get one",
+            "Der Preis steigt, weil nicht alle einen bekommen",
+            "Cena ro\u015bnie, bo nie ka\u017cda wydra dostanie jab\u0142ko",
           ),
           correct: true,
         },
         {
           text: T(
-            "The price drops to zero and the store gives them away for free",
-            "Der Preis fällt auf null und der Laden verschenkt alles kostenlos",
-            "Cena spada do zera, a sklep rozdaje wszystko za darmo",
+            "The price stays the same because the otters are the same",
+            "Der Preis bleibt gleich, weil die Otter dieselben sind",
+            "Cena pozostaje taka sama, bo wydry s\u0105 te same",
           ),
         },
         {
           text: T(
-            "The item instantly dissolves into sparkling water",
-            "Der Gegenstand löst sich sofort in Sprudelwasser auf",
-            "Przedmiot natychmiast rozpuszcza się w wodzie gazowanej",
+            "The price goes down because there is less to sell",
+            "Der Preis sinkt, weil es weniger zu verkaufen gibt",
+            "Cena spada, bo jest mniej do sprzedania",
           ),
         },
       ],
       hint: T(
-        "Scarcity gives sellers the power to ask for higher prices.",
-        "Knappheit erlaubt es Verkäufern, höhere Preise zu verlangen.",
-        "Rzadkość pozwala sprzedawcom żądać wyższych cen.",
+        "Look again: fewer apples and the same ten otters. Some otters cannot get one.",
+        "Schau noch einmal: weniger \u00c4pfel, dieselben zehn Otter. Manche gehen leer aus.",
+        "Sp\u00f3jrz jeszcze raz: mniej jab\u0142ek, te same dziesi\u0119\u0107 wyder. Niekt\u00f3re nic nie dostan\u0105.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why do some luxury brands deliberately make only a few copies of a shoe or handbag?",
-        "Warum stellen Luxusmarken absichtlich nur wenige Exemplare einer Tasche her?",
-        "Dlaczego niektóre luksusowe marki celowo produkują tylko kilka sztuk torebki lub butów?",
+        "If Anjali brings 20 apples but only 5 otters come, what will happen to the price?",
+        "Wenn Lena 20 \u00c4pfel mitbringt, aber nur 5 Otter kommen, was passiert mit dem Preis?",
+        "Je\u015bli Maja przyniesie 20 jab\u0142ek, ale przyjdzie tylko 5 wyder, co stanie si\u0119 z cen\u0105?",
       ),
       options: [
         {
           text: T(
-            "To create artificial scarcity, making the item feel rare and prestigious",
-            "Um künstliche Verknappung zu erzeugen, damit der Artikel selten und exklusiv wirkt",
-            "Aby stworzyć sztuczną rzadkość, dzięki czemu rzecz wydaje się unikatowa i prestiżowa",
+            "The price will drop because there are more apples than otters",
+            "Der Preis sinkt, weil es mehr \u00c4pfel als Otter gibt",
+            "Cena spadnie, bo jab\u0142ek jest wi\u0119cej ni\u017c wyder",
           ),
           correct: true,
         },
         {
           text: T(
-            "Because their sewing machines can only run for five minutes a year",
-            "Weil ihre Nähmaschinen nur fünf Minuten im Jahr funktionieren",
-            "Ponieważ ich maszyny do szycia mogą pracować tylko pięć minut w roku",
+            "The price will rise because she has more apples to sell",
+            "Der Preis steigt, weil sie mehr \u00c4pfel hat",
+            "Cena wzro\u015bnie, bo ma wi\u0119cej jab\u0142ek",
           ),
         },
         {
           text: T(
-            "Because they forgot how to make additional copies",
-            "Weil sie vergessen haben, wie man weitere Exemplare herstellt",
-            "Ponieważ zapomnieli, jak uszyć kolejne egzemplarze",
+            "The price stays the same no matter what",
+            "Der Preis bleibt immer gleich",
+            "Cena zawsze pozostaje taka sama",
           ),
         },
       ],
       hint: T(
-        "Exclusivity makes buyers feel special and willing to spend extra.",
-        "Exklusivität lässt Kunden sich besonders fühlen und mehr bezahlen.",
-        "Ekskluzywność sprawia, że klienci czują się wyjątkowo i płacą więcej.",
+        "20 apples, 5 otters: many more apples than otters who want one.",
+        "20 \u00c4pfel, 5 Otter: viel mehr \u00c4pfel als Otter.",
+        "20 jab\u0142ek, 5 wyder: jab\u0142ek jest du\u017co wi\u0119cej ni\u017c wyder.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Identify what happens when a store has way more items than buyers wanting them.",
-        "Finde heraus, was passiert, wenn ein Laden viel mehr Waren als Käufer hat.",
-        "Wskaż, co się dzieje, gdy sklep ma znacznie więcej towaru niż chętnych klientów.",
+        "Before the storm: 10 apples, 10 otters. After the storm: 3 apples, still 10 otters. What happens to the price?",
+        "Vor dem Sturm: 10 \u00c4pfel, 10 Otter. Nach dem Sturm: 3 \u00c4pfel, immer noch 10 Otter. Was passiert?",
+        "Przed burz\u0105: 10 jab\u0142ek, 10 wyder. Po burzy: 3 jab\u0142ka, nadal 10 wyder. Co si\u0119 dzieje z cen\u0105?",
       ),
-      Widget: SupplyDemandWidget,
+      Widget: StallWidget,
       hint: T(
-        "Shops discount overstocked items to clear shelf space.",
-        "Geschäfte reduzieren Preise, um überfüllte Regale zu leeren.",
-        "Sklepy przeceniają nadmiar towaru, by zwolnić miejsce na półkach.",
+        "Fewer apples and the same ten otters: not everyone can get one.",
+        "Weniger \u00c4pfel, dieselben zehn Otter: nicht alle bekommen einen.",
+        "Mniej jab\u0142ek i te same dziesi\u0119\u0107 wyder: nie wszystkie dostan\u0105.",
       ),
     },
   ],
   askDad: T(
     "Ask your parent: Have you ever seen the price of concert tickets or airline flights jump when everyone wanted them at once?",
-    "Frage deine Eltern: Habt ihr schon erlebt, wie Konzertkarten oder Flüge teurer wurden, als alle gleichzeitig buchen wollten?",
-    "Zapytaj rodziców: Czy widzieliście, jak bilety na koncert lub loty drożały, gdy wszyscy chcieli je kupić w tym samym czasie?",
+    "Frage deine Eltern: Habt ihr schon erlebt, wie Konzertkarten oder Fl\u00fcge teurer wurden, als alle gleichzeitig buchen wollten?",
+    "Zapytaj rodzic\u00f3w: Czy widzieli\u015bcie, jak bilety na koncert lub loty dro\u017ca\u0142y, gdy wszyscy chcieli je kupi\u0107 w tym samym czasie?",
   ),
   realLife: {
     title: T(
       "Real world: Sneaker drops and diamond vaults",
       "Echte Welt: Sneaker-Drops und Diamantentresore",
-      "Prawdziwy świat: Dropy sneakersów i skarbce diamentów",
+      "Prawdziwy \u015bwiat: Dropy sneakers\u00f3w i skarbce diament\u00f3w",
     ),
     body: T(
       "When streetwear brands announce a limited sneaker drop, thousands of buyers register online for the chance to buy one pair. Seconds after selling out, pairs appear on resale platforms at triple the original retail price because supply was capped while demand remained intense.",
-      "Wenn Modemarken limitierte Sneaker herausbringen, registrieren sich Tausende für wenige Paare. Sekunden nach Verkaufsstart werden sie im Internet zum dreifachen Preis weiterverkauft, weil das Angebot künstlich knapp gehalten wurde.",
-      "Gdy znane marki ogłaszają limitowany drop butów, tysiące chętnych zapisuje się na losowanie. Chwilę po wyprzedaniu pary trafiają na portale aukcyjne za trzykrotność ceny sklepowej, ponieważ podaż była ściśle ograniczona przy ogromnym popycie.",
+      "Wenn Modemarken limitierte Sneaker herausbringen, registrieren sich Tausende f\u00fcr wenige Paare. Sekunden nach Verkaufsstart werden sie im Internet zum dreifachen Preis weiterverkauft, weil das Angebot k\u00fcnstlich knapp gehalten wurde.",
+      "Gdy znane marki og\u0142aszaj\u0105 limitowany drop but\u00f3w, tysi\u0105ce ch\u0119tnych zapisuje si\u0119 na losowanie. Chwil\u0119 po wyprzedaniu pary trafiaj\u0105 na portale aukcyjne za trzykrotno\u015b\u0107 ceny sklepowej.",
     ),
   },
   factCard: {
@@ -460,39 +794,39 @@ export const lesson: Lesson = {
         text: T(
           "Adam Smith detailed market price determination through supply and effectual demand in The Wealth of Nations (1776).",
           "Adam Smith beschrieb die Preisbildung durch Angebot und Nachfrage im Wohlstand der Nationen (1776).",
-          "Adam Smith opisał kształtowanie cen przez podaż i popyt w Dziele Bogactwo Narodów (1776).",
+          "Adam Smith opisa\u0142 kszta\u0142towanie cen przez poda\u017c i popyt w Bogactwie Narod\u00f3w (1776).",
         ),
         source: "https://www.gutenberg.org/ebooks/3300",
       },
       {
         text: T(
           "Thorstein Veblen introduced the concept of conspicuous consumption and prestige goods in 1899.",
-          "Thorstein Veblen prägte 1899 das Konzept des demonstrativen Konsums und der Prestigegüter.",
-          "Thorstein Veblen wprowadził pojęcie ostentacyjnej konsumpcji i dóbr prestiżowych w 1899 roku.",
+          "Thorstein Veblen pr\u00e4gte 1899 das Konzept des demonstrativen Konsums und der Prestigeg\u00fcter.",
+          "Thorstein Veblen wprowadzi\u0142 poj\u0119cie ostentacyjnej konsumpcji i d\u00f3br presti\u017cowych w 1899 roku.",
         ),
         source: "https://www.gutenberg.org/ebooks/833",
       },
       {
         text: T(
           "The De Beers diamond cartel controlled over 80% of world rough diamond distribution during the 20th century to regulate supply.",
-          "Das De-Beers-Kartell kontrollierte im 20. Jahrhundert über 80 Prozent des weltweiten Rohdiamantenhandels.",
-          "Kartel De Beers kontrolował w XX wieku ponad 80 procent światowego handlu surowymi diamentami.",
+          "Das De-Beers-Kartell kontrollierte im 20. Jahrhundert \u00fcber 80 Prozent des weltweiten Rohdiamantenhandels.",
+          "Kartel De Beers kontrolowa\u0142 w XX wieku ponad 80 procent \u015bwiatowego handlu surowymi diamentami.",
         ),
         source: "https://www.justice.gov/archive/atr/public/press_releases/2004/204732.htm",
       },
       {
         text: T(
           "The US Federal Trade Commission enforces rules against deceptive artificial scarcity claims under Section 5 of the FTC Act.",
-          "Die US-Wettbewerbsbehörde FTC verbietet irreführende falsche Verknappungshinweise im Onlinehandel.",
-          "Amerykańska FTC ściga wprowadzające w błąd deklaracje o sztucznej rzadkości na mocy art. 5 ustawy FTC Act.",
+          "Die US-Wettbewerbsbeh\u00f6rde FTC verbietet irref\u00fchrende falsche Verknappungshinweise im Onlinehandel.",
+          "Ameryka\u0144ska FTC \u015bciga wprowadzaj\u0105ce w b\u0142\u0105d deklaracje o sztucznej rzadko\u015bci na mocy art. 5 ustawy FTC Act.",
         ),
         source: "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act",
       },
       {
         text: T(
           "The global athletic footwear resale market grew past six billion dollars by 2021 driven by limited-edition drops.",
-          "Der weltweite Zweitmarkt für Sammlersneaker überschritt 2021 sechs Milliarden Dollar durch limitierte Drops.",
-          "Światowy rynek wtórny rzadkich butów sportowych przekroczył 6 miliardów dolarów do 2021 roku.",
+          "Der weltweite Zweitmarkt f\u00fcr Sammlersneaker \u00fcberschritt 2021 sechs Milliarden Dollar durch limitierte Drops.",
+          "\u015awiatowy rynek wt\u00f3rny rzadkich but\u00f3w sportowych przekroczy\u0142 6 miliard\u00f3w dolar\u00f3w do 2021 roku.",
         ),
         source:
           "https://www.statista.com/statistics/1109968/sneaker-resale-market-value-worldwide/",
@@ -500,9 +834,9 @@ export const lesson: Lesson = {
     ],
     simplified: [
       T(
-        "Complex auction mechanics and resale trading bots are simplified into a direct price balancer.",
-        "Komplexe Auktionsmechanismen und Handelsbots wurden zu einer übersichtlichen Preiswaage vereinfacht.",
-        "Złożone mechanizmy aukcyjne i boty zakupowe uproszczono do przejrzystej wagi cenowej.",
+        "The apple stall story is a teaching example, not a real historical event. Real prices depend on many factors.",
+        "Die Apfelstand-Geschichte ist ein Lehrbeispiel, kein echtes Ereignis. Echte Preise h\u00e4ngen von vielen Faktoren ab.",
+        "Historia ze straganem z jab\u0142kami to przyk\u0142ad dydaktyczny. Rzeczywiste ceny zale\u017c\u0105 od wielu czynnik\u00f3w.",
       ),
     ],
   },

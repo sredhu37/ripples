@@ -79,6 +79,7 @@ describe("MeanwhileCard", () => {
         lang="en"
         alreadyDone={false}
         onBadge={() => {}}
+        onShells={() => {}}
         onExit={() => {}}
       />,
     );

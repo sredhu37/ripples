@@ -75,10 +75,10 @@ test("fidelity: river trail map and lesson 4 scenario screens", async ({ page })
     await page.waitForTimeout(150);
   }
 
-  // Now toy is present: click "- Less" to trigger onDone
-  const lessBtn = page.getByRole("button", { name: "- Less", exact: true });
-  if (await lessBtn.isVisible()) {
-    await lessBtn.click();
+  // Now toy is present: interact to trigger onDone (fewer apples creates shortage)
+  const minusBtn = page.getByRole("button", { name: "Fewer", exact: true }).first();
+  if (await minusBtn.isVisible()) {
+    await minusBtn.click();
     await page.waitForTimeout(200);
   }
 

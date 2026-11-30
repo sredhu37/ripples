@@ -23,6 +23,7 @@ describe("progressFromProfile", () => {
         muted: true,
         badges: ["money"],
         disabledLessons: ["work"],
+        shells: {},
       }),
     ).toEqual({
       name: "Ava",
@@ -30,6 +31,7 @@ describe("progressFromProfile", () => {
       muted: true,
       badges: ["money"],
       disabledLessons: ["work"],
+      shells: {},
     });
   });
 });
@@ -102,6 +104,7 @@ describe("storage", () => {
       muted: false,
       badges: ["a"],
       disabledLessons: [],
+      shells: {},
     });
   });
 });
