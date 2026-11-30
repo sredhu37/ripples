@@ -1,6 +1,6 @@
 import { Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Clock, Coin, NoSign, Person, Piggy, Swap, Tag } from "../components/icons";
+import { Clock, NoSign, Person, Swap, Tag } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import {
   Bike,
@@ -9,29 +9,40 @@ import {
   Calendar,
   Candy,
   CheckMark,
+  KitCoin,
+  KitPiggy,
   RainCloud,
   RainyJar,
 } from "./savings.icons";
 
 /** Animated diagrams for the Savings lesson, one per story beat. `step` is how many taps so far. */
 
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-surface)";
+const TEAL = "var(--color-teal)";
+const ACCENT = "var(--color-accent)";
+
 const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
 
 const NUM_STYLE = {
-  font: '800 34px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-  fill: "#23383f",
+  fontFamily: "var(--font-heading)",
+  fontWeight: 700,
+  fontSize: 34,
+  fill: INK,
 } as const;
 const SMALL_STYLE = {
-  font: '700 17px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-  fill: "#ffffff",
+  fontFamily: "var(--font-heading)",
+  fontWeight: 700,
+  fontSize: 17,
+  fill: PAPER,
 } as const;
 
 /** Pip's dad: a fresh look, he only appears in this lesson. */
 function Dad({ x, lang }: { x: number; lang: DiagramProps["lang"] }) {
   return (
     <Pop x={x} y={90}>
-      <Person hat="none" shirt="#4a6fa5" skin="#d9a679" size={130} />
+      <Person hat="none" shirt="var(--color-sea)" skin="#CC9168" size={130} />
       <text className="diagram-name" x={65} y={160} textAnchor="middle">
         {alt("Dad", "Papa", "Tata", lang)}
       </text>
@@ -46,10 +57,7 @@ function Question({ x, y }: { x: number; y: number }) {
       x={x}
       y={y}
       textAnchor="middle"
-      style={{
-        font: '800 46px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-        fill: "#23383f",
-      }}
+      style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 46, fill: INK }}
     >
       ?
     </text>
@@ -74,10 +82,10 @@ export function PocketMoneyDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Calendar x={278} y={4} size={84} />
           </Pop>
-          <Arrow from={[470, 120]} to={[180, 120]} />
+          <Arrow from={[470, 120]} to={[180, 120]} color={INK} />
           {[0, 1, 2, 3].map((i) => (
             <Pop key={i}>
-              <Coin x={206 + i * 60} y={140} size={52} />
+              <KitCoin x={206 + i * 60} y={140} size={52} />
             </Pop>
           ))}
         </>
@@ -119,18 +127,18 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
               width="280"
               height="196"
               rx="10"
-              fill="#eaf4f7"
-              stroke="#23383f"
+              fill="var(--color-teal-tint)"
+              stroke={INK}
               strokeWidth="6"
             />
             <path
               d="M322 40 L338 8 H602 L618 40 Z"
-              fill="#d6403a"
-              stroke="#23383f"
+              fill={ACCENT}
+              stroke={INK}
               strokeWidth="5"
               strokeLinejoin="round"
             />
-            <g fill="#fff">
+            <g fill={PAPER}>
               <path d="M382 8 H426 L420 40 H376 Z" />
               <path d="M470 8 H514 L510 40 H464 Z" />
               <path d="M558 8 H602 L610 40 H552 Z" />
@@ -147,8 +155,10 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
               y="60"
               textAnchor="middle"
               style={{
-                font: '800 26px ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif',
-                fill: "#23383f",
+                fontFamily: "var(--font-heading)",
+                fontWeight: 700,
+                fontSize: 26,
+                fill: INK,
               }}
             >
               12
@@ -160,7 +170,7 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
         <>
           {[0, 1, 2, 3].map((i) => (
             <Pop key={i}>
-              <Coin x={196 + (i % 2) * 52} y={96 + Math.floor(i / 2) * 52} size={46} />
+              <KitCoin x={196 + (i % 2) * 52} y={96 + Math.floor(i / 2) * 52} size={46} />
             </Pop>
           ))}
           <Pop>
@@ -170,8 +180,8 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
               width="136"
               height="46"
               rx="23"
-              fill="#fff"
-              stroke="#23383f"
+              fill={PAPER}
+              stroke={INK}
               strokeWidth="4"
             />
             <text x="244" y="239" textAnchor="middle" style={NUM_STYLE}>
@@ -181,6 +191,11 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
         </>
       )}
       {step >= 4 && (
+        <TermChip x={60} y={4} w={250}>
+          {alt("savings goal", "Sparziel", "cel oszczędnościowy", lang)}
+        </TermChip>
+      )}
+      {step >= 5 && (
         <>
           <Pop>
             <rect
@@ -190,14 +205,11 @@ export function BikeGoalDiagram({ lang, step }: DiagramProps) {
               height="240"
               rx="18"
               fill="none"
-              stroke="#f08a2e"
+              stroke={ACCENT}
               strokeWidth="5"
               strokeDasharray="12 9"
             />
           </Pop>
-          <TermChip x={60} y={4} w={250}>
-            {alt("savings goal", "Sparziel", "cel oszczędnościowy", lang)}
-          </TermChip>
         </>
       )}
     </DiagramCanvas>
@@ -229,10 +241,10 @@ export function SweetsDiagram({ lang, step }: DiagramProps) {
             <>
               {[0, 1, 2, 3].map((i) => (
                 <Pop key={i}>
-                  <Coin x={180 + i * 52} y={150} size={46} />
+                  <KitCoin x={180 + i * 52} y={150} size={46} />
                 </Pop>
               ))}
-              <Arrow from={[396, 174]} to={[470, 174]} />
+              <Arrow from={[396, 174]} to={[470, 174]} color={INK} />
             </>
           )}
           {[0, 1, 2, 3].map((i) => (
@@ -250,11 +262,11 @@ export function SweetsDiagram({ lang, step }: DiagramProps) {
             width="160"
             height="62"
             rx="31"
-            fill="#fff"
-            stroke="#23383f"
+            fill={PAPER}
+            stroke={INK}
             strokeWidth="4"
           />
-          <Coin x={202} y={158} size={46} />
+          <KitCoin x={202} y={158} size={46} />
           <text x="290" y="196" textAnchor="middle" style={NUM_STYLE}>
             0
           </text>
@@ -290,7 +302,7 @@ export function SaveDiagram({ lang, step }: DiagramProps) {
       <Villager who="Pip" x={20} mood={step === 2 ? "think" : "happy"} />
       {step >= 1 && (
         <Pop>
-          <Piggy x={420} y={100} size={150} />
+          <KitPiggy x={420} y={100} size={150} />
         </Pop>
       )}
       {step === 2 && (
@@ -304,14 +316,14 @@ export function SaveDiagram({ lang, step }: DiagramProps) {
         <>
           {[0, 1, 2].map((i) => (
             <Pop key={i}>
-              <Coin x={190 + i * 56} y={90} size={48} />
+              <KitCoin x={190 + i * 56} y={90} size={48} />
             </Pop>
           ))}
-          <Arrow from={[362, 114]} to={[420, 114]} />
+          <Arrow from={[362, 114]} to={[420, 114]} color={INK} />
           <Pop>
-            <Coin x={190} y={178} size={48} />
+            <KitCoin x={190} y={178} size={48} />
           </Pop>
-          <Arrow from={[250, 202]} to={[318, 202]} />
+          <Arrow from={[250, 202]} to={[318, 202]} color={INK} />
           <Pop>
             <Candy x={326} y={176} size={56} />
           </Pop>
@@ -324,7 +336,7 @@ export function SaveDiagram({ lang, step }: DiagramProps) {
           </Pop>
           {[0, 1].map((i) => (
             <Pop key={i}>
-              <Coin x={440 + i * 46} y={24} size={38} />
+              <KitCoin x={440 + i * 46} y={24} size={38} />
             </Pop>
           ))}
         </>
@@ -336,7 +348,6 @@ export function SaveDiagram({ lang, step }: DiagramProps) {
 /** Beat 5: week by week the piggy bank fills up to 12 coins, and Pip buys the bike. */
 export function WeeksDiagram({ lang, step }: DiagramProps) {
   const total = Math.min(step, 4) * 3;
-  const week = alt("Week", "Woche", "Tydzień", lang);
   return (
     <DiagramCanvas
       label={alt(
@@ -347,11 +358,11 @@ export function WeeksDiagram({ lang, step }: DiagramProps) {
       )}
     >
       <Pop>
-        <Piggy x={20} y={20} size={150} />
+        <KitPiggy x={20} y={20} size={150} />
       </Pop>
       <Pop key={total} x={20} y={186}>
-        <rect width="150" height="64" rx="32" fill="#fff" stroke="#23383f" strokeWidth="4" />
-        <Coin x={12} y={9} size={46} />
+        <rect width="150" height="64" rx="32" fill={PAPER} stroke={INK} strokeWidth="4" />
+        <KitCoin x={12} y={9} size={46} />
         <text x="100" y="45" textAnchor="middle" style={NUM_STYLE}>
           {total}
         </text>
@@ -360,26 +371,27 @@ export function WeeksDiagram({ lang, step }: DiagramProps) {
         (i) =>
           step >= i + 1 && (
             <Pop key={i} x={192 + i * 84} y={36}>
-              <rect width="76" height="196" rx="14" fill="#fff" stroke="#23383f" strokeWidth="4" />
-              <rect x="4" y="8" width="68" height="28" rx="14" fill="#1b8a9a" />
-              <text x="38" y="28" textAnchor="middle" style={SMALL_STYLE}>
-                {week} {i + 1}
+              <rect width="76" height="196" rx="14" fill={PAPER} stroke={INK} strokeWidth="4" />
+              <rect x="4" y="8" width="68" height="28" rx="14" fill={TEAL} />
+              <Calendar x={10} y={10} size={24} />
+              <text x="52" y="29" textAnchor="middle" style={SMALL_STYLE}>
+                {i + 1}
               </text>
               {[0, 1, 2].map((j) => (
-                <Coin key={j} x={20} y={46 + j * 48} size={38} />
+                <KitCoin key={j} x={20} y={46 + j * 48} size={38} />
               ))}
             </Pop>
           ),
       )}
       {step >= 5 && (
-        <>
-          <Pop>
-            <Bike x={524} y={70} size={112} />
-          </Pop>
-          <Pop>
-            <CheckMark x={590} y={30} size={44} />
-          </Pop>
-        </>
+        <Pop>
+          <Bike x={524} y={70} size={112} />
+        </Pop>
+      )}
+      {step >= 6 && (
+        <Pop>
+          <CheckMark x={590} y={30} size={44} />
+        </Pop>
       )}
     </DiagramCanvas>
   );
@@ -411,7 +423,7 @@ export function BootDiagram({ lang, step }: DiagramProps) {
         <>
           {[0, 1, 2].map((i) => (
             <Pop key={i}>
-              <Coin x={240 + i * 40} y={216} size={40} />
+              <KitCoin x={240 + i * 40} y={216} size={40} />
             </Pop>
           ))}
         </>
@@ -419,9 +431,9 @@ export function BootDiagram({ lang, step }: DiagramProps) {
       {step >= 4 && (
         <>
           <Pop>
-            <Piggy x={440} y={108} size={140} />
+            <KitPiggy x={440} y={108} size={140} />
           </Pop>
-          <Arrow from={[446, 170]} to={[360, 170]} />
+          <Arrow from={[446, 170]} to={[360, 170]} color={INK} />
           <Pop>
             <Bike x={470} y={2} size={84} />
           </Pop>
@@ -436,14 +448,6 @@ export function BootDiagram({ lang, step }: DiagramProps) {
 
 /** Beat 7: a second jar, only for surprises: the rainy-day jar. */
 export function RainyJarDiagram({ lang, step }: DiagramProps) {
-  const badge = (x: number, n: number) => (
-    <Pop x={x} y={10}>
-      <circle cx="0" cy="22" r="22" fill="#1b8a9a" />
-      <text x="0" y="31" textAnchor="middle" className="chip-text">
-        {n}
-      </text>
-    </Pop>
-  );
   return (
     <DiagramCanvas
       label={alt(
@@ -471,15 +475,19 @@ export function RainyJarDiagram({ lang, step }: DiagramProps) {
       {step >= 4 && (
         <>
           <Pop>
-            <Coin x={462} y={0} size={44} />
+            <KitCoin x={462} y={0} size={44} />
           </Pop>
-          <Arrow from={[484, 50]} to={[484, 96]} width={5} head={14} />
+          <Arrow from={[484, 50]} to={[484, 96]} width={5} head={14} color={INK} />
         </>
       )}
       {step >= 5 && (
         <>
-          {badge(84, 1)}
-          {badge(420, 2)}
+          <Pop>
+            <CheckMark x={60} y={6} size={44} />
+          </Pop>
+          <Pop>
+            <CheckMark x={560} y={6} size={44} />
+          </Pop>
         </>
       )}
     </DiagramCanvas>
