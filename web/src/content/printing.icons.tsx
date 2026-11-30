@@ -3,20 +3,27 @@ import type { IconProps } from "../components/icons";
 
 /** Flat SVG icons that only the printing lesson needs. Same style and 100x100 box as components/icons. */
 
-const INK = "#23383f";
+const INK = "var(--color-ink)";
+const MUTED = "var(--color-ink-muted)";
+const SEA = "var(--color-sea)";
+const SEA_TINT = "var(--color-teal-tint)";
+const ACCENT = "var(--color-accent)";
+const ACCENT_TINT = "var(--color-accent-tint)";
+const SUN = "var(--color-sun)";
+const PAPER = "var(--color-surface)";
 
 /** The coin press: a frame, a piston, and a new coin on the base. */
 export function CoinPress(pos: IconProps) {
   return (
     <Box {...pos}>
       <rect x="10" y="78" width="80" height="16" rx="4" fill="#4d5f66" />
-      <rect x="16" y="14" width="12" height="66" rx="3" fill="#8a9aa1" />
-      <rect x="72" y="14" width="12" height="66" rx="3" fill="#8a9aa1" />
-      <rect x="10" y="6" width="80" height="16" rx="5" fill="#5b7078" />
+      <rect x="16" y="14" width="12" height="66" rx="3" fill={MUTED} />
+      <rect x="72" y="14" width="12" height="66" rx="3" fill={MUTED} />
+      <rect x="10" y="6" width="80" height="16" rx="5" fill={SEA} />
       <rect x="44" y="22" width="12" height="22" fill="#c7d1d6" />
       <rect x="30" y="42" width="40" height="10" rx="3" fill="#a9b6bc" />
-      <ellipse cx="50" cy="73" rx="20" ry="6" fill="#e3a91a" />
-      <ellipse cx="50" cy="70" rx="20" ry="6" fill="#fbe08a" />
+      <ellipse cx="50" cy="73" rx="20" ry="6" fill={SUN} />
+      <ellipse cx="50" cy="70" rx="20" ry="6" fill={ACCENT_TINT} />
       <circle cx="35" cy="14" r="2.5" fill="#fff" opacity="0.6" />
     </Box>
   );
@@ -34,7 +41,7 @@ export function CoinStack(pos: IconProps) {
               d={`M20 ${y} V${y + 14} C20 ${y + 24} 80 ${y + 24} 80 ${y + 14} V${y} Z`}
               fill="#c98d0e"
             />
-            <ellipse cx="50" cy={y} rx="30" ry="11" fill="#e3a91a" />
+            <ellipse cx="50" cy={y} rx="30" ry="11" fill={SUN} />
             <ellipse
               cx="50"
               cy={y - 1.5}
@@ -63,7 +70,7 @@ export function Chest(pos: IconProps) {
       <rect x="8" y="54" width="84" height="9" fill="#8a5a36" />
       <rect x="8" y="54" width="10" height="38" fill="#7a4d2c" />
       <rect x="82" y="54" width="10" height="38" fill="#7a4d2c" />
-      <rect x="40" y="62" width="20" height="18" rx="4" fill="#e3a91a" />
+      <rect x="40" y="62" width="20" height="18" rx="4" fill={SUN} />
       <circle cx="50" cy="71" r="3.2" fill={INK} />
     </Box>
   );
@@ -129,8 +136,8 @@ export function River({
 export function BankBuilding(pos: IconProps) {
   return (
     <Box {...pos}>
-      <path d="M8 38 L50 12 L92 38 Z" fill="#5b7078" />
-      <circle cx="50" cy="30" r="5" fill="#dff1f6" />
+      <path d="M8 38 L50 12 L92 38 Z" fill={SEA} />
+      <circle cx="50" cy="30" r="5" fill={SEA_TINT} />
       {[0, 1, 2, 3].map((i) => (
         <rect
           key={i}
@@ -139,13 +146,13 @@ export function BankBuilding(pos: IconProps) {
           width="10"
           height="34"
           rx="2"
-          fill="#f4f1e8"
+          fill={PAPER}
           stroke="#c9c1a9"
           strokeWidth="1.5"
         />
       ))}
-      <rect x="10" y="78" width="80" height="8" rx="2" fill="#8a9aa1" />
-      <rect x="4" y="86" width="92" height="8" rx="2" fill="#5b7078" />
+      <rect x="10" y="78" width="80" height="8" rx="2" fill={MUTED} />
+      <rect x="4" y="86" width="92" height="8" rx="2" fill={SEA} />
     </Box>
   );
 }
@@ -168,7 +175,7 @@ export function Tick(pos: IconProps) {
 }
 
 /** A flat up arrow for "going up". */
-export function UpArrow({ color = "#d6403a", ...pos }: IconProps & { color?: string }) {
+export function UpArrow({ color = ACCENT, ...pos }: IconProps & { color?: string }) {
   return (
     <Box {...pos}>
       <path
