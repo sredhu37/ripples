@@ -1,9 +1,11 @@
 import { useState } from "react";
 import type { ReactElement } from "react";
-import { Coin, InlineIcon, Person } from "../components/icons";
+import { CastPerson } from "../components/cast";
+import { InlineIcon } from "../components/icons";
 import { Slider, Stage } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { ArrowIcon, Boat, Calendar, FIXER, GradCap, Wrench } from "./work.icons";
+import { KitObject } from "./work.diagrams";
+import { ArrowIcon, Boat, Calendar, GradCap, Wrench } from "./work.icons";
 import type { Dir } from "./work.icons";
 import "./work.css";
 
@@ -47,6 +49,7 @@ function Reason({
   count,
   head,
   item,
+  itemSize = 28,
 }: {
   lead: string;
   label: string;
@@ -54,6 +57,7 @@ function Reason({
   count: number;
   head: ReactElement;
   item: ReactElement;
+  itemSize?: number;
 }) {
   return (
     <div className={`job-reason job-${arrow}`}>
@@ -67,7 +71,7 @@ function Reason({
       </div>
       <div className="job-reason-row" aria-hidden="true">
         {Array.from({ length: count }, (_, i) => (
-          <InlineIcon key={i} size={28}>
+          <InlineIcon key={i} size={itemSize}>
             {item}
           </InlineIcon>
         ))}
@@ -160,7 +164,7 @@ export function JobMarket({
             <span className="job-coins" aria-hidden="true">
               {Array.from({ length: pay }, (_, i) => (
                 <InlineIcon key={i} size={26}>
-                  <Coin />
+                  <KitObject name="coin" w={100} />
                 </InlineIcon>
               ))}
             </span>
@@ -191,8 +195,9 @@ export function JobMarket({
               }
               arrow={p.people}
               count={m.people}
-              head={<Person {...FIXER} />}
-              item={<Person {...FIXER} />}
+              head={<CastPerson who="Maya" size={100} />}
+              item={<CastPerson who="Maya" size={100} />}
+              itemSize={40}
             />
             <Reason
               lead={dirWord(p.need)}

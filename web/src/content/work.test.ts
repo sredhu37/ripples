@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getLesson } from "./index";
 import { LOW_PAY, NORMAL_PEOPLE, payPerHour, pushes } from "./work";
 
 describe("work toy pay", () => {
@@ -34,5 +35,31 @@ describe("work toy pay", () => {
       people: "same",
       need: "same",
     });
+  });
+});
+
+describe("work lesson text", () => {
+  const lesson = getLesson("work")!;
+
+  it("has a takeaway in all three languages, taken from the story", () => {
+    expect(lesson.takeaway).toBeDefined();
+    for (const lang of ["en", "de", "pl"] as const) {
+      expect(lesson.takeaway![lang].trim()).not.toBe("");
+    }
+  });
+
+  it("names the boat fixer Anjali, Lena and Maja, and never calls coins shells", () => {
+    const lines = lesson.story.flatMap((b) => b.lines ?? []);
+    expect(lines.some((l) => l.en.includes("Anjali"))).toBe(true);
+    expect(lines.some((l) => l.de.includes("Lena"))).toBe(true);
+    expect(lines.some((l) => l.pl.includes("Maja"))).toBe(true);
+    const all = JSON.stringify([lesson.story.map((b) => b.text), lesson.takeaway]).toLowerCase();
+    expect(all).not.toMatch(/shell|muschel|muszl/);
+  });
+
+  it("keeps a wrong choice from locking the question: one option stays correct and open", () => {
+    for (const q of lesson.questions) {
+      if (q.kind === "choice") expect(q.options.filter((o) => o.correct)).toHaveLength(1);
+    }
   });
 });

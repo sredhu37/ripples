@@ -1,13 +1,66 @@
-import { Villager } from "../components/cast";
+import { CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Bread, Clock, Coin, Fish, Person, Piggy, Shoe } from "../components/icons";
+import { Clock } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
-import { ArrowIcon, Boat, Calendar, FIXER, GradCap } from "./work.icons";
+import type { Lang } from "../progress";
+import { ArrowIcon, Boat, Calendar, GradCap } from "./work.icons";
 
 /** Animated diagrams for the Work and pay lesson, one per story beat. `step` is how many taps so far. */
 
+const INK = "var(--color-ink)";
+
 const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
+
+/** The boat fixer in this lesson's story. Her name changes with the language. */
+export const fixerName = (lang: Lang) => alt("Anjali", "Lena", "Maja", lang);
+
+const OBJECT_URLS = import.meta.glob<string>("../kit/objects/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+/** Width and height of each kit object file (the viewBox). */
+const OBJECT_BOX = {
+  coin: [48, 48],
+  bread: [80, 56],
+  fish: [84, 44],
+  shoe: [80, 52],
+  "piggy-bank": [84, 64],
+} as const;
+
+export type ObjectName = keyof typeof OBJECT_BOX;
+
+export function objectUrl(name: ObjectName): string {
+  return OBJECT_URLS[`../kit/objects/${name}.svg`];
+}
+
+/** A kit object (coin, bread, fish, shoe, piggy bank) with its top left corner at (x, y), `w` wide. */
+export function KitObject({
+  name,
+  x = 0,
+  y = 0,
+  w,
+}: {
+  name: ObjectName;
+  x?: number;
+  y?: number;
+  w: number;
+}) {
+  const [bw, bh] = OBJECT_BOX[name];
+  return (
+    <image
+      href={objectUrl(name)}
+      x={x}
+      y={y}
+      width={w}
+      height={(w * bh) / bw}
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+    />
+  );
+}
 
 /** Coins stacked downwards from (x, y). Each coin pops in. */
 function CoinStack({
@@ -27,7 +80,7 @@ function CoinStack({
     <>
       {Array.from({ length: n }, (_, i) => (
         <Pop key={i}>
-          <Coin x={x} y={y + i * gap} size={size} />
+          <KitObject name="coin" x={x} y={y + i * gap} w={size} />
         </Pop>
       ))}
     </>
@@ -46,7 +99,7 @@ function CoinCluster({ x, y, n, size = 32 }: { x: number; y: number; n: number; 
         const off = ((3 - inRow) * step) / 2;
         return (
           <Pop key={i}>
-            <Coin x={x + off + col * step} y={y + row * step} size={size} />
+            <KitObject name="coin" x={x + off + col * step} y={y + row * step} w={size} />
           </Pop>
         );
       })}
@@ -69,7 +122,7 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Finn" x={20} />
           <Pop>
-            <Fish x={152} y={150} size={66} />
+            <KitObject name="fish" x={152} y={184} w={64} />
           </Pop>
         </>
       )}
@@ -77,7 +130,7 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Bea" x={230} />
           <Pop>
-            <Bread x={362} y={150} size={66} />
+            <KitObject name="bread" x={362} y={182} w={58} />
           </Pop>
         </>
       )}
@@ -85,7 +138,7 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Sam" x={440} />
           <Pop>
-            <Shoe x={572} y={150} size={62} />
+            <KitObject name="shoe" x={572} y={186} w={58} />
           </Pop>
         </>
       )}
@@ -105,7 +158,7 @@ export function PayDiagram({ lang, step }: DiagramProps) {
       label={alt(
         "Pip gives Bea 3 coins and gets bread. The coins Bea earns for her work are called pay.",
         "Pip gibt Bea 3 Münzen und bekommt Brot. Die Münzen, die Bea für ihre Arbeit bekommt, heißen Lohn.",
-        "Pip daje Bei 3 monety i dostaje chleb. Monety, które Bea zarabia za swoją pracę, to wynagrodzenie.",
+        "Pip daje Bei 3 monety i dostaje chleb. Monety, które Bea zarabia za swoją pracę, to płaca.",
         lang,
       )}
     >
@@ -113,9 +166,9 @@ export function PayDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Bea" x={490} />
           <Pop x={440} y={0}>
-            <rect x="0" y="214" width="190" height="16" rx="8" fill="#a86f3c" />
+            <rect x="0" y="214" width="190" height="16" rx="8" fill="var(--color-sun-shadow)" />
             {[0, 1, 2, 3].map((i) => (
-              <Bread key={i} x={8 + i * 46} y={164} size={54} />
+              <KitObject key={i} name="bread" x={10 + i * 44} y={178} w={42} />
             ))}
           </Pop>
         </>
@@ -124,28 +177,28 @@ export function PayDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Pip" x={20} />
           <Pop>
-            <Coin x={228} y={64} size={44} />
+            <KitObject name="coin" x={228} y={64} w={44} />
           </Pop>
           <Pop>
-            <Coin x={290} y={64} size={44} />
+            <KitObject name="coin" x={290} y={64} w={44} />
           </Pop>
           <Pop>
-            <Coin x={352} y={64} size={44} />
+            <KitObject name="coin" x={352} y={64} w={44} />
           </Pop>
-          <Arrow from={[170, 128]} to={[420, 128]} />
+          <Arrow from={[170, 128]} to={[420, 128]} color={INK} />
         </>
       )}
       {step >= 3 && (
         <TermChip x={200} y={4} w={240}>
-          {alt("pay", "Lohn", "wynagrodzenie", lang)}
+          {alt("pay", "Lohn", "płaca", lang)}
         </TermChip>
       )}
       {step >= 4 && (
         <>
           <Pop>
-            <Bread x={290} y={156} size={58} />
+            <KitObject name="bread" x={282} y={160} w={72} />
           </Pop>
-          <Arrow from={[430, 214]} to={[165, 214]} />
+          <Arrow from={[430, 214]} to={[165, 214]} color={INK} />
         </>
       )}
     </DiagramCanvas>
@@ -183,8 +236,14 @@ export function HoursDiagram({ lang, step }: DiagramProps) {
         [1, 2, 3].map((i) => <CoinStack key={i} x={cx(i) + 10} y={84} n={3} size={40} gap={42} />)}
       {step >= 4 && (
         <Pop x={535} y={100}>
-          <rect width="95" height="64" rx="32" fill="#f08a2e" />
-          <text className="chip-text" x="47.5" y="42" textAnchor="middle">
+          <rect width="95" height="64" rx="32" fill="var(--color-sun)" />
+          <text
+            className="chip-text"
+            x="47.5"
+            y="42"
+            textAnchor="middle"
+            style={{ fill: "var(--color-ink)" }}
+          >
             = 12
           </text>
         </Pop>
@@ -200,7 +259,7 @@ export function WhyDiagram({ lang, step }: DiagramProps) {
       label={alt(
         "Bea gets 3 coins for each hour, Sam gets 5. Why does one job pay more than another?",
         "Bea bekommt 3 Münzen pro Stunde, Sam 5. Warum zahlt ein Beruf mehr als ein anderer?",
-        "Bea dostaje 3 monety za godzinę, a Sam 5. Dlaczego za jeden zawód płaci się więcej niż za inny?",
+        "Bea dostaje 3 monety za godzinę, a Sam 5. Dlaczego jeden zawód płaci więcej niż inny?",
         lang,
       )}
     >
@@ -210,7 +269,7 @@ export function WhyDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Clock x={200} y={16} size={44} />
           </Pop>
-          <CoinStack x={203} y={70} n={3} />
+          <CoinStack x={201} y={70} n={3} />
         </>
       )}
       {step >= 2 && (
@@ -219,17 +278,17 @@ export function WhyDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Clock x={560} y={16} size={44} />
           </Pop>
-          <CoinStack x={563} y={70} n={5} />
+          <CoinStack x={561} y={70} n={5} />
         </>
       )}
       {step >= 3 && (
-        <Bubble x={366} y={4} w={110} h={64} thought tail="bottom-left">
+        <Bubble x={266} y={4} w={110} h={64} thought tail="bottom-left">
           <text
             x="55"
             y="48"
             textAnchor="middle"
             className="chip-text"
-            style={{ fill: "#23383f", fontSize: 40 }}
+            style={{ fill: "var(--color-ink)", fontSize: 40 }}
           >
             ?
           </text>
@@ -246,7 +305,7 @@ export function LearnDiagram({ lang, step }: DiagramProps) {
       label={alt(
         "Sam practiced for three years to make good shoes. The longer a job takes to learn, the more it usually pays.",
         "Sam hat drei Jahre geübt, um gute Schuhe zu machen. Je länger man einen Beruf lernt, desto mehr zahlt er meistens.",
-        "Sam uczył się przez trzy lata, by robić dobre buty. Im dłużej trzeba się uczyć zawodu, tym więcej zazwyczaj się zarabia.",
+        "Sam ćwiczył trzy lata, żeby robić dobre buty. Im dłużej uczy się zawodu, tym więcej zwykle za niego płacą.",
         lang,
       )}
     >
@@ -264,7 +323,7 @@ export function LearnDiagram({ lang, step }: DiagramProps) {
             </Pop>
           ))}
           <Pop>
-            <Shoe x={392} y={112} size={70} />
+            <KitObject name="shoe" x={392} y={124} w={70} />
           </Pop>
         </>
       )}
@@ -286,16 +345,14 @@ export function FewManyDiagram({ lang, step }: DiagramProps) {
     <DiagramCanvas
       label={alt(
         "One boat fixer can earn a lot of coins. When many people fix boats, each one gets fewer coins.",
-        "Ein Bootsreparierer kann viele Münzen verdienen. Wenn viele Leute Boote reparieren, bekommt jeder weniger Münzen.",
-        "Jeden naprawiacz łodzi może zarobić dużo monet. Gdy wielu ludzi naprawia łodzie, każdy dostaje mniej monet.",
+        "Eine Bootsreparierin kann viele Münzen verdienen. Wenn viele Leute Boote reparieren, bekommt jeder weniger Münzen.",
+        "Jedna naprawiaczka łodzi może zarobić dużo monet. Gdy wielu ludzi naprawia łodzie, każdy dostaje mniej monet.",
         lang,
       )}
     >
       {step >= 1 && (
         <>
-          <Pop>
-            <Person {...FIXER} x={30} y={110} size={120} />
-          </Pop>
+          <Villager who="Maya" x={20} y={90} size={120} name={fixerName(lang)} />
           <Pop>
             <Boat x={166} y={140} size={110} />
           </Pop>
@@ -305,7 +362,7 @@ export function FewManyDiagram({ lang, step }: DiagramProps) {
         <>
           {[0, 1, 2, 3, 4].map((i) => (
             <Pop key={i}>
-              <Coin x={30 + i * 38} y={22} size={34} />
+              <KitObject name="coin" x={30 + i * 38} y={22} w={34} />
             </Pop>
           ))}
           <Pop>
@@ -318,7 +375,7 @@ export function FewManyDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <path
               d="M320 20 V260"
-              stroke="#23383f"
+              stroke={INK}
               strokeWidth="3"
               strokeDasharray="8 8"
               opacity="0.4"
@@ -326,11 +383,11 @@ export function FewManyDiagram({ lang, step }: DiagramProps) {
           </Pop>
           {[0, 1, 2, 3, 4].map((i) => (
             <Pop key={i}>
-              <Person {...FIXER} x={340 + i * 58} y={160} size={56} />
+              <CastPerson who="Maya" x={322 + i * 54} y={118} size={118} />
             </Pop>
           ))}
           <Pop>
-            <Coin x={360} y={72} size={34} />
+            <KitObject name="coin" x={360} y={72} w={34} />
           </Pop>
           <Pop>
             <ArrowIcon dir="down" x={410} y={66} size={44} />
@@ -347,16 +404,14 @@ export function DemandDiagram({ lang, step }: DiagramProps) {
     <DiagramCanvas
       label={alt(
         "When lots of boats need fixing, the demand is high and the boat fixer earns more coins.",
-        "Wenn viele Boote repariert werden müssen, ist die Nachfrage hoch und der Bootsreparierer verdient mehr Münzen.",
-        "Gdy wiele łodzi wymaga naprawy, popyt jest wysoki i naprawiacz łodzi zarabia więcej monet.",
+        "Wenn viele Boote repariert werden müssen, ist die Nachfrage hoch und die Bootsreparierin verdient mehr Münzen.",
+        "Gdy wiele łodzi wymaga naprawy, popyt jest wysoki i naprawiaczka łodzi zarabia więcej monet.",
         lang,
       )}
     >
       {step >= 1 && (
         <>
-          <Pop>
-            <Person {...FIXER} x={20} y={110} size={120} />
-          </Pop>
+          <Villager who="Maya" x={20} y={90} size={120} name={fixerName(lang)} />
           <Pop>
             <Boat x={150} y={150} size={80} />
           </Pop>
@@ -401,27 +456,27 @@ export function KeepDiagram({ lang, step }: DiagramProps) {
           <Villager who="Pip" x={20} />
           {[0, 1, 2, 3].map((i) => (
             <Pop key={i}>
-              <Coin x={20 + i * 38} y={34} size={36} />
+              <KitObject name="coin" x={20 + i * 38} y={34} w={36} />
             </Pop>
           ))}
         </>
       )}
       {step >= 2 && (
         <>
-          <Arrow from={[170, 130]} to={[330, 130]} />
+          <Arrow from={[170, 130]} to={[330, 130]} color={INK} />
           <Pop>
-            <Bread x={344} y={96} size={80} />
+            <KitObject name="bread" x={344} y={96} w={96} />
           </Pop>
         </>
       )}
       {step >= 3 && (
         <>
-          <Arrow from={[170, 214]} to={[450, 214]} />
+          <Arrow from={[170, 214]} to={[450, 214]} color={INK} />
           <Pop>
-            <Piggy x={470} y={110} size={120} />
+            <KitObject name="piggy-bank" x={470} y={150} w={120} />
           </Pop>
           <Pop>
-            <Coin x={508} y={60} size={40} />
+            <KitObject name="coin" x={508} y={112} w={40} />
           </Pop>
         </>
       )}
