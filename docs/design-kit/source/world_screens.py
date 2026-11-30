@@ -19,6 +19,7 @@ PHONE_STONE_SCREEN_Y = 300  # where the current stone lands on screen after the 
 def _script(group, scroll_to=None):
     mods = [{"n": n, "title": t, "place": p, "status": s, "blurb": b, "best": (2 if n % 4 == 0 else 3) if s == "done" else 0}
             for n, t, p, s, _, b in group.lesson_rows()]
+    mods_js = json.dumps(mods, ensure_ascii=False).replace("'", "\\u0027")
     scroll = ""
     if scroll_to is not None:
         scroll = f'''
@@ -35,7 +36,7 @@ def _script(group, scroll_to=None):
   }}
   renderVals() {{
     const accent = this.props.accent ?? '#C24E2E';
-    const mods = {json.dumps(mods, ensure_ascii=False).replace("'", "\\u0027")};
+    const mods = {mods_js};
     const shadow = {{ done: '#C9962A', locked: '#B3A890', current: '#7E3119' }};
     const vals = {{ accent: accent }};
     mods.forEach((m) => {{

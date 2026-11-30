@@ -122,6 +122,7 @@ ROWS = [  # (row title, artboard base names); every row is drawn at all four bre
     ("Lesson flow, steps 1 to 5", ["Story", "StoryLate", "Toy", "ToyTried", "Lesson", "Question3", "Question3Hint",
                                    "Question3Right", "RealLife", "Meanwhile", "MeanwhileEmpty", "AskDad", "LessonSettings"]),
     ("Lesson complete", ["Celebration", "CelebrationBest", "CelebrationAgain", "CelebrationMapEnd"]),
+    ("Profiles", ["FirstKid", "FirstKidFilled", "FirstKidError", "Picker1", "Picker3", "ProfileAdd", "ProfileEdit"]),
 ]
 TITLES = {
     "Map": "Map", "MapSettings": "Map, Settings sheet", "MapBadges": "Map, My badges",
@@ -133,6 +134,10 @@ TITLES = {
     "AskDad": "5 Ask Dad", "LessonSettings": "Lesson, Settings sheet",
     "Celebration": "Lesson complete, first time, 2 of 3", "CelebrationBest": "Lesson complete, replay raised 2 to 3",
     "CelebrationAgain": "Lesson complete, replay without a new best", "CelebrationMapEnd": "Lesson complete, last stone of a map",
+    "FirstKid": "First kid, empty (Who is learning with Otto?)", "FirstKidFilled": "First kid, filled",
+    "FirstKidError": "First kid, could not save", "Picker1": "Profile picker, one kid (Who is playing?)",
+    "Picker3": "Profile picker, three kids", "ProfileAdd": "Family settings, add a kid",
+    "ProfileEdit": "Family settings, edit a kid",
 }
 DEVICES = [  # page, breakpoint suffix, label, width, height, x gap
     ("phone", "Phone", "phone", 390, 844, 80),
@@ -181,8 +186,10 @@ def all_builders():
     import flow
     import flow_more
     import maps
+    import profiles
     import worlds
-    return dict(BUILDERS, **maps.builders(), **flow.builders(), **flow_more.builders(), **worlds.builders())
+    return dict(BUILDERS, **maps.builders(), **flow.builders(), **flow_more.builders(), **profiles.builders(),
+                **worlds.builders())
 
 
 if __name__ == "__main__":
