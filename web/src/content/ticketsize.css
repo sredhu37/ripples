@@ -5,8 +5,35 @@
   width: 100%;
 }
 
-.ticketsize-controls {
+.ticketsize-steppers {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ticketsize-sum {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.ticketsize-num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  fill: var(--color-ink);
+}
+
+.ticketsize-note {
+  font-family: var(--font-body);
+  font-weight: 700;
+  fill: var(--color-ink-muted);
+}
+
+.ticketsize-wrap .slider-label {
+  font-size: var(--text-body);
+  color: var(--color-ink);
 }

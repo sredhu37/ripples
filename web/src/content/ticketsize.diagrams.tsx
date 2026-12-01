@@ -1,439 +1,538 @@
-import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Bread, Person, Shoe } from "../components/icons";
+import type { ReactNode } from "react";
+import { Villager } from "../components/cast";
+import { Pop } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import type { Lang } from "../progress";
+import { Obj } from "./money.kit";
 
+export function txt(en: string, de: string, pl: string, lang: Lang): string {
+  return lang === "pl" ? pl : lang === "de" ? de : en;
+}
+
+/** "1 coin", "2 coins" in the three languages (Polish has three forms). */
+export function coinsText(n: number, lang: Lang): string {
+  if (lang === "de") return `${n} ${n === 1 ? "Münze" : "Münzen"}`;
+  if (lang === "pl") {
+    const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
+    return `${n} ${n === 1 ? "moneta" : few ? "monety" : "monet"}`;
+  }
+  return `${n} ${n === 1 ? "coin" : "coins"}`;
+}
+
+/**
+ * A story canvas cropped to the drawing, so it is centred and as large as the stage allows.
+ * `fit` is the box [left, top, right, bottom] of the finished drawing in the 640 x 280 grid.
+ */
+function Canvas({
+  label,
+  fit,
+  children,
+}: {
+  label: string;
+  fit: [number, number, number, number];
+  children: ReactNode;
+}) {
+  const pad = 14;
+  const [l, t, r, b] = fit;
+  return (
+    <svg
+      className="diagram"
+      viewBox={`${l - pad} ${t - pad} ${r - l + 2 * pad} ${b - t + 2 * pad}`}
+      role="img"
+      aria-label={label}
+    >
+      {children}
+    </svg>
+  );
+}
+
+const BUYER_COLORS = [
+  "var(--color-teal)",
+  "var(--color-accent)",
+  "var(--color-sea)",
+  "var(--color-sun-shadow)",
+];
+
+/** One buyer as a simple person pictogram, `size` tall. */
+function Buyer({ x, y, size, tone }: { x: number; y: number; size: number; tone: number }) {
+  const color = BUYER_COLORS[tone % BUYER_COLORS.length];
+  const head = size * 0.22;
+  return (
+    <g transform={`translate(${x} ${y})`} fill={color}>
+      <circle cx={size * 0.3} cy={head} r={head} />
+      <path
+        d={`M${size * 0.02} ${size} V${size * 0.62} Q${size * 0.02} ${size * 0.48} ${size * 0.16} ${size * 0.48} H${size * 0.44} Q${size * 0.58} ${size * 0.48} ${size * 0.58} ${size * 0.62} V${size} Z`}
+      />
+    </g>
+  );
+}
+
+/** A block of buyers, filled row by row. `gap` is the distance between two buyers. */
+export function Buyers({
+  x,
+  y,
+  count,
+  cols,
+  gap,
+  size,
+}: {
+  x: number;
+  y: number;
+  count: number;
+  cols: number;
+  gap: number;
+  size: number;
+}) {
+  return (
+    <g>
+      {Array.from({ length: count }, (_, i) => (
+        <Buyer
+          key={i}
+          x={x + (i % cols) * gap}
+          y={y + Math.floor(i / cols) * gap}
+          size={size}
+          tone={i}
+        />
+      ))}
+    </g>
+  );
+}
+
+/** A block of story coins, filled row by row. */
+export function CoinGrid({
+  x,
+  y,
+  count,
+  cols,
+  gap,
+  w,
+}: {
+  x: number;
+  y: number;
+  count: number;
+  cols: number;
+  gap: number;
+  w: number;
+}) {
+  return (
+    <g>
+      {Array.from({ length: count }, (_, i) => (
+        <Obj
+          key={i}
+          name="coin"
+          x={x + (i % cols) * gap}
+          y={y + Math.floor(i / cols) * gap}
+          w={w}
+        />
+      ))}
+    </g>
+  );
+}
+
+/** A price tag: a pill with the price inside. */
+export function PriceTag({
+  x,
+  y,
+  w,
+  h = 38,
+  children,
+  size = 20,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  children: ReactNode;
+  size?: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        width={w}
+        height={h}
+        rx={h / 2}
+        fill="var(--color-sun-tint)"
+        stroke="var(--color-sun-shadow)"
+        strokeWidth="3"
+      />
+      <text
+        x={w / 2}
+        y={h / 2 + size * 0.35}
+        textAnchor="middle"
+        fontSize={size}
+        className="ticketsize-num"
+      >
+        {children}
+      </text>
+    </g>
+  );
+}
+
+/** The pill that names a new word, in kit colours. */
+function TermPill({ x, y, w, children }: { x: number; y: number; w: number; children: ReactNode }) {
+  return (
+    <Pop x={x} y={y}>
+      <rect width={w} height="48" rx="24" fill="var(--color-teal)" />
+      <text
+        x={w / 2}
+        y="32"
+        textAnchor="middle"
+        fontSize="24"
+        className="ticketsize-num"
+        style={{ fill: "var(--color-surface)" }}
+      >
+        {children}
+      </text>
+    </Pop>
+  );
+}
+
+function Ground({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  return (
+    <rect
+      x={x1}
+      y={y}
+      width={x2 - x1}
+      height="8"
+      rx="4"
+      fill="var(--color-choice-border)"
+      aria-hidden="true"
+    />
+  );
+}
+
+/** Beat 1: Bea and Sam open their shops. */
 export function MorningMarketDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Bea i Sam rozstawiają swoje stoiska na targu"
-      : lang === "de"
-        ? "Bea und Sam bauen ihre Marktstände auf"
-        : "Bea and Sam set up their market stalls";
-  const twoShops =
-    lang === "pl"
-      ? "Dwa różne sklepy"
-      : lang === "de"
-        ? "Zwei verschiedene Läden"
-        : "Two different shops";
-  const breadAndBoots =
-    lang === "pl" ? "Chleb i buty" : lang === "de" ? "Brot und Stiefel" : "Bread and boots";
-
+  const label = txt(
+    "Bea and Sam open their shops",
+    "Bea und Sam öffnen ihre Läden",
+    "Bea i Sam otwierają swoje sklepy",
+    lang,
+  );
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={80} y={60}>
-        <Person {...CAST.Bea} size={120} />
-        <text className="diagram-name" x={60} y={150} textAnchor="middle">
-          Bea
-        </text>
-      </Pop>
-      <Pop x={440} y={60}>
-        <Person {...CAST.Sam} size={120} />
-        <text className="diagram-name" x={60} y={150} textAnchor="middle">
-          Sam
-        </text>
-      </Pop>
+    <Canvas label={label} fit={[60, 40, 600, 236]}>
+      <Ground x1={60} x2={600} y={190} />
+      <Villager who="Bea" x={70} y={50} size={140} />
+      <Villager who="Sam" x={430} y={50} size={140} />
       {step >= 2 && (
-        <Pop x={230} y={80}>
-          <rect
-            x="0"
-            y="0"
-            width="180"
-            height="90"
-            rx="12"
-            fill="#ffffff"
-            stroke="#cbd5e1"
-            strokeWidth="3"
-          />
-          <text x="90" y="38" textAnchor="middle" fill="#23383f" fontSize={15} fontWeight="bold">
-            {twoShops}
-          </text>
-          <text x="90" y="65" textAnchor="middle" fill="#64748b" fontSize={13}>
-            {breadAndBoots}
-          </text>
+        <Pop x={0} y={0}>
+          <Obj name="bread" x={205} y={148} w={64} />
+          <Obj name="bread" x={272} y={148} w={64} />
+          <Obj name="bread" x={238} y={110} w={64} />
         </Pop>
       )}
-    </DiagramCanvas>
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <Obj name="shoe" x={340} y={148} w={56} />
+          <Obj name="shoe" x={395} y={148} w={56} />
+          <Obj name="shoe" x={368} y={112} w={56} />
+        </Pop>
+      )}
+    </Canvas>
   );
 }
 
-export function BeaRollsDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Bea sprzedaje bułki po 1 monecie za sztukę"
-      : lang === "de"
-        ? "Bea verkauft Brötchen für je 1 Münze"
-        : "Bea sells rolls for 1 coin each";
-  const oneCoin = lang === "pl" ? "1 moneta" : lang === "de" ? "1 Münze" : "1 coin";
-  const queueText =
-    lang === "pl"
-      ? "30 klientów w kolejce"
-      : lang === "de"
-        ? "30 Kundinnen und Kunden"
-        : "30 customers line up";
-  const totalText =
-    lang === "pl" ? "Razem: 30 monet" : lang === "de" ? "Gesamt: 30 Münzen" : "Total: 30 coins";
-
+/** Beat 2: Bea sells 30 rolls for 1 coin each. */
+export function BeaSalesDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Bea sells 30 rolls for 1 coin each",
+    "Bea verkauft 30 Brötchen für je 1 Münze",
+    "Bea sprzedaje 30 bułek po 1 monecie",
+    lang,
+  );
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={60}>
-        <Person {...CAST.Bea} size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Bea
-        </text>
-      </Pop>
-      <Pop x={190} y={90}>
-        <Bread x={0} y={0} size={50} />
-        <text x="25" y="70" textAnchor="middle" fill="#23383f" fontSize={13} fontWeight="bold">
-          {oneCoin}
-        </text>
+    <Canvas label={label} fit={[20, 10, 600, 270]}>
+      <Villager who="Bea" x={20} y={50} size={130} />
+      <Pop x={0} y={0}>
+        <Obj name="bread" x={155} y={120} w={80} />
+        <PriceTag x={150} y={185} w={96}>
+          {coinsText(1, lang)}
+        </PriceTag>
       </Pop>
       {step >= 2 && (
-        <Pop x={290} y={60}>
-          <Person {...CAST.Pip} size={90} x={0} y={10} />
-          <Person {...CAST.Finn} size={90} x={70} y={10} />
-          <Person {...CAST.Pim} size={90} x={140} y={10} />
-          <text x={110} y={130} textAnchor="middle" fill="#0369a1" fontSize={13} fontWeight="bold">
-            {queueText}
+        <Pop x={0} y={0}>
+          <Buyers x={290} y={14} count={30} cols={10} gap={31} size={26} />
+          <text x={445} y={130} textAnchor="middle" fontSize="23" className="ticketsize-note">
+            {txt("30 villagers", "30 Leute", "30 mieszkańców", lang)}
           </text>
         </Pop>
       )}
       {step >= 3 && (
-        <Pop x={440} y={150}>
-          <rect
-            x="0"
-            y="0"
-            width="160"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="80" y="25" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {totalText}
+        <Pop x={0} y={0}>
+          <CoinGrid x={290} y={150} count={30} cols={10} gap={31} w={26} />
+          <text x={445} y={262} textAnchor="middle" fontSize="23" className="ticketsize-note">
+            {coinsText(30, lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
-export function SamBootsDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Sam sprzedaje parę butów za 30 monet"
-      : lang === "de"
-        ? "Sam verkauft ein Paar Stiefel für 30 Münzen"
-        : "Sam sells one pair of boots for 30 coins";
-  const thirtyCoins = lang === "pl" ? "30 monet" : lang === "de" ? "30 Münzen" : "30 coins";
-  const oneCust = lang === "pl" ? "1 klient" : lang === "de" ? "1 Kunde" : "1 customer";
-  const totalThirty =
-    lang === "pl" ? "Razem: 30 monet" : lang === "de" ? "Gesamt: 30 Münzen" : "Total: 30 coins";
-
+/** Beat 3: Sam sells one pair of boots to Moss for 30 coins. */
+export function SamSalesDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Sam sells one pair of boots to Moss for 30 coins",
+    "Sam verkauft ein Paar Stiefel an Moss für 30 Münzen",
+    "Sam sprzedaje Mossowi parę butów za 30 monet",
+    lang,
+  );
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={60}>
-        <Person {...CAST.Sam} size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Sam
-        </text>
-      </Pop>
-      <Pop x={190} y={80}>
-        <Shoe x={0} y={0} size={65} />
-        <text x="32" y="80" textAnchor="middle" fill="#23383f" fontSize={13} fontWeight="bold">
-          {thirtyCoins}
-        </text>
+    <Canvas label={label} fit={[20, 50, 600, 250]}>
+      <Villager who="Sam" x={20} y={50} size={130} />
+      <Villager who="Moss" x={470} y={50} size={130} />
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Obj name="shoe" x={160} y={110} w={100} />
+          <PriceTag x={150} y={185} w={124}>
+            {coinsText(30, lang)}
+          </PriceTag>
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <CoinGrid x={300} y={70} count={30} cols={6} gap={29} w={25} />
+        </Pop>
+      )}
+    </Canvas>
+  );
+}
+
+/** Beat 4: both counted 30 coins. */
+export function SameCoinsDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Bea and Sam both have 30 coins",
+    "Bea und Sam haben beide 30 Münzen",
+    "Bea i Sam mają po 30 monet",
+    lang,
+  );
+  return (
+    <Canvas label={label} fit={[20, 40, 610, 272]}>
+      <Villager who="Bea" x={20} y={50} size={120} />
+      <Pop x={0} y={0}>
+        <CoinGrid x={150} y={50} count={30} cols={5} gap={29} w={25} />
       </Pop>
       {step >= 2 && (
-        <Pop x={310} y={60}>
-          <Person {...CAST.Moss} size={110} />
-          <text className="diagram-name" x={55} y={140} textAnchor="middle">
-            Moss
+        <Pop x={0} y={0}>
+          <Villager who="Sam" x={490} y={50} size={120} />
+          <CoinGrid x={333} y={50} count={30} cols={5} gap={29} w={25} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <rect x={303} y={118} width={18} height={8} rx={4} fill="var(--color-ink)" />
+          <rect x={303} y={136} width={18} height={8} rx={4} fill="var(--color-ink)" />
+          <PriceTag x={208} y={234} w={204}>
+            {txt("Same coins!", "Gleich viele!", "Tyle samo!", lang)}
+          </PriceTag>
+        </Pop>
+      )}
+    </Canvas>
+  );
+}
+
+/** Beat 5: ticket size is the price of one sale. */
+export function TicketSizeDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Ticket size: the price of one sale",
+    "Ticketgröße: der Preis eines Verkaufs",
+    "Wartość transakcji: cena jednej sprzedaży",
+    lang,
+  );
+  return (
+    <Canvas label={label} fit={[30, 10, 610, 250]}>
+      <TermPill x={150} y={10} w={340}>
+        {txt("Ticket size", "Ticketgröße", "Wartość transakcji", lang)}
+      </TermPill>
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Villager who="Bea" x={30} y={80} size={110} />
+          <Obj name="bread" x={150} y={150} w={64} />
+          <PriceTag x={146} y={196} w={100} h={34} size={18}>
+            {coinsText(1, lang)}
+          </PriceTag>
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <Villager who="Sam" x={350} y={80} size={110} />
+          <Obj name="shoe" x={470} y={140} w={90} />
+          <PriceTag x={450} y={190} w={140} h={48} size={24}>
+            {coinsText(30, lang)}
+          </PriceTag>
+        </Pop>
+      )}
+    </Canvas>
+  );
+}
+
+/** Beat 6: volume is how many were sold. */
+export function VolumeDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Volume: how many were sold",
+    "Menge: wie viele verkauft wurden",
+    "Wolumen: ile sprzedano",
+    lang,
+  );
+  return (
+    <Canvas label={label} fit={[30, 10, 610, 270]}>
+      <TermPill x={190} y={10} w={260}>
+        {txt("Volume", "Menge", "Wolumen", lang)}
+      </TermPill>
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Villager who="Bea" x={30} y={80} size={100} />
+          <Buyers x={140} y={110} count={30} cols={10} gap={20} size={18} />
+          <PriceTag x={92} y={228} w={180} h={40} size={20}>
+            {txt("High volume", "Hohe Menge", "Duży wolumen", lang)}
+          </PriceTag>
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <Villager who="Sam" x={380} y={80} size={100} />
+          <Buyers x={510} y={110} count={1} cols={1} gap={0} size={64} />
+          <PriceTag x={410} y={228} w={180} h={40} size={20}>
+            {txt("Low volume", "Niedrige Menge", "Mały wolumen", lang)}
+          </PriceTag>
+        </Pop>
+      )}
+    </Canvas>
+  );
+}
+
+/** Beat 7: small price times many sales equals big price times few sales. */
+export function BothWaysDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "1 times 30 and 30 times 1 are both 30",
+    "1 mal 30 und 30 mal 1 sind beide 30",
+    "1 razy 30 i 30 razy 1 to w obu przypadkach 30",
+    lang,
+  );
+  return (
+    <Canvas label={label} fit={[30, 10, 610, 280]}>
+      <Pop x={0} y={0}>
+        <Obj name="bread" x={40} y={50} w={70} />
+        <Buyers x={140} y={26} count={30} cols={10} gap={24} size={20} />
+        <Obj name="shoe" x={40} y={160} w={70} />
+        <Buyers x={140} y={166} count={1} cols={1} gap={0} size={46} />
+      </Pop>
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <text x={500} y={86} textAnchor="middle" fontSize="38" className="ticketsize-num">
+            1 × 30 = 30
+          </text>
+          <text x={500} y={196} textAnchor="middle" fontSize="38" className="ticketsize-num">
+            30 × 1 = 30
           </text>
         </Pop>
       )}
       {step >= 3 && (
-        <Pop x={440} y={80}>
-          <rect
-            x="0"
-            y="0"
-            width="170"
-            height="90"
-            rx="12"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="85" y="38" textAnchor="middle" fill="#15803d" fontSize={14} fontWeight="bold">
-            {oneCust}
-          </text>
-          <text x="85" y="65" textAnchor="middle" fill="#15803d" fontSize={14} fontWeight="bold">
-            {totalThirty}
-          </text>
+        <Pop x={0} y={0}>
+          <PriceTag x={190} y={230} w={260} h={44} size={22}>
+            {txt("Same coins!", "Gleich viele!", "Tyle samo!", lang)}
+          </PriceTag>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
-export function EqualEarningsDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Bea i Sam osiągnęli dokładnie taki sam przychód"
-      : lang === "de"
-        ? "Bea und Sam erzielten denselben Umsatz"
-        : "Bea and Sam earned the same total sales";
-  const beaRole = lang === "pl" ? "Piekarka" : lang === "de" ? "Bäckerei" : "Baker";
-  const beaCalc =
-    lang === "pl"
-      ? "30 bułek × 1 moneta"
-      : lang === "de"
-        ? "30 Brötchen × 1 Münze"
-        : "30 rolls × 1 coin";
-  const samRole = lang === "pl" ? "Szewc" : lang === "de" ? "Schuhmacher" : "Shoemaker";
-  const samCalc =
-    lang === "pl"
-      ? "1 para × 30 monet"
-      : lang === "de"
-        ? "1 Stiefel × 30 Münzen"
-        : "1 boot × 30 coins";
-  const coinsBadge = lang === "pl" ? "30 monet" : lang === "de" ? "30 Münzen" : "30 coins";
-
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={40}>
-        <rect
-          x="0"
-          y="0"
-          width="220"
-          height="180"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="110" y="32" textAnchor="middle" fill="#23383f" fontSize={15} fontWeight="bold">
-          Bea ({beaRole})
-        </text>
-        <text x="110" y="65" textAnchor="middle" fill="#475569" fontSize={13}>
-          {beaCalc}
-        </text>
-        <rect x="30" y="90" width="160" height="40" rx="8" fill="#e0f2fe" />
-        <text x="110" y="115" textAnchor="middle" fill="#0369a1" fontSize={15} fontWeight="bold">
-          {coinsBadge}
-        </text>
-      </Pop>
-      <Pop x={360} y={40}>
-        <rect
-          x="0"
-          y="0"
-          width="220"
-          height="180"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="110" y="32" textAnchor="middle" fill="#23383f" fontSize={15} fontWeight="bold">
-          Sam ({samRole})
-        </text>
-        <text x="110" y="65" textAnchor="middle" fill="#475569" fontSize={13}>
-          {samCalc}
-        </text>
-        <rect x="30" y="90" width="160" height="40" rx="8" fill="#e0f2fe" />
-        <text x="110" y="115" textAnchor="middle" fill="#0369a1" fontSize={15} fontWeight="bold">
-          {coinsBadge}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={250} y={100}>
-          <circle cx="20" cy="20" r="26" fill="#e3a91a" />
-          <text x="20" y="27" textAnchor="middle" fill="#fff" fontSize={20} fontWeight="bold">
-            =
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
-  );
+/** Position of a block of `count` items so that it sits in the middle of a panel (x0, width, y 30 to 215). */
+function centered(
+  x0: number,
+  panelW: number,
+  count: number,
+  cols: number,
+  size: number,
+  spread = 1.15,
+) {
+  const gap = size * spread;
+  const across = Math.min(count, cols);
+  const rows = Math.ceil(count / cols);
+  const w = (across - 1) * gap + size;
+  const h = (rows - 1) * gap + size;
+  return { x: x0 + (panelW - w) / 2, y: 30 + (185 - h) / 2, gap, size, w: size };
 }
 
-export function TicketSizeConceptDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Cena jednostkowa i liczba sztuk"
-      : lang === "de"
-        ? "Ticketgröße und Menge"
-        : "Ticket size and volume";
-  const titleLeft =
-    lang === "pl" ? "Cena za sztukę" : lang === "de" ? "Ticketgröße" : "Ticket Size";
-  const subLeft1 =
-    lang === "pl"
-      ? "Cena pojedynczej sprzedaży"
-      : lang === "de"
-        ? "Preis eines einzelnen Verkaufs"
-        : "Price of one sale";
-  const subLeft2 =
-    lang === "pl" ? "Niska lub wysoka" : lang === "de" ? "Klein oder groß" : "Small or big";
-
-  const titleRight = lang === "pl" ? "Wolumen (Menge)" : lang === "de" ? "Menge" : "Volume";
-  const subRight1 =
-    lang === "pl"
-      ? "Ile sztuk zostało sprzedanych"
-      : lang === "de"
-        ? "Wie viele Stücke verkauft"
-        : "How many items sold";
-  const subRight2 =
-    lang === "pl"
-      ? "Dużo lub mało sztuk"
-      : lang === "de"
-        ? "Viele Stücke oder wenige"
-        : "Many or few items";
-
-  const formula =
-    lang === "pl"
-      ? "Cena x Ilość = Przychód"
-      : lang === "de"
-        ? "Preis x Menge = Umsatz"
-        : "Size x Volume = Sales";
-
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="230"
-          height="160"
-          rx="14"
-          fill="#f8fafc"
-          stroke="#38bdf8"
-          strokeWidth="3"
-        />
-        <text x="115" y="35" textAnchor="middle" fill="#0369a1" fontSize={16} fontWeight="bold">
-          {titleLeft}
-        </text>
-        <text x="115" y="70" textAnchor="middle" fill="#334155" fontSize={13}>
-          {subLeft1}
-        </text>
-        <text x="115" y="105" textAnchor="middle" fill="#64748b" fontSize={13}>
-          {subLeft2}
-        </text>
-      </Pop>
-      <Pop x={350} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="230"
-          height="160"
-          rx="14"
-          fill="#f8fafc"
-          stroke="#16a34a"
-          strokeWidth="3"
-        />
-        <text x="115" y="35" textAnchor="middle" fill="#15803d" fontSize={16} fontWeight="bold">
-          {titleRight}
-        </text>
-        <text x="115" y="70" textAnchor="middle" fill="#334155" fontSize={13}>
-          {subRight1}
-        </text>
-        <text x="115" y="105" textAnchor="middle" fill="#64748b" fontSize={13}>
-          {subRight2}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={230} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="180"
-            height="40"
-            rx="8"
-            fill="#ffffff"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-          />
-          <text x="90" y="25" textAnchor="middle" fill="#23383f" fontSize={13} fontWeight="bold">
-            {formula}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
+/**
+ * The toy picture: one shop, one item, the buyers it needs and the coins they bring.
+ * Used by the toy and by the widget question.
+ */
+export function MarketScene({
+  lang,
+  price,
+  buyers,
+  goal,
+  item,
+}: {
+  lang: Lang;
+  price: number;
+  buyers: number;
+  goal: number;
+  item: "bread" | "shoe";
+}) {
+  const coins = price * buyers;
+  const label = txt(
+    `${coinsText(price, lang)} each, ${buyers} buyers, ${coinsText(coins, lang)}`,
+    `${coinsText(price, lang)} pro Stück, ${buyers} Käufer, ${coinsText(coins, lang)}`,
+    `${coinsText(price, lang)} za sztukę, ${buyers} kupujących, ${coinsText(coins, lang)}`,
+    lang,
   );
-}
-
-export function BusinessChoiceDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Oba modele biznesowe mogą odnieść sukces"
-      : lang === "de"
-        ? "Beide Geschäftsmodelle können erfolgreich sein"
-        : "Both business models can succeed";
-  const mainTitle =
-    lang === "pl"
-      ? "Wybór Twojej drogi"
-      : lang === "de"
-        ? "Die Wahl des Weges"
-        : "Choosing Your Way";
-  const line1 =
-    lang === "pl"
-      ? "Małe sprzedaże: wielu klientów"
-      : lang === "de"
-        ? "Kleine Verkäufe: viele Kunden"
-        : "Small sales: many buyers";
-  const line2 =
-    lang === "pl"
-      ? "Duże sprzedaże: cierpliwość, kunszt"
-      : lang === "de"
-        ? "Große Verkäufe: Geduld, Können"
-        : "Big sales: skill, patience";
-  const outcome =
-    lang === "pl"
-      ? "Oba sposoby działają!"
-      : lang === "de"
-        ? "Beide Wege funktionieren!"
-        : "Both ways can work!";
-
+  const hit = coins === goal;
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={80} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="480"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="240" y="40" textAnchor="middle" fill="#23383f" fontSize={16} fontWeight="bold">
-          {mainTitle}
-        </text>
-        <text x="240" y="80" textAnchor="middle" fill="#475569" fontSize={14}>
-          {line1}
-        </text>
-        <text x="240" y="120" textAnchor="middle" fill="#475569" fontSize={14}>
-          {line2}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={220} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="200"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="100" y="25" textAnchor="middle" fill="#15803d" fontSize={14} fontWeight="bold">
-            {outcome}
-          </text>
-        </Pop>
-      )}
-    </DiagramCanvas>
+    <svg className="diagram" viewBox="0 0 640 280" role="img" aria-label={label}>
+      <rect
+        x="14"
+        y="14"
+        width="170"
+        height="252"
+        rx="22"
+        fill="var(--color-surface)"
+        stroke="var(--color-choice-border)"
+        strokeWidth="3"
+      />
+      <Obj name={item} x={42} y={50} w={114} />
+      <PriceTag x={24} y={150} w={150} h={52} size={26}>
+        {coinsText(price, lang)}
+      </PriceTag>
+      <text x="99" y="238" textAnchor="middle" fontSize="23" className="ticketsize-note">
+        {txt("Price", "Preis", "Cena", lang)}
+      </text>
+
+      <rect
+        x="204"
+        y="14"
+        width="212"
+        height="252"
+        rx="22"
+        fill="var(--color-surface)"
+        stroke="var(--color-choice-border)"
+        strokeWidth="3"
+      />
+      <Buyers
+        {...centered(204, 212, buyers, 6, buyers <= 3 ? 56 : 28, 1.1)}
+        count={buyers}
+        cols={6}
+      />
+      <text x="310" y="238" textAnchor="middle" fontSize="23" className="ticketsize-note">
+        {txt("Buyers", "Käufer", "Kupujący", lang)}: {buyers}
+      </text>
+
+      <rect
+        x="436"
+        y="14"
+        width="190"
+        height="252"
+        rx="22"
+        fill={hit ? "var(--color-teal-tint)" : "var(--color-surface)"}
+        stroke={hit ? "var(--color-teal)" : "var(--color-choice-border)"}
+        strokeWidth="3"
+      />
+      <CoinGrid {...centered(436, 190, coins, 6, 26, 1.1)} count={coins} cols={6} />
+      <text x="531" y="238" textAnchor="middle" fontSize="23" className="ticketsize-note">
+        {txt("Coins", "Münzen", "Monety", lang)}: {coins} / {goal}
+      </text>
+    </svg>
   );
 }

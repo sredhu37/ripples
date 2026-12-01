@@ -1,12 +1,13 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  BeaRollsDiagram,
-  BusinessChoiceDiagram,
-  EqualEarningsDiagram,
+  BeaSalesDiagram,
+  BothWaysDiagram,
   MorningMarketDiagram,
-  SamBootsDiagram,
-  TicketSizeConceptDiagram,
+  SameCoinsDiagram,
+  SamSalesDiagram,
+  TicketSizeDiagram,
+  VolumeDiagram,
 } from "./ticketsize.diagrams";
 import { TicketBalanceToy } from "./ticketsize.toy";
 import "./ticketsize.css";
@@ -23,23 +24,28 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "ticketsize",
+  takeaway: T(
+    "Many small sales and a few big sales can earn the same coins.",
+    "Viele kleine Verkäufe und wenige große können gleich viele Münzen einbringen.",
+    "Wiele małych sprzedaży i kilka dużych mogą przynieść tyle samo monet.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "On Saturday morning, Bea and Sam open their shops side by side.",
-          "Am Samstagmorgen öffnen Bea und Sam ihre Läden nebeneinander.",
-          "W sobotni poranek Bea i Sam otwierają swoje sklepy tuż obok siebie.",
+          "On Saturday, Bea and Sam open their shops on Shop Lane.",
+          "Am Samstag öffnen Bea und Sam ihre Läden in der Ladenstraße.",
+          "W sobotę Bea i Sam otwierają swoje sklepy w Alei sklepów.",
         ),
         T(
-          "Bea has trays of warm sweet rolls ready for breakfast.",
-          "Bea hat Bleche voller warmer Brötchen fürs Frühstück parat.",
-          "Bea ma przygotowane na śniadanie blachy pełne ciepłych, słodkich bułek.",
+          "Bea is a baker. She has trays of warm sweet rolls.",
+          "Bea ist Bäckerin. Sie hat Bleche voller warmer Brötchen.",
+          "Bea jest piekarką. Ma blachy pełne ciepłych bułek.",
         ),
         T(
-          "Sam finishes polishing sturdy leather boots in his workshop.",
-          "Sam poliert in seiner Werkstatt feste Stiefel aus Leder.",
-          "Sam kończy polerować w swoim warsztacie solidne skórzane buty.",
+          "Sam is a shoemaker. He makes strong leather boots.",
+          "Sam ist Schuhmacher. Er macht feste Stiefel aus Leder.",
+          "Sam jest szewcem. Robi mocne skórzane buty.",
         ),
       ],
       MorningMarketDiagram,
@@ -47,194 +53,193 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "A long line of villagers stops by Bea's counter.",
-          "Eine lange Schlange von Leuten hält an Beas Theke.",
-          "Przed ladą Bei ustawia się długa kolejka mieszkańców.",
+          "Bea sells every roll for 1 coin.",
+          "Bea verkauft jedes Brötchen für 1 Münze.",
+          "Bea sprzedaje każdą bułkę za 1 monetę.",
         ),
         T(
-          "Each sweet roll costs only 1 coin.",
-          "Jedes süße Brötchen kostet nur 1 Münze.",
-          "Każda słodka bułka kosztuje tylko 1 monetę.",
+          "30 villagers line up. Each one buys 1 roll.",
+          "30 Leute stellen sich an. Jeder kauft 1 Brötchen.",
+          "30 mieszkańców staje w kolejce. Każdy kupuje 1 bułkę.",
         ),
-        T(
-          "Bea greets 30 customers and sells 30 rolls, earning 30 coins in total.",
-          "Bea bedient 30 Leute und verkauft 30 Brötchen für insgesamt 30 Münzen.",
-          "Bea wita 30 klientów i sprzedaje 30 bułek, zarabiając łącznie 30 monet.",
-        ),
+        T("Bea collects 30 coins.", "Bea bekommt 30 Münzen.", "Bea dostaje 30 monet."),
       ],
-      BeaRollsDiagram,
+      BeaSalesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Across the lane, Sam works quietly at his bench.",
-          "Gegenüber arbeitet Sam ruhig an seiner Werkbank.",
-          "Po drugiej stronie uliczki Sam spokojnie pracuje przy swoim stole.",
+          "Mayor Moss needs strong boots for riding.",
+          "Bürgermeister Moss braucht feste Stiefel zum Reiten.",
+          "Burmistrz Moss potrzebuje mocnych butów do jazdy konnej.",
         ),
         T(
-          "Mayor Moss walks in looking for sturdy riding boots.",
-          "Bürgermeister Moss kommt herein und sucht feste Reitstiefel.",
-          "Burmistrz Moss wchodzi w poszukiwaniu solidnych butów do jazdy konnej.",
+          "Sam sells one pair for 30 coins.",
+          "Sam verkauft ein Paar für 30 Münzen.",
+          "Sam sprzedaje jedną parę za 30 monet.",
         ),
         T(
-          "Sam sells one custom pair to Moss for 30 coins.",
-          "Sam verkauft ein maßgefertigtes Paar an Moss für 30 Münzen.",
-          "Sam sprzedaje Mossowi jedną parę butów na zamówienie za 30 monet.",
+          "Moss pays. Sam collects 30 coins.",
+          "Moss bezahlt. Sam bekommt 30 Münzen.",
+          "Moss płaci. Sam dostaje 30 monet.",
         ),
       ],
-      SamBootsDiagram,
+      SamSalesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "At sunset, Bea and Sam count up their day's sales.",
-          "Bei Sonnenuntergang zählen Bea und Sam ihren Tagesumsatz.",
-          "O zachodzie słońca Bea i Sam podliczają swój dzienny utarg.",
+          "At sunset, Bea counts her coins. She has 30.",
+          "Bei Sonnenuntergang zählt Bea ihre Münzen. Es sind 30.",
+          "O zachodzie Bea liczy swoje monety. Jest ich 30.",
         ),
         T(
-          "Bea earned 30 coins. Sam earned 30 coins.",
-          "Bea hat 30 Münzen eingenommen. Sam hat 30 Münzen eingenommen.",
-          "Bea zarobiła 30 monet. Sam zarobił 30 monet.",
+          "Sam counts his coins. He has 30 too!",
+          "Sam zählt seine Münzen. Er hat auch 30!",
+          "Sam liczy swoje monety. On też ma 30!",
         ),
         T(
-          "Both businesses made the exact same total money from very different items!",
-          "Beide Betriebe haben genau dieselbe Summe mit ganz anderen Waren erzielt!",
-          "Obie firmy zarobiły dokładnie taką samą kwotę na zupełnie innych towarach!",
+          "Two very different shops, the same 30 coins.",
+          "Zwei ganz verschiedene Läden, dieselben 30 Münzen.",
+          "Dwa zupełnie różne sklepy, te same 30 monet.",
         ),
       ],
-      EqualEarningsDiagram,
+      SameCoinsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The price of a single purchase is called the *ticket size*.",
-          "Der Preis eines einzelnen Einkaufs heißt *Ticketgröße*.",
-          "Cena pojedynczego zakupu to *wartość transakcji* (cena jednostkowa).",
+          "The price of one sale has a name. It is called the *ticket size*.",
+          "Der Preis eines Verkaufs hat einen Namen. Er heißt *Ticketgröße*.",
+          "Cena jednej sprzedaży ma swoją nazwę. To *wartość transakcji*.",
         ),
         T(
-          "Bea had a small ticket size of 1 coin. Sam had a big ticket size of 30 coins.",
-          "Bea hatte eine kleine Ticketgröße von 1 Münze; Sam eine große von 30 Münzen.",
-          "Bea miała małą wartość transakcji (1 moneta), a Sam dużą (30 monet).",
+          "Bea's ticket size is small: 1 coin.",
+          "Beas Ticketgröße ist klein: 1 Münze.",
+          "Wartość transakcji Bei jest mała: 1 moneta.",
         ),
         T(
-          "The total number of items sold is called the *volume*.",
-          "Die Gesamtzahl aller verkauften Stücke nennt man *Menge*.",
-          "Łączna liczba sprzedanych sztuk to *wolumen* (ilość).",
-        ),
-        T(
-          "Bea had high volume of 30 rolls, while Sam had low volume of 1 pair.",
-          "Bea hatte eine hohe Menge von 30 Brötchen, Sam eine niedrige von 1 Paar.",
-          "Bea miała wysoki wolumen (30 bułek), podczas gdy Sam miał niski wolumen (1 para butów).",
+          "Sam's ticket size is big: 30 coins.",
+          "Sams Ticketgröße ist groß: 30 Münzen.",
+          "Wartość transakcji Sama jest duża: 30 monet.",
         ),
       ],
-      TicketSizeConceptDiagram,
+      TicketSizeDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Selling with small prices means serving a huge crowd quickly.",
-          "Kleine Preise bedeuten, dass man viele Leute schnell bedienen muss.",
-          "Sprzedaż tanich produktów oznacza szybką obsługę dużej rzeszy klientów.",
+          "How many things a shop sells has a name too. It is called the *volume*.",
+          "Wie viele Dinge ein Laden verkauft, hat auch einen Namen: die *Menge*.",
+          "Liczba sprzedanych rzeczy też ma nazwę. To *wolumen*.",
         ),
         T(
-          "Selling with big prices means taking time to build exceptional quality.",
-          "Große Preise verlangen Zeit, Sorgfalt und besonders hohe Qualität.",
-          "Sprzedaż drogich produktów wymaga czasu na stworzenie wyjątkowej jakości.",
+          "Bea sold 30 rolls. That is a high volume.",
+          "Bea hat 30 Brötchen verkauft. Das ist eine hohe Menge.",
+          "Bea sprzedała 30 bułek. To duży wolumen.",
         ),
         T(
-          "Both business models can thrive when planned carefully.",
-          "Beide Geschäftsmodelle können gut funktionieren, wenn man sie klug plant.",
-          "Oba modele biznesowe mogą doskonale działać, jeśli są mądrze zaplanowane.",
+          "Sam sold 1 pair of boots. That is a low volume.",
+          "Sam hat 1 Paar Stiefel verkauft. Das ist eine niedrige Menge.",
+          "Sam sprzedał 1 parę butów. To mały wolumen.",
         ),
       ],
-      BusinessChoiceDiagram,
+      VolumeDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Small price, many sales. Big price, few sales.",
+          "Kleiner Preis, viele Verkäufe. Großer Preis, wenige Verkäufe.",
+          "Mała cena, dużo sprzedaży. Duża cena, mało sprzedaży.",
+        ),
+        T(
+          "Ticket size times volume gives all the coins.",
+          "Ticketgröße mal Menge ergibt alle Münzen.",
+          "Wartość transakcji razy wolumen daje wszystkie monety.",
+        ),
+        T(
+          "Two different ways can bring the same coins.",
+          "Zwei verschiedene Wege können gleich viele Münzen bringen.",
+          "Dwie różne drogi mogą przynieść tyle samo monet.",
+        ),
+      ],
+      BothWaysDiagram,
     ),
   ],
   toyIntro: T(
-    "Explore how small prices and big prices reach the same sales goal!",
-    "Erkunde, wie kleine und große Preise dasselbe Umsatzziel erreichen können!",
-    "Sprawdź, jak małe ceny i duże ceny mogą osiągnąć ten sam cel sprzedażowy!",
+    "Change the price. How many buyers does the shop need for the same coins?",
+    "Ändere den Preis. Wie viele Käufer braucht der Laden für gleich viele Münzen?",
+    "Zmień cenę. Ilu kupujących potrzebuje sklep, żeby zarobić tyle samo monet?",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is the difference between ticket size and volume in business?",
-        "Was ist der Unterschied zwischen Ticketgröße und Menge im Geschäft?",
-        "Jaka jest różnica między ceną jednostkową (ticket size) a wolumenem (volume) w biznesie?",
+        "What is the ticket size of a sale?",
+        "Was ist die Ticketgröße eines Verkaufs?",
+        "Czym jest wartość transakcji?",
       ),
       options: [
         {
           text: T(
-            "Ticket size is price per sale, volume is how many are sold",
-            "Ticketgröße ist der Preis pro Verkauf, Menge ist die Verkaufszahl",
-            "Cena jednostkowa to cena za sztukę, a wolumen to liczba sprzedanych sztuk",
+            "How many things the shop sells",
+            "Wie viele Dinge der Laden verkauft",
+            "Ile rzeczy sprzedaje sklep",
           ),
+        },
+        {
+          text: T("The price of one sale", "Der Preis eines Verkaufs", "Cena jednej sprzedaży"),
           correct: true,
         },
         {
           text: T(
-            "Ticket size is the shop size, volume is how loud the music is",
-            "Ticketgröße ist die Ladengröße, Menge ist die Musiklautstärke",
-            "Ticket size to rozmiar sklepu, a wolumen to głośność muzyki",
-          ),
-        },
-        {
-          text: T(
-            "Volume is the price, ticket size is the customer age",
-            "Menge ist der Preis, Ticketgröße ist das Alter der Kunden",
-            "Wolumen to cena, a ticket size to wiek klienta",
+            "How big the shop sign is",
+            "Wie groß das Ladenschild ist",
+            "Jak duży jest szyld sklepu",
           ),
         },
       ],
       hint: T(
-        "Ticket size is the average price of one sale. Volume is the count of items sold.",
-        "Die Ticketgröße ist der Preis eines einzelnen Verkaufs. Menge ist die Stückzahl.",
-        "Cena jednostkowa to średnia wartość jednej sprzedaży. Wolumen to liczba sprzedanych produktów.",
+        "Ticket size is the price of one sale. How many are sold is the volume.",
+        "Die Ticketgröße ist der Preis eines Verkaufs. Wie viele verkauft werden, ist die Menge.",
+        "Wartość transakcji to cena jednej sprzedaży. Ile sprzedano, to wolumen.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Bea sells 20 rolls at 2 coins each. Sam sells 2 boots at 20 coins each. Who has higher sales?",
-        "Bea verkauft 20 Brötchen für je 2 Münzen. Sam verkauft 2 Stiefel für je 20 Münzen. Wer hat mehr Umsatz?",
-        "Bea sprzedaje 20 bułek po 2 monety. Sam sprzedaje 2 pary butów po 20 monet. Kto ma wyższy przychód?",
+        "Bea sells 20 rolls at 2 coins each. Sam sells 2 boots at 20 coins each. Who earns more?",
+        "Bea verkauft 20 Brötchen für je 2 Münzen. Sam verkauft 2 Paar Stiefel für je 20 Münzen. Wer verdient mehr?",
+        "Bea sprzedaje 20 bułek po 2 monety. Sam sprzedaje 2 pary butów po 20 monet. Kto zarabia więcej?",
       ),
       options: [
         {
-          text: T("Bea has higher sales", "Bea hat mehr Umsatz", "Bea ma wyższy przychód"),
-        },
-        {
-          text: T("Sam has higher sales", "Sam hat mehr Umsatz", "Sam ma wyższy przychód"),
-        },
-        {
-          text: T(
-            "Both have the same sales",
-            "Beide haben den gleichen Umsatz",
-            "Oboje osiągnęli taki sam przychód",
-          ),
+          text: T("They earn the same", "Beide verdienen gleich viel", "Zarabiają tyle samo"),
           correct: true,
         },
+        { text: T("Bea earns more", "Bea verdient mehr", "Bea zarabia więcej") },
+        { text: T("Sam earns more", "Sam verdient mehr", "Sam zarabia więcej") },
       ],
       hint: T(
-        "Bea: 20 times 2 equals 40 coins. Sam: 2 times 20 equals 40 coins. Both reach 40 coins.",
-        "Bea: 20 mal 2 ergibt 40 Münzen. Sam: 2 mal 20 ergibt 40 Münzen. Beide erreichen 40 Münzen.",
-        "Bea: 20 razy 2 to 40 monet. Sam: 2 razy 20 to 40 monet. Oboje osiągają 40 monet.",
+        "Bea: 20 times 2 is 40 coins. Sam: 2 times 20 is 40 coins. The same!",
+        "Bea: 20 mal 2 sind 40 Münzen. Sam: 2 mal 20 sind 40 Münzen. Gleich viele!",
+        "Bea: 20 razy 2 to 40 monet. Sam: 2 razy 20 to 40 monet. Tyle samo!",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Sam wants to earn 18 coins by selling 3 pairs of shoes. What price must he charge for each pair?",
-        "Sam will 18 Münzen einnehmen und verkauft 3 Paar Schuhe. Welchen Preis muss er pro Paar verlangen?",
-        "Sam chce zarobić 18 monet, sprzedając 3 pary butów. Jaką cenę musi ustalić za każdą parę?",
+        "Sam sells 3 pairs of boots and wants 18 coins. What price must one pair have?",
+        "Sam verkauft 3 Paar Stiefel und will 18 Münzen. Welchen Preis braucht ein Paar?",
+        "Sam sprzedaje 3 pary butów i chce zarobić 18 monet. Jaką cenę ma mieć jedna para?",
       ),
       Widget,
       hint: T(
-        "Divide 18 coins by 3 pairs of shoes: Sam must set the price slider to 6 coins.",
-        "Teile 18 Münzen durch 3 Paar Schuhe: Sam muss den Schieberegler auf 6 Münzen stellen.",
-        "Podziel 18 monet przez 3 pary butów: Sam musi ustawić suwak ceny na 6 monet.",
+        "3 pairs must bring 18 coins. Share 18 coins between 3 pairs: 6 coins each.",
+        "3 Paar sollen 18 Münzen bringen. Teile 18 Münzen auf 3 Paar auf: 6 Münzen pro Paar.",
+        "3 pary mają dać 18 monet. Podziel 18 monet na 3 pary: po 6 monet.",
       ),
     },
   ],
