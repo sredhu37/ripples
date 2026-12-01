@@ -1,48 +1,52 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  BondScrollDiagram,
-  CouponPayoutDiagram,
+  CouponDiagram,
   HarborWallDiagram,
-  SovereignBondDiagram,
-  ZinsWippeDiagram,
+  LoanDiagram,
+  MaturityDiagram,
+  PriceDiagram,
+  RiskDiagram,
 } from "./bonds.diagrams";
 import { BondsToy } from "./bonds.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
-
 function Toy({ lang, onDone }: ToyProps) {
   return <BondsToy lang={lang} onDone={onDone} />;
 }
-
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <BondsToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <BondsToy lang={lang} mode="quiz" onDone={(correct) => onAnswer(correct ?? false)} />;
 }
 
 export const lesson: Lesson = {
   id: "bonds",
+  takeaway: T(
+    "A bond is a loan to Ripple Town. Rising new rates can make old bonds cost less.",
+    "Eine Anleihe ist ein Kredit an Ripple Town. Steigende neue Zinsen können alte Anleihen billiger machen.",
+    "Obligacja to pożyczka dla Ripple Town. Rosnące nowe stopy mogą obniżyć cenę starych obligacji.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Mayor Moss needs one hundred coins to construct a protective stone harbor wall.",
-          "Bürgermeister Moss benötigt hundert Münzen, um eine schützende Steinmauer am Hafen zu bauen.",
-          "Burmistrz Moss potrzebuje stu monet, aby zbudować ochronny kamienny falochron w porcie.",
+          "Mayor Moss wants a wall for Ripple Town's boats.",
+          "Bürgermeister Moss möchte eine Mauer für die Boote von Ripple Town.",
+          "Burmistrz Moss chce muru dla łodzi z Ripple Town.",
         ),
         T(
-          "The wall will shield fishing boats from crashing ocean waves for generations.",
-          "Die Mauer wird Fischerboote über Generationen vor krachenden Meereswellen schützen.",
-          "Mur ochroni łodzie rybackie przed potężnymi falami oceanu przez całe pokolenia.",
+          "The wall needs many stones and many coins.",
+          "Die Mauer braucht viele Steine und viele Münzen.",
+          "Mur potrzebuje wielu kamieni i wielu monet.",
         ),
         T(
-          "The town cannot sell stock shares because public harbor walls belong to all citizens.",
-          "Die Stadt kann keine Aktien verkaufen, da öffentliche Mauern allen Bürgern gehören.",
-          "Miasteczko nie może sprzedać akcji, ponieważ publiczny falochron należy do wszystkich mieszkańców.",
+          "Everyone will use it, even people without boats.",
+          "Alle werden sie nutzen, auch Menschen ohne Boote.",
+          "Wszyscy będą z niego korzystać, także ludzie bez łodzi.",
         ),
         T(
-          "Instead, Town Hall issues a three-year loan certificate called a *bond*.",
-          "Stattdessen gibt das Rathaus eine dreijährige Kreditschuldverschreibung heraus: eine *Anleihe*.",
-          "Zamiast tego ratusz emituje trzyletni dokument dłużny zwany *obligacją*.",
+          "The town starts a *town project*.",
+          "Die Stadt beginnt ein *Stadtprojekt*.",
+          "Miasto rozpoczyna *projekt miasta*.",
         ),
       ],
       HarborWallDiagram,
@@ -50,276 +54,288 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Sam lends one hundred coins to Town Hall and receives a formal parchment scroll.",
-          "Sam leiht dem Rathaus hundert Münzen und erhält eine feierliche Pergamentrolle.",
-          "Sam pożycza ratuszowi sto monet i w zamian otrzymuje oficjalny pergaminowy dokument.",
+          "Sam has saved one hundred coins.",
+          "Sam hat hundert Münzen gespart.",
+          "Sam zaoszczędził sto monet.",
+        ),
+        T("He lends them to Town Hall.", "Er leiht sie dem Rathaus.", "Pożycza je ratuszowi."),
+        T(
+          "Town Hall gives Sam a paper promise.",
+          "Das Rathaus gibt Sam ein schriftliches Versprechen.",
+          "Ratusz daje Samowi pisemną obietnicę.",
         ),
         T(
-          "Attached to the bottom of the scroll are three detachable paper tickets called *coupons*.",
-          "Unten an der Rolle hängen drei abreißbare Papierscheine, sogenannte *Kupons*.",
-          "Na dole pergaminu znajdują się trzy odrywane odcinki zwane *kuponami*.",
-        ),
-        T(
-          "Every year on Harvest Day, Sam tears off one coupon. He gets five coins of interest.",
-          "An jedem jährlichen Erntetag reißt Sam einen Kupon ab und erhält fünf Münzen Zinsen.",
-          "W każde doroczne Święto Plonów Sam odrywa jeden kupon i otrzymuje pięć monet odsetek.",
-        ),
-        T(
-          "After three years (*maturity*), Town Hall will return the full one hundred coins.",
-          "Nach drei Jahren (*Laufzeit*) zahlt das Rathaus die gesamten hundert Münzen zurück.",
-          "Po trzech latach (*termin wykupu*) ratusz odda Samowi całe sto monet pożyczonego kapitału.",
+          "This loan paper is called a *bond*.",
+          "Dieses Darlehenspapier heißt *Anleihe*.",
+          "Ten papier pożyczkowy nazywa się *obligacją*.",
         ),
       ],
-      BondScrollDiagram,
+      LoanDiagram,
     ),
     animatedBeat(
       [
         T(
-          "When Harvest Day arrives, the church bells ring across Ripple Town.",
-          "Als der Erntetag kommt, läuten die Kirchenglocken über Ripple Town.",
-          "Gdy nadchodzi Święto Plonów, dzwony rozbrzmiewają nad całym Ripple Town.",
+          "Each year, Town Hall pays Sam five coins.",
+          "Jedes Jahr zahlt das Rathaus Sam fünf Münzen.",
+          "Co roku ratusz płaci Samowi pięć monet.",
         ),
         T(
-          "Sam presents the first coupon ticket at the Town Hall teller window.",
-          "Sam legt den ersten Kupon am Schalter des Rathauses vor.",
-          "Sam stawia się w okienku ratusza z pierwszym kuponem odsetkowym.",
+          "The five coins are called *interest*.",
+          "Die fünf Münzen heißen *Zinsen*.",
+          "Te pięć monet to *odsetki*.",
         ),
         T(
-          "The teller hands Sam five shiny coins without asking about tax harvests.",
-          "Der Kassierer händigt Sam fünf glänzende Münzen aus, egal wie die Steuern ausfallen.",
-          "Urzędnik wręcza Samowi pięć lśniących monet bez względu na to, ile podatków zebrało miasto.",
+          "Sam gets them because he waited for his coins.",
+          "Sam bekommt sie, weil er auf seine Münzen wartet.",
+          "Sam dostaje je, ponieważ czeka na swoje monety.",
         ),
         T(
-          "Unlike stock dividends that swing with profits, bond coupons are legally fixed promises.",
-          "Anders als schwankende Dividenden sind Anleihekupons gesetzlich feste Zusagen.",
-          "W przeciwieństwie do dywidend z akcji, kupony z obligacji są prawnie gwarantowaną obietnicą wypłaty.",
+          "A bond can have a fixed interest payment.",
+          "Eine Anleihe kann feste Zinsen haben.",
+          "Obligacja może mieć stałe odsetki.",
         ),
       ],
-      CouponPayoutDiagram,
+      CouponDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Existing bonds can be traded among citizens on the town exchange.",
-          "Bestehende Anleihen können zwischen Bürgern an der Börse gehandelt werden.",
-          "Istniejące obligacje mogą być sprzedawane innym mieszkańcom na giełdzie miejskiej.",
+          "Sam waits until the promised day arrives.",
+          "Sam wartet, bis der versprochene Tag kommt.",
+          "Sam czeka, aż nadejdzie obiecany dzień.",
         ),
         T(
-          "The Town Bank raises interest on new accounts to eight percent. Old bonds look weak.",
-          "Erhöht die Bank den Zins auf Neuanlagen auf acht Prozent, wirken alte Anleihen unattraktiv.",
-          "Bank Miejski podnosi oprocentowanie nowych lokat do ośmiu procent. Stare obligacje wyglądają słabo.",
+          "After three years, Town Hall returns his coins.",
+          "Nach drei Jahren gibt das Rathaus seine Münzen zurück.",
+          "Po trzech latach ratusz oddaje jego monety.",
         ),
         T(
-          "Nobody pays one hundred coins for an old paper that pays only five coins.",
-          "Niemand zahlt hundert Münzen für ein altes Papier, das nur fünf Münzen Zinsen abwirft.",
-          "Nikt nie chce płacić stu monet za stary papier, który daje tylko pięć monet rocznie.",
+          "That final day is called *maturity*.",
+          "Dieser letzte Tag heißt *Laufzeitende*.",
+          "Ten ostatni dzień nazywa się *termin wykupu*.",
         ),
         T(
-          "To sell, the price tag must tilt down to eighty-five coins: this is *die Zins-Wippe*.",
-          "Um zu verkaufen, muss der Preis auf fünfundachtzig Münzen sinken: das ist *die Zins-Wippe*.",
-          "Aby sprzedać obligację, cena musi spaść do osiemdziesięciu pięciu monet. Tak działa *huśtawka stóp i cen (Zins-Wippe)*.",
+          "Sam received interest and his loan back.",
+          "Sam bekam Zinsen und sein Darlehen zurück.",
+          "Sam dostał odsetki i zwrot pożyczki.",
         ),
       ],
-      ZinsWippeDiagram,
+      MaturityDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Governments and cities around the world borrow trillions through sovereign bonds.",
-          "Staaten und Städte weltweit leihen sich Billionen über Staatsanleihen.",
-          "Rządy i miasta na całym świecie pożyczają miliardy, emitując obligacje skarbowe i komunalne.",
+          "Later, the Town Bank offers higher interest.",
+          "Später bietet die Stadtbank höhere Zinsen an.",
+          "Później Bank Miejski oferuje wyższe odsetki.",
         ),
         T(
-          "Bonds fund high-speed railways, schools, solar farms, and hospital research.",
-          "Anleihen finanzieren ICE-Trassen, Schulen, Solarparks und Kliniken.",
-          "Obligacje finansują szybkie koleje, nowoczesne szkoły, farmy wiatrowe i szpitale.",
+          "New bonds now pay more than Sam's old bond.",
+          "Neue Anleihen zahlen jetzt mehr als Sams alte Anleihe.",
+          "Nowe obligacje płacą więcej niż stara obligacja Sama.",
         ),
         T(
-          "Savers lend their coins knowing they will receive predictable coupons and their money back.",
-          "Sparer leihen ihr Geld und wissen, dass sie planbare Zinsen und ihren Einsatz zurückbekommen.",
-          "Oszczędzający pożyczają kapitał, wiedząc, że otrzymają przewidywalne odsetki i zwrot pożyczonej kwoty.",
+          "A buyer may pay fewer coins for Sam's bond.",
+          "Ein Käufer zahlt vielleicht weniger Münzen für Sams Anleihe.",
+          "Kupujący może zapłacić mniej monet za obligację Sama.",
         ),
         T(
-          "Bonds form the quiet backbone of the global financial system.",
-          "Anleihen bilden das verlässliche Rückgrat des weltweiten Finanzsystems.",
-          "Obligacje tworzą stabilny, bezpieczny fundament całego globalnego systemu finansowego.",
+          "Rates rise, so the old bond price falls.",
+          "Zinsen steigen, also fällt der Preis der alten Anleihe.",
+          "Stopy rosną, więc cena starej obligacji spada.",
         ),
       ],
-      SovereignBondDiagram,
+      PriceDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "A bond is a promise to repay a loan.",
+          "Eine Anleihe ist ein Versprechen, ein Darlehen zurückzuzahlen.",
+          "Obligacja to obietnica zwrotu pożyczki.",
+        ),
+        T(
+          "Promises can be broken when money runs out.",
+          "Versprechen können brechen, wenn das Geld ausgeht.",
+          "Obietnice mogą pęknąć, gdy kończą się pieniądze.",
+        ),
+        T(
+          "That chance is called *risk*.",
+          "Diese Möglichkeit heißt *Risiko*.",
+          "Ta możliwość nazywa się *ryzykiem*.",
+        ),
+        T(
+          "Sam checks who makes the promise before lending.",
+          "Sam prüft, wer das Versprechen gibt, bevor er leiht.",
+          "Sam sprawdza, kto składa obietnicę, zanim pożyczy.",
+        ),
+      ],
+      RiskDiagram,
+      "think",
     ),
   ],
   toyIntro: T(
-    "Tear off coupon tickets to collect fixed interest, and tilt the seesaw by changing bank interest.",
-    "Reiße Kupons ab, um Zinsen einzulösen, und bewege die Zins-Wippe mit dem Bankzins.",
-    "Oderwij kupony, by odebrać stałe odsetki, i obserwuj ruch huśtawki cenowej przy zmianie stóp bankowych.",
+    "Collect an interest payment, then move the bank rate and watch the bond price.",
+    "Hole eine Zinszahlung und bewege dann den Bankzins. Schau auf den Anleihepreis.",
+    "Odbierz odsetki, potem zmień stopę bankową i obserwuj cenę obligacji.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is the main difference between buying a bond and buying a stock share?",
-        "Was ist der Hauptunterschied zwischen dem Kauf einer Anleihe und einer Aktie?",
-        "Jaka jest główna różnica między kupnem obligacji a kupnem akcji?",
+        "What does Sam do when he buys a bond?",
+        "Was macht Sam, wenn er eine Anleihe kauft?",
+        "Co robi Sam, gdy kupuje obligację?",
       ),
       options: [
         {
           text: T(
-            "A bond is a fixed-interest loan; a stock is part-ownership of a business",
-            "Eine Anleihe ist ein Kredit mit festen Zinsen, während eine Aktie Miteigentum bedeutet",
-            "Obligacja to pożyczka ze stałymi odsetkami, podczas gdy akcja to współwłasność przedsiębiorstwa",
+            "He lends coins to Town Hall",
+            "Er leiht dem Rathaus Münzen",
+            "Pożycza monety ratuszowi",
           ),
           correct: true,
         },
+        { text: T("He buys the harbor wall", "Er kauft die Hafenmauer", "Kupuje mur portowy") },
         {
           text: T(
-            "A bond can only be purchased by kings and sea captains",
-            "Eine Anleihe darf nur von Königen und Schiffskapitänen gekauft werden",
-            "Obligację mogą kupować wyłącznie królowie i kapitanowie statków",
-          ),
-        },
-        {
-          text: T(
-            "A bond turns into real gold if buried underground for ten years",
-            "Eine Anleihe wird zu echtem Gold, wenn man sie zehn Jahre vergräbt",
-            "Obligacja zamienia się w prawdziwe złoto, jeśli zakopiesz ją w ziemi na dziesięć lat",
+            "He gets free coins today",
+            "Er bekommt heute kostenlose Münzen",
+            "Dostaje dziś darmowe monety",
           ),
         },
       ],
       hint: T(
-        "When you buy a bond, you act as a lender to the town or company.",
-        "Wenn du eine Anleihe kaufst, bist du ein Geldgeber für die Stadt oder Firma.",
-        "Kupując obligację, stajesz się pożyczkodawcą dla miasta lub przedsiębiorstwa.",
+        "A bond is a loan. Sam gives coins now and expects them later.",
+        "Eine Anleihe ist ein Darlehen. Sam gibt jetzt Münzen und erwartet sie später zurück.",
+        "Obligacja jest pożyczką. Sam daje monety teraz i oczekuje ich później.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What happens to the market price of an older bond when bank interest rates rise?",
-        "Was passiert mit dem Marktpreis einer alten Anleihe, wenn die Zinsen bei der Bank steigen?",
-        "Co dzieje się z ceną rynkową starszej obligacji, gdy stopy procentowe w bankach rosną?",
+        "What can happen when new interest rates rise?",
+        "Was kann passieren, wenn neue Zinsen steigen?",
+        "Co może się stać, gdy rosną nowe stopy?",
       ),
       options: [
         {
           text: T(
-            "The price falls like a seesaw, because new accounts pay more interest",
-            "Der Preis sinkt wie auf einer Wippe, weil Neuanlagen höhere Zinsen bieten",
-            "Cena spada jak na huśtawce, ponieważ inwestorzy mogą zdobyć wyższe odsetki na nowych lokatach",
+            "Old bond prices can fall",
+            "Preise alter Anleihen können fallen",
+            "Ceny starych obligacji mogą spaść",
           ),
           correct: true,
         },
         {
           text: T(
-            "The price shoots straight to the moon",
-            "Der Preis schießt sofort bis zum Mond hinauf",
-            "Cena natychmiast wystrzeliwuje w kosmos",
+            "Every old bond disappears",
+            "Jede alte Anleihe verschwindet",
+            "Każda stara obligacja znika",
           ),
         },
         {
           text: T(
-            "The paper scroll dissolves into thin air",
-            "Die Pergamentrolle löst sich in Luft auf",
-            "Pergaminowy dokument natychmiast ulatnia się w powietrzu",
+            "The harbor wall grows taller",
+            "Die Hafenmauer wird höher",
+            "Mur portowy staje się wyższy",
           ),
         },
       ],
       hint: T(
-        "Remember die Zins-Wippe: when bank rates go up, existing bond prices tilt down.",
-        "Erinnere dich an die Zins-Wippe: Wenn Zinsen steigen, kippt der Preis nach unten.",
-        "Pamiętaj o huśtawce cenowej: gdy stopy procentowe rosną, cena starszych obligacji przechyla się w dół.",
+        "Buyers compare old payments with higher new payments.",
+        "Käufer vergleichen alte Zahlungen mit höheren neuen Zahlungen.",
+        "Kupujący porównują stare wypłaty z wyższymi nowymi wypłatami.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "The Town Bank raised interest rates to 7%. Adjust the rate slider so the bond price tilts below 100 coins.",
-        "Die Bank hob die Zinsen auf 7% an. Stelle den Schieber so ein, dass der Anleihepreis unter 100 Münzen sinkt.",
-        "Bank Miejski podniósł stopy procentowe do 7%. Przesuń suwak, aby cena obligacji spadła poniżej 100 monet.",
+        "Raise the bank rate until the bond costs less than one hundred coins.",
+        "Erhöhe den Bankzins, bis die Anleihe weniger als hundert Münzen kostet.",
+        "Podnieś stopę bankową, aż obligacja będzie kosztować mniej niż sto monet.",
       ),
       Widget,
       hint: T(
-        "Slide the bank interest slider to 7% or higher and tap check.",
-        "Schiebe den Bankzins auf 7% oder höher und tippe auf prüfen.",
-        "Przesuń suwak stóp bankowych na 7% lub więcej i naciśnij Sprawdź.",
+        "Set the bank rate to seven percent or more. Then press Check.",
+        "Stelle den Bankzins auf sieben Prozent oder mehr. Dann drücke Prüfen.",
+        "Ustaw stopę bankową na siedem procent lub więcej. Potem naciśnij Sprawdź.",
       ),
     },
   ],
   askDad: T(
-    "Papa, why do governments borrow money with bonds instead of just saving up coins before building bridges and schools?",
-    "Papa, warum leihen Regierungen Geld über Anleihen, anstatt jahrelang zu sparen, bevor sie Brücken und Schulen bauen?",
-    "Tato, dlaczego rządy pożyczają pieniądze emitując obligacje, zamiast najpierw latami oszczędzać na budowę mostów i szkół?",
+    "Papa, why might someone lend coins to a town instead of spending them today?",
+    "Papa, warum leiht jemand einer Stadt Münzen, statt sie heute auszugeben?",
+    "Tato, dlaczego ktoś pożycza monety miastu, zamiast wydać je dzisiaj?",
   ),
   realLife: {
-    title: {
-      en: "Government Securities and Sovereign Bonds in India",
-      de: "Bundesanleihen in Deutschland",
-      pl: "Obligacje Skarbowe w Polsce",
-    },
-    body: {
-      en: "In India, the Central Government issues Government Securities (G-Secs) through the Reserve Bank of India (RBI). Through RBI Retail Direct, everyday citizens can buy treasury bills and sovereign bonds directly, earning guaranteed coupon payments that fund highways, renewable power projects, and national infrastructure.",
-      de: "Die Bundesrepublik Deutschland gibt über die Deutsche Finanzagentur Staatsanleihen (Bundesanleihen) heraus. Sie gelten als eine der sichersten Geldanlagen der Welt und zahlen verlässliche Kupons garantiert durch deutsches Steueraufkommen.",
-      pl: "W Polsce Ministerstwo Finansów emituje Skarbowe Papiery Wartościowe (w tym obligacje detaliczne: stałoprocentowe, zmiennoprocentowe oraz indeksowane inflacją, np. 4-letnie COI czy 10-letnie EDO). Obywatele kupują obligacje skarbowe jako bezpieczną formę oszczędzania gwarantowaną w 100% przez państwo, a pozyskane środki finansują drogi, szpitale i infrastrukturę.",
-    },
+    title: T(
+      "German government bonds",
+      "Deutsche Bundesanleihen",
+      "Niemieckie obligacje państwowe",
+    ),
+    body: T(
+      "Germany issues government bonds through the Federal Republic of Germany Finance Agency. They are sold in euros. Buyers lend money to the state, which promises payments under the bond terms.",
+      "Deutschland gibt Staatsanleihen über die Finanzagentur des Bundes aus. Sie werden in Euro verkauft. Käufer leihen dem Staat Geld, der Zahlungen nach den Bedingungen der Anleihe verspricht.",
+      "Niemcy emitują obligacje państwowe przez Finansagentur des Bundes. Są sprzedawane w euro. Kupujący pożyczają pieniądze państwu, które obiecuje płatności zgodnie z warunkami obligacji.",
+    ),
   },
   factCard: {
     claims: [
       {
-        text: {
-          en: "Public finance acts authorize sovereign states to issue treasury bonds to fund public investments and state budget deficits.",
-          de: "Bundesanleihen werden von der Bundesrepublik Deutschland begeben, um staatliche Ausgaben und Investitionen zu decken.",
-          pl: "Ustawa o finansach publicznych upoważnia Ministra Finansów do emisji skarbowych papierów wartościowych na pokrycie potrzeb pożyczkowych budżetu państwa.",
-        },
-        source: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20091571240",
+        text: T(
+          "Germany's Finance Agency issues federal securities on behalf of the Federal Republic of Germany.",
+          "Die Finanzagentur des Bundes gibt Bundeswertpapiere im Auftrag der Bundesrepublik Deutschland aus.",
+          "Finanzagentur des Bundes emituje papiery wartościowe w imieniu Republiki Federalnej Niemiec.",
+        ),
+        source: "https://www.deutsche-finanzagentur.de/en",
       },
       {
-        text: {
-          en: "Bond statutes establish that a bond represents a formal acknowledgment of debt where the issuer commits to pay coupons and repay the principal.",
-          de: "Das BGB (§ 793) regelt Inhaberschuldverschreibungen als Verpflichtung zur Leistung an den jeweiligen Inhaber der Urkunde.",
-          pl: "Ustawa o obligacjach (art. 4) definiuje obligację jako papier wartościowy emitowany w serii, w którym emitent stwierdza, że jest dłużnikiem właściciela obligacji.",
-        },
-        source: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20150000238",
+        text: T(
+          "A bond is a debt security in which the issuer promises the holder a payment.",
+          "Eine Anleihe ist ein Schuldpapier, bei dem der Emittent dem Inhaber eine Zahlung verspricht.",
+          "Obligacja jest papierem dłużnym, w którym emitent obiecuje właścicielowi płatność.",
+        ),
+        source: "https://www.gesetze-im-internet.de/bgb/__793.html",
       },
       {
-        text: {
-          en: "Secondary bond exchange platforms allow market trading of fixed-income instruments between institutional and individual investors.",
-          de: "Die Börse Frankfurt und Handelsplätze für Rentenpapiere ermöglichen den vorzeitigen Verkauf von Anleihen zum Marktkurs.",
-          pl: "Rynek Catalyst prowadzony przez Giełdę Papierów Wartościowych w Warszawie (GPW) umożliwia obrót obligacjami skarbowymi, komunalnymi i korporacyjnymi.",
-        },
-        source: "https://gpwcatalyst.pl/o-rynku",
+        text: T(
+          "Bond prices and market interest rates generally move in opposite directions.",
+          "Anleihekurse und Marktzinsen bewegen sich im Allgemeinen in entgegengesetzte Richtungen.",
+          "Ceny obligacji i rynkowe stopy procentowe zwykle poruszają się w przeciwnych kierunkach.",
+        ),
+        source: "https://www.bundesbank.de/en/tasks/topics/interest-rate-risk-666976",
       },
       {
-        text: {
-          en: "Financial economics documents the inverse relationship between market interest rates and secondary market bond prices (bond duration).",
-          de: "Wirtschaftslexika und Aufsichten erklären, dass Anleihekurse bei steigenden Marktzinsen fallen und umgekehrt (Zinsänderungsrisiko).",
-          pl: "KNF i literatura finansowa wyjaśniają zjawisko ryzyka stopy procentowej: gdy rynkowe stopy procentowe rosną, rynkowa cena wyemitowanych wcześniej obligacji o stałym kuponie spada.",
-        },
-        source: "https://www.knf.gov.pl/dla_konsumenta/edukacja_finansowa",
+        text: T(
+          "German federal securities can be traded before their repayment date.",
+          "Deutsche Bundeswertpapiere können vor ihrem Rückzahlungstermin gehandelt werden.",
+          "Niemieckimi papierami federalnymi można handlować przed datą spłaty.",
+        ),
+        source: "https://www.deutsche-finanzagentur.de/en/federal-securities",
       },
       {
-        text: {
-          en: "National debt management agencies offer dedicated retail bond programs providing household savings protected by sovereign credit guarantees.",
-          de: "Die Deutsche Finanzagentur informiert Bürger über die Merkmale und Renditen von Bundeswertpapieren.",
-          pl: "Serwis Obligacji Skarbowych Ministerstwa Finansów umożliwia obywatelom zakup obligacji detalicznych z pełną gwarancją wypłaty kapitału przez Skarb Państwa.",
-        },
-        source: "https://www.obligacjeskarbowe.pl/",
+        text: T(
+          "The issuer's ability to repay is an important risk for bond holders.",
+          "Die Fähigkeit des Emittenten zur Rückzahlung ist ein wichtiges Risiko für Anleiheinhaber.",
+          "Zdolność emitenta do spłaty jest ważnym ryzykiem dla posiadaczy obligacji.",
+        ),
+        source:
+          "https://www.bafin.de/EN/Verbraucher/GeldanlageWertpapiere/Anleihen/anleihen_node_en.html",
       },
     ],
     simplified: [
-      {
-        en: "We explain bonds through a town hall scroll with physical tear-off coupons to build a harbor sea wall.",
-        de: "Wir erklären Anleihen anhand einer Pergamentrolle mit Abreißkupons, um den Bau einer Hafenmauer zu finanzieren.",
-        pl: "Wyjaśniamy istotę obligacji na przykładzie pergaminu z odrywanymi kuponami na budowę falochronu w porcie.",
-      },
-      {
-        en: "We introduce the inverse yield relationship through die Zins-Wippe (interest seesaw) to make bond math intuitive.",
-        de: "Wir veranschaulichen den Zins-Kurs-Zusammenhang mit der Zins-Wippe, damit Kinder das Prinzip spielerisch begreifen.",
-        pl: "Tłumaczymy relację między stopami a cenami obligacji za pomocą huśtawki (Zins-Wippe), by zjawisko było intuicyjne dla dziecka.",
-      },
-      {
-        en: "We distinguish loans (bonds) from co-ownership (stocks) by contrasting guaranteed coupons with profit-sharing dividends.",
-        de: "Wir unterscheiden Kredite (Anleihen) von Miteigentum (Aktien), indem wir feste Zinsen mit schwankenden Gewinnen vergleichen.",
-        pl: "Odróżniamy pożyczkę (obligację) od współwłasności (akcji), zestawiając gwarantowany kupon z zależną od zysku dywidendą.",
-      },
+      T(
+        "The story uses coins, a town, and a paper promise. Real bonds have different rules and terms.",
+        "Die Geschichte nutzt Münzen, eine Stadt und ein Papierversprechen. Echte Anleihen haben unterschiedliche Regeln und Bedingungen.",
+        "Historia używa monet, miasta i papierowej obietnicy. Prawdziwe obligacje mają różne zasady i warunki.",
+      ),
+      T(
+        "The toy shows a simple price rule. Real bond prices depend on more than one rate.",
+        "Das Spiel zeigt eine einfache Preisregel. Echte Anleihepreise hängen von mehr als einem Zinssatz ab.",
+        "Zabawka pokazuje prostą regułę ceny. Prawdziwe ceny obligacji zależą od więcej niż jednej stopy.",
+      ),
     ],
   },
 };

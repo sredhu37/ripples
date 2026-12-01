@@ -149,7 +149,27 @@ for (const id of LESSON_IDS) {
       // Toy screen: the quiz stays locked until the child plays.
       await expect(toy).toBeVisible();
       await expect(page.locator(".lesson-body .row.nav .btn:not(.btn-toy)")).toBeDisabled();
+      if (id === "bonds") {
+        await expect(toy.locator('input[type="range"]')).toBeVisible();
+        await expect(toy.getByRole("button").first()).toBeEnabled();
+      }
       expect(clicks).toBeGreaterThan(1);
     });
   }
 }
+
+test("gold toy: storm vault unlocks questions", async ({ page }) => {
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await fakeFamily(page, { kids: [{ lang: "en", badges: ["gold"], muted: true }] });
+  await openTrail(page);
+  await openLessonFromMap(page);
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  const toy = page.locator(".gold-toy");
+  for (let i = 0; i < MAX_STORY_STEPS && (await toy.count()) === 0; i += 1) await next.click();
+  const quiz = page.locator(".lesson-body .row.nav .btn:not(.btn-toy)");
+  await expect(quiz).toBeDisabled();
+  await toy.getByRole("button", { name: "Start storm", exact: true }).click();
+  for (let i = 0; i < 3; i += 1)
+    await toy.getByRole("button", { name: "Place one coin", exact: true }).click();
+  await expect(quiz).toBeEnabled();
+});
