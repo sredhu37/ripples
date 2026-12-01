@@ -23,18 +23,18 @@
 }
 
 .pr-tag.up {
-  background: #fde0c8;
-  border-color: var(--orange);
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent);
 }
 
 .pr-tag.same {
-  background: #dcf1de;
-  border-color: var(--green);
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal);
 }
 
 .pr-tag.down {
-  background: #d8eef2;
-  border-color: var(--teal);
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal);
 }
 
 .pr-say {
