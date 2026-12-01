@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  IsolatedTapesDiagram,
-  PacketSlicingDiagram,
-  NetworkRoutersDiagram,
-  TimBernersLeeWebDiagram,
-  UnderseaFiberCablesDiagram,
+  CablesDiagram,
+  PacketsDiagram,
+  RoutersDiagram,
+  SeparateRoomsDiagram,
+  WebDiagram,
 } from "./internet.diagrams";
 import { InternetToy } from "./internet.toy";
 
@@ -16,225 +16,246 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <InternetToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <InternetToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "internet",
+  takeaway: T(
+    "Anjali's picture travels as packets and returns in the right order.",
+    "Lenas Bild reist als Pakete und kommt in der richtigen Reihenfolge an.",
+    "Obrazek Mai podróżuje jako pakiety i wraca we właściwej kolejności.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "For decades, computers were massive machines locked in separate basement rooms.",
-          "Jahrzehntelang standen Computer als riesige Schränke in getrennten Kellerräumen.",
-          "Przez dziesięciolecia komputery były gigantycznymi maszynami zamkniętymi w osobnych salach piwnicznych.",
+          "Meet Anjali. She drew a sunny picture for Arjun.",
+          "Das ist Lena. Sie malte ein sonniges Bild für Jonas.",
+          "To Maja. Narysowała słoneczny obrazek dla Jana.",
         ),
         T(
-          "A scientist in London wanted data from Paris. Someone had to mail a heavy tape reel in a box.",
-          "Wollte ein Forscher in London Daten aus Paris, musste jemand schwere Magnetbänder per Post schicken.",
-          "Naukowiec z Londynu chciał dane z Paryża. Ktoś musiał wysłać pocztą ciężką szpulę z taśmą.",
+          "Their computers are in separate rooms.",
+          "Ihre Computer stehen in getrennten Zimmern.",
+          "Ich komputery stoją w osobnych pokojach.",
         ),
         T(
-          "Transferring records took days, and researchers could not collaborate on discoveries in real time.",
-          "Der Datentausch dauerte Tage, und Wissenschaftler konnten nicht gemeinsam forschen.",
-          "Przesyłanie informacji trwało całymi dniami, a badacze nie mogli współpracować na bieżąco w czasie rzeczywistym.",
+          "A tape in the post would take days.",
+          "Ein Band mit der Post würde Tage brauchen.",
+          "Taśma wysłana pocztą szłaby wiele dni.",
         ),
       ],
-      IsolatedTapesDiagram,
+      SeparateRoomsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In the 1960s, computer scientists invented a clever technique called *packet switching*.",
-          "In den 1960er-Jahren erfanden Informatiker eine clevere Methode namens *Paketvermittlung*.",
-          "W latach sześćdziesiątych XX wieku informatycy wymyślili pomysłową technikę zwaną *komutacją pakietów*.",
+          "Anjali's picture is too big for one tiny trip.",
+          "Lenas Bild ist zu groß für eine winzige Reise.",
+          "Obrazek Mai jest za duży na jedną małą podróż.",
         ),
         T(
-          "Computers slice a giant file into small digital parcels instead of sending it whole.",
-          "Statt eine riesige Datei auf einmal zu senden, zerlegen Rechner Nachrichten in kleine digitale Päckchen.",
-          "Zamiast przesyłać ogromny plik w całości, komputery dzielą wiadomości na małe paczki cyfrowe zwane pakietami.",
+          "Her computer cuts it into small pieces.",
+          "Ihr Computer teilt es in kleine Stücke.",
+          "Jej komputer dzieli go na małe części.",
         ),
+        T("Each piece is a *packet*.", "Jedes Stück ist ein *Paket*.", "Każda część to *pakiet*."),
         T(
-          "Each packet gets a numbered stamp showing its destination address and its sequence number.",
-          "Jedes Paket erhält eine Nummer und die genaue Zieladresse aufgestempelt.",
-          "Każdy pakiet otrzymuje stempel z adresem docelowym oraz numerem porządkowym w kolejce.",
+          "This clever trip is called *packet switching*.",
+          "Diese kluge Reise heißt *Paketvermittlung*.",
+          "Taka sprytna podróż to *komutacja pakietów*.",
         ),
       ],
-      PacketSlicingDiagram,
+      PacketsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Specialized computers called routers direct these packets across thousands of different cables.",
-          "Spezielle Knotenrechner namens Router leiten diese Pakete über tausende Leitungen weiter.",
-          "Wyspecjalizowane komputery zwane routerami kierują tymi pakietami przez tysiące różnych kabli i łączy.",
+          "A *router* chooses where each packet goes next.",
+          "Ein *Router* wählt den nächsten Weg für jedes Paket.",
+          "*Router* wybiera kolejną drogę dla każdego pakietu.",
         ),
         T(
-          "One packet might zip through the North line while another races along the South line.",
-          "Ein Paket reist vielleicht über die Nordleitung, während ein anderes die Südroute nimmt.",
-          "Jeden pakiet może mknąć kablem północnym, podczas gdy inny leci trasą południową.",
+          "The three packets can use three paths.",
+          "Die drei Pakete können drei Wege nutzen.",
+          "Trzy pakiety mogą użyć trzech dróg.",
         ),
         T(
-          "At the destination, the receiving computer puts the numbered puzzle pieces back in perfect order.",
-          "Am Zielort setzt der Empfänger-Computer alle nummerierten Puzzlestücke passgenau zusammen.",
-          "U celu komputer odbiorcy układa ponumerowane klocki układanki z powrotem w nienagannym porządku.",
+          "One path can stop working.",
+          "Ein Weg kann einmal ausfallen.",
+          "Jedna droga może przestać działać.",
+        ),
+        T(
+          "The other paths still bring every piece home.",
+          "Die anderen Wege bringen trotzdem alle Stücke ans Ziel.",
+          "Inne drogi nadal dostarczają wszystkie części na miejsce.",
         ),
       ],
-      NetworkRoutersDiagram,
+      RoutersDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In 1989 at CERN in Switzerland, British scientist Tim Berners-Lee invented the *World Wide Web*.",
-          "1989 erfand der Brite Tim Berners-Lee am CERN in der Schweiz das *World Wide Web*.",
-          "W 1989 roku w CERN w Szwajcarii brytyjski fizyk Tim Berners-Lee stworzył *World Wide Web*.",
+          "In 1989, Tim Berners-Lee made the web at CERN.",
+          "1989 schuf Tim Berners-Lee das Web am CERN.",
+          "W 1989 roku Tim Berners-Lee stworzył WWW w CERN.",
         ),
         T(
-          "He created web addresses, browsers, and clickable hyperlinks that link documents together.",
-          "Er erfand Webadressen, Browser und klickbare Hyperlinks, die Dokumente miteinander verknüpfen.",
-          "Stworzył adresy internetowe, przeglądarki i klikalne hiperłącza, które łączą ze sobą dokumenty na całym świecie.",
+          "The *World Wide Web* links pages on that internet.",
+          "Das *World Wide Web* verknüpft Seiten im Internet.",
+          "*World Wide Web* łączy strony w internecie.",
         ),
         T(
-          "Now anyone could click a highlighted word to jump to an article on another continent.",
-          "Nun konnte jeder auf ein blaues Wort klicken. Sofort öffnete sich ein Text auf einem anderen Kontinent.",
-          "Teraz każdy mógł kliknąć wyróżnione słowo i błyskawicznie przejść do artykułu na innym kontynencie.",
+          "A *browser* opens those linked pages.",
+          "Ein *Browser* öffnet diese verknüpften Seiten.",
+          "*Przeglądarka* otwiera te połączone strony.",
+        ),
+        T(
+          "The internet moves packets between computers.",
+          "Das Internet bewegt Pakete zwischen Computern.",
+          "Internet przenosi pakiety między komputerami.",
         ),
       ],
-      TimBernersLeeWebDiagram,
+      WebDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Today, thousands of *fiber optic* cables stretch across ocean floors connecting all continents.",
-          "Heute spannen sich tausende *Glasfaserkabel* über den Meeresboden und verbinden alle Kontinente.",
-          "Dziś setki podmorskich kabli *światłowodowych* ciągnie się po dnie oceanów, łącząc wszystkie kontynenty.",
+          "Anjali sends her picture toward Arjun.",
+          "Lena schickt ihr Bild zu Jonas.",
+          "Maja wysyła swój obrazek do Jana.",
         ),
         T(
-          "Inside the glass strands, pulses of laser light carry billions of calls and videos.",
-          "In den dünnen Glasfäden tragen Laser-Lichtblitze Milliarden von Anrufen und Videostreams.",
-          "Wewnątrz tych szklanych włókien impulsy światła laserowego przenoszą miliardy rozmów i filmów wideo.",
+          "*Optical fiber* carries light through thin glass.",
+          "*Glasfaser* trägt Licht durch dünnes Glas.",
+          "*Światłowód* prowadzi światło przez cienkie szkło.",
         ),
         T(
-          "The internet connects the human family. Friends across the globe can learn and talk together.",
-          "Das Internet verbindet die Menschheit, sodass Freunde rund um den Globus gemeinsam lernen können.",
-          "Internet łączy rodzinę ludzką, umożliwiając przyjaciołom z całego globu wspólną naukę i rozmowę bez granic.",
+          "Some cables lie below the ocean.",
+          "Manche Kabel liegen unter dem Ozean.",
+          "Niektóre kable leżą pod oceanem.",
+        ),
+        T(
+          "Arjun's computer puts the picture together again.",
+          "Jonas' Computer setzt das Bild wieder zusammen.",
+          "Komputer Jana składa obrazek z powrotem.",
         ),
       ],
-      UnderseaFiberCablesDiagram,
+      CablesDiagram,
     ),
   ],
   toyIntro: T(
-    "Connect the network cables to route all three data packets and reassemble the greeting message.",
-    "Verbinde die Netzwerkkabel, um alle drei Datenpakete zu übertragen und die Nachricht zusammenzusetzen.",
-    "Podłącz kable sieciowe, aby przesłać wszystkie trzy pakiety danych i złożyć powitalną wiadomość.",
+    "Send three packets along different routes and rebuild Anjali's picture.",
+    "Schicke drei Pakete über verschiedene Wege und baue Lenas Bild wieder zusammen.",
+    "Wyślij trzy pakiety różnymi drogami i złóż obrazek Mai.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "How does packet switching send messages across the internet?",
-        "Wie verschickt die Paketvermittlung Nachrichten durch das Internet?",
-        "W jaki sposób komutacja pakietów przesyła wiadomości przez internet?",
+        "Why does a computer split one picture into packets?",
+        "Warum teilt ein Computer ein Bild in Pakete?",
+        "Dlaczego komputer dzieli obrazek na pakiety?",
       ),
       options: [
         {
           text: T(
-            "It breaks data into numbered packets that travel separately and rejoin at the end",
-            "Sie zerlegt Daten in nummerierte Pakete, die getrennt reisen und sich am Ziel zusammenfügen",
-            "Dzieli dane na małe, ponumerowane pakiety, które podróżują osobno i składają się u celu",
+            "So small pieces can travel and rejoin",
+            "Damit kleine Stücke reisen und wieder zusammenkommen",
+            "Aby małe części mogły podróżować i wrócić razem",
           ),
           correct: true,
         },
         {
           text: T(
-            "It trains carrier pigeons to wear tiny running shoes across telephone wires",
-            "Sie trainiert Brieftauben, kleine Laufschuhe auf Telefonleitungen zu tragen",
-            "Szkoli gołębie pocztowe do biegania w małych butach po drutach telegraficznych",
+            "So the picture becomes a paper letter",
+            "Damit das Bild ein Papierbrief wird",
+            "Aby obrazek stał się papierowym listem",
           ),
         },
         {
           text: T(
-            "It rolls giant parchment scrolls through underground water pipes",
-            "Sie rollt riesige Pergamentrollen durch unterirdische Wasserrohre",
-            "Turla wielkie zwoje pergaminu przez podziemne rury wodociągowe",
+            "So every computer loses the picture",
+            "Damit jeder Computer das Bild verliert",
+            "Aby każdy komputer zgubił obrazek",
           ),
         },
       ],
       hint: T(
-        "Packets travel separately across different cables and reassemble in correct order.",
-        "Pakete reisen getrennt über verschiedene Wege und fügen sich am Ziel wieder zusammen.",
-        "Pakiety podróżują oddzielnie różnymi trasami i łączą się w całość w odpowiedniej kolejności.",
+        "Small numbered pieces can travel separately, then return in order.",
+        "Kleine nummerierte Stücke reisen getrennt und kommen geordnet zurück.",
+        "Małe ponumerowane części podróżują osobno i wracają po kolei.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What did Tim Berners-Lee create at CERN in 1989?",
-        "Was erfand Tim Berners-Lee im Jahr 1989 am CERN?",
-        "Co stworzył Tim Berners-Lee w instytucie CERN w 1989 roku?",
+        "What does a router do with a packet?",
+        "Was macht ein Router mit einem Paket?",
+        "Co router robi z pakietem?",
       ),
       options: [
         {
           text: T(
-            "The World Wide Web, introducing web browsers, URLs, and clickable hyperlinks",
-            "Das World Wide Web mit Webseiten, Internetadressen und klickbaren Hyperlinks",
-            "World Wide Web, wprowadzając przeglądarki internetowe, adresy stron i klikalne linki",
+            "It paints the packet a new color",
+            "Er malt das Paket in einer neuen Farbe an",
+            "Maluję pakiet na nowy kolor",
+          ),
+        },
+        {
+          text: T(
+            "It chooses the next path",
+            "Er wählt den nächsten Weg",
+            "Wybiera następną drogę",
           ),
           correct: true,
         },
         {
           text: T(
-            "A motorized skateboard that plays banjo music whenever you turn left",
-            "Ein motorisiertes Skateboard, das Banjomusik spielt, wenn man links abbiegt",
-            "Deskorolkę z silnikiem, która gra na banjo przy każdym skręcie w lewo",
-          ),
-        },
-        {
-          text: T(
-            "A mechanical toaster that sends toasted waffles into orbit",
-            "Einen Toaster, der geröstete Waffeln in die Erdumlaufbahn katapultiert",
-            "Toster parowy wystrzeliwujący chrupiące gofry na orbitę okołoziemską",
+            "It turns the packet into a coin",
+            "Er verwandelt das Paket in eine Münze",
+            "Zamienia pakiet w monetę",
           ),
         },
       ],
       hint: T(
-        "Tim Berners-Lee created the web to help scientists share documents easily.",
-        "Tim Berners-Lee schuf das Web, damit Forscher Dokumente einfach teilen konnten.",
-        "Tim Berners-Lee stworzył sieć WWW, aby naukowcy mogli bez trudu dzielić się artykułami i wiedzą.",
+        "A router helps a packet continue on its journey.",
+        "Ein Router hilft einem Paket auf seiner Reise weiter.",
+        "Router pomaga pakietowi ruszyć dalej w drogę.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Connect all three router cables so that 3 of 3 data packets arrive and display HELLO RIPPLES!.",
-        "Verbinde alle drei Routerkabel, damit 3 von 3 Pakete ankommen und HELLO RIPPLES! anzeigen.",
-        "Podłącz wszystkie trzy kable sieciowe, aby 3 z 3 pakietów dotarły i wyświetliły napis HELLO RIPPLES!.",
+        "Choose the first packet, then check your answer.",
+        "Wähle das erste Paket und prüfe deine Antwort.",
+        "Wybierz pierwszy pakiet, a potem sprawdź odpowiedź.",
       ),
       Widget,
       hint: T(
-        "Click each unconnected cable until North, Central, and South are active, then tap check.",
-        "Klicke auf die Kabel, bis Nord, Zentral und Süd aktiv sind, und tippe auf prüfen.",
-        "Klikaj niepodłączone kable, aż Północ, Środek i Południe będą aktywne, a potem kliknij sprawdź.",
+        "The numbers show the order. Start with packet 1.",
+        "Die Zahlen zeigen die Reihenfolge. Beginne mit Paket 1.",
+        "Numery pokazują kolejność. Zacznij od pakietu 1.",
       ),
     },
   ],
   askDad: T(
-    "Papa, when I video call my grandparents across the world, how does my voice travel under the ocean so fast?",
-    "Papa, wenn ich mit Oma und Opa telefoniere, wie reist meine Stimme so schnell unter dem Meer hindurch?",
-    "Tato, kiedy rozmawiam na wideo z dziadkami na drugim końcu świata, jak mój głos leci przez ocean tak szybko?",
+    "Papa, which picture or message would you send to someone far away?",
+    "Papa, welches Bild oder welche Nachricht würdest du weit weg schicken?",
+    "Tato, jaki obrazek lub wiadomość wysłałbyś komuś daleko?",
   ),
   realLife: {
-    title: {
-      en: "DE-CIX Internet Exchange in Frankfurt",
-      de: "Der Internet-Knoten DE-CIX in Frankfurt",
-      pl: "Węzły internetowe i narodziny polskiego internetu w NASK",
-    },
-    body: {
-      en: "In Frankfurt am Main, Germany hosts DE-CIX, one of the largest internet exchange points in the world. Deep underground in secure data centers, fiber-optic switches route hundreds of terabits of data every second, connecting internet service providers from across Europe, Asia, and North America.",
-      de: "In Frankfurt am Main betreibt Deutschland mit dem DE-CIX einen der weltweit größten Internet-Knoten. In hochsicheren Rechenzentren leiten Hochgeschwindigkeits-Glasfaserverteiler jede Sekunde hunderte Terabit an Daten weiter und verbinden Netzanbieter aus Europa, Asien und Amerika.",
-      pl: "W Polsce kluczowym węzłem wymiany ruchu internetowego jest m.in. PLIX w Warszawie oraz ośrodki NASK (Naukowa i Akademicka Sieć Komputerowa). To w sierpniu 1991 roku z Wydziału Fizyki Uniwersytetu Warszawskiego wysłano pierwszy oficjalny e-mail do Kopenhagi, łącząc Polskę z globalnym internetem. Dziś gigabitowe światłowody łączą polskie szkoły, szpitale i domy z całym światem.",
-    },
+    title: T(
+      "Real life: many networks meet",
+      "Echte Welt: Viele Netze treffen sich",
+      "Prawdziwy świat: wiele sieci się spotyka",
+    ),
+    body: T(
+      "In Frankfurt, DE-CIX is a place where separate internet networks exchange data. A photo can pass through several networks before it appears on another screen.",
+      "In Frankfurt ist DE-CIX ein Ort, an dem getrennte Internetnetze Daten austauschen. Ein Foto kann durch mehrere Netze reisen, bevor es auf einem anderen Bildschirm erscheint.",
+      "We Frankfurcie DE-CIX to miejsce, gdzie różne sieci internetowe wymieniają dane. Zdjęcie może przejść przez kilka sieci, zanim pojawi się na drugim ekranie.",
+    ),
   },
   factCard: {
     claims: [
@@ -281,19 +302,19 @@ export const lesson: Lesson = {
     ],
     simplified: [
       {
-        en: "We explain packet switching by slicing a long sentence into numbered envelopes sent across different routes.",
-        de: "Wir erklären die Paketvermittlung, indem wir einen Satz in nummerierte Umschläge aufteilen, die getrennte Wege nehmen.",
-        pl: "Tłumaczymy komutację pakietów jako cięcie zdania na ponumerowane koperty podróżujące różnymi drogami.",
+        en: "We explain packet switching by cutting one picture into numbered pieces that can travel separately.",
+        de: "Wir erklären die Paketvermittlung, indem wir ein Bild in nummerierte Stücke teilen, die getrennt reisen können.",
+        pl: "Tłumaczymy komutację pakietów, dzieląc obrazek na ponumerowane części, które mogą podróżować osobno.",
       },
       {
-        en: "We show how routers navigate traffic around blocked or damaged cables automatically.",
-        de: "Wir zeigen, wie Router Datenströme automatisch um beschädigte oder überlastete Kabel herumleiten.",
-        pl: "Pokazujemy, jak routery samoczynnie kierują ruchem z dala od uszkodzonych lub przeciążonych linii.",
+        en: "We show a broken path so a child can see why more than one route helps.",
+        de: "Wir zeigen einen kaputten Weg, damit ein Kind sieht, warum mehrere Routen helfen.",
+        pl: "Pokazujemy zepsutą drogę, aby dziecko zobaczyło, dlaczego pomaga więcej niż jedna trasa.",
       },
       {
-        en: "We connect everyday video calls to real undersea fiber-optic cables flashing laser light.",
-        de: "Wir verbinden tägliche Videoanrufe mit echten Untersee-Glasfaserkabeln, in denen Laserblitze pulsieren.",
-        pl: "Łączymy codzienne rozmowy wideo z prawdziwymi podmorskimi światłowodami, w których pulsuje światło lasera.",
+        en: "We show a glowing cable instead of the detailed equipment inside a real cable.",
+        de: "Wir zeigen ein leuchtendes Kabel statt der genauen Technik im echten Kabel.",
+        pl: "Pokazujemy świecący kabel zamiast dokładnej techniki wewnątrz prawdziwego kabla.",
       },
     ],
   },

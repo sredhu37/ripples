@@ -1,13 +1,12 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ActionPrompt, CheckButton, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { AlertBadge, DoorPosts, RobotArm } from "./automation.diagrams";
 import "./automation.css";
 
 export function calcAutomationSafety(speed: number, hasSensors: boolean, hasCurtain: boolean) {
   const throughput = speed * 30;
-  const baseScore = (hasSensors ? 50 : 0) + (hasCurtain ? 50 : 0);
-  const penalty = speed === 3 && !hasCurtain ? 20 : 0;
-  const safetyScore = Math.max(0, baseScore - penalty);
+  const safetyScore = (hasSensors ? 50 : 0) + (hasCurtain ? 50 : 0);
   const isSafe = safetyScore === 100;
   const isOptimal = isSafe && speed >= 2;
   const status = isOptimal
@@ -16,217 +15,209 @@ export function calcAutomationSafety(speed: number, hasSensors: boolean, hasCurt
       ? ("hazard" as const)
       : ("slow" as const);
 
-  return {
-    speed,
-    throughput,
-    safetyScore,
-    isSafe,
-    isOptimal,
-    status,
-  };
+  return { speed, throughput, safetyScore, isSafe, isOptimal, status };
 }
+
+type ToyMode = "toy" | "quiz";
 
 interface AutomationToyProps {
   lang: Lang;
-  mode?: "toy" | "quiz";
+  mode?: ToyMode;
   onDone?: () => void;
 }
 
+const words: Record<
+  Lang,
+  {
+    cell: string;
+    robot: string;
+    sensor: string;
+    curtain: string;
+    safe: string;
+    unsafe: string;
+    waiting: string;
+    turnSensor: string;
+    turnCurtain: string;
+    run: string;
+    ready: string;
+    promptSensor: string;
+    promptCurtain: string;
+    promptRun: string;
+    promptReady: string;
+    checkHint: string;
+    success: string;
+    retry: string;
+  }
+> = {
+  en: {
+    cell: "Sam's robot cell",
+    robot: "Robot arm",
+    sensor: "Door sensor",
+    curtain: "Light curtain",
+    safe: "Safe",
+    unsafe: "Not safe yet",
+    waiting: "Protected and waiting",
+    turnSensor: "Turn on sensor",
+    turnCurtain: "Turn on light curtain",
+    run: "Run robot safely",
+    ready: "Robot is safe",
+    promptSensor: "First, turn on the door sensor.",
+    promptCurtain: "Now, turn on the light curtain.",
+    promptRun: "Both safety tools are ready. Run the robot.",
+    promptReady: "Sam can work safely while the robot moves boxes.",
+    checkHint: "Set up both safety tools and run the robot first.",
+    success: "Safe work cell! Sam and the robot can work as a team.",
+    retry: "The robot needs both safety tools and a safe run.",
+  },
+  de: {
+    cell: "Sams Roboterzelle",
+    robot: "Roboterarm",
+    sensor: "Türsensor",
+    curtain: "Lichtgitter",
+    safe: "Sicher",
+    unsafe: "Noch nicht sicher",
+    waiting: "Geschützt und wartend",
+    turnSensor: "Sensor einschalten",
+    turnCurtain: "Lichtgitter einschalten",
+    run: "Roboter sicher starten",
+    ready: "Roboter ist sicher",
+    promptSensor: "Schalte zuerst den Türsensor ein.",
+    promptCurtain: "Schalte jetzt das Lichtgitter ein.",
+    promptRun: "Beide Schutzwerkzeuge sind bereit. Starte den Roboter.",
+    promptReady: "Sam kann sicher arbeiten, während der Roboter Kartons bewegt.",
+    checkHint: "Richte beide Schutzwerkzeuge ein und starte zuerst den Roboter.",
+    success: "Sichere Arbeitszelle! Sam und der Roboter arbeiten als Team.",
+    retry: "Der Roboter braucht beide Schutzwerkzeuge und einen sicheren Start.",
+  },
+  pl: {
+    cell: "Cela robota Sama",
+    robot: "Ramię robota",
+    sensor: "Czujnik drzwi",
+    curtain: "Kurtyna świetlna",
+    safe: "Bezpiecznie",
+    unsafe: "Jeszcze niebezpiecznie",
+    waiting: "Zabezpieczony i czeka",
+    turnSensor: "Włącz czujnik",
+    turnCurtain: "Włącz kurtynę świetlną",
+    run: "Uruchom robota bezpiecznie",
+    ready: "Robot jest bezpieczny",
+    promptSensor: "Najpierw włącz czujnik drzwi.",
+    promptCurtain: "Teraz włącz kurtynę świetlną.",
+    promptRun: "Oba narzędzia bezpieczeństwa są gotowe. Uruchom robota.",
+    promptReady: "Sam może pracować bezpiecznie, gdy robot przenosi pudełka.",
+    checkHint: "Włącz oba narzędzia bezpieczeństwa i najpierw uruchom robota.",
+    success: "Bezpieczna cela! Sam i robot pracują jako zespół.",
+    retry: "Robot potrzebuje obu narzędzi bezpieczeństwa i bezpiecznego startu.",
+  },
+};
+
 export function AutomationToy({ lang, mode = "toy", onDone }: AutomationToyProps) {
-  // Start unsolved (the quiz start): a solved start completes the toy and unlocks the quiz on load.
-  const [speed, setSpeed] = useState(3);
   const [hasSensors, setHasSensors] = useState(false);
   const [hasCurtain, setHasCurtain] = useState(false);
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const { throughput, safetyScore, isOptimal, status } = calcAutomationSafety(
-    speed,
-    hasSensors,
-    hasCurtain,
-  );
+  const [running, setRunning] = useState(false);
+  const [checked, setChecked] = useState<"success" | "retry" | null>(null);
+  const state = calcAutomationSafety(running ? 3 : 0, hasSensors, hasCurtain);
+  const text = words[lang];
 
   useEffect(() => {
-    if (mode === "toy" && isOptimal && onDone) {
-      onDone();
-    }
-  }, [isOptimal, mode, onDone]);
+    if (mode === "toy" && state.isOptimal) onDone?.();
+  }, [mode, onDone, state.isOptimal]);
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (isOptimal && onDone) {
-        onDone();
-      }
+  const action = !hasSensors
+    ? { label: text.turnSensor, prompt: text.promptSensor, run: () => setHasSensors(true) }
+    : !hasCurtain
+      ? { label: text.turnCurtain, prompt: text.promptCurtain, run: () => setHasCurtain(true) }
+      : !running
+        ? { label: text.run, prompt: text.promptRun, run: () => setRunning(true) }
+        : null;
+
+  const check = () => {
+    if (state.isOptimal) {
+      setChecked("success");
+      if (mode === "quiz") onDone?.();
     } else {
-      if (onDone) onDone();
+      setChecked("retry");
     }
   };
 
-  const speedLabel =
-    lang === "pl" ? "Tempo produkcji:" : lang === "de" ? "Fertigungstempo:" : "Production Speed:";
-
-  const getSpeedBtnText = (val: number) => {
-    if (val === 1) {
-      return lang === "pl" ? "1x Łagodne" : lang === "de" ? "1x Sanft" : "1x Gentle";
-    }
-    if (val === 2) {
-      return lang === "pl" ? "2x Standard" : lang === "de" ? "2x Standard" : "2x Standard";
-    }
-    return lang === "pl" ? "3x Szybkie" : lang === "de" ? "3x Schnell" : "3x High Speed";
-  };
-
-  const sensorsLabel = hasSensors
-    ? lang === "pl"
-      ? "Czujniki odległości: Uzbrojone"
-      : lang === "de"
-        ? "Abstandssensoren: Scharf"
-        : "Distance Sensors: Armed"
-    : lang === "pl"
-      ? "Włącz czujniki odległości"
-      : lang === "de"
-        ? "Abstandssensoren einschalten"
-        : "Turn On Distance Sensors";
-
-  const curtainLabel = hasCurtain
-    ? lang === "pl"
-      ? "Kurtyna świetlna: Uzbrojona"
-      : lang === "de"
-        ? "Sicherheits-Lichtgitter: Scharf"
-        : "Safety Light Curtain: Armed"
-    : lang === "pl"
-      ? "Włącz kurtynę świetlną"
-      : lang === "de"
-        ? "Lichtgitter aktivieren"
-        : "Arm Safety Light Curtain";
-
-  const outputLabel =
-    lang === "pl"
-      ? "Wydajność produkcji:"
-      : lang === "de"
-        ? "Produktionsleistung:"
-        : "Production Output:";
-
-  const unitsLabel = lang === "pl" ? "szt./godz." : lang === "de" ? "Stück/h" : "units/hr";
-
-  const safetyRatingLabel =
-    lang === "pl"
-      ? "Bezpieczeństwo pracy:"
-      : lang === "de"
-        ? "Arbeitssicherheit:"
-        : "Human Safety Rating:";
+  const status = state.isOptimal ? text.safe : state.isSafe ? text.waiting : text.unsafe;
 
   return (
-    <div className="automation-wrap">
-      {/* Speed control selector */}
-      <div className="automation-speed-bar">
-        <span className="speed-label">{speedLabel}</span>
-        <div className="speed-btns">
-          {[1, 2, 3].map((val) => (
-            <button
-              key={val}
-              type="button"
-              className={`speed-btn ${speed === val ? "active" : ""}`}
-              onClick={() => {
-                setSpeed(val);
-                setShowFeedback(false);
-              }}
-            >
-              {getSpeedBtnText(val)}
-            </button>
-          ))}
-        </div>
+    <div className="automation-toy">
+      <div className="automation-status" aria-live="polite">
+        <span>{text.cell}</span>
+        <strong className={state.isOptimal ? "automation-status-safe" : "automation-status-risk"}>
+          {status}
+        </strong>
       </div>
 
-      {/* Safety equipment toggles */}
-      <div className="automation-safety-toggles">
-        <button
-          type="button"
-          className={`safety-toggle-btn ${hasSensors ? "active" : ""}`}
-          onClick={() => {
-            setHasSensors((prev) => !prev);
-            setShowFeedback(false);
-          }}
-        >
-          {sensorsLabel}
-        </button>
+      <svg className="automation-toy-scene" viewBox="0 0 640 280" role="img" aria-label={text.cell}>
+        <rect x="20" y="24" width="600" height="232" rx="28" className="automation-cell-floor" />
+        <path d="M44 220 H596" className="automation-floor-line" />
+        <RobotArm
+          x={174}
+          y={222}
+          a1={running ? 16 : 4}
+          a2={running ? -32 : -12}
+          swing={running ? "run" : "off"}
+        />
+        <DoorPosts x={348} y={54} gap={126} height={168} beams={hasCurtain} />
+        <g className={hasSensors ? "automation-sensor-on" : "automation-sensor-off"}>
+          <circle cx="365" cy="74" r="12" />
+          <circle cx="491" cy="74" r="12" />
+        </g>
+        {state.isOptimal ? (
+          <g className="automation-ok-badge">
+            <circle cx="568" cy="58" r="28" />
+            <path d="M554 58 L564 68 L582 46" />
+          </g>
+        ) : (
+          <AlertBadge x={540} y={30} />
+        )}
+        <text x="174" y="258" textAnchor="middle" className="automation-scene-label">
+          {text.robot}
+        </text>
+        <text x="428" y="258" textAnchor="middle" className="automation-scene-label">
+          {hasCurtain ? text.curtain : text.sensor}
+        </text>
+      </svg>
 
-        <button
-          type="button"
-          className={`safety-toggle-btn ${hasCurtain ? "active" : ""}`}
-          onClick={() => {
-            setHasCurtain((prev) => !prev);
-            setShowFeedback(false);
-          }}
-        >
-          {curtainLabel}
-        </button>
-      </div>
+      <ActionPrompt lang={lang}>{action?.prompt ?? text.promptReady}</ActionPrompt>
 
-      {/* Robot cell status dashboard */}
-      <div className={`automation-status-card ${status}`}>
-        <div className="status-metric-row">
-          <span>{outputLabel}</span>
-          <strong className="metric-val">
-            {throughput} {unitsLabel}
-          </strong>
-        </div>
-
-        <div className="status-metric-row">
-          <span>{safetyRatingLabel}</span>
-          <strong className={`metric-val ${safetyScore === 100 ? "safe" : "danger"}`}>
-            {safetyScore}%
-          </strong>
-        </div>
-
-        <div className="status-explanation">
-          {status === "optimal" && (
-            <span>
-              {lang === "pl"
-                ? "Optymalnie! Wysoka wydajność przy 100% bezpieczeństwie pracowników."
-                : lang === "de"
-                  ? "Optimal! Hohe Leistung bei 100% Schutz der Mitarbeiter."
-                  : "Optimal! High production output with 100% human worker safety."}
-            </span>
-          )}
-          {status === "hazard" && (
-            <span>
-              {lang === "pl"
-                ? "Uwaga: Wysokie tempo bez kurtyny świetlnej stwarza niebezpieczeństwo dla ludzi."
-                : lang === "de"
-                  ? "Achtung: Hohes Tempo ohne Lichtgitter gefährdet Menschen."
-                  : "Warning: High speed without safety curtain creates danger for workers."}
-            </span>
-          )}
-          {status === "slow" && (
-            <span>
-              {lang === "pl"
-                ? "Bezpiecznie, ale łagodne tempo nie wykorzystuje w pełni możliwości fabryki."
-                : lang === "de"
-                  ? "Sicher, aber das sanfte Tempo nutzt die Fabrik nicht voll aus."
-                  : "Safe, but gentle speed runs below factory capacity."}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="automation-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`automation-feedback ${isOptimal ? "success" : "warning"}`}>
-            {isOptimal
-              ? lang === "pl"
-                ? "Znakomicie! Zautomatyzowane roboty pracują z dużą prędkością, w pełni chroniąc każdego pracownika."
-                : lang === "de"
-                  ? "Perfekt! Roboter arbeiten mit hohem Tempo und schützen alle Mitarbeiter."
-                  : "Perfect! Automated robots operate at high speed while safeguarding every worker."
-              : lang === "pl"
-                ? "Włącz zarówno Czujniki odległości, jak i Kurtynę świetlną oraz wybierz tempo co najmniej 2x Standard."
-                : lang === "de"
-                  ? "Aktiviere Sensoren und Lichtgitter und wähle mindestens 2x Standard-Tempo."
-                  : "Activate both Distance Sensors and Safety Curtain, and select at least 2x Standard speed."}
-          </div>
+      <div className="automation-controls">
+        {action ? (
+          <ToyButton
+            onClick={() => {
+              action.run();
+              setChecked(null);
+            }}
+            hint
+          >
+            {action.label}
+          </ToyButton>
+        ) : (
+          <span className="automation-ready" role="status">
+            {text.ready}
+          </span>
         )}
       </div>
+
+      {mode === "quiz" && (
+        <div className="automation-check">
+          <CheckButton lang={lang} onClick={check} />
+          {checked && (
+            <p
+              className={
+                checked === "success"
+                  ? "automation-feedback automation-feedback-good"
+                  : "automation-feedback"
+              }
+            >
+              {checked === "success" ? text.success : text.retry}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,107 +1,123 @@
-.internet-wrap {
+.internet-toy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 8px 0;
+  gap: 12px;
 }
 
-.internet-routers-bar {
+.internet-toy .stage {
+  min-height: 0;
+}
+
+.internet-toy .diagram {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+}
+
+.internet-sky {
+  fill: var(--color-teal-tint);
+}
+
+.internet-route {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.internet-line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.internet-router {
+  fill: var(--color-teal);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.internet-light {
+  fill: var(--color-sun);
+}
+
+.internet-ghost-picture rect {
+  fill: none;
+  stroke: var(--color-stone-locked-shadow);
+  stroke-dasharray: 4 4;
+  stroke-width: 2.5;
+}
+
+.internet-toy-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
-.internet-router-btn {
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 2px solid #cbd5e1;
-  background: #f8fafc;
-  color: #334155;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.15s ease;
-}
-
-.internet-router-btn.active {
-  border-color: #0284c7;
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.internet-network-card {
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.internet-network-card.complete {
-  border-color: #38bdf8;
-  background: #f0f9ff;
-}
-
-.internet-network-card .network-stat-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: #475569;
-}
-
-.internet-network-card .packet-count {
-  font-size: 15px;
-  color: #0284c7;
-}
-
-.internet-network-card .network-message-box {
-  margin-top: 6px;
-  padding: 10px;
-  border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.internet-network-card .msg-label {
-  font-size: 11px;
-  color: #64748b;
-}
-
-.internet-network-card .msg-content {
-  font-family: monospace;
-  font-size: 14px;
-  font-weight: bold;
-  color: #0f172a;
-}
-
-.internet-actions {
-  display: flex;
-  flex-direction: column;
+.internet-progress {
   align-items: center;
-  gap: 8px;
+  background: var(--color-surface-sunken);
+  border: 2px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  display: flex;
+  font-size: var(--text-label);
+  justify-content: space-between;
+  padding: 14px 18px;
 }
 
-.internet-feedback {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+.internet-progress strong {
+  color: var(--color-teal-shadow);
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+}
+
+.internet-status {
+  color: var(--color-ink-subtle);
+  font-size: var(--text-label);
+  font-weight: 700;
+  margin: 0;
   text-align: center;
 }
 
-.internet-feedback.success {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+.internet-packet-choices {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.internet-feedback.warning {
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+.internet-packet-choice {
+  align-items: center;
+  background: var(--color-surface);
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  gap: 6px;
+  justify-content: center;
+  min-height: 112px;
+  padding: 10px;
+}
+
+.internet-packet-choice:hover,
+.internet-packet-choice:focus-visible {
+  border-color: var(--color-teal);
+  outline: none;
+}
+
+.internet-packet-choice.is-selected {
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal-shadow);
+  box-shadow: 0 0 0 3px var(--color-sun-tint);
+}
+
+@media (max-width: 420px) {
+  .internet-packet-choice {
+    min-height: 96px;
+  }
 }
