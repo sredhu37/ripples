@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  CompetingFleetsDiagram,
-  AllianceBlocksDiagram,
-  DominoTumbleDiagram,
-  RuinedBridgeArmisticeDiagram,
-  LeagueOfNationsGenevaDiagram,
+  AlliancePromiseDiagram,
+  ArmisticeDiagram,
+  CrisisDiagram,
+  DominoEffectDiagram,
+  PeaceTableDiagram,
 } from "./ww1.diagrams";
 import { Ww1Toy } from "./ww1.toy";
 
@@ -16,238 +16,229 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <Ww1Toy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <Ww1Toy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "ww1",
+  takeaway: T(
+    "Promises can link countries like dominoes. Open talks can help a crisis stop there.",
+    "Versprechen können Länder wie Dominosteine verbinden. Offene Gespräche können eine Krise dort stoppen.",
+    "Obietnice mogą łączyć państwa jak domino. Otwarte rozmowy mogą zatrzymać kryzys na miejscu.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In the early twentieth century, European nations competed to build the largest armies.",
-          "Im frühen zwanzigsten Jahrhundert wetteiferten europäische Staaten um die größten Heere.",
-          "Na początku dwudziestego wieku państwa europejskie rywalizowały w tworzeniu wielkich armii.",
+          "Put five blocks in a row. Push one block.",
+          "Stell fünf Klötze in eine Reihe. Schubse einen Klotz an.",
+          "Ustaw pięć klocków w rzędzie. Popchnij jeden klocek.",
         ),
         T(
-          "Heavy steel battleships and artillery filled military depots across the continent.",
-          "Gepanzerte Schlachtschiffe und Artillerie füllten die militärischen Lagerhallen.",
-          "Ciężkie stalowe pancerniki i działa artyleryjskie wypełniały magazyny wojskowe na całym kontynencie.",
+          "The first block can knock over the next.",
+          "Der erste Klotz kann den nächsten umstoßen.",
+          "Pierwszy klocek może przewrócić następny.",
         ),
         T(
-          "Leaders believed that building more weapons would make their nations safe from attack.",
-          "Die Herrscher glaubten, mehr Waffen würden ihre Länder vor Angriffen schützen.",
-          "Przywódcy wierzyli, że produkowanie coraz większej liczby broni zapewni ich krajom bezpieczeństwo.",
+          "This chain is called a *domino effect*.",
+          "Diese Kette heißt *Dominoeffekt*.",
+          "Taki łańcuch nazywa się *efektem domina*.",
         ),
         T(
-          "Instead, suspicion and fear grew between neighboring capitals with each passing year.",
-          "Stattdessen wuchsen Misstrauen und Furcht zwischen den Hauptstädten von Jahr zu Jahr.",
-          "Zamiast spokoju, z roku na rok między sąsiednimi stolicami narastały nieufność i strach.",
+          "Before World War One, Europe had many promises between countries.",
+          "Vor dem Ersten Weltkrieg gab es in Europa viele Versprechen zwischen Ländern.",
+          "Przed pierwszą wojną światową Europa miała wiele obietnic między państwami.",
         ),
       ],
-      CompetingFleetsDiagram,
+      DominoEffectDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "To guarantee security, leaders signed secret mutual defense treaties with their friends.",
-          "Um Sicherheit zu garantieren, schlossen Herrscher geheime Verteidigungsverträge ab.",
-          "Aby zagwarantować bezpieczeństwo, władcy zawierali tajne traktaty o wzajemnej obronie.",
+          "These promises were called *alliances*.",
+          "Diese Versprechen hießen *Bündnisse*.",
+          "Te obietnice nazywano *sojuszami*.",
         ),
         T(
-          "Europe was split into two armed camps: the Central Powers and the Allied Powers.",
-          "Europa spaltete sich in zwei Blöcke: die Mittelmächte und die Alliierten.",
-          "Europa podzieliła się na dwa uzbrojone obozy: Państwa Centralne oraz Ententę.",
+          "If one country was attacked, its allies promised help.",
+          "Wurde ein Land angegriffen, versprachen seine Verbündeten Hilfe.",
+          "Gdy zaatakowano jedno państwo, sojusznicy obiecywali pomoc.",
         ),
         T(
-          "Each treaty promised: if an ally is attacked, all treaty partners must immediately declare war.",
-          "Jeder Vertrag versprach: Wird ein Partner angegriffen, ziehen alle Verbündeten in den Krieg.",
-          "Każdy układ zobowiązywał: jeśli sojusznik zostanie zaatakowany, wszyscy partnerzy natychmiast ruszają na wojnę.",
+          "Many leaders thought these promises would keep peace.",
+          "Viele führende Politiker glaubten, diese Versprechen würden Frieden sichern.",
+          "Wielu przywódców uważało, że te obietnice zachowają pokój.",
         ),
         T(
-          "These *alliances* linked nations together like a tightly strung web of tripwires.",
-          "Diese *Bündnisse* verbanden die Staaten wie ein dicht gespanntes Netz von Stolperdrahten.",
-          "Te *sojusze* powiązały państwa niczym gęsta i niebezpieczna sieć ukrytych potykaczy.",
+          "But they linked a local crisis to other countries.",
+          "Doch sie verbanden eine lokale Krise mit anderen Ländern.",
+          "Lecz łączyły lokalny kryzys z innymi państwami.",
         ),
       ],
-      AllianceBlocksDiagram,
+      AlliancePromiseDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "In the summer of 1914, a political crisis in Sarajevo sparked a chain reaction.",
-          "Im Sommer 1914 löste eine Krise in Sarajevo eine verhängnisvolle Kettenreaktion aus.",
-          "Latem 1914 roku kryzys polityczny w Sarajewie wywołał gwałtowną reakcję łańcuchową.",
+          "In nineteen fourteen, a crisis began in Sarajevo.",
+          "Im Jahr neunzehnhundertvierzehn begann eine Krise in Sarajevo.",
+          "W roku tysiąc dziewięćset czternastym kryzys zaczął się w Sarajewie.",
         ),
         T(
-          "Because of mutual treaties, *mobilization* orders fired in Berlin, Paris, Vienna, and St. Petersburg.",
-          "Wegen der Verträge folgten *Mobilmachungen* in Berlin, Paris, Wien und St. Petersburg.",
-          "W myśl traktatów rozkazy *mobilizacji* padły jednocześnie w Berlinie, Paryżu, Wiedniu i Petersburgu.",
+          "Countries began *mobilization*. They readied soldiers and trains.",
+          "Länder begannen die *Mobilmachung*. Sie machten Soldaten und Züge bereit.",
+          "Państwa rozpoczęły *mobilizację*. Szykowały żołnierzy i pociągi.",
         ),
         T(
-          "Railway timetables moved millions of young soldiers to the frontiers within days.",
-          "Fahrpläne der Eisenbahn brachten binnen Tagen Millionen junger Soldaten an die Fronten.",
-          "Rozkłady jazdy pociągów w ciągu kilku dni przetransportowały miliony żołnierzy na granice.",
+          "The alliances pulled more countries toward war.",
+          "Die Bündnisse zogen weitere Länder in Richtung Krieg.",
+          "Sojusze wciągnęły kolejne państwa w stronę wojny.",
         ),
         T(
-          "Like falling dominoes, nations were dragged into World War 1 by their own promises.",
-          "Wie fallende Dominosteine wurden die Staaten durch ihre eigenen Zusagen in den Krieg gerissen.",
-          "Niczym przewracające się klocki domina, państwa zostały wciągnięte w I wojnę światową przez własne pakty.",
+          "World War One had begun.",
+          "Der Erste Weltkrieg hatte begonnen.",
+          "Zaczęła się pierwsza wojna światowa.",
         ),
       ],
-      DominoTumbleDiagram,
+      CrisisDiagram,
     ),
     animatedBeat(
       [
         T(
-          "For four long years, industrial weapons brought immense devastation across Europe.",
-          "Vier lange Jahre lang brachten Industriewaffen unendliche Zerstörung über Europa.",
-          "Przez cztery długie lata broń przemysłowa przynosiła niewyobrażalne zniszczenie w Europie.",
+          "The war lasted four years.",
+          "Der Krieg dauerte vier Jahre.",
+          "Wojna trwała cztery lata.",
         ),
         T(
-          "Bridges, farms, and historic towns were reduced to rubble by artillery.",
-          "Brücken, Höfe und Städte wurden von Artillerie in Trümmer gelegt.",
-          "Mosty, gospodarstwa rolne i zabytkowe miasta zamieniły się pod ostrzałem w ruinę.",
+          "Many people and places were harmed.",
+          "Viele Menschen und Orte nahmen Schaden.",
+          "Wielu ludzi i miejsc ucierpiało.",
         ),
         T(
-          "On 11 November 1918, at 11 o'clock, an armistice silenced the guns.",
-          "Am elften Tag des elften Monats 1918 brachte ein Waffenstillstand die Waffen zum Schweigen.",
-          "Jedenastego dnia jedenastego miesiąca 1918 roku o godzinie jedenastej zawieszenie broni uciszyło działa.",
+          "In November nineteen eighteen, an *armistice* stopped the fighting on the Western Front.",
+          "Im November neunzehnhundertachtzehn stoppte ein *Waffenstillstand* die Kämpfe an der Westfront.",
+          "W listopadzie tysiąc dziewięćset osiemnastego *zawieszenie broni* zatrzymało walki na froncie zachodnim.",
         ),
         T(
-          "The continent mourned, realizing that military rivalry had brought only heartbreak.",
-          "Der Kontinent trauerte und erkannte, dass militärischer Wettstreit nur Leid gebracht hatte.",
-          "Kontynent pogrążył się w żałobie, uświadamiając sobie, że wyścig zbrojeń przyniósł jedynie cierpienie.",
+          "People looked for safer ways to handle disputes.",
+          "Menschen suchten sicherere Wege für Streit zwischen Ländern.",
+          "Ludzie szukali bezpieczniejszych sposobów na spory między państwami.",
         ),
       ],
-      RuinedBridgeArmisticeDiagram,
+      ArmisticeDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Looking at the devastation, global leaders gathered to build a new system of diplomacy.",
-          "Angesichts der Trümmer versammelten sich führende Politiker für ein neues System der Diplomatie.",
-          "Patrząc na ruiny, światowi przywódcy zebrali się, by zbudować nowy system dyplomacji.",
+          "Countries formed the *League of Nations* in Geneva.",
+          "Länder gründeten in Genf den *Völkerbund*.",
+          "Państwa utworzyły w Genewie *Ligę Narodów*.",
         ),
         T(
-          "In Geneva, they founded the *League of Nations* (der Völkerbund).",
-          "In Genf gründeten sie den *Völkerbund*.",
-          "W Genewie powołali *Ligę Narodów*, pierwszą powszechną organizację pokoju.",
+          "It gave countries a place to talk.",
+          "Er gab Ländern einen Ort zum Reden.",
+          "Dała państwom miejsce do rozmowy.",
         ),
         T(
-          "Its principle was simple: disputes between nations must be discussed around an open table.",
-          "Sein Grundsatz war einfach: Konflikte zwischen Ländern müssen am offenen Tisch verhandelt werden.",
-          "Jej zasada była prosta: spory między państwami muszą być rozstrzygane przy wspólnym stole rokowań.",
+          "Talking cannot fix every problem.",
+          "Reden kann nicht jedes Problem lösen.",
+          "Rozmowa nie rozwiąże każdego problemu.",
         ),
         T(
-          "Though imperfect, it established the first worldwide forum for collective peace.",
-          "Obwohl unvollkommen, schuf er das erste weltweite Forum für gemeinsamen Frieden.",
-          "Choć nie była doskonała, stworzyła pierwsze w dziejach forum dla budowania wspólnego pokoju.",
+          "But open talks can stop a crisis from spreading.",
+          "Doch offene Gespräche können eine Krise am Ausbreiten hindern.",
+          "Otwarte rozmowy mogą powstrzymać rozchodzenie się kryzysu.",
         ),
       ],
-      LeagueOfNationsGenevaDiagram,
+      PeaceTableDiagram,
     ),
   ],
   toyIntro: T(
-    "Test the alliance domino cascade and activate the Geneva Peace Table to defuse disputes safely.",
-    "Teste den Bündnis-Dominoeffekt und aktiviere den Genfer Tisch, um Streit friedlich zu lösen.",
-    "Przetestuj kaskadę domina sojuszy i uruchom genewski stół pokojowy, by rozwiązać spory bez wojny.",
+    "Start a small crisis. Then open a talk table to stop the chain.",
+    "Starte eine kleine Krise. Öffne dann einen Gesprächstisch und stoppe die Kette.",
+    "Rozpocznij mały kryzys. Potem otwórz stół rozmów, aby zatrzymać łańcuch.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why did World War 1 spread so rapidly between European nations in 1914?",
-        "Warum breitete sich der Erste Weltkrieg 1914 so rasch zwischen den Staaten aus?",
-        "Dlaczego I wojna światowa rozprzestrzeniła się tak szybko między państwami w 1914 roku?",
+        "Why did a crisis spread in nineteen fourteen?",
+        "Warum breitete sich eine Krise neunzehnhundertvierzehn aus?",
+        "Dlaczego kryzys rozprzestrzenił się w tysiąc dziewięćset czternastym?",
       ),
       options: [
         {
+          text: T("Everyone lost their maps", "Alle verloren ihre Karten", "Wszyscy zgubili mapy"),
+        },
+        {
           text: T(
-            "Secret mutual defense alliance treaties dragged partner nations in like falling dominoes",
-            "Geheime Bündnisverträge rissen die Partnerländer wie fallende Dominosteine mit",
-            "Tajne traktaty o wzajemnej obronie wciągały sojuszników niczym przewracające się klocki domina",
+            "Alliances pulled more countries in",
+            "Bündnisse zogen weitere Länder hinein",
+            "Sojusze wciągnęły kolejne państwa",
           ),
           correct: true,
         },
         {
-          text: T(
-            "A sudden invasion of giant green kangaroos from the moon",
-            "Eine plötzliche Invasion von riesigen grünen Kängurus vom Mond",
-            "Niespodziewana inwazja wielkich zielonych kangurów z księżyca",
-          ),
-        },
-        {
-          text: T(
-            "All paper maps in Europe were accidentally washed in the laundry",
-            "Alle Landkarten in Europa wurden aus Versehen in der Waschmaschine gewaschen",
-            "Wszystkie papierowe mapy w Europie zostały przypadkowo wyprane w pralce",
-          ),
+          text: T("Trains stopped running", "Züge fuhren nicht mehr", "Pociągi przestały jeździć"),
         },
       ],
       hint: T(
-        "Interlocking treaty obligations turned a local dispute into a continental conflict.",
-        "Verflochtene Verträge verwandelten einen regionalen Konflikt in einen Weltkrieg.",
-        "Wzajemne zobowiązania traktatowe przekształciły lokalny spór w konflikt ogólnoeuropejski.",
+        "The promises linked countries together like dominoes.",
+        "Die Versprechen verbanden Länder wie Dominosteine.",
+        "Obietnice połączyły państwa jak domino.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What was the main purpose of founding the League of Nations (Völkerbund) in Geneva?",
-        "Was war das Hauptziel bei der Gründung des Völkerbundes in Genf?",
-        "Jaki był główny cel powołania Ligi Narodów w Genewie?",
+        "What did an armistice do?",
+        "Was tat ein Waffenstillstand?",
+        "Co zrobiło zawieszenie broni?",
       ),
       options: [
         {
+          text: T("It made a new alliance", "Er schuf ein neues Bündnis", "Stworzyło nowy sojusz"),
+        },
+        {
+          text: T("It started the crisis", "Er begann die Krise", "Rozpoczęło kryzys"),
+        },
+        {
           text: T(
-            "To resolve international disputes through open diplomacy and law rather than war",
-            "Streitigkeiten zwischen Ländern am Verhandlungstisch und mit Recht statt mit Krieg zu lösen",
-            "Rozwiązywanie sporów międzynarodowych na drodze otwartej dyplomacji i prawa zamiast wojny",
+            "It stopped fighting on the Western Front",
+            "Er stoppte Kämpfe an der Westfront",
+            "Zatrzymało walki na froncie zachodnim",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "To build the world biggest bouncy castle in the Alps",
-            "Die größte Hüpfburg der Welt in den Alpen aufzubauen",
-            "Zbudowanie największego zamku dmuchanego w Alpach",
-          ),
-        },
-        {
-          text: T(
-            "To replace all train whistles with tuba sounds",
-            "Alle Zugpfeifen durch Tuba-Geräusche zu ersetzen",
-            "Zastąpienie wszystkich gwizdków kolejowych dźwiękiem tuby",
-          ),
-        },
       ],
       hint: T(
-        "The League was created to provide a forum for peaceful conflict resolution.",
-        "Der Bund wurde geschaffen, um Konflikte friedlich am Tisch zu klären.",
-        "Ligę stworzono, aby zapewnić stałe miejsce do pokojowego załatwiania sporów.",
+        "An armistice stopped fighting. It did not solve every problem.",
+        "Ein Waffenstillstand stoppte Kämpfe. Er löste nicht jedes Problem.",
+        "Zawieszenie broni zatrzymało walki. Nie rozwiązało wszystkich problemów.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Switch from 'Rigid Secret Alliances' to the 'Geneva Peace Mediation Table' to protect Europe from the domino trap.",
-        "Wechsle von Geheime Bündnisfallen zum Genfer Vermittlungstisch, um den Dominoeffekt zu stoppen.",
-        "Przełącz z 'Sztywnych tajnych sojuszy' na 'Genewski stół mediacji pokojowej', aby zatrzymać kaskadę domina.",
+        "Keep the blocks standing when the crisis starts. Then press check.",
+        "Sorge dafür, dass die Klötze stehen bleiben, wenn die Krise beginnt. Dann tippe auf Prüfen.",
+        "Zadbaj, by klocki stały dalej, gdy zacznie się kryzys. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click Geneva Peace Mediation Table and tap check.",
-        "Klicke auf Genfer Vermittlungstisch und tippe auf prüfen.",
-        "Wybierz Genewski stół mediacji pokojowej i naciśnij sprawdź.",
+        "Open the talk table first. Then start the crisis and watch. Talking gives countries a place to stop it.",
+        "Öffne zuerst den Gesprächstisch. Starte dann die Krise und sieh zu. Beim Reden können Länder sie stoppen.",
+        "Najpierw otwórz stół rozmów. Potem zacznij kryzys i patrz. Przy rozmowie państwa mogą go zatrzymać.",
       ),
     },
   ],
   askDad: T(
-    "Papa, why is talking openly and listening to others so much better than making secret pacts?",
-    "Papa, warum ist offenes Miteinander-Reden so viel besser als geheime Absprachen?",
-    "Tato, dlaczego otwarta rozmowa i uważne słuchanie innych są o wiele lepsze niż zawieranie tajemnych paktów?",
+    "Papa, how can talking early stop a small disagreement from growing?",
+    "Papa, wie kann frühes Reden verhindern, dass ein kleiner Streit größer wird?",
+    "Tato, jak wczesna rozmowa może zatrzymać mały konflikt, zanim urośnie?",
   ),
   realLife: {
     title: {

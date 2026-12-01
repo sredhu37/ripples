@@ -1,82 +1,108 @@
-.ww2-wrap {
-  display: flex;
-  flex-direction: column;
+.ww2-toy {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(220px, 1fr);
   gap: 16px;
+  align-items: center;
   width: 100%;
 }
 
-.dignity-monument {
-  background: var(--card, #ffffff);
-  border: 2px solid var(--border, #e2e8f0);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
+.ww2-monument {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34vh;
+  border: 3px solid var(--color-ink);
+  border-radius: 24px;
+  background: var(--color-surface);
 }
 
-.dignity-monument.illuminated {
-  border-color: #facc15;
-  background: #fefce8;
+.ww2-sky {
+  fill: var(--color-teal-tint);
 }
 
-.flame-icon {
-  font-size: 32px;
+.ww2-ground {
+  fill: var(--color-stone-locked);
 }
 
-.monument-title {
-  font-size: 14px;
-  font-weight: 700;
+.ww2-pillar {
+  fill: var(--color-stone-locked);
+  stroke: var(--color-ink);
+  stroke-width: 4;
+  transition:
+    y 0.3s ease,
+    height 0.3s ease;
 }
 
-.liberty-meter {
-  font-size: 13px;
+.ww2-pillar-up {
+  fill: var(--color-surface);
 }
 
-.pillars-grid {
+.ww2-beam {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ww2-controls {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 3px solid var(--color-ink);
+  border-radius: 24px;
+  background: var(--color-sun-tint);
+  color: var(--color-ink);
+}
+
+.ww2-count {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.2rem;
+}
+
+.ww2-buttons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
-.pillar-btn {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #cbd5e1);
-  border-radius: 8px;
-  padding: 10px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
+.ww2-buttons .btn-toy[aria-pressed="true"] {
+  background: var(--color-sun);
+  border-color: var(--color-sun-shadow);
+  color: var(--color-ink);
+}
+
+.ww2-state {
+  font-weight: 600;
+}
+
+.ww2-status {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px dashed var(--color-teal);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
   text-align: center;
 }
 
-.pillar-btn.active {
-  border-color: #3b82f6;
-  background: #eff6ff;
+.ww2-status-done {
+  border-style: solid;
+  border-color: var(--color-sun-shadow);
+  background: var(--color-sun-tint);
 }
 
-.p-icon {
-  font-size: 20px;
-}
+@media (max-width: 650px) {
+  .ww2-toy {
+    grid-template-columns: 1fr;
+  }
 
-.p-name {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-}
+  .ww2-monument {
+    max-height: 26vh;
+  }
 
-.p-badge {
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.ww2-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  .ww2-buttons {
+    flex-direction: column;
+  }
 }
