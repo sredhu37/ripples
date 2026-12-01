@@ -103,7 +103,14 @@ export function MarketingToy({
 
   return (
     <div className="marketing-wrap">
-      <Stage label={txt("Villagers in Ripple Town", "Leute in Ripple Town", "Mieszkańcy Ripple Town", lang)}>
+      <Stage
+        label={txt(
+          "Villagers in Ripple Town",
+          "Leute in Ripple Town",
+          "Mieszkańcy Ripple Town",
+          lang,
+        )}
+      >
         <div className="marketing-grid">
           {Array.from({ length: 12 }, (_, i) => {
             const knows = i < stats.alerted;

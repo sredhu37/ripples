@@ -203,18 +203,10 @@ export const lesson: Lesson = {
       ),
       options: [
         {
-          text: T(
-            "The sign is too colorful",
-            "Das Schild ist zu bunt",
-            "Szyld jest zbyt kolorowy",
-          ),
+          text: T("The sign is too colorful", "Das Schild ist zu bunt", "Szyld jest zbyt kolorowy"),
         },
         {
-          text: T(
-            "The boots are too cheap",
-            "Die Stiefel sind zu billig",
-            "Buty są zbyt tanie",
-          ),
+          text: T("The boots are too cheap", "Die Stiefel sind zu billig", "Buty są zbyt tanie"),
         },
         {
           text: T(

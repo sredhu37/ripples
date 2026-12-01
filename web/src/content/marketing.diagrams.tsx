@@ -41,14 +41,7 @@ export function BootsIcon({ x = 0, y = 0, size = 60 }: { x?: number; y?: number;
 /** Sam's boots, drawn with the kit shoe. */
 export function Boots({ x, y, size = 80 }: { x: number; y: number; size?: number }) {
   return (
-    <image
-      x={x}
-      y={y}
-      width={size}
-      height={(size * 52) / 80}
-      href={shoeUrl}
-      aria-hidden="true"
-    />
+    <image x={x} y={y} width={size} height={(size * 52) / 80} href={shoeUrl} aria-hidden="true" />
   );
 }
 
@@ -91,16 +84,29 @@ function Sign({ x, y, bad = false }: { x: number; y: number; bad?: boolean }) {
 }
 
 function Puddle({ x, y, w = 130 }: { x: number; y: number; w?: number }) {
-  return (
-    <ellipse cx={x} cy={y} rx={w / 2} ry={w / 8} fill="var(--color-river)" opacity="0.9" />
-  );
+  return <ellipse cx={x} cy={y} rx={w / 2} ry={w / 8} fill="var(--color-river)" opacity="0.9" />;
 }
 
 function Shop({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x="0" y="40" width="190" height="130" rx="8" fill={SUN_TINT} stroke={INK} strokeWidth="5" />
-      <path d="M-10 46 L95 -4 L200 46 Z" fill={ACCENT} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      <rect
+        x="0"
+        y="40"
+        width="190"
+        height="130"
+        rx="8"
+        fill={SUN_TINT}
+        stroke={INK}
+        strokeWidth="5"
+      />
+      <path
+        d="M-10 46 L95 -4 L200 46 Z"
+        fill={ACCENT}
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
       <rect x="74" y="92" width="42" height="78" rx="6" fill={WOOD} />
     </g>
   );
@@ -323,12 +329,7 @@ export function TruthDiagram({ lang, step }: DiagramProps) {
           <CastPerson who="Bea" size={100} />
           <Coin x={90} y={50} size={44} />
           <rect x="10" y="130" width="130" height="40" rx="20" fill={TEAL} />
-          <text
-            x="75"
-            y="157"
-            textAnchor="middle"
-            className="chip-text"
-          >
+          <text x="75" y="157" textAnchor="middle" className="chip-text">
             {alt("trust", "Vertrauen", "zaufanie", lang)}
           </text>
         </Pop>
