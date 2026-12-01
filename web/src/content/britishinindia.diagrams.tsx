@@ -1,252 +1,230 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
 
-export function CharteredSealDiagram({ lang, step }: DiagramProps) {
-  const sealText =
-    lang === "pl" ? "PRZYWILEJ 1600" : lang === "de" ? "FREIBRIEF 1600" : "1600 CHARTER";
-  const sub =
-    lang === "pl"
-      ? "Prywatna spółka, monopol handlowy"
-      : lang === "de"
-        ? "Privatfirma mit Handelsmonopol"
-        : "Private company, trade monopoly";
+const label = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
 
+function Loom({ quiet = false }: { quiet?: boolean }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Royal Chartered Company Seal">
-      <defs>
-        <radialGradient id="waxSeal" cx="40%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#ef4444" />
-          <stop offset="100%" stopColor="#7f1d1d" />
-        </radialGradient>
-      </defs>
-      <circle cx="200" cy="110" r="55" fill="url(#waxSeal)" stroke="#450a0a" strokeWidth="4" />
-      <circle
-        cx="200"
-        cy="110"
-        r="45"
-        fill="none"
-        stroke="#fecaca"
-        strokeWidth="2"
-        strokeDasharray="4 4"
-      />
-      <text x="200" y="115" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#ffffff">
-        {sealText}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="195" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#7f1d1d">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function CompanyFortressDiagram({ lang, step }: DiagramProps) {
-  const fortText =
-    lang === "pl"
-      ? "Fort William / Twierdza portowa"
-      : lang === "de"
-        ? "Fort William / Hafenfestung"
-        : "Fort William / Harbor Fortress";
-
-  const sub =
-    lang === "pl"
-      ? "Prywatna armia chroni magazyny"
-      : lang === "de"
-        ? "Privatarmee bewacht Lagerhäuser"
-        : "Private army guards warehouses";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Company Armed Fortress">
-      <rect
-        x="50"
-        y="70"
-        width="300"
-        height="110"
-        rx="4"
-        fill="#64748b"
-        stroke="#334155"
-        strokeWidth="3"
-      />
-      {/* Bastions */}
-      <rect x="40" y="50" width="40" height="130" fill="#475569" stroke="#1e293b" strokeWidth="2" />
-      <rect
-        x="320"
-        y="50"
-        width="40"
-        height="130"
-        fill="#475569"
-        stroke="#1e293b"
-        strokeWidth="2"
-      />
-      {/* Flag */}
-      <line x1="200" y1="20" x2="200" y2="70" stroke="#1e293b" strokeWidth="3" />
-      <rect x="200" y="20" width="40" height="25" fill="#ef4444" />
-      <text x="200" y="125" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#f8fafc">
-        {fortText}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="205" textAnchor="middle" fontSize="11" fill="#1e293b">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function VillageHandloomDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Tradycyjne bengalskie krosno wiejskie"
-      : lang === "de"
-        ? "Bengalischer Baumwoll-Webstuhl"
-        : "Bengal Village Cotton Handloom";
-
-  const sub =
-    lang === "pl"
-      ? "Tkanie delikatnego muślinu"
-      : lang === "de"
-        ? "Feiner Musselin, handgewebt"
-        : "Weaving fine muslin cloth";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Indian Artisan Handloom">
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="175"
-        rx="10"
-        fill="#fffbeb"
-        stroke="#fde68a"
-        strokeWidth="2"
-      />
-      <text x="200" y="60" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#92400e">
-        {title}
-      </text>
-      {/* Loom frame */}
-      <rect x="110" y="80" width="180" height="80" fill="none" stroke="#78350f" strokeWidth="4" />
-      {/* Threads */}
-      <line x1="130" y1="80" x2="130" y2="160" stroke="#f59e0b" strokeWidth="2" />
-      <line x1="160" y1="80" x2="160" y2="160" stroke="#f59e0b" strokeWidth="2" />
-      <line x1="190" y1="80" x2="190" y2="160" stroke="#f59e0b" strokeWidth="2" />
-      <line x1="220" y1="80" x2="220" y2="160" stroke="#f59e0b" strokeWidth="2" />
-      <line x1="250" y1="80" x2="250" y2="160" stroke="#f59e0b" strokeWidth="2" />
-      {/* Shuttle */}
-      <rect x="150" y="115" width="80" height="14" rx="6" fill="#b45309" />
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#78350f">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function IndustrialLoomManchesterDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Parowa tkalnia w Manchesterze"
-      : lang === "de"
-        ? "Industrielle Dampf-Webfabrik"
-        : "Industrial Steam Loom Factory";
-
-  const sub =
-    lang === "pl"
-      ? "Para tanio produkuje tkaniny"
-      : lang === "de"
-        ? "Dampf macht billigen Stoff"
-        : "Steam makes cheap cloth";
-
-  return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="Industrial Steam Factory in Manchester"
-    >
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="175"
-        rx="10"
-        fill="#f1f5f9"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="60" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#334155">
-        {title}
-      </text>
-      {/* Chimney */}
-      <rect x="80" y="50" width="25" height="50" fill="#64748b" />
-      <path d="M92 45 Q110 30 92 15" stroke="#94a3b8" strokeWidth="4" fill="none" />
-      {/* Factory Floor */}
-      <rect x="70" y="95" width="260" height="75" rx="4" fill="#475569" />
-      {/* Gears */}
-      <circle cx="140" cy="132" r="18" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
-      <circle cx="200" cy="132" r="18" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
-      <circle cx="260" cy="132" r="18" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
-      {step >= 2 && (
-        <text x="200" y="190" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e293b">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function RailwayExportPortDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Kolej do wywozu surowców"
-      : lang === "de"
-        ? "Eisenbahnen für den Rohstoffexport"
-        : "Railways built for export";
-
-  const cotton = lang === "pl" ? "Bawełna" : lang === "de" ? "Rohbaumwolle" : "Raw Cotton";
-  const tea = lang === "pl" ? "Herbata" : lang === "de" ? "Teeblätter" : "Tea Leaves";
-
-  const sub =
-    lang === "pl"
-      ? "Bogactwa wypływają przez porty"
-      : lang === "de"
-        ? "Rohstoffe verlassen die Häfen"
-        : "Wealth leaves through ports";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Railway Line to Ocean Harbor">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#ecfdf5"
-        stroke="#a7f3d0"
-        strokeWidth="2"
-      />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#065f46">
-        {title}
-      </text>
-      {/* Railway tracks */}
-      <line x1="50" y1="130" x2="350" y2="130" stroke="#71717a" strokeWidth="4" />
-      <line x1="50" y1="145" x2="350" y2="145" stroke="#71717a" strokeWidth="4" />
-      {/* Ties */}
-      {[70, 110, 150, 190, 230, 270, 310].map((x) => (
-        <line key={x} x1={x} y1="122" x2={x} y2="153" stroke="#52525b" strokeWidth="4" />
+    <g>
+      <rect x="170" y="122" width="210" height="92" rx="16" fill="var(--color-surface)" />
+      <path d="M188 214 V102 H362 V214" fill="none" stroke="var(--color-ink)" strokeWidth="8" />
+      {[214, 242, 270, 298, 326].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="108"
+          x2={x}
+          y2="202"
+          stroke={quiet ? "var(--color-disabled)" : "var(--color-teal)"}
+          strokeWidth="6"
+        />
       ))}
-      <rect x="70" y="85" width="70" height="35" rx="4" fill="#047857" />
-      <text x="105" y="107" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#ffffff">
-        {cotton}
-      </text>
-      <rect x="160" y="85" width="70" height="35" rx="4" fill="#047857" />
-      <text x="195" y="107" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#ffffff">
-        {tea}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="190" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#064e3b">
-          {sub}
-        </text>
+      <path
+        d="M188 158 H362"
+        stroke={quiet ? "var(--color-disabled)" : "var(--color-accent)"}
+        strokeWidth="12"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function Mill() {
+  return (
+    <g>
+      <rect x="406" y="116" width="168" height="112" rx="20" fill="var(--color-surface)" />
+      <path d="M394 128 L490 72 L586 128 Z" fill="var(--color-accent)" />
+      <rect x="428" y="96" width="28" height="56" rx="8" fill="var(--color-ink-muted)" />
+      <circle
+        cx="472"
+        cy="174"
+        r="23"
+        fill="var(--color-teal-tint)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+      <circle
+        cx="528"
+        cy="174"
+        r="23"
+        fill="var(--color-teal-tint)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+    </g>
+  );
+}
+
+export function HandloomDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={label(lang, "A family handloom", "Ein Familienwebstuhl", "Rodzinne krosno")}
+    >
+      <rect width="640" height="280" rx="32" fill="var(--color-sun-tint)" />
+      {step >= 1 && <CastPerson who="Pip" mood="happy" x={42} y={108} size={138} />}
+      {step >= 2 && <Loom />}
+      {step >= 3 && (
+        <>
+          <path
+            d="M390 110 C424 70 478 70 510 110"
+            fill="none"
+            stroke="var(--color-teal)"
+            strokeWidth="9"
+          />
+          <TermChip x={370} y={212} w={170}>
+            {label(lang, "handloom", "Handwebstuhl", "krosno ręczne")}
+          </TermChip>
+        </>
       )}
-    </svg>
+    </DiagramCanvas>
+  );
+}
+
+export function CharterDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={label(lang, "A trade charter", "Ein Handelsbrief", "Przywilej handlowy")}>
+      <rect width="640" height="280" rx="32" fill="var(--color-teal-tint)" />
+      {step >= 1 && <Loom />}
+      {step >= 2 && (
+        <Pop x={382} y={36}>
+          <path
+            d="M20 12 H154 L176 34 V194 H20 Z"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="6"
+            strokeLinejoin="round"
+          />
+          <path d="M132 12 V40 H176" fill="none" stroke="var(--color-ink)" strokeWidth="6" />
+          <path
+            d="M48 76 H146 M48 106 H146 M48 136 H112"
+            stroke="var(--color-ink-muted)"
+            strokeWidth="8"
+          />
+          <circle cx="134" cy="162" r="23" fill="var(--color-accent)" />
+        </Pop>
+      )}
+      {step >= 3 && <Arrow from={[370, 146]} to={[314, 146]} />}
+      {step >= 3 && (
+        <TermChip x={402} y={220} w={156}>
+          {label(lang, "charter", "Freibrief", "przywilej")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function CompanyPowerDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={label(
+        lang,
+        "The company gains power",
+        "Die Kompanie gewinnt Macht",
+        "Kompania zdobywa władzę",
+      )}
+    >
+      <rect width="640" height="280" rx="32" fill="var(--color-surface-sunken)" />
+      {step >= 1 && (
+        <>
+          <rect x="60" y="92" width="180" height="128" rx="20" fill="var(--color-surface)" />
+          <path d="M48 106 L150 48 L252 106 Z" fill="var(--color-teal)" />
+          <text className="diagram-name" x="150" y="174" textAnchor="middle">
+            {label(lang, "company", "Kompanie", "kompania")}
+          </text>
+        </>
+      )}
+      {step >= 2 && (
+        <>
+          <CastPerson who="Sam" mood="think" x={300} y={114} size={126} />
+          <CastPerson who="Maya" mood="think" x={402} y={114} size={126} />
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Arrow from={[245, 156]} to={[298, 156]} />
+          <Arrow from={[245, 184]} to={[400, 184]} />
+          <TermChip x={442} y={36} w={150}>
+            {label(lang, "revenue", "Steuern", "podatki")}
+          </TermChip>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function TradeRulesDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={label(
+        lang,
+        "Unequal trade rules",
+        "Ungleiche Handelsregeln",
+        "Nierówne zasady handlu",
+      )}
+    >
+      <rect width="640" height="280" rx="32" fill="var(--color-sun-tint)" />
+      {step >= 1 && <Loom quiet={step >= 3} />}
+      {step >= 2 && <Mill />}
+      {step >= 3 && (
+        <>
+          <Arrow from={[374, 164]} to={[404, 164]} color="var(--color-accent)" />
+          <path
+            d="M146 60 H314"
+            stroke="var(--color-accent)"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <path d="M378 60 H548" stroke="var(--color-teal)" strokeWidth="8" strokeLinecap="round" />
+        </>
+      )}
+      {step >= 3 && (
+        <TermChip x={212} y={218} w={216}>
+          {label(lang, "one-sided rules", "einseitige Regeln", "jednostronne zasady")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function CrownDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={label(
+        lang,
+        "The British Crown takes control",
+        "Die britische Krone übernimmt",
+        "Korona brytyjska przejmuje władzę",
+      )}
+    >
+      <rect width="640" height="280" rx="32" fill="var(--color-teal-tint)" />
+      {step >= 1 && <CastPerson who="Pip" mood="think" x={78} y={108} size={136} />}
+      {step >= 2 && (
+        <Pop x={254} y={52}>
+          <path
+            d="M26 104 L10 42 L48 70 L76 18 L104 70 L142 42 L126 104 Z"
+            fill="var(--color-sun)"
+            stroke="var(--color-ink)"
+            strokeWidth="6"
+            strokeLinejoin="round"
+          />
+          <rect x="18" y="102" width="116" height="34" rx="16" fill="var(--color-accent)" />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <>
+          <Arrow from={[216, 164]} to={[310, 164]} />
+          <TermChip x={368} y={190} w={154}>
+            {label(
+              lang,
+              "eighteen fifty-eight",
+              "achtzehnhundertachtundfünfzig",
+              "tysiąc osiemset pięćdziesiąt osiem",
+            )}
+          </TermChip>
+        </>
+      )}
+    </DiagramCanvas>
   );
 }
