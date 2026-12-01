@@ -1,242 +1,220 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { CheckButton, Slider, ToyButton } from "../lesson/toolkit";
+import { Coat } from "./communism.diagrams";
+import "./communism.css";
 
-interface CommunismToyProps {
+export const TOTAL_COATS = 8;
+export const HILL_NEEDS = 6;
+export const HARBOR_NEEDS = 2;
+
+export type VillageState = "short" | "match" | "extra";
+
+/** How a village is doing: coats it got compared with coats it needs. */
+export function coatStatus(got: number, needs: number): { state: VillageState; diff: number } {
+  if (got < needs) return { state: "short", diff: needs - got };
+  if (got > needs) return { state: "extra", diff: got - needs };
+  return { state: "match", diff: 0 };
+}
+
+/** The widget question is right when the child asked first and both villages are just right. */
+export function isPlanRight(hillCoats: number, asked: boolean): boolean {
+  return (
+    asked &&
+    coatStatus(hillCoats, HILL_NEEDS).state === "match" &&
+    coatStatus(TOTAL_COATS - hillCoats, HARBOR_NEEDS).state === "match"
+  );
+}
+
+const words: Record<Lang, Record<string, string>> = {
+  en: {
+    prompt: "What to do now",
+    task: "Move the slider to send coats. Then press the ask button.",
+    slider: "Coats for Hill Village",
+    left: "Harbor",
+    right: "Hill",
+    ask: "Ask the villages",
+    hill: "Hill Village",
+    harbor: "Harbor Village",
+    got: "coats sent",
+    unknown: "The desk cannot see what they need.",
+    needs: "needs",
+    short: "cold, short by",
+    extra: "left over:",
+    match: "just right",
+    wrong: "Ask the villages first. Then send each village what it needs.",
+  },
+  de: {
+    prompt: "Was du jetzt tun kannst",
+    task: "Schieb den Regler, um Mäntel zu schicken. Drück dann auf den Frage-Knopf.",
+    slider: "Mäntel für das Bergdorf",
+    left: "Hafen",
+    right: "Berg",
+    ask: "Die Dörfer fragen",
+    hill: "Bergdorf",
+    harbor: "Hafendorf",
+    got: "Mäntel geschickt",
+    unknown: "Der Schreibtisch sieht nicht, was sie brauchen.",
+    needs: "braucht",
+    short: "kalt, es fehlen",
+    extra: "übrig:",
+    match: "genau richtig",
+    wrong: "Frag zuerst die Dörfer. Dann schick jedem, was es braucht.",
+  },
+  pl: {
+    prompt: "Co teraz zrobić",
+    task: "Przesuwaj suwak, by wysyłać płaszcze. Potem naciśnij przycisk pytania.",
+    slider: "Płaszcze dla wioski w górach",
+    left: "Port",
+    right: "Góry",
+    ask: "Zapytaj wioski",
+    hill: "Wioska w górach",
+    harbor: "Wioska w porcie",
+    got: "płaszczy wysłano",
+    unknown: "Biurko nie widzi, czego potrzebują.",
+    needs: "potrzebuje",
+    short: "zimno, brakuje",
+    extra: "zbywa:",
+    match: "w sam raz",
+    wrong: "Najpierw zapytaj wioski. Potem wyślij każdej, czego potrzebuje.",
+  },
+};
+
+function VillageCard({
+  lang,
+  title,
+  got,
+  needs,
+  asked,
+  tone,
+}: {
+  lang: Lang;
+  title: string;
+  got: number;
+  needs: number;
+  asked: boolean;
+  tone: "hill" | "harbor";
+}) {
+  const w = words[lang];
+  const { state, diff } = coatStatus(got, needs);
+  return (
+    <section className={`communism-village communism-${tone}`}>
+      <strong className="communism-name">{title}</strong>
+      <svg
+        className="communism-coats"
+        viewBox={`0 0 ${TOTAL_COATS * 44} 50`}
+        role="img"
+        aria-label={`${got} ${w.got}`}
+      >
+        {Array.from({ length: got }, (_, i) => (
+          <Coat key={i} x={((TOTAL_COATS - got) * 44) / 2 + i * 44 + 2} y={2} scale={1} />
+        ))}
+      </svg>
+      <span className="communism-count">
+        {got} {w.got}
+      </span>
+      {asked ? (
+        <span className={`communism-status communism-${state}`}>
+          {w.needs} {needs}:{" "}
+          {state === "short"
+            ? `${w.short} ${diff}`
+            : state === "extra"
+              ? `${w.extra} ${diff}`
+              : w.match}
+        </span>
+      ) : (
+        <span className="communism-status communism-unknown">{w.unknown}</span>
+      )}
+    </section>
+  );
+}
+
+export function CommunismToy({
+  lang,
+  mode = "toy",
+  onDone,
+  onAnswer,
+}: {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
-}
+  onAnswer?: (correct: boolean) => void;
+}) {
+  const [hill, setHill] = useState(4);
+  const [asked, setAsked] = useState(false);
+  const [message, setMessage] = useState(false);
+  const doneRef = useRef(false);
+  const w = words[lang];
 
-export function CommunismToy({ lang, mode = "toy", onDone }: CommunismToyProps) {
-  const [allocatedMountain] = useState(33);
-  const [allocatedHarbor] = useState(33);
-  const [allocatedValley] = useState(34);
-  const [revealed, setRevealed] = useState(false);
-  const [selectedQuizAnswer, setSelectedQuizAnswer] = useState<string | null>(null);
-  const [showQuizResult, setShowQuizResult] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(false);
-
-  const neededMountain = 60; // Needs warm coats
-  const neededHarbor = 10; // Sunny harbor
-
-  const mountainDeficit = neededMountain - allocatedMountain;
-  const harborSurplus = allocatedHarbor - neededHarbor;
-
-  const handleReveal = () => {
-    setRevealed(true);
-    if (mode === "toy" && onDone) {
-      setTimeout(onDone, 1200);
+  const change = (v: number) => {
+    setHill(v);
+    setMessage(false);
+    if (mode === "toy" && asked && !doneRef.current) {
+      doneRef.current = true;
+      onDone?.();
     }
   };
-
-  const handleCheck = () => {
-    if (mode === "quiz") {
-      const isCorrect = selectedQuizAnswer === "knowledge";
-      setQuizCorrect(isCorrect);
-      setShowQuizResult(true);
-      if (isCorrect && onDone) {
-        onDone();
-      }
-    } else {
-      if (revealed && onDone) {
-        onDone();
-      }
-    }
-  };
-
-  const titleText =
-    lang === "pl"
-      ? "Symulator Państwowej Komisji Planowania"
-      : lang === "de"
-        ? "Staatliche Plankommission Simulator"
-        : "Central Planning Desk Simulator";
-
-  const subText =
-    lang === "pl"
-      ? "Spróbuj rozdzielić 100 płaszczy z odległego biura bez rynkowych sygnałów cenowych"
-      : lang === "de"
-        ? "Teile 100 Mäntel aus der Ferne ohne Markt-Preissignale ein"
-        : "Try dividing 100 coats from a distant central office without local price signals";
-
-  const coatsWord = lang === "pl" ? "płaszczy" : lang === "de" ? "Mäntel" : "coats";
 
   return (
-    <div className="communism-toy p-4 bg-slate-50 rounded-xl max-w-md mx-auto">
-      <div className="text-center mb-3">
-        <h4 className="font-bold text-slate-800">{titleText}</h4>
-        <p className="text-xs text-slate-500">{subText}</p>
+    <div className="communism-toy">
+      <div className="communism-prompt">
+        <strong>{w.prompt}</strong>
+        <span>{w.task}</span>
       </div>
-
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        {/* Mountain */}
-        <div className="bg-blue-50 border border-blue-200 p-2 rounded text-center">
-          <div className="text-xl mb-1">🏔️❄️</div>
-          <div className="font-bold text-[11px] text-blue-900">
-            {lang === "pl" ? "Góry" : lang === "de" ? "Gebirge" : "Mountain"}
-          </div>
-          <div className="text-xs font-semibold text-blue-700 mt-1">
-            {allocatedMountain} {coatsWord}
-          </div>
-          {revealed && (
-            <div className="text-[10px] text-red-600 font-bold mt-1">
-              {mountainDeficit > 0
-                ? `-${mountainDeficit} ` +
-                  (lang === "pl" ? "Niedobór!" : lang === "de" ? "Mangel!" : "Shortage!")
-                : "OK"}
-            </div>
-          )}
-        </div>
-
-        {/* Harbor */}
-        <div className="bg-amber-50 border border-amber-200 p-2 rounded text-center">
-          <div className="text-xl mb-1">⛵☀️</div>
-          <div className="font-bold text-[11px] text-amber-900">
-            {lang === "pl" ? "Przystań" : lang === "de" ? "Hafen" : "Harbor"}
-          </div>
-          <div className="text-xs font-semibold text-amber-700 mt-1">
-            {allocatedHarbor} {coatsWord}
-          </div>
-          {revealed && (
-            <div className="text-[10px] text-blue-600 font-bold mt-1">
-              {harborSurplus > 0
-                ? `+${harborSurplus} ` +
-                  (lang === "pl" ? "Nadwyżka!" : lang === "de" ? "Überschuss!" : "Surplus!")
-                : "OK"}
-            </div>
-          )}
-        </div>
-
-        {/* Valley */}
-        <div className="bg-emerald-50 border border-emerald-200 p-2 rounded text-center">
-          <div className="text-xl mb-1">🌾🚜</div>
-          <div className="font-bold text-[11px] text-emerald-900">
-            {lang === "pl" ? "Dolina" : lang === "de" ? "Tal" : "Valley"}
-          </div>
-          <div className="text-xs font-semibold text-emerald-700 mt-1">
-            {allocatedValley} {coatsWord}
-          </div>
-          {revealed && (
-            <div className="text-[10px] text-slate-600 mt-1">
-              {lang === "pl"
-                ? "Kolejka w sklepie"
-                : lang === "de"
-                  ? "Warteschlange"
-                  : "Waiting line"}
-            </div>
-          )}
-        </div>
+      <div className="communism-scene">
+        <VillageCard
+          lang={lang}
+          title={w.hill}
+          got={hill}
+          needs={HILL_NEEDS}
+          asked={asked}
+          tone="hill"
+        />
+        <VillageCard
+          lang={lang}
+          title={w.harbor}
+          got={TOTAL_COATS - hill}
+          needs={HARBOR_NEEDS}
+          asked={asked}
+          tone="harbor"
+        />
       </div>
-
-      {mode === "toy" && !revealed && (
-        <div className="bg-white p-3 rounded-lg border border-slate-200 mb-4 text-center">
-          <p className="text-xs text-slate-600 mb-2">
-            {lang === "pl"
-              ? "Rozdzielono 100 płaszczy po równo (33-33-34). Kliknij poniżej, aby poznać prawdziwe potrzeby i pogodę!"
-              : lang === "de"
-                ? "Du hast 100 Mäntel gleichmäßig aufgeteilt (33-33-34). Tippe, um den echten Bedarf zu sehen!"
-                : "You divided 100 coats equally (33-33-34). Tap below to see what the districts actually needed!"}
-          </p>
-          <button
-            onClick={handleReveal}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded shadow transition"
-          >
-            📋{" "}
-            {lang === "pl"
-              ? "Odkryj prawdziwe potrzeby regionów"
-              : lang === "de"
-                ? "Echten regionalen Bedarf aufdecken"
-                : "Reveal District Actual Weather & Needs"}
-          </button>
-        </div>
-      )}
-
-      {mode === "toy" && revealed && (
-        <div className="bg-amber-50 border border-amber-200 p-3 rounded-lg mb-4 text-xs text-amber-900">
-          {lang === "pl"
-            ? "Błąd informacyjny: Mieszkańcy gór marzną, bo potrzebowali 60 płaszczy, a w słonecznej przystani leży 23 niepotrzebnych płaszczy!"
-            : lang === "de"
-              ? "Informationsversagen: Die Bergbewohner frieren bei 60 nötigen Mänteln, während der sonnige Hafen 23 ungenutzte Mäntel hat!"
-              : "Information Failure: Mountain villagers freeze because they needed 60 coats, while Harbor sailors got 23 coats they didn't need!"}
-        </div>
-      )}
-
+      <div className="communism-controls">
+        <Slider
+          label={w.slider}
+          value={hill}
+          min={0}
+          max={TOTAL_COATS}
+          onChange={change}
+          left={w.left}
+          right={w.right}
+        />
+        <ToyButton
+          onClick={() => {
+            setAsked(true);
+            setMessage(false);
+          }}
+          pressed={asked}
+        >
+          {w.ask}
+        </ToyButton>
+      </div>
       {mode === "quiz" && (
-        <div className="mb-4">
-          <div className="text-xs font-semibold text-slate-700 mb-2">
-            {lang === "pl"
-              ? "Dlaczego centralne biuro wyprodukowało niewłaściwe ilości butów i płaszczy?"
-              : lang === "de"
-                ? "Warum plante das zentrale Planungsbüro die falschen Mengen an Schuhen und Mänteln?"
-                : "Why did the central planning desk produce the wrong sizes of shoes and coats?"}
-          </div>
-          <div className="space-y-2">
-            <button
-              onClick={() => setSelectedQuizAnswer("knowledge")}
-              className={`w-full p-2 rounded border text-xs text-left ${
-                selectedQuizAnswer === "knowledge"
-                  ? "bg-blue-600 text-white border-blue-700"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              {lang === "pl"
-                ? "A) Odległe biuro nie jest w stanie odgadnąć codziennych lokalnych potrzeb tysięcy ludzi"
-                : lang === "de"
-                  ? "A) Ein fernes Büro kann den täglichen Bedarf tausender Menschen unmöglich erraten"
-                  : "A) A distant central office cannot guess the daily local needs of thousands of people"}
-            </button>
-            <button
-              onClick={() => setSelectedQuizAnswer("cheese")}
-              className={`w-full p-2 rounded border text-xs text-left ${
-                selectedQuizAnswer === "cheese"
-                  ? "bg-slate-700 text-white border-slate-800"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              {lang === "pl"
-                ? "B) Ciepłe wełniane płaszcze zamieniły się w kozi ser"
-                : lang === "de"
-                  ? "B) Die warmen Wollmäntel verwandelten sich in Ziegenkäse"
-                  : "B) The warm wool coats transformed into goat cheese"}
-            </button>
-            <button
-              onClick={() => setSelectedQuizAnswer("feet")}
-              className={`w-full p-2 rounded border text-xs text-left ${
-                selectedQuizAnswer === "feet"
-                  ? "bg-slate-700 text-white border-slate-800"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              {lang === "pl"
-                ? "C) Nikt w miasteczku nie miał stóp ani rąk"
-                : lang === "de"
-                  ? "C) Niemand im Dorf hatte Füße oder Hände"
-                  : "C) Nobody in the village had feet or hands"}
-            </button>
-          </div>
+        <div className="row nav communism-actions">
+          <CheckButton
+            lang={lang}
+            onClick={() => {
+              if (isPlanRight(hill, asked)) {
+                onAnswer?.(true);
+              } else {
+                setMessage(true);
+                onAnswer?.(false);
+              }
+            }}
+          />
         </div>
       )}
-
-      <div className="flex flex-col items-center">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showQuizResult && (
-          <div
-            className={`mt-2 text-xs font-bold ${quizCorrect ? "text-green-600" : "text-amber-600"}`}
-          >
-            {quizCorrect
-              ? lang === "pl"
-                ? "✓ Prawidłowo! To zjawisko w ekonomii nazywa się problemem wiedzy lokalnej."
-                : lang === "de"
-                  ? "✓ Richtig! Dies nennt man das Wissensproblem."
-                  : "✓ Correct! This is known as the local knowledge problem."
-              : lang === "pl"
-                ? "Wskazówka: Zastanów się, dlaczego centralnemu planiście brakuje informacji o lokalnych potrzebach."
-                : lang === "de"
-                  ? "Hinweis: Überlege, warum fernen Planern lokale Details fehlen."
-                  : "Hint: Think about why central planners lack local on-the-ground details."}
-          </div>
-        )}
-      </div>
+      {message && <p className="communism-feedback">{w.wrong}</p>}
     </div>
   );
 }

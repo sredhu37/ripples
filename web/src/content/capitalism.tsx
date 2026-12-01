@@ -2,11 +2,12 @@ import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import { CapitalismToy } from "./capitalism.toy";
 import {
+  BalanceDiagram,
   CompetitionDiagram,
-  PrivateOwnershipDiagram,
-  ProsperityDiagram,
-  RulesBalanceDiagram,
-  SummaryDiagram,
+  KeepDiagram,
+  OwnershipDiagram,
+  ProblemDiagram,
+  RulesDiagram,
 } from "./capitalism.diagrams";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
@@ -16,58 +17,83 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <CapitalismToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <CapitalismToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "capitalism",
+  takeaway: T(
+    "People can own shops and compete with new ideas. Fair rules keep it fair for helpers, shoppers and nature.",
+    "Menschen können eigene Läden haben und mit neuen Ideen wetteifern. Faire Regeln schützen Helfer, Kunden und die Natur.",
+    "Ludzie mogą mieć własne sklepy i konkurować nowymi pomysłami. Uczciwe zasady chronią pomocników, klientów i przyrodę.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In Ripple Town's market square, Bea owns her brick oven. Finn owns his fishing boat.",
-          "Auf dem Marktplatz von Ripple Town besitzt Bea ihren gemauerten Ofen und Finn sein Fischerboot.",
-          "Na rynku w Ripple Town Bea jest właścicielką ceglanego pieca. Finn ma własną łódź rybacką.",
+          "Bea owns her oven and her bakery in Ripple Town.",
+          "Bea gehört ihr Ofen und ihre Bäckerei in Ripple Town.",
+          "Bea ma w Ripple Town własny piec i własną piekarnię.",
         ),
         T(
-          "In an economic system, people and private businesses own tools, shops, and land. It is called *capitalism*.",
-          "Ein Wirtschaftssystem, in dem Einzelpersonen und Betriebe Werkzeuge, Läden und Land besitzen, heißt *Kapitalismus*.",
-          "W ustroju gospodarczym osoby prywatne i firmy są właścicielami narzędzi, warsztatów i ziemi. Nazywamy go *kapitalizmem*.",
+          "Finn owns his fishing boat. Owning something means it belongs to you.",
+          "Finn gehört sein Fischerboot. Etwas zu besitzen heißt, dass es dir gehört.",
+          "Finn ma własną łódź rybacką. Mieć coś na własność znaczy, że to jest twoje.",
         ),
         T(
-          "Bea owns her bakery and keeps her earnings. So she works hard to invent tasty sesame rolls.",
-          "Bea besitzt ihre Bäckerei und behält ihren Erlös. Deshalb strengt sie sich an, neue Sesambrötchen zu erfinden.",
-          "Bea jest właścicielką piekarni i zachowuje swój dochód. Dlatego chętnie wstaje o świcie i tworzy pyszne bułki sezamowe.",
+          "Owning your own shop and tools is called *private ownership*.",
+          "Wenn dir dein Laden und dein Werkzeug gehören, heißt das *Privateigentum*.",
+          "Gdy sklep i narzędzia należą do ciebie, nazywamy to *własnością prywatną*.",
         ),
         T(
-          "Private ownership is a strong reason to work hard. Owners care for their tools and invent new ideas.",
-          "Privateigentum schafft einen starken Anreiz fleißig zu arbeiten, Werkzeuge zu pflegen und Neues zu erfinden.",
-          "Własność prywatna tworzy silną motywację do sumiennej pracy, dbania o narzędzia i rozwijania nowych pomysłów.",
+          "A system where people and businesses own shops and tools is called *capitalism*.",
+          "Ein System, in dem Menschen und Betriebe Läden und Werkzeuge besitzen, heißt *Kapitalismus*.",
+          "System, w którym ludzie i firmy mają własne sklepy i narzędzia, nazywa się *kapitalizmem*.",
         ),
       ],
-      PrivateOwnershipDiagram,
+      OwnershipDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Soon, Leo opens a second bakery across the street, offering whole grain loaves.",
-          "Bald eröffnet Leo eine zweite Bäckerei gegenüber und bietet Vollkornbrote an.",
-          "Wkrótce Leo otwiera drugą piekarnię po przeciwnej stronie ulicy, oferując chleb pełnoziarnisty.",
+          "Bea keeps the coins she earns from selling bread.",
+          "Bea behält die Münzen, die sie mit ihrem Brot verdient.",
+          "Bea zatrzymuje monety, które zarabia na sprzedaży chleba.",
         ),
         T(
-          "This friendly contest between businesses to attract customers is called *competition*.",
-          "Diesen fairen Wettbewerb zwischen Unternehmen um Kunden nennt man *Konkurrenz*.",
-          "Tę uczciwą rywalizację firm o względy kupujących nazywamy *konkurencją*.",
+          "So she tries a new recipe: sesame rolls.",
+          "Darum probiert sie ein neues Rezept aus: Sesambrötchen.",
+          "Dlatego próbuje nowego przepisu: bułek z sezamem.",
         ),
         T(
-          "Neither Bea nor Leo can charge unfair high prices. Customers would just go to the other shop.",
-          "Weder Bea noch Leo können überteuerte Preise verlangen, weil Kunden sonst zum anderen Laden gehen.",
-          "Ani Bea, ani Leo nie mogą żądać wygórowanych cen. Klienci poszliby po prostu do konkurencji.",
+          "When the shop is yours, you look after it and try new ideas.",
+          "Wenn dir der Laden gehört, passt du gut auf ihn auf und probierst Neues aus.",
+          "Gdy sklep jest twój, dbasz o niego i próbujesz nowych pomysłów.",
+        ),
+      ],
+      KeepDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Then Leo opens a second bakery across the street.",
+          "Dann eröffnet Leo gegenüber eine zweite Bäckerei.",
+          "Potem Leo otwiera drugą piekarnię po drugiej stronie ulicy.",
         ),
         T(
-          "Competition gives people choices, encourages quality, and keeps prices fair.",
-          "Wettbewerb bietet Menschen Auswahl, fördert Qualität und hält Preise fair.",
-          "Konkurencja daje ludziom szeroki wybór, podnosi jakość i utrzymuje uczciwe ceny.",
+          "Now shoppers can choose. Shops trying to win the same shoppers is called *competition*.",
+          "Jetzt können die Kunden wählen. Wenn Läden um dieselben Kunden werben, heißt das *Konkurrenz*.",
+          "Teraz klienci mogą wybierać. Gdy sklepy walczą o tych samych klientów, to jest *konkurencja*.",
+        ),
+        T(
+          "Bea asks five coins for her bread. Leo asks three, so a shopper walks to Leo.",
+          "Bea verlangt fünf Münzen für ihr Brot. Leo verlangt drei, also geht ein Kunde zu Leo.",
+          "Bea chce pięć monet za chleb. Leo chce trzy, więc klient idzie do Leo.",
+        ),
+        T(
+          "So Bea lowers her price to three coins. Competition gives people choices and fair prices.",
+          "Also senkt Bea ihren Preis auf drei Münzen. Konkurrenz gibt den Leuten Auswahl und faire Preise.",
+          "Więc Bea obniża cenę do trzech monet. Konkurencja daje ludziom wybór i uczciwe ceny.",
         ),
       ],
       CompetitionDiagram,
@@ -75,152 +101,159 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "However, totally unchecked markets can lead to problems if there are no ground rules.",
-          "Völlig unkontrollierte Märkte können jedoch Probleme schaffen, wenn es keine Grundregeln gibt.",
-          "Jednak całkowicie wolny rynek bez żadnych zasad mógłby prowadzić do poważnych problemów.",
+          "Imagine a baker who dumps oven ash into the river.",
+          "Stell dir einen Bäcker vor, der Ofenasche in den Fluss kippt.",
+          "Wyobraź sobie piekarza, który wsypuje popiół z pieca do rzeki.",
         ),
         T(
-          "A business might pay unfair wages. It might dump dirty oven ash straight into the town river.",
-          "Ein Betrieb könnte unfaire Löhne zahlen. Oder er kippt Ofenasche direkt in den Fluss.",
-          "Przedsiębiorca mógłby próbować płacić głodowe pensje albo zrzucać gorący popiół z pieca prosto do rzeki.",
+          "Or a baker who pays a helper only one coin for hard work.",
+          "Oder einen Bäcker, der seinem Helfer nur eine Münze für harte Arbeit zahlt.",
+          "Albo piekarza, który płaci pomocnikowi tylko jedną monetę za ciężką pracę.",
         ),
         T(
-          "That is why modern societies create a *Social Market Economy*.",
-          "Deshalb schaffen moderne Gesellschaften eine *Soziale Marktwirtschaft*.",
-          "Dlatego nowoczesne społeczeństwa tworzą *Społeczną Gospodarkę Rynkową*.",
-        ),
-        T(
-          "Fair laws protect workers, stop monopolies from bullying smaller shops, and keep nature clean.",
-          "Faire Gesetze schützen Arbeiter, verhindern Monopole und halten die Natur sauber.",
-          "Sprawiedliwe prawa chronią pracowników, zapobiegają monopolom niszczącym małe sklepy i dbają o czyste środowisko.",
+          "Shops with no rules at all can hurt people and nature.",
+          "Läden ganz ohne Regeln können Menschen und der Natur schaden.",
+          "Sklepy bez żadnych zasad mogą szkodzić ludziom i przyrodzie.",
         ),
       ],
-      RulesBalanceDiagram,
+      ProblemDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Capitalism unleashes human energy, creativity, and abundance.",
-          "Kapitalismus entfesselt menschliche Energie, Kreativität und Wohlstand.",
-          "Gospodarka rynkowa wyzwala ludzką energię, pomysłowość i obfitość dóbr.",
+          "So Mayor Moss and the town agree on fair rules.",
+          "Darum einigen sich Bürgermeister Moss und die Stadt auf faire Regeln.",
+          "Dlatego burmistrz Moss i mieszkańcy ustalają uczciwe zasady.",
         ),
         T(
-          "Combined with democratic rules and social protection, it creates a thriving, fair society for all.",
-          "Kombiniert mit demokratischen Regeln und sozialem Schutz schafft er ein faires Dorf für alle.",
-          "Połączona z demokratycznymi regułami i ochroną socjalną tworzy kwitnące i sprawiedliwe społeczeństwo.",
+          "Pay helpers fairly, keep the river clean, and play fair with other shops.",
+          "Helfer fair bezahlen, den Fluss sauber halten und fair zu anderen Läden sein.",
+          "Uczciwie płacić pomocnikom, dbać o czystą rzekę i grać fair wobec innych sklepów.",
+        ),
+        T(
+          "Free shops plus fair rules: in Germany this is called the *Social Market Economy*.",
+          "Freie Läden mit fairen Regeln: In Deutschland heißt das *Soziale Marktwirtschaft*.",
+          "Wolne sklepy i uczciwe zasady: w Niemczech to się nazywa *społeczna gospodarka rynkowa*.",
         ),
       ],
-      SummaryDiagram,
+      RulesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Everyone can build and invent under fair rules. Then the whole community shares in prosperity.",
-          "Jeder kann unter fairen Regeln aufbauen und Neues erfinden. Dann teilt das ganze Dorf den Wohlstand.",
-          "Każdy ma szansę tworzyć i rozwijać firmę na jasnych zasadach. Wtedy cała społeczność uczestniczy w dobrobycie.",
+          "Owning shops lets people try ideas and compete.",
+          "Eigene Läden lassen Menschen Neues probieren und miteinander wetteifern.",
+          "Własne sklepy pozwalają próbować nowych pomysłów i konkurować.",
         ),
         T(
-          "Freedom to create combined with social responsibility creates a balance where everyone can flourish.",
-          "Freiheit zum Gestalten verbunden mit sozialer Verantwortung schafft ein Gleichgewicht, in dem alle aufblühen können.",
-          "Swoboda twórcza połączona z odpowiedzialnością społeczną tworzy równowagę, w której każdy może się rozwijać.",
+          "Fair rules protect helpers, shoppers and the river.",
+          "Faire Regeln schützen Helfer, Kunden und den Fluss.",
+          "Uczciwe zasady chronią pomocników, klientów i rzekę.",
+        ),
+        T(
+          "Together they work like a balance.",
+          "Zusammen wirken sie wie eine Waage.",
+          "Razem działają jak waga.",
         ),
       ],
-      ProsperityDiagram,
+      BalanceDiagram,
+      "happy",
     ),
   ],
   toyIntro: T(
-    "Run the market square simulation: balance business investment with fair rules for workers and nature.",
-    "Führe die Marktplatz-Simulation aus: verbinde Investitionen mit fairen Regeln für Arbeiter und Umwelt.",
-    "Uruchom symulację rynku: połącz inwestycje piekarni ze sprawiedliwymi zasadami dla pracowników i przyrody.",
+    "Run Bea's market square. Give her more recipes and switch the fair rules on and off.",
+    "Du führst Beas Marktplatz. Gib ihr mehr Rezepte und schalte die fairen Regeln an und aus.",
+    "Rządzisz rynkiem Bei. Daj jej więcej przepisów i włączaj oraz wyłączaj uczciwe zasady.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is the main characteristic of capitalism?",
-        "Was ist das Hauptmerkmal des Kapitalismus?",
-        "Jaka jest główna cecha kapitalizmu i gospodarki rynkowej?",
+        "In capitalism, who owns most of the shops and tools?",
+        "Wem gehören im Kapitalismus die meisten Läden und Werkzeuge?",
+        "Do kogo w kapitalizmie należy większość sklepów i narzędzi?",
       ),
       options: [
         {
           text: T(
-            "Private people own tools, workshops, and businesses, and markets decide what to make",
-            "Private Personen besitzen Werkzeuge, Werkstätten und Betriebe, und der Markt entscheidet, was hergestellt wird",
-            "Prywatne osoby mają narzędzia, warsztaty i firmy, a rynek decyduje, co produkować",
+            "The mayor owns all of them.",
+            "Der Bürgermeister besitzt alle.",
+            "Burmistrz ma je wszystkie.",
+          ),
+        },
+        {
+          text: T(
+            "People and businesses own them.",
+            "Menschen und Betriebe besitzen sie.",
+            "Należą do ludzi i firm.",
           ),
           correct: true,
         },
         {
           text: T(
-            "The town leader owns every pencil and spoon in the entire village",
-            "Der Dorfanführer besitzt jeden Bleistift und Löffel im gesamten Dorf",
-            "Wódz miasteczka jest właścicielem każdego ołówka i każdej łyżki",
-          ),
-        },
-        {
-          text: T(
-            "Nobody is allowed to work or trade anything ever",
-            "Niemand darf jemals arbeiten oder handeln",
-            "Nikomu nie wolno pracować ani wymieniać się towarami",
+            "Nobody is allowed to own anything.",
+            "Niemand darf etwas besitzen.",
+            "Nikt nie może niczego mieć na własność.",
           ),
         },
       ],
       hint: T(
-        "Capitalism is based on private property, voluntary trade, and market competition.",
-        "Kapitalismus basiert auf Privateigentum, freiwilligem Handel und Marktwettbewerb.",
-        "Kapitalizm opiera się na własności prywatnej, dobrowolnej wymianie i konkurencji rynkowej.",
+        "In capitalism, people and businesses own their shops and tools, like Bea's oven and Finn's boat.",
+        "Im Kapitalismus gehören Läden und Werkzeuge Menschen und Betrieben, so wie Beas Ofen und Finns Boot.",
+        "W kapitalizmie sklepy i narzędzia należą do ludzi i firm, jak piec Bei i łódź Finna.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why does Germany call its system a 'Social Market Economy'?",
-        "Warum nennt Deutschland sein Wirtschaftssystem 'Soziale Marktwirtschaft'?",
-        "Dlaczego ustrój gospodarczy w Polsce i Niemczech określa się mianem 'społecznej gospodarki rynkowej'?",
+        "In the Social Market Economy, what are the fair rules for?",
+        "Wofür sind die fairen Regeln in der Sozialen Marktwirtschaft da?",
+        "Do czego służą uczciwe zasady w społecznej gospodarce rynkowej?",
       ),
       options: [
         {
           text: T(
-            "It combines free, efficient markets with social protection, fair wages, and environmental rules",
-            "Es verbindet Freiheit und Effizienz von Märkten mit sozialer Absicherung, fairen Löhnen und Umweltregeln",
-            "Łączy wolność i efektywność rynku z osłoną socjalną, prawami pracowniczymi i ochroną środowiska",
+            "To stop people from owning shops.",
+            "Damit niemand einen Laden besitzen darf.",
+            "Żeby nikt nie mógł mieć sklepu.",
+          ),
+        },
+        {
+          text: T(
+            "To make every bread cost the same.",
+            "Damit jedes Brot gleich viel kostet.",
+            "Żeby każdy chleb kosztował tyle samo.",
+          ),
+        },
+        {
+          text: T(
+            "To keep shops fair to workers and nature.",
+            "Damit Läden fair zu Arbeitern und zur Natur bleiben.",
+            "Żeby sklepy były uczciwe wobec pracowników i przyrody.",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "It only sells social games and board games in stores",
-            "Es verkauft in den Läden nur Gesellschaftsspiele",
-            "W sklepach sprzedaje się wyłącznie gry towarzyskie i planszowe",
-          ),
-        },
-        {
-          text: T(
-            "It bans all private shops completely",
-            "Es verbietet alle privaten Geschäfte vollständig",
-            "Całkowicie zakazuje istnienia prywatnych sklepów i zakładów",
-          ),
-        },
       ],
       hint: T(
-        "The social element adds worker rights, social safety nets, and fair competition rules.",
-        "Das soziale Element ergänzt Arbeitnehmerrechte, soziale Netze und faire Wettbewerbsregeln.",
-        "Element społeczny dodaje prawa pracownicze, ubezpieczenia społeczne i nadzór nad uczciwą konkurencją.",
+        "The rules do not end free shops. They protect helpers, shoppers and the river.",
+        "Die Regeln schaffen freie Läden nicht ab. Sie schützen Helfer, Kunden und den Fluss.",
+        "Zasady nie likwidują wolnych sklepów. Chronią pomocników, klientów i rzekę.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "In a market economy, what motivates Bea to wake up early and bake delicious bread?",
-        "Was motiviert Bea in einer Marktwirtschaft, früh aufzustehen und leckeres Brot zu backen?",
-        "Co w gospodarce rynkowej motywuje Beę do wczesnego wstawania i pieczenia pysznego pieczywa?",
+        "Give Bea four recipes and keep the river clean. Then press Check.",
+        "Gib Bea vier Rezepte und halte den Fluss sauber. Drücke dann auf Prüfen.",
+        "Daj Bei cztery przepisy i dbaj o czystą rzekę. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Think about what owning a shop and earning customer satisfaction provides.",
-        "Überlege, was der Besitz eines Geschäfts und zufriedene Kunden ermöglichen.",
-        "Zastanów się, co daje własność piekarni i uznanie zadowolonych kupujących.",
+        "Free shops bring new recipes. Fair rules keep the river clean. You need both.",
+        "Freie Läden bringen neue Rezepte. Faire Regeln halten den Fluss sauber. Du brauchst beides.",
+        "Wolne sklepy dają nowe przepisy. Uczciwe zasady dbają o czystą rzekę. Potrzebujesz jednego i drugiego.",
       ),
     },
   ],
