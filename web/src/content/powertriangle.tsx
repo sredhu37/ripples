@@ -1,11 +1,13 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  TriangleNodesDiagram,
-  FlowArrowsDiagram,
-  ImbalanceFailureDiagram,
-  EquilibriumDiagram,
-  HarmonyDiagram,
+  BalanceDiagram,
+  MeetDiagram,
+  StoolDiagram,
+  TaxDiagram,
+  TipDiagram,
+  VoteDiagram,
+  WorkDiagram,
 } from "./powertriangle.diagrams";
 import { PowerTriangleToy } from "./powertriangle.toy";
 
@@ -16,127 +18,162 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <PowerTriangleToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <PowerTriangleToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "powertriangle",
+  takeaway: T(
+    "A town stands on three legs: citizens, business and government. When each has a say and keeps the others in check, the town stays steady.",
+    "Eine Stadt steht auf drei Beinen: Bürger, Unternehmen und Staat. Wenn jeder mitreden darf und auf die anderen achtet, bleibt die Stadt stabil.",
+    "Miasteczko stoi na trzech nogach: obywatele, firma i państwo. Gdy każdy ma głos i pilnuje pozostałych, miasteczko stoi stabilnie.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Otto sits at a large triangular wooden table in the middle of Ripple Town.",
-          "Otto sitzt an einem großen dreieckigen Holztisch in der Mitte von Ripple Town.",
-          "Otto siada przy wielkim, trójkątnym drewnianym stole na rynku Ripple Town.",
+          "Look at this stool. It stands on three legs.",
+          "Schau dir diesen Hocker an. Er steht auf drei Beinen.",
+          "Spójrz na ten stołek. Stoi na trzech nogach.",
         ),
         T(
-          "At one corner stands Pip representing Citizens and voters.",
-          "An einer Ecke steht Pip und vertritt die Bürger und Wähler.",
-          "Przy jednym rogu stoi Pip, reprezentując Obywateli i wyborców.",
+          "If one leg is far too long, the stool tips over.",
+          "Ist ein Bein viel zu lang, kippt der Hocker um.",
+          "Jeśli jedna noga jest o wiele za długa, stołek się przewraca.",
         ),
         T(
-          "At the second corner stands Bea representing Businesses and producers.",
-          "An der zweiten Ecke steht Bea und vertritt Unternehmen und Produzenten.",
-          "Przy drugim rogu stoi Bea, reprezentując Przedsiębiorców i twórców.",
-        ),
-        T(
-          "At the third corner stands Moss representing Government and public institutions.",
-          "An der dritten Ecke steht Moss und vertritt Regierung und öffentliche Einrichtungen.",
-          "Przy trzecim rogu stoi Moss, reprezentując Państwo i instytucje publiczne.",
+          "A town stands on three legs too. Let us meet them.",
+          "Eine Stadt steht auch auf drei Beinen. Lernen wir sie kennen.",
+          "Miasteczko też stoi na trzech nogach. Poznajmy je.",
         ),
       ],
-      TriangleNodesDiagram,
+      StoolDiagram,
     ),
     animatedBeat(
       [
         T(
-          "These three corners do not work alone. They are connected by flows of cooperation.",
-          "Diese drei Ecken arbeiten nicht isoliert; sie sind durch ständige Ströme der Zusammenarbeit verbunden.",
-          "Te trzy rogi nie działają w odosobnieniu; łączy je nieustanny obieg współpracy.",
+          "Pip lives in Ripple Town. People who live in a town are *citizens*.",
+          "Pip wohnt in Ripple Town. Menschen, die in einer Stadt wohnen, sind *Bürger*.",
+          "Pip mieszka w Ripple Town. Ludzie mieszkający w miasteczku to *obywatele*.",
         ),
         T(
-          "Pip works for Bea, earns wages, and buys fresh bread. Pip also votes in elections to choose Moss.",
-          "Pip arbeitet für Bea, verdient Lohn, kauft frisches Brot und wählt Moss bei der Wahl.",
-          "Pip pracuje u Bei, dostaje pensję i kupuje chleb. Pip też głosuje w wyborach, żeby wybrać Mossa.",
+          "Bea runs the bakery. A place that makes things to sell is a *business*.",
+          "Bea führt die Bäckerei. Ein Betrieb, der etwas zum Verkaufen herstellt, ist ein *Unternehmen*.",
+          "Bea prowadzi piekarnię. Miejsce, które robi rzeczy na sprzedaż, to *firma*.",
         ),
         T(
-          "Bea pays taxes into the town treasury. She relies on Moss for paved roads, clean water, and honest courts.",
-          "Bea zahlt Steuern in die Dorfkasse. Sie verlässt sich auf befestigte Straßen, sauberes Wasser und Gerichte.",
-          "Bea płaci podatki do wspólnej kasy. Liczy na utwardzone drogi, czystą wodę oraz uczciwe sądy.",
-        ),
-        T(
-          "Moss makes fair laws. They protect Pip from unsafe workshops and stop Bea from forming a monopoly.",
-          "Moss schafft faire Gesetze, die Pip vor unsicheren Betrieben schützen und Monopole verhindern.",
-          "Moss tworzy sprawiedliwe prawo. Chroni ono Pipa w pracy i nie pozwala Bei na stworzenie monopolu.",
+          "Moss is the mayor. The mayor and helpers who run the town are the *government*.",
+          "Moss ist der Bürgermeister. Der Bürgermeister und seine Helfer, die die Stadt leiten, sind der *Staat*.",
+          "Moss jest burmistrzem. Burmistrz i pomocnicy, którzy zarządzają miasteczkiem, to *państwo*.",
         ),
       ],
-      FlowArrowsDiagram,
+      MeetDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Otto pulls one corner of the table away. 'Look what happens if one corner dominates unchecked.'",
-          "Otto zieht an einer Tischecke: 'Schaut, was passiert, wenn eine einzelne Ecke die Kontrolle übernimmt.'",
-          "Otto unosi jeden róg stołu. 'Zobaczcie, co się stanie, gdy jeden biegun zdominuje pozostałe bez żadnej kontroli.'",
+          "Pip works at Bea's bakery.",
+          "Pip arbeitet in Beas Bäckerei.",
+          "Pip pracuje w piekarni Bei.",
         ),
         T(
-          "If Government takes complete control, personal freedom and private creativity vanish.",
-          "Wenn der Staat die totale Kontrolle übernimmt, verschwinden persönliche Freiheit und Kreativität.",
-          "Gdy Państwo przejmuje całkowitą kontrolę, znikają osobista wolność i twórcza inicjatywa.",
+          "Bea pays Pip coins for the work.",
+          "Bea bezahlt Pip mit Münzen für die Arbeit.",
+          "Bea płaci Pipowi monetami za pracę.",
         ),
         T(
-          "If Businesses dominate unchecked, workers are exploited and natural resources are damaged.",
-          "Wenn Unternehmen unkontrolliert herrschen, werden Arbeiter ausgebeutet und Natur geschädigt.",
-          "Gdy Biznes rządzi bez ograniczeń, pracownicy są wyzyskiwani, a rzeka i lasy ulegają zniszczeniu.",
-        ),
-        T(
-          "If Citizens demand endless public benefits without contributing taxes or obeying laws, the town collapses.",
-          "Wenn Bürger endlose Leistungen verlangen ohne Steuern zu zahlen, bricht das Dorf zusammen.",
-          "Gdy Obywatele żądają nieskończonych zasiłków, nie płacąc podatków ani nie przestrzegając praw, miasteczko upada.",
+          "Pip buys bread from Bea with those coins.",
+          "Mit den Münzen kauft Pip Brot bei Bea.",
+          "Za te monety Pip kupuje chleb u Bei.",
         ),
       ],
-      ImbalanceFailureDiagram,
+      WorkDiagram,
     ),
     animatedBeat(
       [
         T(
-          "A free, prosperous society requires a dynamic, healthy balance among all three corners.",
-          "Eine freie, wohlhabende Gesellschaft braucht ein lebendiges Gleichgewicht aller drei Ecken.",
-          "Wolne i pomyślne społeczeństwo wymaga zdrowej, dynamicznej równowagi wszystkich trzech biegunów.",
+          "Bea pays taxes to Moss. The coins go into the town box.",
+          "Bea zahlt Steuern an Moss. Die Münzen kommen in die Stadtkasse.",
+          "Bea płaci podatki Mossowi. Monety trafiają do wspólnej kasy miasteczka.",
         ),
         T(
-          "This dynamic relationship is the *Power Triangle*.",
-          "Diese dynamische Beziehung ist das *Macht-Dreieck*.",
-          "Tę wzajemną relację nazywamy *Trójkątem Władzy*.",
+          "Moss spends the coins on roads and wells for everyone.",
+          "Moss gibt die Münzen für Straßen und Brunnen aus, für alle.",
+          "Moss wydaje monety na drogi i studnie dla wszystkich.",
         ),
         T(
-          "When Citizens, Businesses, and Government check and balance each other, democracy and freedom flourish.",
-          "Wenn Bürger, Unternehmen und Staat sich gegenseitig ausbalancieren, blühen Freiheit und Wohlstand.",
-          "Gdy Obywatele, Przedsiębiorcy i Państwo nawzajem się kontrolują i wspierają, kwitną demokracja i dobrobyt.",
+          "Moss makes fair rules too. Even Bea has to follow them.",
+          "Moss macht auch faire Regeln. Auch Bea muss sich daran halten.",
+          "Moss ustala też uczciwe zasady. Bea też musi ich przestrzegać.",
         ),
       ],
-      EquilibriumDiagram,
+      TaxDiagram,
     ),
     animatedBeat(
       [
         T(
-          "When citizens actively participate, businesses innovate responsibly, and governments protect rights, the community thrives.",
-          "Bürger beteiligen sich aktiv, Unternehmen handeln verantwortlich, und der Staat schützt Rechte. Dann blüht die Gemeinschaft auf.",
-          "Gdy obywatele są aktywni, firmy działają odpowiedzialnie, a państwo strzeże praw, cała społeczność rozkwita.",
+          "Pip votes to choose who leads the town.",
+          "Pip wählt, wer die Stadt leiten soll.",
+          "Pip głosuje, żeby wybrać, kto kieruje miasteczkiem.",
         ),
         T(
-          "No single group has all the answers. Together, in balance, they build a peaceful, prosperous world.",
-          "Keine Gruppe allein hat alle Antworten. Aber gemeinsam im Gleichgewicht bauen sie eine friedliche, gerechte Welt.",
-          "Żadna grupa nie ma monopolu na mądrość. Razem, w równowadze, tworzą bezpieczny i sprawiedliwy świat.",
+          "Moss makes rules that keep Pip safe at work.",
+          "Moss macht Regeln, die Pip bei der Arbeit schützen.",
+          "Moss ustala zasady, które chronią Pipa w pracy.",
+        ),
+        T(
+          "If the rules are not fair, Pip can speak up and vote again.",
+          "Sind die Regeln nicht fair, kann Pip das sagen und wieder wählen.",
+          "Jeśli zasady nie są uczciwe, Pip może się odezwać i znowu głosować.",
         ),
       ],
-      HarmonyDiagram,
+      VoteDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "If Moss decides everything, Pip and Bea cannot try their own ideas.",
+          "Wenn Moss alles bestimmt, können Pip und Bea ihre eigenen Ideen nicht ausprobieren.",
+          "Jeśli Moss decyduje o wszystkim, Pip i Bea nie mogą wypróbować własnych pomysłów.",
+        ),
+        T(
+          "If Bea decides everything, nobody checks that work is safe and the river is clean.",
+          "Bestimmt Bea alles, prüft niemand, ob die Arbeit sicher ist und der Fluss sauber bleibt.",
+          "Gdy Bea decyduje o wszystkim, nikt nie pilnuje bezpiecznej pracy i czystej rzeki.",
+        ),
+        T(
+          "If Pip wants everything free and nobody pays taxes, the roads crumble.",
+          "Will Pip alles umsonst und niemand zahlt Steuern, zerfallen die Straßen.",
+          "Jeśli Pip chce wszystkiego za darmo i nikt nie płaci podatków, drogi się psują.",
+        ),
+      ],
+      TipDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "When all three share the say, they keep each other in check.",
+          "Wenn alle drei mitbestimmen, achten sie gegenseitig aufeinander.",
+          "Gdy cała trójka ma głos, nawzajem się pilnuje.",
+        ),
+        T(
+          "This balance has a name. It is the *Power Triangle*.",
+          "Dieses Gleichgewicht hat einen Namen: das *Macht-Dreieck*.",
+          "Ta równowaga ma nazwę. To *Trójkąt Władzy*.",
+        ),
+        T(
+          "Each corner helps the others, so the town stays steady.",
+          "Jede Ecke hilft den anderen, so bleibt die Stadt stabil.",
+          "Każdy róg pomaga pozostałym, więc miasteczko stoi stabilnie.",
+        ),
+      ],
+      BalanceDiagram,
     ),
   ],
   toyIntro: T(
-    "Adjust the three power sliders to find the stable equilibrium where Citizens, Businesses, and Government balance each other.",
-    "Stelle die drei Machtregler ein, um das stabile Gleichgewicht zwischen Bürgern, Wirtschaft und Staat zu finden.",
-    "Ustaw trzy suwaki, by odnaleźć stabilną równowagę między Państwem, Obywatelami i Przedsiębiorcami.",
+    "Slide the three corners bigger or smaller. Find the balance where the town is steady.",
+    "Schiebe die drei Ecken größer oder kleiner. Finde das Gleichgewicht, in dem die Stadt stabil steht.",
+    "Przesuwaj trzy rogi, żeby były większe albo mniejsze. Znajdź równowagę, w której miasteczko stoi stabilnie.",
   ),
   Toy,
   questions: [
@@ -145,83 +182,83 @@ export const lesson: Lesson = {
       prompt: T(
         "Who are the three corners of the Power Triangle?",
         "Wer sind die drei Ecken des Macht-Dreiecks?",
-        "Kto tworzy trzy wierzchołki Trójkąta Władzy?",
+        "Kto tworzy trzy rogi Trójkąta Władzy?",
       ),
       options: [
         {
           text: T(
-            "Citizens (Voters & Workers), Businesses (Producers), and Government (Public Laws & Infrastructure)",
-            "Bürger (Wähler & Arbeiter), Unternehmen (Produzenten) und Staat (Gesetze & Infrastruktur)",
-            "Obywatele (wyborcy i pracownicy), Biznes (wytwórcy i rzemieślnicy) oraz Państwo (prawo i instytucje)",
+            "Bakers, fishers and shoemakers",
+            "Bäcker, Fischer und Schuhmacher",
+            "Piekarze, rybacy i szewcy",
+          ),
+        },
+        {
+          text: T(
+            "Citizens, business and government",
+            "Bürger, Unternehmen und Staat",
+            "Obywatele, firma i państwo",
           ),
           correct: true,
         },
         {
-          text: T("Cats, dogs, and pigeons", "Katzen, Hunde und Tauben", "Koty, psy i gołębie"),
-        },
-        {
-          text: T(
-            "The sun, the moon, and the stars",
-            "Die Sonne, der Mond und die Sterne",
-            "Słońce, księżyc i gwiazdy na niebie",
-          ),
+          text: T("Otto, Pip and the river", "Otto, Pip und der Fluss", "Otto, Pip i rzeka"),
         },
       ],
       hint: T(
-        "The Power Triangle models the interaction between citizens, market producers, and public institutions.",
-        "Das Macht-Dreieck beschreibt das Zusammenspiel von Bürgern, Marktbetrieben und öffentlichen Institutionen.",
-        "Trójkąt Władzy opisuje wzajemne oddziaływanie obywateli, przedsiębiorców i instytucji publicznych.",
+        "The three corners are the people who live in town, the business that makes things, and the government that runs the town.",
+        "Die drei Ecken sind die Menschen, die in der Stadt wohnen, das Unternehmen, das etwas herstellt, und der Staat, der die Stadt leitet.",
+        "Trzy rogi to ludzie mieszkający w miasteczku, firma, która robi różne rzeczy, i państwo, które zarządza miasteczkiem.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What happens if any one corner takes total control without checks and balances?",
-        "Was passiert, wenn eine einzelne Ecke ohne Kontrollen die absolute Kontrolle übernimmt?",
-        "Co się stanie, jeśli którykolwiek wierzchołek przejmie władzę absolutną bez kontroli?",
+        "What can happen if one corner gets all the say?",
+        "Was kann passieren, wenn eine Ecke alles bestimmt?",
+        "Co może się stać, gdy jeden róg decyduje o wszystkim?",
       ),
       options: [
         {
           text: T(
-            "The balance breaks down, harming freedoms, fairness, or public goods",
-            "Das Gleichgewicht bricht zusammen und schadet Freiheit, Gerechtigkeit oder öffentlichen Gütern",
-            "Równowaga upada, niszcząc wolność obywateli, sprawiedliwość lub wspólne dobra",
+            "Everyone gets free bread forever",
+            "Alle bekommen für immer Brot umsonst",
+            "Wszyscy dostają chleb za darmo na zawsze",
+          ),
+        },
+        {
+          text: T(
+            "The town gets steadier and safer",
+            "Die Stadt wird stabiler und sicherer",
+            "Miasteczko staje się stabilniejsze i bezpieczniejsze",
+          ),
+        },
+        {
+          text: T(
+            "The other two corners cannot do their part",
+            "Die anderen beiden Ecken können ihren Teil nicht tun",
+            "Pozostałe dwa rogi nie mogą zrobić swojej części",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Everything automatically turns into gold and chocolate",
-            "Alles verwandelt sich automatisch in Gold und Schokolade",
-            "Wszystkie domy zamieniają się automatycznie w czekoladę",
-          ),
-        },
-        {
-          text: T(
-            "People stop needing food or water forever",
-            "Menschen brauchen für immer weder Nahrung noch Wasser",
-            "Ludzie przestają na zawsze potrzebować jedzenia i wody",
-          ),
-        },
       ],
       hint: T(
-        "Checks and balances prevent domination and keep the democratic system healthy.",
-        "Gewaltenteilung und gegenseitige Kontrollen verhindern Vorherrschaft und sichern die Demokratie.",
-        "Wzajemne hamulce i równowaga chronią społeczeństwo przed tyranią i wyzyskiem.",
+        "Like a stool with one far too long leg, the town tips. The other two corners get too little say.",
+        "Wie ein Hocker mit einem viel zu langen Bein kippt die Stadt. Die anderen beiden Ecken haben zu wenig zu sagen.",
+        "Jak stołek z jedną o wiele za długą nogą, miasteczko się przewraca. Pozostałe dwa rogi mają za mało do powiedzenia.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Balance the three sliders so that Citizens, Businesses, and Government reach the green equilibrium zone.",
-        "Bringe die drei Regler ins Gleichgewicht, sodass Bürger, Wirtschaft und Staat die grüne Zone erreichen.",
-        "Zrównoważ trzy suwaki, aby Obywatele, Biznes i Państwo znaleźli się w zielonej strefie równowagi.",
+        "Government is far too big. Slide the corners until the town is steady. Then check.",
+        "Der Staat ist viel zu groß. Schiebe die Ecken, bis die Stadt stabil steht. Dann prüfe nach.",
+        "Państwo jest o wiele za duże. Przesuwaj rogi, aż miasteczko będzie stabilne. Potem sprawdź.",
       ),
       Widget,
       hint: T(
-        "Adjust all three sliders toward the balanced middle zone (approx 50 each).",
-        "Bewege alle drei Schieberegler in die mittlere ausgewogene Zone (jeweils ca. 50).",
-        "Przesuń wszystkie trzy suwaki w okolice środka (około 50 każdy).",
+        "A steady town needs no corner far too big or far too small. Keep all three near the middle.",
+        "Eine stabile Stadt hat keine Ecke, die viel zu groß oder viel zu klein ist. Halte alle drei nahe der Mitte.",
+        "Stabilne miasteczko nie ma rogu o wiele za dużego ani za małego. Trzymaj wszystkie trzy blisko środka.",
       ),
     },
   ],
