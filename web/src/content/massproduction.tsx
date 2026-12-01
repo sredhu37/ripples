@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  ArtisanWorkshopDiagram,
-  LuxuryPriceTagDiagram,
-  InterchangeableGearsDiagram,
-  MovingConveyorAssemblyDiagram,
-  BicyclesForEveryoneDiagram,
+  AssemblyLineDiagram,
+  FordDiagram,
+  InterchangeableDiagram,
+  MassProductionDiagram,
+  PriceDiagram,
+  WorkshopDiagram,
 } from "./massproduction.diagrams";
 import { MassProductionToy } from "./massproduction.toy";
 
@@ -16,206 +17,267 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <MassProductionToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <MassProductionToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "massproduction",
+  takeaway: T(
+    "Identical parts and an assembly line let a factory make many bikes fast. When each bike needs less work, it costs fewer coins.",
+    "Gleiche Teile und ein Fließband helfen einer Fabrik, schnell viele Fahrräder zu bauen. Braucht jedes Fahrrad weniger Arbeit, kostet es weniger Münzen.",
+    "Takie same części i taśma montażowa pomagają fabryce szybko robić wiele rowerów. Gdy każdy rower wymaga mniej pracy, kosztuje mniej monet.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Centuries ago, skilled craftsmen shaped every carriage, pocket watch, and leather boot by hand.",
-          "Vor Jahrhunderten fertigten Handwerker jede Kutsche, Taschenuhr und jeden Stiefel einzeln von Hand an.",
-          "Przed wiekami rzemieślnicy wytwarzali każdy powóz, zegarek kieszonkowy i skórzany but wyłącznie ręcznie.",
+          "Maya makes bikes in her workshop.",
+          "Maya baut Fahrräder in ihrer Werkstatt.",
+          "Maya robi rowery w swoim warsztacie.",
         ),
         T(
-          "Master artisans measured and filed each metal cog to fit only one specific clock case.",
-          "Meister feilten jedes Zahnrad passgenau zurecht, sodass es nur in dieses eine Gehäuse passte.",
-          "Mistrzowie piłowali każde koło zębate tak, by pasowało tylko do jednej obudowy zegara.",
+          "She makes every part by hand, one at a time.",
+          "Sie macht jedes Teil von Hand, eins nach dem anderen.",
+          "Każdą część robi ręcznie, jedną po drugiej.",
         ),
         T(
-          "If a part broke years later, a blacksmith had to forge a unique replacement.",
-          "Ging später ein Teil kaputt, musste ein Schmied ein einzelnes Ersatzteil mühsam neu anfertigen.",
-          "Jeśli część pękła po latach, kowal musiał od podstaw wykuwać unikalny zamiennik na specjalne zamówienie.",
+          "She files each part to fit one bike only.",
+          "Sie feilt jedes Teil so zurecht, dass es nur an dieses Rad passt.",
+          "Piłuje każdą część tak, żeby pasowała tylko do jednego roweru.",
+        ),
+        T(
+          "One bike takes her many days.",
+          "Für ein Fahrrad braucht sie viele Tage.",
+          "Jeden rower zajmuje jej wiele dni.",
         ),
       ],
-      ArtisanWorkshopDiagram,
+      WorkshopDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Because handcrafting required weeks of labor, clocks and bicycles were extraordinarily expensive.",
-          "Weil die Handarbeit Wochen dauerte, waren Uhren und Fahrräder außerordentlich teuer.",
-          "Ponieważ ręczne rzemiosło wymagało tygodni żmudnej pracy, zegary i rowery były niezwykle drogie.",
+          "A bike made by hand takes so long that it costs a lot.",
+          "Ein handgemachtes Fahrrad dauert so lange, dass es sehr viel kostet.",
+          "Rower zrobiony ręcznie powstaje tak długo, że kosztuje bardzo dużo.",
         ),
         T(
-          "Only aristocrats and wealthy landowners could afford manufactured goods in their homes.",
-          "Nur wohlhabende Kaufleute und Grundbesitzer konnten sich solche feinen Waren leisten.",
-          "Tylko arystokraci i zamożni kupcy mogli pozwolić sobie na posiadanie takich wyrobów w domu.",
+          "Maya's bike costs five hundred coins.",
+          "Mayas Fahrrad kostet fünfhundert Münzen.",
+          "Rower Mai kosztuje pięćset monet.",
         ),
         T(
-          "Ordinary families washed clothes by hand and walked long miles every single day.",
-          "Einfache Familien mussten ihre Kleidung mit der Hand waschen und weite Strecken zu Fuss gehen.",
-          "Zwykłe rodziny musiały prać ubrania ręcznie w balii i pokonywać wiele kilometrów każdego dnia pieszo.",
+          "Pip has saved sixty coins.",
+          "Pip hat sechzig Münzen gespart.",
+          "Pip zaoszczędził sześćdziesiąt monet.",
+        ),
+        T(
+          "That is not enough. Pip cannot buy the bike.",
+          "Das reicht nicht. Pip kann das Fahrrad nicht kaufen.",
+          "To za mało. Pip nie może kupić roweru.",
         ),
       ],
-      LuxuryPriceTagDiagram,
+      PriceDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "In the nineteenth century, gunsmiths and toolmakers introduced *interchangeable parts*.",
-          "Im neunzehnten Jahrhundert entwickelten Werkzeugmacher *austauschbare Bauteile*.",
-          "W XIX wieku rusznikarze i producenci narzędzi wprowadzili *zamienne części standardowe*.",
+          "Parts made by hand are all a little different.",
+          "Von Hand gemachte Teile sind alle ein bisschen anders.",
+          "Części zrobione ręcznie są wszystkie trochę inne.",
         ),
         T(
-          "Instead of making unique one-off pieces, precision stamping machines made identical metal parts.",
-          "Statt Einzelstücken stanzten präzise Maschinen tausende vollkommen gleiche Bauteile.",
-          "Zamiast unikalnych pojedynczych sztuk, precyzyjne maszyny tłoczyły tysiące identycznych elementów.",
+          "A wheel from one bike may not fit another bike.",
+          "Ein Rad von einem Fahrrad passt vielleicht nicht an ein anderes.",
+          "Koło z jednego roweru może nie pasować do innego.",
         ),
         T(
-          "Any gear or bolt could fit any machine on the bench without filing.",
-          "Jedes Zahnrad und jede Schraube passte nun ohne Feilen in jede Maschine auf der Werkbank.",
-          "Każde koło zębate lub śruba pasowały do dowolnej maszyny na stole warsztatowym bez piłowania.",
+          "Long ago, makers had a new idea: make every wheel exactly the same.",
+          "Vor langer Zeit hatten Hersteller eine neue Idee: jedes Rad genau gleich bauen.",
+          "Dawno temu wytwórcy wpadli na pomysł: każde koło robić dokładnie takie samo.",
+        ),
+        T(
+          "Parts that are exactly the same are *interchangeable parts*.",
+          "Teile, die genau gleich sind, heißen *austauschbare Teile*.",
+          "Części dokładnie takie same to *części wymienne*.",
+        ),
+        T(
+          "Now any wheel fits any bike, and repairs are easy.",
+          "Jetzt passt jedes Rad an jedes Fahrrad, und Reparieren ist leicht.",
+          "Teraz każde koło pasuje do każdego roweru, a naprawa jest łatwa.",
         ),
       ],
-      InterchangeableGearsDiagram,
+      InterchangeableDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Automakers like Henry Ford combined standardized parts with the moving *assembly line*.",
-          "Automobilpioniere wie Henry Ford verbanden Standardteile mit dem beweglichen *Fließband*.",
-          "Pionierzy motoryzacji, tacy jak Henry Ford, połączyli standaryzację części z ruchomą *taśmą montażową*.",
+          "Then came a new way to build: the *assembly line*.",
+          "Dann kam eine neue Art zu bauen: das *Fließband*.",
+          "Potem pojawił się nowy sposób budowania: *taśma montażowa*.",
         ),
         T(
-          "Instead of workers walking around collecting parts, a motorized conveyor belt brought work to them.",
-          "Statt dass Arbeiter durch die Halle liefen, brachte ein Förderband die Teile direkt zu ihnen.",
-          "Zamiast pracowników krążących po hali po śruby, taśmociąg dostarczał części prosto do ich rąk.",
+          "The bike rides along a moving belt. The workers stay in place.",
+          "Das Fahrrad fährt auf einem Band entlang. Die Arbeiter bleiben an ihrem Platz.",
+          "Rower jedzie na ruchomej taśmie. Pracownicy stoją w jednym miejscu.",
         ),
         T(
-          "Each worker mastered one specific task, completing complex assemblies in minutes instead of days.",
-          "Jeder Arbeiter meisterte einen Handgriff und montierte Geräte in Minuten statt in Tagen.",
-          "Każdy robotnik opanował do perfekcji jedną czynność, składając skomplikowane maszyny w minuty zamiast dni.",
+          "Each worker does one small job, again and again.",
+          "Jeder Arbeiter macht einen kleinen Handgriff, immer wieder.",
+          "Każdy pracownik robi jedną małą czynność, w kółko.",
+        ),
+        T(
+          "One adds the frame, one adds the wheels, and one inspects.",
+          "Einer baut den Rahmen an, einer die Räder, und einer prüft.",
+          "Jeden dokłada ramę, drugi koła, a trzeci sprawdza.",
         ),
       ],
-      MovingConveyorAssemblyDiagram,
+      AssemblyLineDiagram,
     ),
     animatedBeat(
       [
         T(
-          "This efficient process, known as *mass production*, caused the prices of everyday goods to plummet.",
-          "Dieses Verfahren, die sogenannte *Massenfertigung*, ließ die Preise für Alltagsgüter purzeln.",
-          "Ten wydajny proces, znany jako *produkcja masowa*, doprowadził do gwałtownego spadku cen towarów.",
+          "Henry Ford set up a moving assembly line for cars in nineteen thirteen.",
+          "Henry Ford richtete im Jahr neunzehnhundertdreizehn ein Fließband für Autos ein.",
+          "Henry Ford uruchomił w tysiąc dziewięćset trzynastym roku ruchomą taśmę do samochodów.",
         ),
         T(
-          "Suddenly, millions of working families could afford safety bicycles, sewing machines, and radios.",
-          "Plötzlich konnten sich Millionen von Familien Fahrräder, Nähmaschinen und Radios leisten.",
-          "Nagle miliony pracujących rodzin mogły kupić bezpieczne rowery, maszyny do szycia i odbiorniki radiowe.",
+          "Before, one car took over twelve hours to build.",
+          "Vorher brauchte ein Auto über zwölf Stunden Bauzeit.",
+          "Wcześniej jeden samochód powstawał ponad dwanaście godzin.",
         ),
         T(
-          "Standardization and assembly lines brought comfort and freedom to regular homes across the world.",
-          "Standardisierung und Fließbänder brachten Komfort und Freiheit in die Haushalte der Welt.",
-          "Standaryzacja i taśmy montażowe przyniosły wygodę i wolność milionom domów na całym świecie.",
+          "With the line, it took about ninety-three minutes.",
+          "Mit dem Fließband dauerte es etwa dreiundneunzig Minuten.",
+          "Na taśmie trwało to około dziewięćdziesięciu trzech minut.",
+        ),
+        T(
+          "The same work got done much faster.",
+          "Dieselbe Arbeit war viel schneller fertig.",
+          "Ta sama praca szła dużo szybciej.",
         ),
       ],
-      BicyclesForEveryoneDiagram,
+      FordDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Making many things fast like this is called *mass production*.",
+          "So viele Dinge schnell zu machen, heißt *Massenfertigung*.",
+          "Robienie wielu rzeczy szybko i naraz to *produkcja masowa*.",
+        ),
+        T(
+          "Each bike now needs less work, so it costs fewer coins.",
+          "Jedes Fahrrad braucht jetzt weniger Arbeit, also kostet es weniger Münzen.",
+          "Każdy rower wymaga teraz mniej pracy, więc kosztuje mniej monet.",
+        ),
+        T(
+          "In our story, a bike now costs fifty coins.",
+          "In unserer Geschichte kostet ein Fahrrad jetzt fünfzig Münzen.",
+          "W naszej historii rower kosztuje teraz pięćdziesiąt monet.",
+        ),
+        T(
+          "Pip has sixty coins. Pip buys a bike and rides home.",
+          "Pip hat sechzig Münzen. Pip kauft ein Fahrrad und fährt nach Hause.",
+          "Pip ma sześćdziesiąt monet. Pip kupuje rower i jedzie do domu.",
+        ),
+      ],
+      MassProductionDiagram,
     ),
   ],
   toyIntro: T(
-    "Compare an artisan workshop to a moving assembly line and advance the line to make affordable bicycles.",
-    "Vergleiche eine Werkstatt mit einem Fließband und rücke die Stationen vor, um günstige Räder zu bauen.",
-    "Porównaj warsztat rzemieślniczy z taśmą montażową i przesuń stanowiska, aby złożyć tanie rowery.",
+    "Try Maya's workshop and the assembly line. Watch how many bikes you get and what each one costs.",
+    "Probiere Mayas Werkstatt und das Fließband aus. Sieh, wie viele Fahrräder entstehen und was jedes kostet.",
+    "Wypróbuj warsztat Mai i taśmę montażową. Zobacz, ile rowerów powstaje i ile kosztuje każdy.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What are interchangeable parts in manufacturing?",
-        "Was versteht man in der Fertigung unter austauschbaren Bauteilen?",
-        "Czym są wymienne części w nowoczesnej produkcji?",
+        "Why are interchangeable parts useful?",
+        "Warum sind austauschbare Teile nützlich?",
+        "Dlaczego części wymienne są przydatne?",
       ),
       options: [
         {
           text: T(
-            "Identical standard components that fit into any unit without custom hand trimming",
-            "Gleiche Standardteile, die ohne Nachfeilen in jedes hergestellte Gerät passen",
-            "Identyczne elementy standardowe pasujące do każdego egzemplarza bez ręcznego docinania",
+            "Each part fits one special bike only",
+            "Jedes Teil passt nur an ein besonderes Fahrrad",
+            "Każda część pasuje tylko do jednego roweru",
+          ),
+        },
+        {
+          text: T(
+            "Any part fits any bike, so repairs are quick",
+            "Jedes Teil passt an jedes Fahrrad, Reparieren geht schnell",
+            "Każda część pasuje do każdego roweru, naprawa jest szybka",
           ),
           correct: true,
         },
         {
           text: T(
-            "Parts made of chocolate that melt whenever it begins to rain outside",
-            "Bauteile aus Schokolade, die schmelzen, sobald es draußen regnet",
-            "Części zrobione z czekolady, które topnieją na deszczu",
-          ),
-        },
-        {
-          text: T(
-            "Screws that only turn when workers sing sea shanties together",
-            "Schrauben, die sich nur drehen, wenn alle Arbeiter Seemannslieder singen",
-            "Śruby, które obracają się tylko wtedy, gdy robotnicy śpiewają szanty",
+            "Workers must file every part by hand first",
+            "Die Arbeiter müssen jedes Teil erst von Hand feilen",
+            "Pracownicy muszą najpierw piłować każdą część ręcznie",
           ),
         },
       ],
       hint: T(
-        "Standard parts fit into any copy of the product, making assembly and repairs fast.",
-        "Standardteile passen in jedes Exemplar und machen Montage und Reparatur schnell.",
-        "Części standardowe pasują do każdego egzemplarza wyrobu, przyspieszając montaż i naprawy.",
+        "Interchangeable parts are exactly the same. So a wheel from one bike fits any other bike, and a repair is quick.",
+        "Austauschbare Teile sind genau gleich. Darum passt ein Rad von einem Fahrrad an jedes andere, und Reparieren geht schnell.",
+        "Części wymienne są dokładnie takie same. Dlatego koło z jednego roweru pasuje do każdego innego, a naprawa jest szybka.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "How did the moving assembly line lower the price of manufactured goods?",
-        "Wie senkte das Fließband die Preise für hergestellte Waren?",
-        "W jaki sposób ruchoma taśma montażowa obniżyła ceny wytwarzanych towarów?",
+        "How does an assembly line make bikes faster?",
+        "Wie macht ein Fließband das Bauen von Fahrrädern schneller?",
+        "Jak taśma montażowa przyspiesza robienie rowerów?",
       ),
       options: [
         {
           text: T(
-            "It sped up production so factories made ten times more in the same time",
-            "Es beschleunigte die Arbeit, sodass Fabriken zehnmal mehr Waren in derselben Zeit bauten",
-            "Przyspieszyła produkcję, dzięki czemu fabryki wytwarzały dziesięć razy więcej towarów w tym samym czasie",
+            "Each worker builds a whole bike, start to end",
+            "Jeder Arbeiter baut ein ganzes Fahrrad von Anfang bis Ende",
+            "Każdy pracownik buduje cały rower od początku do końca",
+          ),
+        },
+        {
+          text: T(
+            "Workers carry the parts back and forth all day",
+            "Die Arbeiter tragen den ganzen Tag Teile hin und her",
+            "Pracownicy cały dzień noszą części tam i z powrotem",
+          ),
+        },
+        {
+          text: T(
+            "The bike moves on and each worker does one job",
+            "Das Fahrrad fährt weiter, und jeder Arbeiter macht einen Handgriff",
+            "Rower jedzie dalej, a każdy pracownik robi jedną czynność",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "It made products invisible so stores did not have to pay for lighting",
-            "Es machte Waren unsichtbar, damit Geschäfte kein Licht bezahlen mussten",
-            "Uczyniła produkty niewidzialnymi, by sklepy nie musiały płacić za oświetlenie",
-          ),
-        },
-        {
-          text: T(
-            "It replaced factory workers with magical leaping rabbits",
-            "Es ersetzte Fabrikarbeiter durch magische hüpfende Kaninchen",
-            "Zastąpiła pracowników fabryki magicznymi skaczącymi królikami",
-          ),
-        },
       ],
       hint: T(
-        "High efficiency and high volume drastically reduced the labor cost for each item.",
-        "Hohe Effizienz und große Stückzahlen senkten die Arbeitskosten pro Stück gewaltig.",
-        "Wysoka wydajność i duża skala dramatycznie obniżyły koszt robocizny przypadający na jedną sztukę.",
+        "On an assembly line the bike comes to the workers. Each worker does one small job again and again, so it goes fast.",
+        "Am Fließband kommt das Fahrrad zu den Arbeitern. Jeder macht immer wieder einen kleinen Handgriff, darum geht es schnell.",
+        "Na taśmie rower jedzie do pracowników. Każdy robi w kółko jedną małą czynność, więc idzie szybko.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Select Moving Assembly Line and advance all three stations to produce bicycles at 50 coins each.",
-        "Wähle Fließband-Fertigung und rücke alle drei Stationen vor, um Räder für 50 Münzen zu bauen.",
-        "Wybierz Taśmę montażową i przesuń wszystkie trzy stanowiska, by produkować rowery po 50 monet za sztukę.",
+        "Pip has sixty coins. Set up the factory so one bike costs sixty coins or less.",
+        "Pip hat sechzig Münzen. Stelle die Fabrik so ein, dass ein Fahrrad höchstens sechzig Münzen kostet.",
+        "Pip ma sześćdziesiąt monet. Ustaw fabrykę tak, żeby rower kosztował najwyżej sześćdziesiąt monet.",
       ),
       Widget,
       hint: T(
-        "Click Moving Assembly Line, advance through frame, wheels, and inspection, then tap check.",
-        "Klicke auf Fließband, rücke Rahmen, Räder und Prüfung vor und tippe auf prüfen.",
-        "Wybierz Taśmę montażową, przejdź przez ramę, koła i kontrolę jakości, a potem kliknij sprawdź.",
+        "Press Assembly line and slide the stations up to three. More bikes from one day of work mean a lower price. Then press Check.",
+        "Drücke auf Fließband und schiebe die Stationen auf drei. Mehr Fahrräder aus einem Arbeitstag heißen einen niedrigeren Preis. Dann drücke auf Prüfen.",
+        "Naciśnij Taśma montażowa i przesuń stanowiska na trzy. Więcej rowerów z jednego dnia pracy to niższa cena. Potem naciśnij Sprawdź.",
       ),
     },
   ],
@@ -283,19 +345,19 @@ export const lesson: Lesson = {
     ],
     simplified: [
       {
-        en: "We explain interchangeable parts using identical gears that fit any machine without filing.",
-        de: "Wir erklären austauschbare Bauteile anhand gleicher Zahnräder, die ohne Feilen in jede Maschine passen.",
-        pl: "Tłumaczymy wymienne części na przykładzie identycznych kół zębatych pasujących do każdej maszyny.",
+        en: "The coin prices are made up for the story. The toy shares one day of cost over the bikes made, a simple picture of why each bike costs less.",
+        de: "Die Münzpreise sind für die Geschichte ausgedacht. Das Spielzeug verteilt die Kosten eines Tages auf die gebauten Fahrräder. So sieht man einfach, warum jedes weniger kostet.",
+        pl: "Ceny w monetach są wymyślone na potrzeby historii. Zabawka dzieli koszt jednego dnia na zrobione rowery. To proste pokazanie, dlaczego każdy kosztuje mniej.",
       },
       {
-        en: "We show how moving conveyor belts bring parts directly to specialized workstations.",
-        de: "Wir zeigen, wie Förderbänder Teile direkt zu spezialisierten Stationen bringen.",
-        pl: "Pokazujemy, jak taśmociągi dostarczają części bezpośrednio do wyspecjalizowanych stanowisk montażowych.",
+        en: "The facts about Henry Ford are about cars. The story and the toy use bikes to show the same idea.",
+        de: "Die Fakten über Henry Ford beziehen sich auf Autos. Die Geschichte und das Spielzeug zeigen dieselbe Idee mit Fahrrädern.",
+        pl: "Fakty o Henrym Fordzie dotyczą samochodów. Historia i zabawka pokazują ten sam pomysł na rowerach.",
       },
       {
-        en: "We demonstrate how higher throughput makes everyday goods affordable for regular families.",
-        de: "Wir veranschaulichen, wie große Stückzahlen Alltagsgüter für Familien bezahlbar machen.",
-        pl: "Wskazujemy, jak masowa skala produkcji czyni codzienne towary przystępnymi cenowo dla zwykłych rodzin.",
+        en: "A real factory also pays for machines, wages and materials. We only show that making more things each day lowers the cost of each one.",
+        de: "Eine echte Fabrik bezahlt auch Maschinen, Löhne und Material. Wir zeigen nur, dass mehr Dinge pro Tag jedes einzelne billiger machen.",
+        pl: "Prawdziwa fabryka płaci też za maszyny, pensje i materiały. Pokazujemy tylko, że więcej rzeczy dziennie obniża koszt każdej z nich.",
       },
     ],
   },
