@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { CAST, CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Bread, Coin, NoSign } from "../components/icons";
+import { NoSign } from "../components/icons";
+import { Bread, Coin } from "./printing.objects";
 import type { Mood } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import {
@@ -20,9 +21,9 @@ import {
 const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
 
-const INK = "#23383f";
-const ORANGE = "#d9701b";
-const GREEN = "#2f8a3f";
+const INK = "var(--color-ink)";
+const ORANGE = "var(--color-accent)";
+const GREEN = "var(--color-teal)";
 
 /** A big number in the diagram. */
 function Num({
@@ -405,7 +406,7 @@ export function PriceUpDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 3 && (
         <>
-          <PriceRow x={272} y={14} n={2} size={34} fill="#8a9aa1" />
+          <PriceRow x={272} y={14} n={2} size={34} fill="var(--color-ink-muted)" />
           <Arrow from={[416, 32]} to={[452, 32]} width={4} head={11} />
           <PriceRow x={466} y={8} n={4} size={44} fill={ORANGE} />
         </>
@@ -427,7 +428,7 @@ export function InflationDiagram({ lang, step }: DiagramProps) {
     >
       {step >= 1 && (
         <>
-          <PriceRow x={60} y={8} n={2} size={40} fill="#8a9aa1" />
+          <PriceRow x={60} y={8} n={2} size={40} fill="var(--color-ink-muted)" />
           <Pop x={102} y={58}>
             <UpArrow size={50} />
           </Pop>
@@ -492,7 +493,7 @@ export function HyperDiagram({ lang, step }: DiagramProps) {
           <Pop x={252} y={62}>
             <UpArrow size={38} />
           </Pop>
-          <PriceRow x={250} y={4} n={100} size={52} fill="#d6403a" />
+          <PriceRow x={250} y={4} n={100} size={52} fill="var(--color-accent)" />
         </>
       )}
       {step >= 2 && (

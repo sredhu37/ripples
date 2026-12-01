@@ -1,33 +1,64 @@
 import { useEffect, useState } from "react";
-import { CAST } from "../components/cast";
-import { Arrow, DiagramCanvas, Pop } from "../components/diagram";
-import { Bread, Person } from "../components/icons";
+import { CastPerson, Counter } from "../components/cast";
+import { DiagramCanvas } from "../components/diagram";
 import { ActionPrompt, CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { BakeryOven, FlourIcon, WoodIcon } from "./profit.diagrams";
-
-export interface ProfitSim {
-  price: number;
-  ingredientCost: number;
-  bakes: number;
-  profitsSeen: number;
-  lossesSeen: number;
-}
+import { Obj } from "./money.kit";
 
 export function calcOutcome(price: number, cost: number) {
-  const diff = price - cost;
-  return {
-    revenue: price,
-    cost,
-    profit: Math.max(0, diff),
-    loss: Math.max(0, -diff),
-  };
+  const difference = price - cost;
+  return { revenue: price, cost, profit: Math.max(0, difference), loss: Math.max(0, -difference) };
 }
+
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Bea's bakery",
+    price: "Bread price",
+    left: "1 coin",
+    right: "5 coins",
+    costs: "Costs",
+    sales: "Sales",
+    profit: "Profit",
+    loss: "Loss",
+    bake: "Bake and sell",
+    first: "Set a low price. Bake once and see Bea's loss.",
+    second: "Now raise the price. Bake once and see Bea's profit.",
+    done: "You saw both outcomes. Try another price or move on.",
+  },
+  de: {
+    stage: "Beas Bäckerei",
+    price: "Brotpreis",
+    left: "1 Münze",
+    right: "5 Münzen",
+    costs: "Kosten",
+    sales: "Umsatz",
+    profit: "Gewinn",
+    loss: "Verlust",
+    bake: "Backen und verkaufen",
+    first: "Wähle einen niedrigen Preis. Backe einmal und sieh Beas Verlust.",
+    second: "Erhöhe jetzt den Preis. Backe einmal und sieh Beas Gewinn.",
+    done: "Du hast beide Folgen gesehen. Probiere weiter oder gehe weiter.",
+  },
+  pl: {
+    stage: "Piekarnia Bei",
+    price: "Cena chleba",
+    left: "1 moneta",
+    right: "5 monet",
+    costs: "Koszty",
+    sales: "Sprzedaż",
+    profit: "Zysk",
+    loss: "Strata",
+    bake: "Upiecz i sprzedaj",
+    first: "Ustaw niską cenę. Upiecz raz i zobacz stratę Bei.",
+    second: "Podnieś teraz cenę. Upiecz raz i zobacz zysk Bei.",
+    done: "Widzisz oba wyniki. Spróbuj innej ceny lub idź dalej.",
+  },
+};
 
 export function ProfitKitchen({
   lang,
   onDone,
-  isWidget,
+  isWidget = false,
   onWidgetAnswer,
 }: {
   lang: Lang;
@@ -35,295 +66,89 @@ export function ProfitKitchen({
   isWidget?: boolean;
   onWidgetAnswer?: (correct: boolean) => void;
 }) {
-  const [price, setPrice] = useState(4);
-  const cost = 2; // flour + wood
-  const [sim, setSim] = useState<ProfitSim>({
-    price: 4,
-    ingredientCost: 2,
-    bakes: 0,
-    profitsSeen: 0,
-    lossesSeen: 0,
-  });
-  const [lastBake, setLastBake] = useState<ReturnType<typeof calcOutcome> | null>(null);
-
+  const [price, setPrice] = useState(3);
+  const [seenProfit, setSeenProfit] = useState(false);
+  const [seenLoss, setSeenLoss] = useState(false);
+  const [lastOutcome, setLastOutcome] = useState<ReturnType<typeof calcOutcome> | null>(null);
+  const text = copy[lang];
+  const cost = 3;
   const outcome = calcOutcome(price, cost);
 
-  const handleBakeAndSell = () => {
-    const res = calcOutcome(price, cost);
-    setLastBake(res);
-    setSim((s) => {
-      const nextProfits = res.profit > 0 ? s.profitsSeen + 1 : s.profitsSeen;
-      const nextLosses = res.loss > 0 || res.profit === 0 ? s.lossesSeen + 1 : s.lossesSeen;
-      return {
-        ...s,
-        bakes: s.bakes + 1,
-        profitsSeen: nextProfits,
-        lossesSeen: nextLosses,
-      };
-    });
+  useEffect(() => {
+    if (!isWidget && seenProfit && seenLoss) onDone?.();
+  }, [isWidget, onDone, seenLoss, seenProfit]);
+
+  const bake = () => {
+    const next = calcOutcome(price, cost);
+    setLastOutcome(next);
+    if (next.profit > 0) setSeenProfit(true);
+    if (next.loss > 0) setSeenLoss(true);
   };
 
-  useEffect(() => {
-    if (!isWidget && sim.profitsSeen >= 1 && sim.lossesSeen >= 1) {
-      onDone?.();
-    }
-  }, [sim, onDone, isWidget]);
-
-  const stageLabel =
-    lang === "pl"
-      ? "Stanowisko piekarni Bei"
-      : lang === "de"
-        ? "Beas Bäckerei"
-        : "Bea's bakery workstation";
-
-  const canvasLabel =
-    lang === "pl"
-      ? "Kuchnia zysków Bei"
-      : lang === "de"
-        ? "Beas Backstube"
-        : "Bea's profit kitchen";
-
-  const ingredientsText = lang === "pl" ? "Składniki" : lang === "de" ? "Zutaten" : "Ingredients";
-  const flourText = lang === "pl" ? "Mąka (1)" : lang === "de" ? "Mehl (1)" : "Flour (1)";
-  const woodText = lang === "pl" ? "Drewno (1)" : lang === "de" ? "Holz (1)" : "Wood (1)";
-  const costBadge =
-    lang === "pl" ? "Koszt: 2 monety" : lang === "de" ? "Kosten: 2 Münzen" : "Cost: 2 coins";
-
-  const priceBadge =
-    lang === "pl"
-      ? `Cena: ${price} monet`
-      : lang === "de"
-        ? `Preis: ${price} Münzen`
-        : `Price: ${price} coins`;
-
-  const profitBadge =
-    lang === "pl"
-      ? `Zysk: +${lastBake?.profit}`
-      : lang === "de"
-        ? `Gewinn: +${lastBake?.profit}`
-        : `Profit: +${lastBake?.profit}`;
-
-  const beaKeepsText =
-    lang === "pl"
-      ? "Bea zatrzymuje monety!"
-      : lang === "de"
-        ? "Bea behält Münzen!"
-        : "Bea keeps coins!";
-
-  const lossBadge =
-    lang === "pl"
-      ? `Strata: -${lastBake?.loss}`
-      : lang === "de"
-        ? `Verlust: -${lastBake?.loss}`
-        : `Loss: -${lastBake?.loss}`;
-
-  const payFromJarText =
-    lang === "pl"
-      ? "Musi dopłacić ze słoika"
-      : lang === "de"
-        ? "Zahlt aus dem Glas"
-        : "Must pay from jar";
-
-  const readyToBakeText =
-    lang === "pl" ? "Gotowa do pieczenia" : lang === "de" ? "Bereit zum Backen" : "Ready to bake";
-
-  const sliderLabel =
-    lang === "pl"
-      ? "Cena sprzedaży za bochenek"
-      : lang === "de"
-        ? "Verkaufspreis pro Laib"
-        : "Selling price per loaf";
-
-  const sliderLeft =
-    lang === "pl" ? "1 moneta (tanio)" : lang === "de" ? "1 Münze (billig)" : "1 coin (cheap)";
-  const sliderRight =
-    lang === "pl" ? "5 monet (drogo)" : lang === "de" ? "5 Münzen (teuer)" : "5 coins (costly)";
-
-  const bakeButtonText =
-    lang === "pl"
-      ? `Upiecz i sprzedaj za ${price} monet`
-      : lang === "de"
-        ? `Backen und für ${price} Münzen verkaufen`
-        : `Bake and sell for ${price} coins`;
-
-  const promptText =
-    sim.profitsSeen === 0
-      ? lang === "pl"
-        ? "Ustaw cenę wyższą niż 2 monety i upiecz chleb, aby osiągnąć zysk."
-        : lang === "de"
-          ? "Stelle einen Preis über 2 Münzen ein und backe, um Gewinn zu machen."
-          : "Set a price higher than 2 coins and bake to make a profit."
-      : sim.lossesSeen === 0
-        ? lang === "pl"
-          ? "Teraz ustaw cenę na 1 lub 2 monety, aby zobaczyć, co się stanie, gdy koszty przewyższą cenę."
-          : lang === "de"
-            ? "Stelle nun 1 oder 2 Münzen ein, um zu sehen, was bei zu geringem Preis geschieht."
-            : "Now set price to 1 or 2 coins to see what happens when costs exceed price."
-        : lang === "pl"
-          ? "Świetna robota! Zobaczyłeś, jak działają zysk i strata. Możesz eksperymentować dalej lub przejść do pytań."
-          : lang === "de"
-            ? "Toll gemacht! Du hast Gewinn und Verlust erlebt. Du kannst weitermachen."
-            : "Great job! You saw how profit and loss work. You can keep testing or move forward.";
+  const status = lastOutcome
+    ? lastOutcome.profit > 0
+      ? `${text.profit}: +${lastOutcome.profit}`
+      : lastOutcome.loss > 0
+        ? `${text.loss}: -${lastOutcome.loss}`
+        : `${text.profit}: 0`
+    : "";
+  const prompt = !seenLoss ? text.first : !seenProfit ? text.second : text.done;
 
   return (
-    <div className="profit-wrap">
-      <Stage label={stageLabel}>
-        <DiagramCanvas label={canvasLabel}>
-          {/* Left: Ingredients & Cost */}
-          <Pop x={30} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="160"
-              height="180"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <text x="80" y="28" textAnchor="middle" fill="#23383f" fontSize="14" fontWeight="bold">
-              {ingredientsText}
+    <div className="profit-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          <CastPerson
+            who="Bea"
+            x={32}
+            y={88}
+            size={135}
+            mood={lastOutcome?.loss ? "sad" : "happy"}
+          />
+          <Counter x={215} goods={<Obj name="bread" x={60} y={160} w={65} />} />
+          {Array.from({ length: price }, (_, index) => (
+            <Obj key={index} name="coin" x={250 + index * 40} y={60} w={40} />
+          ))}
+          <g className="profit-result">
+            <rect x="468" y="68" width="150" height="130" rx="22" />
+            <text x="543" y="104" textAnchor="middle">
+              {text.sales}: {price}
             </text>
-            <FlourIcon x={15} y={40} size={50} />
-            <text x="110" y="70" fill="#23383f" fontSize="13">
-              {flourText}
+            <text x="543" y="135" textAnchor="middle">
+              {text.costs}: {cost}
             </text>
-            <WoodIcon x={15} y={105} size={50} />
-            <text x="110" y="135" fill="#23383f" fontSize="13">
-              {woodText}
+            <text
+              x="543"
+              y="172"
+              textAnchor="middle"
+              className={lastOutcome?.loss ? "profit-negative" : "profit-positive"}
+            >
+              {status}
             </text>
-            <rect x="15" y="150" width="130" height="22" rx="6" fill="#fee2e2" />
-            <text x="80" y="166" textAnchor="middle" fill="#991b1b" fontSize="12" fontWeight="bold">
-              {costBadge}
-            </text>
-          </Pop>
-
-          {/* Center: Oven & Bread */}
-          <Pop x={230} y={60}>
-            <BakeryOven x={30} y={10} />
-            <Bread x={50} y={-10} size={75} />
-            <text x="90" y="155" textAnchor="middle" fill="#23383f" fontSize="14" fontWeight="bold">
-              {priceBadge}
-            </text>
-          </Pop>
-
-          {/* Right: Bea & Outcome */}
-          <Pop x={450} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="160"
-              height="180"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <Person
-              {...CAST.Bea}
-              mood={lastBake ? (lastBake.profit > 0 ? "happy" : "sad") : "happy"}
-              x={35}
-              y={10}
-              size={90}
-            />
-            {lastBake ? (
-              <g transform="translate(15, 115)">
-                {lastBake.profit > 0 ? (
-                  <g>
-                    <rect
-                      x="0"
-                      y="0"
-                      width="130"
-                      height="50"
-                      rx="8"
-                      fill="#dcfce7"
-                      stroke="#16a34a"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x="65"
-                      y="24"
-                      textAnchor="middle"
-                      fill="#15803d"
-                      fontSize={13}
-                      fontWeight="bold"
-                    >
-                      {profitBadge}
-                    </text>
-                    <text x="65" y="42" textAnchor="middle" fill="#15803d" fontSize={11}>
-                      {beaKeepsText}
-                    </text>
-                  </g>
-                ) : (
-                  <g>
-                    <rect
-                      x="0"
-                      y="0"
-                      width="130"
-                      height="50"
-                      rx="8"
-                      fill="#fee2e2"
-                      stroke="#d6403a"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x="65"
-                      y="24"
-                      textAnchor="middle"
-                      fill="#991b1b"
-                      fontSize={13}
-                      fontWeight="bold"
-                    >
-                      {lossBadge}
-                    </text>
-                    <text x="65" y="42" textAnchor="middle" fill="#991b1b" fontSize={11}>
-                      {payFromJarText}
-                    </text>
-                  </g>
-                )}
-              </g>
-            ) : (
-              <text x="80" y="145" textAnchor="middle" fill="#64748b" fontSize={13}>
-                {readyToBakeText}
-              </text>
-            )}
-          </Pop>
-
-          {/* Money flow arrows */}
-          {lastBake && (
-            <Pop x={190} y={120}>
-              <Arrow from={[0, 0]} to={[35, 0]} color="#23383f" width={3} head={10} />
-              <Arrow from={[180, 0]} to={[250, 0]} color="#23383f" width={3} head={10} />
-            </Pop>
-          )}
+          </g>
         </DiagramCanvas>
       </Stage>
-
       <div className="profit-controls">
         <Slider
-          label={sliderLabel}
+          label={text.price}
           value={price}
           min={1}
           max={5}
-          step={1}
           onChange={setPrice}
-          left={sliderLeft}
-          right={sliderRight}
+          left={text.left}
+          right={text.right}
         />
-
-        {!isWidget && (
+        {isWidget ? (
+          <div className="row nav">
+            <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(outcome.profit >= 2)} />
+          </div>
+        ) : (
           <>
-            <ActionPrompt lang={lang}>{promptText}</ActionPrompt>
+            <ActionPrompt lang={lang}>{prompt}</ActionPrompt>
             <div className="row nav">
-              <ToyButton onClick={handleBakeAndSell}>{bakeButtonText}</ToyButton>
+              <ToyButton onClick={bake}>{text.bake}</ToyButton>
             </div>
           </>
-        )}
-
-        {isWidget && onWidgetAnswer && (
-          <div className="row nav">
-            <CheckButton lang={lang} onClick={() => onWidgetAnswer(outcome.profit >= 2)} />
-          </div>
         )}
       </div>
     </div>

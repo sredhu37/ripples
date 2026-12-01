@@ -26,6 +26,11 @@ function KeepPriceWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "printing",
+  takeaway: T(
+    "More coins do not make more bread. Prices can rise when more coins chase the same things.",
+    "Mehr Münzen machen nicht mehr Brot. Preise können steigen, wenn mehr Münzen dieselben Dinge wollen.",
+    "Więcej monet nie tworzy więcej chleba. Ceny mogą rosnąć, gdy więcej monet chce tych samych rzeczy.",
+  ),
   story: [
     animatedBeat(
       [
@@ -282,14 +287,14 @@ export const lesson: Lesson = {
   ),
   realLife: {
     title: {
-      en: "Why India does not just print money",
-      de: "Warum Deutschland nicht einfach Geld druckt",
-      pl: "Dlaczego Polska nie drukuje po prostu pieniędzy",
+      en: "Germany and the euro",
+      de: "Deutschland und der Euro",
+      pl: "Niemcy i euro",
     },
     body: {
-      en: "In the past, governments sometimes asked central banks to create money to pay bills, called automatic monetization. In India, the Reserve Bank of India (RBI) phased out ad-hoc Treasury bills in 1997. Today, under the Fiscal Responsibility and Budget Management framework, the RBI does not print money directly to cover government deficits, preventing rapid inflation.",
-      de: "Im Jahr 1923 hat Deutschland so viel Geld gedruckt, dass ein Brot 201 Milliarden Mark kostete. Arbeiter trugen ihren Lohn in Säcken und auf Wagen nach Hause und gaben ihn schnell aus. Heute kümmert sich die Europäische Zentralbank um den Euro. Ihr wichtigstes Ziel sind stabile Preise, und EU-Regeln erlauben ihr nicht, einfach Geld für die Rechnungen eines Staates zu drucken.",
-      pl: "W latach 1989-1990 w Polsce panowała hiperinflacja sięgająca niemal 600 procent rocznie, przez co ceny rosły z dnia na dzień. W 1995 roku przeprowadzono denominację: 10 000 starych złotych zamieniono na 1 nowy złoty. Dziś artykuł 220 Konstytucji RP zabrania rządowi pokrywania defizytu budżetowego poprzez drukowanie pieniędzy w Narodowym Banku Polskim (NBP).",
+      en: "Germany uses the euro. The European Central Bank looks after the euro for the countries using it. Its main job is keeping prices stable. EU rules do not let central banks directly pay a government's bills.",
+      de: "Deutschland nutzt den Euro. Die Europäische Zentralbank kümmert sich um den Euro für die Länder, die ihn nutzen. Ihre wichtigste Aufgabe sind stabile Preise. EU Regeln erlauben Zentralbanken nicht, die Rechnungen eines Staates direkt zu bezahlen.",
+      pl: "Niemcy używają euro. Europejski Bank Centralny dba o euro w krajach, które go używają. Jego głównym zadaniem jest stabilność cen. Przepisy UE nie pozwalają bankom centralnym bezpośrednio opłacać rachunków rządu.",
     },
   },
   factCard: {
