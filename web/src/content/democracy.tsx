@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
+  ChestDiagram,
   CharterDiagram,
   CompromiseDiagram,
-  DebateProposalDiagram,
-  PillarsDiagram,
-  TrustDiagram,
+  PeacefulChangeDiagram,
+  VoicesDiagram,
+  WishesDiagram,
 } from "./democracy.diagrams";
 import { DemocracyToy } from "./democracy.toy";
 
@@ -16,83 +17,119 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <DemocracyToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <DemocracyToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "democracy",
+  takeaway: T(
+    "In a democracy everyone has a say, the same rules count for all, and leaders can be changed in peace.",
+    "In einer Demokratie hat jeder etwas zu sagen, dieselben Regeln gelten für alle, und die Führung kann friedlich wechseln.",
+    "W demokracji każdy ma głos, te same zasady obowiązują wszystkich, a przywódców można zmienić w pokoju.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Moss was elected council chair. But winning an election does not mean you can do whatever you want.",
-          "Moss wurde zum Ratsvorsitzenden gewählt. Aber eine Wahl zu gewinnen heißt nicht, dass man tun darf, was man will.",
-          "Moss został wybrany przewodniczącym rady. Ale wygrana w wyborach nie oznacza, że można robić wszystko, na co ma się ochotę.",
+          "Ripple Town has a chest with coins for the whole town.",
+          "Ripple Town hat eine Truhe mit Münzen für das ganze Dorf.",
+          "Ripple Town ma skrzynię z monetami dla całego miasteczka.",
         ),
         T(
-          "Ripple Town wrote down a shared Town Charter that sets fair rules for everyone.",
-          "Ripple Town schrieb eine gemeinsame Dorfsatzung auf, die faire Regeln für jeden festlegt.",
-          "Mieszkańcy Ripple Town spisali wspólny Statut Miasteczka, który ustala sprawiedliwe reguły dla każdego.",
+          "Moss, Finn, Bea and Pip all live here. Each one has a wish.",
+          "Moss, Finn, Bea und Pip wohnen alle hier. Jeder hat einen Wunsch.",
+          "Moss, Finn, Bea i Pip mieszkają tu razem. Każde z nich ma życzenie.",
         ),
         T(
-          "The Charter guarantees that everyone has the right to speak up. Laws apply equally to all.",
-          "Die Satzung garantiert jedem das Recht, seine Meinung zu sagen. Gesetze gelten für alle gleich.",
-          "Statut gwarantuje, że każdy ma prawo zabrać głos, a prawo obowiązuje wszystkich w równym stopniu.",
+          "Who should decide how to spend the coins?",
+          "Wer soll entscheiden, wofür die Münzen ausgegeben werden?",
+          "Kto ma zdecydować, na co wydać monety?",
         ),
         T(
-          "Even the council leader must obey the same laws as the newest villager in town.",
-          "Sogar der Ratsleiter muss dieselben Gesetze befolgen wie der neueste Dorfbewohner.",
-          "Nawet przewodniczący rady musi przestrzegać tych samych praw co najmłodszy czy nowo przybyły mieszkaniec.",
+          "When the people of a town decide together, it is called *democracy*.",
+          "Wenn die Leute eines Dorfes gemeinsam entscheiden, heißt das *Demokratie*.",
+          "Gdy mieszkańcy decydują razem, nazywa się to *demokracja*.",
         ),
       ],
-      CharterDiagram,
+      ChestDiagram,
     ),
     animatedBeat(
       [
         T(
-          "One morning, Moss proposed spending the entire town treasury on a giant marble clock tower.",
-          "Eines Morgens schlug Moss vor, die gesamte Dorfkasse für einen riesigen Marmor-Uhrenturm auszugeben.",
-          "Pewnego ranka Moss zaproponował wydanie całej kasy miasteczka na gigantyczną marmurową wieżę zegarową.",
+          "Mayor Moss wants a huge clock tower.",
+          "Bürgermeister Moss wünscht sich einen riesigen Uhrturm.",
+          "Burmistrz Moss chce wielkiej wieży zegarowej.",
         ),
         T(
-          "In a democracy, leaders cannot just issue commands without listening to citizens.",
-          "In einer Demokratie können Anführer nicht einfach Befehle erteilen, ohne den Bürgern zuzuhören.",
-          "W demokracji rządzący nie mogą po prostu wydawać rozkazów, nie słuchając głosu obywateli.",
+          "A tower that big would use up all the coins.",
+          "So ein großer Turm würde alle Münzen verbrauchen.",
+          "Taka duża wieża pochłonęłaby wszystkie monety.",
         ),
         T(
-          "Citizens met at an open town hall. 'The school roof leaks, and bakers need grain storage!'",
-          "Die Bürger versammelten sich: 'Das Schuldach ist undicht und Bäcker brauchen einen Kornspeicher!'",
-          "Mieszkańcy zebrali się na rynku: 'Dach szkoły przecieka, a piekarze potrzebują spichlerza na zboże!'",
+          "Finn wants the lighthouse lamp fixed, so boats stay safe.",
+          "Finn möchte die Leuchtturmlampe reparieren, damit die Boote sicher sind.",
+          "Finn chce naprawić lampę latarni, żeby łodzie były bezpieczne.",
         ),
         T(
-          "Open debate allowed villagers to speak the truth openly without fear.",
-          "Die offene Debatte ermöglichte es den Dorfbewohnern, die Wahrheit ohne Angst frei auszusprechen.",
-          "Otwarta debata pozwoliła mieszkańcom mówić prawdę prosto w oczy bez lęku przed karą.",
+          "Bea wants a grain store for her flour.",
+          "Bea wünscht sich einen Kornspeicher für ihr Mehl.",
+          "Bea chce spichlerza na swoją mąkę.",
+        ),
+        T(
+          "Pip wants a safe park to play in.",
+          "Pip wünscht sich einen sicheren Park zum Spielen.",
+          "Pip chce bezpiecznego parku do zabawy.",
         ),
       ],
-      DebateProposalDiagram,
+      WishesDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Instead of arguing endlessly, the council negotiated a sensible compromise.",
-          "Statt endlos zu streiten, handelte der Dorfrat einen vernünftigen Kompromiss aus.",
-          "Zamiast kłócić się bez końca, rada wynegocjowała rozsądny kompromis.",
+          "So the whole town meets in the town hall.",
+          "Also trifft sich das ganze Dorf im Rathaus.",
+          "Więc całe miasteczko spotyka się w ratuszu.",
         ),
         T(
-          "A compromise means every group gives up a little. That way everyone gets what they truly need.",
-          "Ein Kompromiss bedeutet, dass jede Gruppe ein wenig nachgibt. So bekommt jeder, was er wirklich braucht.",
-          "Kompromis oznacza, że każda ze stron trochę ustępuje. Dzięki temu każdy dostaje to, czego naprawdę potrzebuje.",
+          "Finn, Bea and Pip each say what the town needs.",
+          "Finn, Bea und Pip sagen, was das Dorf braucht.",
+          "Finn, Bea i Pip mówią, czego potrzebuje miasteczko.",
         ),
         T(
-          "They agreed to repair the school roof and build a shared grain store. They also put a modest clock on the hall.",
-          "Sie einigten sich darauf, das Schuldach zu reparieren und einen Speicher zu bauen. Außerdem bekam die Halle eine schlichte Uhr.",
-          "Zgodzili się naprawić dach szkoły, postawić spichlerz i umieścić skromny zegar na ścianie ratusza.",
+          "Saying what you think without fear is called *free speech*.",
+          "Ohne Angst sagen zu dürfen, was du denkst, heißt *Meinungsfreiheit*.",
+          "Mówienie bez strachu, co myślisz, to *wolność słowa*.",
         ),
         T(
-          "Democracy works through patience, discussion, and finding solutions together.",
-          "Demokratie funktioniert durch Geduld, Diskussion und das gemeinsame Finden von Lösungen.",
-          "Demokracja działa dzięki cierpliwości, spokojnej dyskusji i wspólnemu poszukiwaniu rozwiązań.",
+          "Moss listens to every wish and does not interrupt.",
+          "Moss hört jedem Wunsch zu und fällt niemandem ins Wort.",
+          "Moss słucha każdego życzenia i nikomu nie przerywa.",
+        ),
+      ],
+      VoicesDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Moss lets go of the huge clock tower.",
+          "Moss verzichtet auf den riesigen Uhrturm.",
+          "Moss rezygnuje z wielkiej wieży zegarowej.",
+        ),
+        T(
+          "Finn, Bea and Pip give up a little of their wishes too.",
+          "Auch Finn, Bea und Pip geben von ihren Wünschen etwas ab.",
+          "Finn, Bea i Pip też trochę ustępują.",
+        ),
+        T(
+          "The ten coins are shared, so every wish gets some.",
+          "Die zehn Münzen werden geteilt, damit jeder Wunsch etwas bekommt.",
+          "Dziesięć monet zostaje podzielone, więc każde życzenie coś dostaje.",
+        ),
+        T(
+          "Everyone gives up a little so that everyone gets something. That is a *compromise*.",
+          "Alle geben ein bisschen nach, damit alle etwas bekommen. Das ist ein *Kompromiss*.",
+          "Wszyscy trochę ustępują, żeby każdy coś dostał. To jest *kompromis*.",
         ),
       ],
       CompromiseDiagram,
@@ -100,142 +137,148 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Democracy means 'rule by the people', built on three core pillars.",
-          "Demokratie bedeutet 'Herrschaft des Volkes', gestützt auf drei Kernsäulen.",
-          "Demokracja oznacza 'władzę ludu', opartą na trzech głównych filarach.",
+          "Ripple Town also writes its rules on a big scroll.",
+          "Ripple Town schreibt seine Regeln auch auf eine große Schriftrolle.",
+          "Ripple Town spisuje też swoje zasady na wielkim zwoju.",
         ),
         T(
-          "First: Free speech and open debates so mistakes are identified quickly.",
-          "Erstens: Freie Meinungsäußerung und offene Debatten, damit Fehler schnell erkannt werden.",
-          "Po pierwsze: Wolność słowa i otwarta debata, dzięki czemu błędy są szybko zauważane i naprawiane.",
+          "The scroll is called the *Town Charter*.",
+          "Die Schriftrolle heißt *Dorfsatzung*.",
+          "Ten zwój nazywa się *Statut Miasteczka*.",
         ),
         T(
-          "Second: The rule of law, meaning rules and courts protect everyone, including minorities.",
-          "Zweitens: Die Rechtsstaatlichkeit, was bedeutet, dass Regeln und Gerichte jeden schützen.",
-          "Po drugie: Rządy prawa. To znaczy, że ustawy i niezawisłe sądy chronią każdego obywatela, także mniejszości.",
+          "The same rules are for everyone, from Moss to the newest neighbor.",
+          "Dieselben Regeln gelten für alle, von Moss bis zum neuesten Nachbarn.",
+          "Te same zasady obowiązują wszystkich, od Mossa do najnowszego sąsiada.",
         ),
         T(
-          "Third: Peaceful error correction. If leaders break their promises, citizens can vote them out next time.",
-          "Drittens: Friedliche Fehlerkorrektur: Wenn Anführer Wort brechen, können Bürger sie abwählen.",
-          "Po trzecie: Pokojowa korekta błędów. Jeśli rządzący łamią obietnice, obywatele mogą ich odwołać w kolejnych wyborach.",
+          "The Charter also says that everyone may speak up.",
+          "In der Satzung steht auch, dass jeder seine Meinung sagen darf.",
+          "W Statucie jest też napisane, że każdy może zabrać głos.",
         ),
       ],
-      PillarsDiagram,
+      CharterDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Because every citizen has a voice, people trust the shared rules and work together peacefully.",
-          "Weil jeder Bürger eine Stimme hat, vertrauen die Menschen den gemeinsamen Regeln. Sie arbeiten friedlich zusammen.",
-          "Ponieważ każdy obywatel ma prawo głosu, ludzie ufają wspólnym zasadom i współpracują w pokoju.",
+          "Some time later, many villagers want a different mayor.",
+          "Einige Zeit später wünschen sich viele Dorfbewohner einen anderen Bürgermeister.",
+          "Jakiś czas później wielu mieszkańców chce innego burmistrza.",
         ),
         T(
-          "A healthy democracy requires citizens to listen to each other and respect differing viewpoints.",
-          "Eine gesunde Demokratie erfordert, dass die Bürger einander zuhören und unterschiedliche Sichtweisen respektieren.",
-          "Zdrowa demokracja wymaga, by obywatele uważnie słuchali się nawzajem i szanowali odmienne poglądy.",
+          "They do not shout or fight. They wait for the next election.",
+          "Sie schreien nicht und streiten nicht. Sie warten auf die nächste Wahl.",
+          "Nie krzyczą i się nie kłócą. Czekają na następne wybory.",
         ),
         T(
-          "Through cooperation and peaceful debates, Ripple Town stays strong, fair, and welcoming for everyone.",
-          "Durch Zusammenarbeit und friedliche Debatten bleibt Ripple Town stark, gerecht und offen für alle.",
-          "Dzięki współpracy i mądrym dyskusjom Ripple Town pozostaje silne, sprawiedliwe i przyjazne dla każdego.",
+          "At the election, every villager votes. The votes decide.",
+          "Bei der Wahl stimmt jeder Dorfbewohner ab. Die Stimmen entscheiden.",
+          "W dniu wyborów każdy mieszkaniec głosuje. Decydują głosy.",
+        ),
+        T(
+          "Moss accepts the result, and Sam starts as the new mayor.",
+          "Moss nimmt das Ergebnis an, und Sam wird der neue Bürgermeister.",
+          "Moss przyjmuje wynik, a Sam zostaje nowym burmistrzem.",
+        ),
+        T(
+          "Changing leaders in peace is one of the big strengths of democracy.",
+          "Die Führung friedlich zu wechseln ist eine große Stärke der Demokratie.",
+          "Pokojowa zmiana przywódców to jedna z wielkich zalet demokracji.",
         ),
       ],
-      TrustDiagram,
+      PeacefulChangeDiagram,
     ),
   ],
   toyIntro: T(
-    "Balance the council budget tokens so all three citizen groups are satisfied with the compromise.",
-    "Bringe die Ratsbudget-Münzen ins Gleichgewicht, damit alle drei Bürgergruppen mit dem Kompromiss zufrieden sind.",
-    "Zrównoważ żetony budżetowe rady, aby wszystkie trzy grupy mieszkańców były zadowolone z kompromisu.",
+    "Share the ten coins between Finn, Bea and Pip. Try to make everybody smile.",
+    "Teile die zehn Münzen zwischen Finn, Bea und Pip. Versuche, dass alle lächeln.",
+    "Podziel dziesięć monet między Finna, Beę i Pipa. Spróbuj sprawić, żeby wszyscy się uśmiechnęli.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
-      prompt: T(
-        "What does 'democracy' mean in everyday life?",
-        "Was bedeutet 'Demokratie' im täglichen Leben?",
-        "Co oznacza 'demokracja' w codziennym życiu społeczeństwa?",
-      ),
+      prompt: T("What is a democracy?", "Was ist eine Demokratie?", "Czym jest demokracja?"),
       options: [
         {
           text: T(
-            "Citizens participate in decisions, follow shared laws, and resolve disputes through debate and voting",
-            "Bürger entscheiden mit, befolgen gemeinsame Gesetze und lösen Streit durch Debatte und Wahl",
-            "Obywatele współdecydują o wspólnych sprawach, przestrzegają praw i rozwiązują spory poprzez debatę i głosowanie",
+            "A town where one person decides everything and nobody may speak",
+            "Ein Dorf, in dem einer alles entscheidet und niemand reden darf",
+            "Miasteczko, gdzie jedna osoba o wszystkim decyduje i nikt nie może mówić",
+          ),
+        },
+        {
+          text: T(
+            "A place where people have a say in what happens",
+            "Ein Ort, an dem die Leute mitbestimmen, was geschieht",
+            "Miejsce, w którym ludzie współdecydują o tym, co się dzieje",
           ),
           correct: true,
         },
         {
           text: T(
-            "One ruler tells everyone what to do without asking",
-            "Ein Anführer befiehlt jedem, was er tun soll, ohne zu fragen",
-            "Jeden władca rozkazuje wszystkim, co mają robić, o nic nikogo nie pytając",
-          ),
-        },
-        {
-          text: T(
-            "There are no rules and everyone does whatever they want",
-            "Es gibt keine Regeln und jeder macht, was er will",
-            "Nie ma żadnych zasad i każdy robi tylko to, na co ma ochotę",
+            "A town with no rules, where everyone does what they like",
+            "Ein Dorf ohne Regeln, in dem jeder macht, was er will",
+            "Miasteczko bez zasad, gdzie każdy robi, co chce",
           ),
         },
       ],
       hint: T(
-        "Democracy empowers all citizens to have a voice through representatives and fair rules.",
-        "Demokratie ermächtigt alle Bürger, durch Vertreter und faire Regeln eine Stimme zu haben.",
-        "Demokracja daje głos wszystkim obywatelom poprzez wybieranych przedstawicieli i równe prawo.",
+        "In a democracy the people have a say. Moss listened to the whole town before the coins were spent.",
+        "In einer Demokratie hat das Volk ein Mitspracherecht. Moss hörte dem ganzen Dorf zu, bevor die Münzen ausgegeben wurden.",
+        "W demokracji ludzie mają głos. Moss wysłuchał całego miasteczka, zanim wydano monety.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why is finding a compromise so important in a democratic council?",
-        "Warum ist das Finden eines Kompromisses im Gemeinderat so wichtig?",
-        "Dlaczego zawieranie kompromisów jest tak istotne w demokratycznej radzie?",
+        "Who has to follow the rules of the Town Charter?",
+        "Wer muss sich an die Regeln der Dorfsatzung halten?",
+        "Kto musi przestrzegać zasad Statutu Miasteczka?",
       ),
       options: [
         {
           text: T(
-            "Because different neighbors have different needs, and cooperation requires balanced solutions",
-            "Weil Nachbarn verschiedene Bedürfnisse haben und Zusammenarbeit ausgewogene Lösungen erfordert",
-            "Ponieważ różni mieszkańcy mają różne potrzeby, a współpraca wymaga wyważonych i sprawiedliwych rozwiązań",
+            "Only the newest villagers",
+            "Nur die neuesten Dorfbewohner",
+            "Tylko najnowsi mieszkańcy",
+          ),
+        },
+        {
+          text: T(
+            "Everyone except Moss, because Moss is the mayor",
+            "Alle außer Moss, weil Moss Bürgermeister ist",
+            "Wszyscy oprócz Mossa, bo Moss jest burmistrzem",
+          ),
+        },
+        {
+          text: T(
+            "Everyone, from the mayor to the newest neighbor",
+            "Alle, vom Bürgermeister bis zum neuesten Nachbarn",
+            "Wszyscy, od burmistrza do najnowszego sąsiada",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Because one person should always win 100 percent of the time",
-            "Weil eine Person immer zu 100 Prozent gewinnen sollte",
-            "Ponieważ jedna osoba powinna zawsze wygrywać we wszystkim w stu procentach",
-          ),
-        },
-        {
-          text: T(
-            "Because compromise means giving all the money to the richest merchant",
-            "Weil Kompromiss bedeutet, das ganze Geld dem reichsten Händler zu geben",
-            "Ponieważ kompromis polega na oddaniu wszystkich pieniędzy najbogatszemu kupcowi",
-          ),
-        },
       ],
       hint: T(
-        "A compromise ensures that everyone's core needs are respected and protected.",
-        "Ein Kompromiss stellt sicher, dass die Grundbedürfnisse aller respektiert und geschützt werden.",
-        "Kompromis gwarantuje, że podstawowe potrzeby każdego są szanowane i chronione.",
+        "The same rules are for everyone. A mayor is not above the Town Charter.",
+        "Dieselben Regeln gelten für alle. Auch ein Bürgermeister steht nicht über der Dorfsatzung.",
+        "Te same zasady obowiązują wszystkich. Burmistrz też nie stoi ponad Statutem Miasteczka.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Allocate 10 tokens so Sailors, Bakers, and Families each get at least 2 tokens to reach consensus.",
-        "Verteile 10 Münzen so, dass Seeleute, Bäcker und Familien jeweils mindestens 2 Münzen erhalten.",
-        "Rozdziel 10 żetonów tak, aby Żeglarze, Piekarze i Rodziny otrzymali co najmniej po 2 żetony, osiągając zgodę.",
+        "Share the ten coins. Give Finn, Bea and Pip at least two each.",
+        "Teile die zehn Münzen. Gib Finn, Bea und Pip mindestens je zwei.",
+        "Podziel dziesięć monet. Daj Finnowi, Bei i Pipowi co najmniej po dwie.",
       ),
       Widget,
       hint: T(
-        "Ensure the total budget equals 10 and each of the three groups has 2 or more tokens.",
-        "Stelle sicher, dass die Summe genau 10 beträgt und jede der drei Gruppen 2 oder mehr Münzen hat.",
-        "Upewnij się, że suma wynosi 10 i każda z trzech grup posiada co najmniej 2 żetony.",
+        "A compromise gives every wish something. Use all ten coins and give everyone at least two.",
+        "Ein Kompromiss gibt jedem Wunsch etwas. Nutze alle zehn Münzen und gib jedem mindestens zwei.",
+        "Kompromis daje coś każdemu życzeniu. Użyj wszystkich dziesięciu monet i daj każdemu co najmniej dwie.",
       ),
     },
   ],

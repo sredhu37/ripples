@@ -1,129 +1,97 @@
-.stocksvsbonds-wrap {
+.svb-toy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-.stocksvsbonds-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
   gap: 12px;
-  align-items: stretch;
-}
-
-.svb-panel {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 8px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.outcome-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   width: 100%;
 }
 
-.outcome-btn {
-  padding: 6px 8px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 6px;
-  border: 1px solid var(--border, #cbd5e1);
-  background: var(--card, #ffffff);
-  cursor: pointer;
-  text-align: left;
+.svb-scene svg.diagram {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
 }
 
-.outcome-btn.active {
-  background: #3b82f6;
-  color: #ffffff;
-  border-color: #2563eb;
-}
-
-.revenue-badge {
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.role-tag {
-  font-size: 10px;
+.svb-status {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 10px;
+  color: var(--color-ink);
+  background: var(--color-teal-tint);
+  border-radius: var(--radius-tag);
 }
 
-.role-tag.equity {
-  background: #ffedd5;
-  color: #c2410c;
+.svb-pay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.role-tag.debt {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.payout-num {
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.payout-num.stock {
-  color: #ea580c;
-}
-
-.payout-num.bond {
-  color: #0284c7;
-}
-
-.payout-desc {
-  font-size: 11px;
-  color: var(--muted-foreground, #64748b);
-}
-
-.quiz-priority-box {
-  background: var(--card, #ffffff);
-  border: 2px dashed #0284c7;
-  border-radius: 8px;
-  padding: 16px;
+.svb-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
   text-align: center;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+}
+
+.svb-card > img:first-child {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+}
+
+.svb-boat-card {
+  justify-content: center;
+  background: var(--color-sun-tint);
+}
+
+.svb-card.svb-boat-card > img:first-child {
+  width: 56px;
+  height: 56px;
+}
+
+.svb-boat-card strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+}
+
+.svb-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: var(--text-body-large);
+}
+
+.svb-count img {
+  width: 28px;
+  height: 28px;
+}
+
+.svb-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 12px;
-  align-items: center;
+  justify-content: center;
 }
 
-.quiz-title {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.quiz-allocator {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.alloc-btn {
-  padding: 8px 14px;
-  background: #0284c7;
-  color: #ffffff;
-  border-radius: 6px;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.stocksvsbonds-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+@media (max-width: 520px) {
+  .svb-pay {
+    grid-template-columns: 1fr;
+  }
+  .svb-card > img:first-child {
+    width: 80px;
+    height: 80px;
+  }
+  .svb-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
