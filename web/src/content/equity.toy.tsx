@@ -1,170 +1,98 @@
 import { useState } from "react";
 import { CheckButton, Slider, Stage } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { IceCreamCart } from "./business.diagrams";
-import { WafflePressIcon } from "./equity.diagrams";
+import cartUrl from "../kit/objects/ice-cream-cart.svg";
+import { WafflePress } from "./equity.diagrams";
 
-function txt(en: string, de: string, pl: string, lang: Lang): string {
-  return lang === "pl" ? pl : lang === "de" ? de : en;
+const txt = (en: string, de: string, pl: string, lang: Lang) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
+export function calculateSplit(cones: number) {
+  const sales = cones;
+  const costs = Math.round(cones / 4) + 4;
+  const profit = Math.max(0, sales - costs);
+  const finn = Math.floor(profit / 2);
+  const mira = Math.floor(profit / 2);
+  return { sales, costs, profit, finn, mira };
 }
 
-export interface EquitySimProps {
+export function EquityPartnerToy({
+  lang,
+  onDone,
+  isWidget,
+  onWidgetAnswer,
+}: {
   lang: Lang;
   onDone?: () => void;
   isWidget?: boolean;
   onWidgetAnswer?: (correct: boolean) => void;
-}
-
-export function EquityPartnerToy({ lang, onDone, isWidget, onWidgetAnswer }: EquitySimProps) {
-  const [cones, setCones] = useState<number>(24);
-
-  const revenue = cones * 1;
-  const ingredientsCost = Math.round(cones * 0.25);
-  const helperWage = 4;
-  const totalCosts = ingredientsCost + helperWage;
-  const totalProfit = Math.max(0, revenue - totalCosts);
-
-  // 50% split for Finn and Mira
-  const finnShare = Math.floor(totalProfit / 2);
-  const miraShare = Math.floor(totalProfit / 2);
-
-  function handleCheck() {
-    // Widget goal: total profit >= 20, miraShare >= 10
-    const correct = totalProfit >= 20 && miraShare >= 10;
-    onWidgetAnswer?.(correct);
-  }
-
+}) {
+  const [cones, setCones] = useState(24);
+  const split = calculateSplit(cones);
+  const change = (value: number) => {
+    setCones(value);
+    onDone?.();
+  };
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        width: "100%",
-        maxWidth: "560px",
-        margin: "0 auto",
-      }}
-    >
+    <div className="equity-toy">
       <Stage
-        label={txt(
-          "Finn & Mira's Partnership Cart",
-          "Finns & Miras Gemeinschaftswagen",
-          "Wspólny wózek Finna i Miry",
-          lang,
-        )}
+        label={txt("Finn and Mira's cart", "Finns und Miras Wagen", "Wózek Finna i Miry", lang)}
       >
-        <svg viewBox="0 0 400 160" width="100%" height="160" style={{ display: "block" }}>
-          <IceCreamCart x={120} y={15} size={130} />
-          <WafflePressIcon x={245} y={25} size={50} />
-          <text x={200} y={145} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#334155">
-            {`${cones} ${txt("fresh waffle cones sold", "frische Waffeln verkauft", "sprzedanych świeżych gofrów", lang)}`}
+        <svg viewBox="0 0 560 190" width="100%" height="190" aria-hidden="true">
+          <image x="110" y="28" width="165" height="165" href={cartUrl} />
+          <WafflePress x={255} y={42} size={88} />
+          <text x="330" y="162" textAnchor="middle" className="equity-toy-number">
+            {cones}
+          </text>
+          <text x="330" y="184" textAnchor="middle" className="equity-toy-label">
+            {txt("cones sold", "Waffeln verkauft", "sprzedane gofry", lang)}
           </text>
         </svg>
       </Stage>
-
-      {/* Slider for cones sold */}
-      <div style={{ padding: "0 10px" }}>
-        <Slider
-          label={txt(
-            "Weekly waffle cones sold",
-            "Wöchentlich verkaufte Waffeln",
-            "Tygodniowa sprzedaż gofrów",
-            lang,
-          )}
-          min={0}
-          max={40}
-          step={2}
-          value={cones}
-          onChange={(val) => {
-            setCones(val);
-            onDone?.();
-          }}
-        />
-      </div>
-
-      {/* Financial Statement & Equity Distribution */}
-      <div
-        style={{
-          background: "#f8fafc",
-          border: "2px solid #cbd5e1",
-          borderRadius: "12px",
-          padding: "14px 18px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-          fontSize: "14px",
-        }}
-      >
-        <div
-          style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "6px" }}
-        >
-          <span>
-            <strong>{txt("Sales", "Einnahmen", "Sprzedaż", lang)}:</strong> +{revenue}{" "}
-            {txt("coins", "Münzen", "monet", lang)}
-          </span>
-          <span>
-            <strong>{txt("Costs", "Kosten", "Koszty", lang)}:</strong> -{totalCosts} (Leo: 4,{" "}
-            {txt("Ingredients", "Zutaten", "Składniki", lang)}: {ingredientsCost})
-          </span>
-          <span style={{ color: "#15803d", fontWeight: "bold" }}>
-            {txt("Total Profit", "Gewinn", "Zysk", lang)}: +{totalProfit}{" "}
-            {txt("coins", "Münzen", "monet", lang)}
-          </span>
+      <Slider
+        label={txt("Cones sold", "Verkaufte Waffeln", "Sprzedane gofry", lang)}
+        min={0}
+        max={40}
+        step={2}
+        value={cones}
+        onChange={change}
+        left={txt("few", "wenige", "mało", lang)}
+        right={txt("many", "viele", "dużo", lang)}
+      />
+      <div className="equity-ledger">
+        <div className="equity-line">
+          <span>{txt("Sales", "Einnahmen", "Sprzedaż", lang)}</span>
+          <strong>{split.sales}</strong>
         </div>
-
-        {/* 50/50 Equity Split cards */}
-        <div
-          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "4px" }}
-        >
-          <div
-            style={{
-              background: "#eff6ff",
-              border: "1.5px solid #93c5fd",
-              borderRadius: "8px",
-              padding: "10px",
-              textAlign: "center",
-            }}
-          >
-            <div style={{ fontWeight: "bold", color: "#1e40af", fontSize: "13px" }}>
-              Finn (50% {txt("Equity", "Anteil", "Udział", lang)})
-            </div>
-            <div
-              style={{ fontSize: "20px", fontWeight: "bold", color: "#2563eb", marginTop: "4px" }}
-            >
-              +{finnShare} {txt("coins", "Münzen", "monet", lang)}
-            </div>
-            <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
-              {txt("Founder", "Gründer", "Założyciel", lang)}
-            </div>
+        <div className="equity-line">
+          <span>{txt("Costs", "Kosten", "Koszty", lang)}</span>
+          <strong>{split.costs}</strong>
+        </div>
+        <div className="equity-line equity-profit">
+          <span>{txt("Profit", "Gewinn", "Zysk", lang)}</span>
+          <strong>{split.profit}</strong>
+        </div>
+        <div className="equity-shares">
+          <div>
+            <span>Finn 50%</span>
+            <strong>
+              {split.finn} {txt("coins", "Münzen", "monet", lang)}
+            </strong>
           </div>
-
-          <div
-            style={{
-              background: "#fdf2f8",
-              border: "1.5px solid #f472b6",
-              borderRadius: "8px",
-              padding: "10px",
-              textAlign: "center",
-            }}
-          >
-            <div style={{ fontWeight: "bold", color: "#9d174d", fontSize: "13px" }}>
-              Mira (50% {txt("Equity", "Anteil", "Udział", lang)})
-            </div>
-            <div
-              style={{ fontSize: "20px", fontWeight: "bold", color: "#db2777", marginTop: "4px" }}
-            >
-              +{miraShare} {txt("coins", "Münzen", "monet", lang)}
-            </div>
-            <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
-              {txt("Investor Partner", "Partnerin", "Inwestorka", lang)}
-            </div>
+          <div>
+            <span>Mira 50%</span>
+            <strong>
+              {split.mira} {txt("coins", "Münzen", "monet", lang)}
+            </strong>
           </div>
         </div>
       </div>
-
       {isWidget && (
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "6px" }}>
-          <CheckButton lang={lang} onClick={handleCheck} />
+        <div className="row nav">
+          <CheckButton
+            lang={lang}
+            onClick={() => onWidgetAnswer?.(split.profit >= 20 && split.mira >= 10)}
+          />
         </div>
       )}
     </div>
