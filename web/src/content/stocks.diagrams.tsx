@@ -1,321 +1,56 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
 
-export function CiderPressDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl" ? "Tłocznia cydru Mayi" : lang === "de" ? "Mayas Mosterei" : "Maya's Cider Mill";
-  const buildingCost =
-    lang === "pl"
-      ? "Tłocznia kosztuje 100 monet"
-      : lang === "de"
-        ? "Mosterei kostet 100 Münzen"
-        : "Mill costs 100 coins";
+const OBJECTS = import.meta.glob<string>("../kit/objects/*.svg", { eager: true, import: "default", query: "?url" });
+const objectUrl = (name: "coin" | "coins" | "apple" | "piggy-bank") => OBJECTS[`../kit/objects/${name}.svg`];
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) => ({ en, de, pl })[lang];
 
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <defs>
-        <linearGradient id="ciderWood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#b45309" />
-          <stop offset="100%" stopColor="#78350f" />
-        </linearGradient>
-      </defs>
-      {/* Mill press structure */}
-      <rect
-        x="130"
-        y="50"
-        width="140"
-        height="130"
-        rx="8"
-        fill="url(#ciderWood)"
-        stroke="#451a03"
-        strokeWidth="3"
-      />
-      <circle cx="200" cy="110" r="30" fill="#facc15" stroke="#ca8a04" strokeWidth="2" />
-      {/* Red apple SVG */}
-      <g transform="translate(190, 100)">
-        <circle cx="10" cy="12" r="12" fill="#ef4444" />
-        <path d="M10 2 Q14 2 12 7" stroke="#15803d" strokeWidth="2" fill="none" />
-      </g>
-      {/* Maya */}
-      <circle cx="80" cy="120" r="16" fill="#fbbf24" />
-      <text x="80" y="155" textAnchor="middle" fontSize="11" fill="#475569">
-        Maya
-      </text>
-      {step >= 2 && (
-        <text x="200" y="210" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a">
-          {buildingCost}
-        </text>
-      )}
-    </svg>
-  );
+function Mill() {
+  return <g><rect x="220" y="86" width="210" height="126" rx="22" fill="var(--color-surface)" stroke="var(--color-ink)" strokeWidth="4" /><path d="M196 104 L325 34 L454 104 Z" fill="var(--color-accent)" stroke="var(--color-ink)" strokeWidth="4" /><rect x="302" y="145" width="50" height="67" rx="12" fill="var(--color-sun)" /></g>;
+}
+
+export function CiderPressDiagram({ lang, step }: DiagramProps) {
+  return <DiagramCanvas label={text(lang, "Maya's juice mill", "Mayas Saftmühle", "Tłocznia soku Mai")}>
+    {step >= 1 && <CastPerson who="Maya" mood="happy" x={54} y={115} size={122} />}{step >= 1 && <Mill />}
+    {step >= 2 && <image href={objectUrl("coins")} x="454" y="112" width="102" height="102" />}{step >= 2 && <Label x={504} y={238}>{text(lang, "100 coins", "100 Münzen", "100 monet")}</Label>}
+    {step >= 3 && <image href={objectUrl("piggy-bank")} x="78" y="36" width="96" height="96" />}
+    {step >= 4 && <TermChip x={202} y={220} w={236}>{text(lang, "10 shares", "10 Aktien", "10 akcji")}</TermChip>}
+  </DiagramCanvas>;
 }
 
 export function ShareTilesDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl" ? "10 certyfikatów akcji" : lang === "de" ? "10 Anteilssteine" : "10 Share Tiles";
-  const title =
-    lang === "pl"
-      ? "Firma: 10 certyfikatów akcji"
-      : lang === "de"
-        ? "Betrieb: 10 Anteile"
-        : "Mill: 10 Share Tiles";
-  const ownership =
-    lang === "pl"
-      ? "2 akcje: 20% współwłasności"
-      : lang === "de"
-        ? "2 Anteile: 20% Miteigentümer"
-        : "2 tiles: 20% owner";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fde68a"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#92400e">
-        {title}
-      </text>
-      {/* 10 Tiles */}
-      <g transform="translate(60, 90)">
-        {Array.from({ length: 10 }).map((_, i) => (
-          <rect
-            key={i}
-            x={(i % 5) * 56}
-            y={Math.floor(i / 5) * 40}
-            width="48"
-            height="32"
-            rx="4"
-            fill={i < 2 ? "#fed7aa" : "#e2e8f0"}
-            stroke={i < 2 ? "#ea580c" : "#94a3b8"}
-            strokeWidth="2"
-          />
-        ))}
-      </g>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#ea580c">
-          {ownership}
-        </text>
-      )}
-    </svg>
-  );
+  return <DiagramCanvas label={text(lang, "Sharing the mill", "Die Mühle teilen", "Podział tłoczni")}>
+    {step >= 1 && <Mill />}{step >= 2 && <Arrow from={[318, 218]} to={[318, 252]} />}
+    {step >= 2 && <Pop x={146} y={222}>{Array.from({ length: 10 }).map((_, i) => <rect key={i} x={(i % 5) * 72} y={Math.floor(i / 5) * 27} width="58" height="19" rx="7" fill={i < 2 ? "var(--color-sun)" : "var(--color-surface)"} stroke="var(--color-ink)" strokeWidth="3" />)}</Pop>}
+    {step >= 3 && <CastPerson who="Pim" mood="happy" x={42} y={84} size={108} />}{step >= 3 && <Arrow from={[147, 144]} to={[213, 190]} />}
+    {step >= 4 && <TermChip x={208} y={18} w={224}>{text(lang, "co-owner", "Miteigentümer", "współwłaściciel")}</TermChip>}
+  </DiagramCanvas>;
 }
 
 export function DividendFlowDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Wypłata dywidendy"
-      : lang === "de"
-        ? "Dividendenausschüttung"
-        : "Dividend Distribution";
-  const title =
-    lang === "pl"
-      ? "Zbiory: 30 monet zysku"
-      : lang === "de"
-        ? "Erntegewinn: 30 Münzen"
-        : "Harvest Profit: 30 Coins";
-  const payout =
-    lang === "pl"
-      ? "Dostajesz 6 monet"
-      : lang === "de"
-        ? "Du bekommst 6 Münzen"
-        : "You get 6 coins";
-  const source =
-    lang === "pl"
-      ? "Z realnych zysków firmy"
-      : lang === "de"
-        ? "Aus echten Gewinnen bezahlt"
-        : "Paid from real profits";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-      <circle cx="200" cy="115" r="24" fill="#22c55e" />
-      <circle cx="200" cy="115" r="16" fill="#facc15" stroke="#ca8a04" strokeWidth="2" />
-      <text x="200" y="120" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#713f12">
-        30
-      </text>
-      {/* Payout to child */}
-      <rect
-        x="60"
-        y="145"
-        width="280"
-        height="40"
-        rx="6"
-        fill="#dcfce7"
-        stroke="#15803d"
-        strokeWidth="1"
-      />
-      <text x="200" y="170" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#166534">
-        {payout}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="195" textAnchor="middle" fontSize="11" fill="#15803d">
-          {source}
-        </text>
-      )}
-    </svg>
-  );
+  return <DiagramCanvas label={text(lang, "Profit shared with owners", "Gewinn für Eigentümer", "Zysk dla właścicieli")}>
+    {step >= 1 && <Mill />}{step >= 1 && <image href={objectUrl("apple")} x="248" y="118" width="62" height="62" />}
+    {step >= 2 && <image href={objectUrl("coins")} x="355" y="114" width="86" height="86" />}{step >= 2 && <Label x={400} y={225}>{text(lang, "profit", "Gewinn", "zysk")}</Label>}
+    {step >= 3 && <Arrow from={[355, 194]} to={[156, 210]} />}{step >= 3 && <Arrow from={[421, 194]} to={[498, 210]} />}{step >= 3 && <CastPerson who="Pim" mood="happy" x={70} y={143} size={86} />}{step >= 3 && <CastPerson who="Mira" mood="happy" x={470} y={143} size={86} />}
+    {step >= 4 && <TermChip x={214} y={18} w={212}>{text(lang, "dividend", "Dividende", "dywidenda")}</TermChip>}
+  </DiagramCanvas>;
 }
 
 export function SharePriceFluctuationDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Wahania cen akcji"
-      : lang === "de"
-        ? "Aktienkursschwankungen"
-        : "Share Price Swings";
-  const title =
-    lang === "pl"
-      ? "Cena rynkowa: cydr hitem!"
-      : lang === "de"
-        ? "Marktpreis: Beliebter Gewürzmost!"
-        : "Market Price: Cider Hit!";
-  const costLabel =
-    lang === "pl" ? "Cena początkowa" : lang === "de" ? "Ursprungspreis" : "Original Cost";
-  const costValue = lang === "pl" ? "10 monet" : lang === "de" ? "10 Münzen" : "10 Coins";
-  const bidsLabel =
-    lang === "pl" ? "Oferty sąsiadów" : lang === "de" ? "Dorf-Gebote" : "Villager Bids";
-  const bidsValue = lang === "pl" ? "16 monet!" : lang === "de" ? "16 Münzen!" : "16 Coins!";
-  const conclusion =
-    lang === "pl"
-      ? "Sprzedaj lub zatrzymaj akcję"
-      : lang === "de"
-        ? "Verkaufen oder behalten"
-        : "Sell or keep holding";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#93c5fd"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e3a8a">
-        {title}
-      </text>
-      <rect x="70" y="95" width="110" height="55" rx="6" fill="#ffffff" stroke="#cbd5e1" />
-      <text x="125" y="120" textAnchor="middle" fontSize="11" fill="#64748b">
-        {costLabel}
-      </text>
-      <text x="125" y="140" textAnchor="middle" fontSize="14" fontWeight="bold">
-        {costValue}
-      </text>
-      <text x="200" y="130" textAnchor="middle" fontSize="20" fill="#3b82f6">
-        →
-      </text>
-      <rect
-        x="220"
-        y="95"
-        width="110"
-        height="55"
-        rx="6"
-        fill="#dbeafe"
-        stroke="#2563eb"
-        strokeWidth="2"
-      />
-      <text x="275" y="120" textAnchor="middle" fontSize="11" fill="#1e40af">
-        {bidsLabel}
-      </text>
-      <text x="275" y="140" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#1d4ed8">
-        {bidsValue}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#1d4ed8">
-          {conclusion}
-        </text>
-      )}
-    </svg>
-  );
+  return <DiagramCanvas label={text(lang, "Share prices can change", "Aktienkurse ändern sich", "Ceny akcji się zmieniają")}>
+    {step >= 1 && <CastPerson who="Maya" mood="happy" x={54} y={122} size={100} />}{step >= 1 && <Mill />}
+    {step >= 2 && <Arrow from={[338, 158]} to={[497, 80]} color="var(--color-teal)" />}{step >= 2 && <Label x={518} y={72}>{text(lang, "good news", "gute Nachrichten", "dobre wieści")}</Label>}{step >= 2 && <image href={objectUrl("coin")} x="496" y="88" width="54" height="54" />}
+    {step >= 3 && <Arrow from={[338, 176]} to={[497, 242]} color="var(--color-accent)" />}{step >= 3 && <Label x={518} y={230}>{text(lang, "frost", "Frost", "mróz")}</Label>}{step >= 3 && <image href={objectUrl("apple")} x="496" y="174" width="54" height="54" opacity="0.5" />}
+    {step >= 4 && <TermChip x={211} y={16} w={218}>{text(lang, "share price", "Aktienkurs", "cena akcji")}</TermChip>}
+  </DiagramCanvas>;
 }
 
 export function StockExchangeDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Giełda Papierów Wartościowych"
-      : lang === "de"
-        ? "Die Wertpapierbörse"
-        : "The Stock Exchange";
-  const title =
-    lang === "pl"
-      ? "Giełda Papierów Wartościowych (GPW)"
-      : lang === "de"
-        ? "Die Wertpapierbörse (Frankfurt / Xetra)"
-        : "Stock Exchange (NSE / BSE)";
-  const subtitle =
-    lang === "pl"
-      ? "Miliony ludzi współposiadają firmy"
-      : lang === "de"
-        ? "Wo Millionen Firmen-Anteile besitzen"
-        : "Where millions co-own companies";
-
-  const company1 = lang === "pl" ? "Orlen" : lang === "de" ? "Siemens" : "Tata";
-  const company2 = lang === "pl" ? "CD Projekt" : lang === "de" ? "SAP" : "Infosys";
-  const company3 = lang === "pl" ? "PKO Bank" : lang === "de" ? "BMW" : "Reliance";
-
-  const conclusion =
-    lang === "pl"
-      ? "Akcjonariusze dzielą się zyskiem"
-      : lang === "de"
-        ? "Aktionäre teilen den Gewinn"
-        : "Shareholders share the profits";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#1e293b">
-        {title}
-      </text>
-      <text x="200" y="90" textAnchor="middle" fontSize="12" fill="#475569">
-        {subtitle}
-      </text>
-      <rect x="70" y="115" width="70" height="40" rx="4" fill="#ffffff" stroke="#94a3b8" />
-      <text x="105" y="140" textAnchor="middle" fontSize="11" fontWeight="bold">
-        {company1}
-      </text>
-      <rect x="165" y="115" width="70" height="40" rx="4" fill="#ffffff" stroke="#94a3b8" />
-      <text x="200" y="140" textAnchor="middle" fontSize="11" fontWeight="bold">
-        {company2}
-      </text>
-      <rect x="260" y="115" width="70" height="40" rx="4" fill="#ffffff" stroke="#94a3b8" />
-      <text x="295" y="140" textAnchor="middle" fontSize="11" fontWeight="bold">
-        {company3}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#334155">
-          {conclusion}
-        </text>
-      )}
-    </svg>
-  );
+  return <DiagramCanvas label={text(lang, "People trade shares", "Menschen handeln Aktien", "Ludzie handlują akcjami")}>
+    {step >= 1 && <CastPerson who="Pim" mood="happy" x={48} y={126} size={98} />}{step >= 1 && <CastPerson who="Mira" mood="happy" x={494} y={126} size={98} />}
+    {step >= 2 && <Mill />}{step >= 2 && <Arrow from={[150, 176]} to={[218, 176]} />}{step >= 2 && <Arrow from={[425, 176]} to={[492, 176]} />}
+    {step >= 3 && <image href={objectUrl("coin")} x="286" y="121" width="64" height="64" />}
+    {step >= 4 && <TermChip x={196} y={18} w={248}>{text(lang, "stock exchange", "Wertpapierbörse", "giełda")}</TermChip>}
+  </DiagramCanvas>;
 }
