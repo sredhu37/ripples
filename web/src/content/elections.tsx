@@ -2,8 +2,10 @@ import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
   BoothDiagram,
+  BoxDiagram,
   CountDiagram,
   DebateDiagram,
+  PeaceDiagram,
   PrinciplesDiagram,
   TimberDiagram,
 } from "./elections.diagrams";
@@ -16,33 +18,38 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <ElectionsToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <ElectionsToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "elections",
+  takeaway: T(
+    "In an election, every grown-up gets one equal vote. Votes are secret, counted openly, and the most votes wins.",
+    "Bei einer Wahl hat jeder Erwachsene eine gleiche Stimme. Die Wahl ist geheim, die Stimmen werden offen gezählt, und die meisten Stimmen gewinnen.",
+    "W wyborach każdy dorosły ma jeden równy głos. Głosowanie jest tajne, głosy liczy się jawnie, a wygrywa najwięcej głosów.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Ripple Town had enough sturdy timber for only one major project this season.",
-          "Ripple Town hatte in dieser Saison nur genug stabiles Bauholz für ein einziges großes Projekt.",
-          "Ripple Town miało w tym sezonie wystarczająco dużo solidnego drewna tylko na jeden wielki projekt.",
+          "Ripple Town has timber for only one big building this season.",
+          "Ripple Town hat in dieser Saison nur Holz für ein großes Gebäude.",
+          "Ripple Town ma w tym sezonie drewno tylko na jeden duży budynek.",
         ),
         T(
-          "Moss wanted to build a stone and timber harbor pier. Then fishing boats could dock safely.",
-          "Moss wollte einen Hafenanleger aus Stein und Holz bauen, damit Fischerboote sicher anlegen können.",
-          "Moss chciał zbudować mocny pomost rybacki z kamienia i bali, aby łodzie mogły bezpiecznie cumować.",
+          "Moss wants a harbor pier, so fishing boats can dock safely.",
+          "Moss möchte einen Hafenanleger, damit Fischerboote sicher anlegen können.",
+          "Moss chce pomost w porcie, żeby łodzie rybackie mogły bezpiecznie cumować.",
         ),
         T(
-          "Pip wanted to build a shaded market pavilion. Families could sell crafts there, and children could play.",
-          "Pip wollte einen schattigen Marktpavillon bauen, in dem Familien Handwerk verkaufen und Kinder spielen können.",
-          "Pip wolał postawić zadaszony pawilon targowy. Rodziny mogłyby tam sprzedawać wyroby, a dzieci bawić się w cieniu.",
+          "Pip wants a shady market pavilion, with room for stalls and play.",
+          "Pip möchte einen schattigen Marktpavillon mit Platz für Stände und zum Spielen.",
+          "Pip chce zacieniony pawilon targowy, z miejscem na stragany i zabawę.",
         ),
         T(
-          "Both ideas were wonderful, but the town had limited resources and had to choose.",
-          "Beide Ideen waren wunderbar, aber das Dorf hatte begrenzte Mittel und musste sich entscheiden.",
-          "Oba pomysły były wspaniałe, lecz miasteczko miało ograniczone zasoby i musiało dokonać wyboru.",
+          "Both ideas are good, but the town can only pick one.",
+          "Beide Ideen sind gut, aber der Ort kann nur eine auswählen.",
+          "Oba pomysły są dobre, ale miasteczko może wybrać tylko jeden.",
         ),
       ],
       TimberDiagram,
@@ -50,24 +57,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Some villagers started shouting loudly, trying to see who had the loudest voice.",
-          "Einige Dorfbewohner fingen an laut zu rufen, um zu sehen, wer die lauteste Stimme hatte.",
-          "Niektórzy mieszkańcy zaczęli głośno krzyczeć, próbując przekonać innych siłą głosu.",
+          "Some villagers start to shout, each hoping to be heard the most.",
+          "Manche Leute fangen an zu rufen. Jeder will am lautesten gehört werden.",
+          "Niektórzy mieszkańcy zaczynają krzyczeć. Każdy chce być słyszany najgłośniej.",
         ),
         T(
-          "Otto stepped forward: 'Shouting does not tell us what the whole town truly needs.'",
-          "Otto trat vor: 'Schreien zeigt uns nicht, was das ganze Dorf wirklich braucht.'",
-          "Otto wystąpił naprzód: 'Przekrzykiwanie się nie powie nam, czego naprawdę potrzebuje całe miasteczko.'",
+          "But the loudest voice does not show what the whole town wants.",
+          "Aber die lauteste Stimme zeigt nicht, was der ganze Ort will.",
+          "Ale najgłośniejszy głos nie pokazuje, czego chce całe miasteczko.",
         ),
         T(
-          "'Instead of fighting or letting the strongest person decide, we will hold an election.'",
-          "'Statt zu streiten oder den Stärksten entscheiden zu lassen, halten wir eine Wahl ab.'",
-          "'Zamiast kłótni czy oddawania władzy najsilniejszemu, przeprowadzimy uczciwe wybory.'",
+          "There is a fairer way. It is called an *election*.",
+          "Es gibt einen faireren Weg. Er heißt *Wahl*.",
+          "Jest sprawiedliwszy sposób. Nazywa się *wybory*.",
         ),
         T(
-          "In an election, every single adult gets one equal voice and one equal vote.",
-          "Bei einer Wahl erhält jeder einzelne Erwachsene eine gleiche Stimme.",
-          "W wyborach każdy dorosły mieszkaniec ma jeden równy głos o dokładnie takiej samej wadze.",
+          "Each grown-up gets one vote, and every vote counts the same.",
+          "Jeder Erwachsene hat eine Stimme, und jede Stimme zählt gleich viel.",
+          "Każdy dorosły ma jeden głos, a każdy głos liczy się tak samo.",
         ),
       ],
       DebateDiagram,
@@ -75,24 +82,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The villagers set up a wooden booth with a curtain so nobody could peek inside.",
-          "Die Dorfbewohner bauten eine Holzkabine mit einem Vorhang auf, damit niemand hineinschauen konnte.",
-          "Mieszkańcy ustawili drewnianą kabinę z zasłoną, aby nikt nie mógł podejrzeć cudzej decyzji.",
+          "On voting day, the town sets up a booth with a curtain.",
+          "Am Wahltag baut der Ort eine Kabine mit Vorhang auf.",
+          "W dniu wyborów miasteczko ustawia kabinę z zasłoną.",
         ),
         T(
-          "Each person marked their paper ballot completely in private.",
-          "Jede Person kreuzte ihren Stimmzettel ganz privat an.",
-          "Każdy zaznaczał swój wybór na karcie do głosowania w pełnej dyskrecji.",
+          "Each person steps in alone and marks a paper, called a *ballot*.",
+          "Jeder geht allein hinein und kreuzt einen Zettel an, den man *Stimmzettel* nennt.",
+          "Każdy wchodzi sam i zaznacza swój wybór na kartce, czyli *karcie do głosowania*.",
         ),
         T(
-          "Secret voting protects everyone so people can vote their conscience without fear of pressure.",
-          "Die geheime Wahl schützt jeden. So kann man ohne Angst vor Druck nach seinem Gewissen wählen.",
-          "Tajność głosowania chroni każdego, pozwalając decydować zgodnie z własnym sumieniem bez obawy o naciski.",
+          "Nobody can peek. This is a *secret ballot*.",
+          "Niemand kann hineinschauen. Das ist eine *geheime Wahl*.",
+          "Nikt nie może podglądać. To jest *tajne głosowanie*.",
         ),
         T(
-          "Each voter folded their paper and dropped it into a locked wooden ballot box.",
-          "Jeder Wähler faltete sein Papier und warf es in eine verschlossene hölzerne Wahlurne.",
-          "Każdy wyborca składał kartę na pół i wrzucał ją do zapieczętowanej drewnianej urny wyborczej.",
+          "So nobody can push you to choose something you do not want.",
+          "So kann dich niemand drängen, etwas zu wählen, das du nicht willst.",
+          "Dzięki temu nikt nie może cię zmusić do wyboru, którego nie chcesz.",
         ),
       ],
       BoothDiagram,
@@ -100,24 +107,44 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "When all ballots were inside, the town council opened the box in front of everyone.",
-          "Als alle Stimmzettel drin waren, öffnete der Dorfrat die Kiste vor allen Leuten.",
-          "Gdy wszystkie karty znalazły się w środku, rada otworzyła urnę na oczach zgromadzonych mieszkańców.",
+          "Each voter folds the ballot and drops it in the locked box.",
+          "Jeder faltet den Stimmzettel und wirft ihn in die verschlossene Wahlurne.",
+          "Każdy składa kartę i wrzuca ją do zamkniętej urny.",
         ),
         T(
-          "Every vote was unfolded and counted out loud on the community board.",
-          "Jede Stimme wurde auseinandergefaltet und laut an der Gemeinschaftstafel gezählt.",
-          "Każdy głos był rozkładany i głośno liczony przy tablicy ogłoszeń.",
+          "Finn, Bea, Sam, Luca and Maya each put in one ballot.",
+          "Finn, Bea, Sam, Luca und Maya werfen je einen Stimmzettel ein.",
+          "Finn, Bea, Sam, Luca i Maya wrzucają po jednej karcie.",
         ),
         T(
-          "Three votes were for the harbor pier, and two votes were for the market pavilion.",
-          "Drei Stimmen waren für den Hafenanleger und zwei Stimmen für den Marktpavillon.",
-          "Trzy głosy oddano na pomost rybacki, a dwa głosy na pawilon targowy.",
+          "Five ballots are now inside, and nobody knows whose is whose.",
+          "Jetzt liegen fünf Stimmzettel drin, und niemand weiß, welcher von wem ist.",
+          "W środku jest już pięć kart i nikt nie wie, czyja jest która.",
+        ),
+      ],
+      BoxDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Then the box is opened in front of everyone.",
+          "Dann wird die Urne vor allen geöffnet.",
+          "Potem urnę otwiera się na oczach wszystkich.",
         ),
         T(
-          "Because the count was open and honest, everyone respected the winning result peacefully.",
-          "Weil die Auszählung offen und ehrlich war, respektierten alle das Ergebnis friedlich.",
-          "Ponieważ liczenie było jawne i uczciwe, wszyscy z szacunkiem i spokojem przyjęli wynik większości.",
+          "Each ballot is read out loud and counted on the board.",
+          "Jeder Stimmzettel wird laut vorgelesen und an der Tafel gezählt.",
+          "Każdą kartę odczytuje się głośno i liczy na tablicy.",
+        ),
+        T(
+          "Three ballots say harbor pier. Two say market pavilion.",
+          "Drei Stimmzettel sagen Hafenanleger. Zwei sagen Marktpavillon.",
+          "Trzy karty mówią: pomost. Dwie mówią: pawilon.",
+        ),
+        T(
+          "The pier has more votes. That is the *majority*, so the pier wins.",
+          "Der Anleger hat mehr Stimmen. Das ist die *Mehrheit*, also gewinnt der Anleger.",
+          "Pomost ma więcej głosów. To jest *większość*, więc pomost wygrywa.",
         ),
       ],
       CountDiagram,
@@ -125,117 +152,137 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Elections provide a peaceful way to make shared decisions and choose leaders.",
-          "Wahlen bieten einen friedlichen Weg, gemeinsame Entscheidungen zu treffen und Anführer zu wählen.",
-          "Wybory zapewniają pokojowy sposób podejmowania wspólnych decyzji i wyłaniania przywódców.",
+          "Pip is a little sad. But the count was open and honest.",
+          "Pip ist ein bisschen traurig. Aber die Zählung war offen und ehrlich.",
+          "Pipowi jest trochę smutno. Ale liczenie było jawne i uczciwe.",
         ),
         T(
-          "The three golden rules of elections are: equal votes, secret ballots, and freedom from pressure.",
-          "Die drei goldenen Regeln von Wahlen sind: gleiche Stimmen, geheime Wahl und Freiheit von Druck.",
-          "Trzy złote zasady wyborów to: równość głosów, tajność głosowania oraz wolność od przymusu.",
+          "Everyone could watch, so everyone can trust the result.",
+          "Alle konnten zusehen, also können alle dem Ergebnis vertrauen.",
+          "Wszyscy mogli patrzeć, więc wszyscy mogą zaufać wynikowi.",
         ),
         T(
-          "Leaders may do a poor job. Then citizens can peacefully choose someone else at the next election.",
-          "Wenn Anführer schlechte Arbeit leisten, können die Bürger bei der nächsten Wahl friedlich andere wählen.",
-          "Jeśli rządzący zawodzą zaufanie, obywatele mogą pokojowo wybrać kogoś innego w kolejnych wyborach.",
+          "Pip smiles and offers to help build the pier.",
+          "Pip lächelt und bietet an, beim Bau des Anlegers zu helfen.",
+          "Pip uśmiecha się i proponuje pomoc przy budowie pomostu.",
+        ),
+      ],
+      PeaceDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Elections also choose leaders, like a mayor.",
+          "Mit Wahlen wählt man auch Anführer, zum Beispiel einen Bürgermeister.",
+          "Wybory służą też do wyboru przywódców, na przykład burmistrza.",
+        ),
+        T(
+          "A leader is chosen for a set time. Then people can choose again.",
+          "Anführer werden für eine feste Zeit gewählt. Danach kann man neu wählen.",
+          "Przywódcę wybiera się na określony czas. Potem można wybierać znowu.",
+        ),
+        T(
+          "Fair elections have equal votes, secret ballots and no pressure.",
+          "Faire Wahlen haben gleiche Stimmen, geheime Wahl und keinen Druck.",
+          "Uczciwe wybory mają równe głosy, tajne głosowanie i brak nacisku.",
         ),
       ],
       PrinciplesDiagram,
     ),
   ],
   toyIntro: T(
-    "Step into the voting hall, cast secret ballots for the villagers, and count the final results.",
-    "Tritt in das Wahllokal ein, gib geheime Stimmen für die Dorfbewohner ab und zähle das Ergebnis.",
-    "Wejdź do lokalu wyborczego, wrzuć tajne karty mieszkańców do urny i podlicz wyniki.",
+    "Five villagers have voted. Tap one to change a vote and see who wins.",
+    "Fünf Leute haben gewählt. Tippe auf eine Person, ändere eine Stimme und sieh, wer gewinnt.",
+    "Pięcioro mieszkańców zagłosowało. Dotknij jednego, zmień głos i zobacz, kto wygrywa.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why is it important that voting happens secretly inside a curtained booth?",
-        "Warum ist es wichtig, dass die Wahl geheim hinter einem Vorhang stattfindet?",
-        "Dlaczego tak ważne jest, aby głosowanie odbywało się w sposób tajny, za zasłoną w kabinie?",
+        "Why does the voting booth have a curtain?",
+        "Warum hat die Wahlkabine einen Vorhang?",
+        "Dlaczego kabina do głosowania ma zasłonę?",
       ),
       options: [
         {
           text: T(
-            "So everyone can vote their honest conscience without fear of pressure or punishment",
-            "Damit jeder ehrlich nach seinem Gewissen wählen kann, ohne Angst vor Druck oder Bestrafung",
-            "Aby każdy mógł zagłosować zgodnie ze swoim sumieniem, bez lęku przed naciskiem czy karą",
+            "So the ballots stay warm",
+            "Damit die Stimmzettel warm bleiben",
+            "Żeby karty były ciepłe",
+          ),
+        },
+        {
+          text: T(
+            "So nobody sees your choice or pushes you",
+            "Damit niemand deine Wahl sieht oder dich drängt",
+            "Żeby nikt nie widział twojego wyboru ani cię nie naciskał",
           ),
           correct: true,
         },
         {
           text: T(
-            "Because voting booths are fun places to play hide and seek",
-            "Weil Wahlkabinen lustige Orte zum Versteckspielen sind",
-            "Ponieważ kabiny wyborcze to świetne kryjówki do zabawy w chowanego",
-          ),
-        },
-        {
-          text: T(
-            "So that ballots can dry faster in the dark",
-            "Damit die Stimmzettel im Dunkeln schneller trocknen",
-            "Aby atrament na kartach do głosowania szybciej sechł w ciemności",
+            "So voters can play hide and seek",
+            "Damit man darin Verstecken spielen kann",
+            "Żeby można było bawić się w chowanego",
           ),
         },
       ],
       hint: T(
-        "Secret voting ensures that nobody can bully or force you to vote against your will.",
-        "Die geheime Wahl stellt sicher, dass dich niemand einschüchtern oder gegen deinen Willen zwingen kann.",
-        "Tajne głosowanie daje pewność, że nikt nie może cię zastraszyć ani zmusić do wbrew twojej woli.",
+        "A curtain keeps your choice secret. Then nobody can push you to choose something else.",
+        "Der Vorhang hält deine Wahl geheim. Dann kann dich niemand drängen, etwas anderes zu wählen.",
+        "Zasłona chroni twój wybór. Dzięki niej nikt nie może cię zmusić do czegoś innego.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What happens in an election if people disagree on which leader or project to pick?",
-        "Was passiert bei einer Wahl, wenn Menschen unterschiedlicher Meinung über Anführer oder Projekte sind?",
-        "Co decyduje w wyborach, gdy obywatele różnią się w zdaniach na temat kandydatów lub projektów?",
+        "Two projects get different numbers of votes. Which project wins?",
+        "Zwei Projekte bekommen unterschiedlich viele Stimmen. Welches gewinnt?",
+        "Dwa projekty dostają różną liczbę głosów. Który wygrywa?",
       ),
       options: [
         {
           text: T(
-            "The option or candidate that receives the most votes wins peacefully",
-            "Die Option oder der Kandidat mit den meisten Stimmen gewinnt friedlich",
-            "Projekt lub kandydat, który uzyska największą liczbę głosów, wygrywa w sposób pokojowy",
+            "The one the loudest person likes",
+            "Das, das die lauteste Person mag",
+            "Ten, który lubi najgłośniejsza osoba",
+          ),
+        },
+        {
+          text: T(
+            "The one that was suggested first",
+            "Das, das zuerst vorgeschlagen wurde",
+            "Ten, który zaproponowano pierwszy",
+          ),
+        },
+        {
+          text: T(
+            "The one with the most votes",
+            "Das mit den meisten Stimmen",
+            "Ten, który ma najwięcej głosów",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "The person who shouts the loudest gets their way",
-            "Die Person, die am lautesten schreit, setzt sich durch",
-            "Wygrywa ten, kto potrafi najgłośniej krzyczeć na rynku",
-          ),
-        },
-        {
-          text: T(
-            "The village cancels all projects and closes down",
-            "Das Dorf bricht alle Projekte ab und schließt",
-            "Miasteczko zamyka wszystkie bramy i rezygnuje ze wszystkich planów",
-          ),
-        },
       ],
       hint: T(
-        "Elections count every voice equally so decisions are made by majority rule without fighting.",
-        "Wahlen zählen jede Stimme gleich, sodass Entscheidungen durch Mehrheitsentscheid ohne Streit fallen.",
-        "Wybory liczą każdy głos równo, dzięki czemu decyduje większość bez użycia siły.",
+        "Every vote counts the same. The project with the most votes wins.",
+        "Jede Stimme zählt gleich viel. Das Projekt mit den meisten Stimmen gewinnt.",
+        "Każdy głos liczy się tak samo. Wygrywa projekt z największą liczbą głosów.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Three villagers voted for the harbor pier and two voted for the pavilion. Select the winning project.",
-        "Drei Dorfbewohner stimmten für den Hafenanleger und zwei für den Pavillon. Wähle das Gewinnerprojekt.",
-        "Troje mieszkańców zagłosowało na pomost, a dwoje na pawilon. Wskaż zwycięski projekt.",
+        "The pier is ahead. Change votes so the market pavilion wins, then press Check.",
+        "Der Anleger liegt vorn. Ändere Stimmen, damit der Marktpavillon gewinnt, und drücke Prüfen.",
+        "Pomost prowadzi. Zmień głosy tak, żeby wygrał pawilon targowy, i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Select the harbor pier since 3 votes is greater than 2 votes.",
-        "Wähle den Hafenanleger, da 3 Stimmen mehr als 2 Stimmen sind.",
-        "Wybierz pomost rybacki, ponieważ 3 głosy to więcej niż 2 głosy.",
+        "The pier has three votes and the pavilion has two. Switch one voter to the pavilion and it wins.",
+        "Der Anleger hat drei Stimmen, der Pavillon zwei. Wechsle eine Person zum Pavillon, dann gewinnt er.",
+        "Pomost ma trzy głosy, pawilon dwa. Zmień jeden głos na pawilon, a on wygra.",
       ),
     },
   ],
