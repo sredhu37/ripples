@@ -1,189 +1,124 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { KitIcon } from "../components/KitIcon";
+import { CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton, ToyButton } from "../lesson/toolkit";
 import "./bonds.css";
 
 export function calcBondPrice(interestRate: number) {
-  // Coupon is fixed at 5 coins on 100 par value.
-  // When interest rate = 5%, price = 100.
-  // As rate rises, price drops: price = Math.round(100 - (interestRate - 5) * 5)
-  const price = Math.max(70, Math.min(130, Math.round(100 - (interestRate - 5) * 5)));
-  return { price };
+  return { price: Math.max(70, Math.min(130, Math.round(100 - (interestRate - 5) * 5))) };
 }
 
-interface BondsToyProps {
-  lang: Lang;
-  mode?: "toy" | "quiz";
-  onDone?: () => void;
-}
+type BondsToyProps = { lang: Lang; mode?: "toy" | "quiz"; onDone?: (correct?: boolean) => void };
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Sam's bond",
+    coupon: "Collect 5 coins",
+    collected: "Interest collected",
+    rate: "Town Bank rate",
+    low: "lower",
+    high: "higher",
+    price: "Bond price",
+    check: "Try the rate",
+    prompt: "Collect one payment. Then change the rate.",
+    yes: "The old bond now costs less.",
+    no: "Raise the rate to seven or more.",
+  },
+  de: {
+    stage: "Sams Anleihe",
+    coupon: "5 Münzen holen",
+    collected: "Zinsen gesammelt",
+    rate: "Zins der Stadtbank",
+    low: "niedriger",
+    high: "höher",
+    price: "Anleihepreis",
+    check: "Zins prüfen",
+    prompt: "Hole eine Zahlung. Dann ändere den Zins.",
+    yes: "Die alte Anleihe kostet jetzt weniger.",
+    no: "Erhöhe den Zins auf sieben oder mehr.",
+  },
+  pl: {
+    stage: "Obligacja Sama",
+    coupon: "Odbierz 5 monet",
+    collected: "Zebrane odsetki",
+    rate: "Stopa Banku Miejskiego",
+    low: "niższa",
+    high: "wyższa",
+    price: "Cena obligacji",
+    check: "Sprawdź stopę",
+    prompt: "Odbierz jedną wypłatę. Potem zmień stopę.",
+    yes: "Stara obligacja kosztuje teraz mniej.",
+    no: "Podnieś stopę do siedmiu lub więcej.",
+  },
+};
 
 export function BondsToy({ lang, mode = "toy", onDone }: BondsToyProps) {
   const [bankRate, setBankRate] = useState(mode === "quiz" ? 4 : 5);
-  const [couponsLeft, setCouponsLeft] = useState(3);
-  const [collectedCoins, setCollectedCoins] = useState(0);
-  const [hasTiltedSeesaw, setHasTiltedSeesaw] = useState(false);
-  const [showFeedback, setShowFeedback] = useState(false);
-
+  const [collected, setCollected] = useState(0);
+  const [changedRate, setChangedRate] = useState(false);
+  const [feedback, setFeedback] = useState<"yes" | "no" | null>(null);
+  const words = copy[lang];
   const { price } = calcBondPrice(bankRate);
-
-  useEffect(() => {
-    if (mode === "toy") {
-      if (bankRate !== 5) setHasTiltedSeesaw(true);
-      if (couponsLeft < 3 && hasTiltedSeesaw && onDone) {
-        onDone();
-      }
-    }
-  }, [bankRate, couponsLeft, hasTiltedSeesaw, mode, onDone]);
-
-  const handleTearCoupon = () => {
-    if (couponsLeft > 0) {
-      setCouponsLeft((prev) => prev - 1);
-      setCollectedCoins((prev) => prev + 5);
-    }
+  const collect = () => {
+    setCollected(5);
+    if (changedRate) onDone?.(true);
   };
-
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (bankRate >= 7 && price < 100 && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
+  const changeRate = (rate: number) => {
+    setBankRate(rate);
+    setChangedRate(rate !== 5);
+    setFeedback(null);
+    if (collected && rate !== 5 && mode === "toy") onDone?.(true);
   };
-
-  const scrollTitle =
-    lang === "pl"
-      ? "Obligacja ratusza"
-      : lang === "de"
-        ? "Rathaus-Anleihe"
-        : "Town Hall Bond Scroll";
-  const principalBadge =
-    lang === "pl"
-      ? "Wartość nominalna: 100 monet"
-      : lang === "de"
-        ? "Nennwert: 100 Münzen"
-        : "Principal: 100 Coins";
-
-  const couponActive = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "Coins";
-  const couponTorn = lang === "pl" ? "Odebrany" : lang === "de" ? "Eingelöst" : "Collected";
-
-  const tearBtn =
-    lang === "pl"
-      ? "Oderwij kupon (Święto Plonów)"
-      : lang === "de"
-        ? "Kupon abreißen (Erntetag)"
-        : "Tear Off Coupon (Harvest Day)";
-
-  const interestLabel =
-    lang === "pl" ? "Łączne odsetki:" : lang === "de" ? "Gesamtzinsen:" : "Total Interest:";
-
-  const seesawTitle =
-    lang === "pl"
-      ? "Huśtawka cenowa obligacji (Zins-Wippe)"
-      : lang === "de"
-        ? "Die Zins-Wippe (Interest Seesaw)"
-        : "Die Zins-Wippe (Interest Seesaw)";
-
-  const beamRateLabel = lang === "pl" ? "Stopa bankowa" : lang === "de" ? "Bankzins" : "Bank Rate";
-  const beamPriceLabel =
-    lang === "pl" ? "Cena obligacji" : lang === "de" ? "Anleihepreis" : "Bond Price";
-
-  const sliderLabel =
-    lang === "pl"
-      ? "Stopa procentowa w Banku Miejskim:"
-      : lang === "de"
-        ? "Bankzinssatz im Dorf:"
-        : "Town Bank Interest Rate:";
-
-  const successMsg =
-    lang === "pl"
-      ? "Prawidłowo! Gdy nowe stopy rosną do 7%, starsze obligacje 5% tanieją do 90 monet."
-      : lang === "de"
-        ? "Richtig! Steigen die Bankzinsen auf 7%, sinkt der Preis älterer 5%-Anleihen auf 90 Münzen."
-        : "Correct! When new bank rates rise to 7%, older 5% bonds discount down to 90 coins.";
-
-  const promptMsg =
-    lang === "pl"
-      ? "Ustaw stopę w Banku Miejskim na 7% lub wyższą, aby zobaczyć spadek ceny obligacji."
-      : lang === "de"
-        ? "Stelle den Bankzins auf 7% oder höher, um den Kursabschlag zu sehen."
-        : "Set the Town Bank rate to 7% or higher to show the price discount.";
-
+  const check = () => {
+    const correct = bankRate >= 7 && price < 100;
+    setFeedback(correct ? "yes" : "no");
+    onDone?.(correct);
+  };
   return (
-    <div className="bonds-wrap">
-      <div className="bonds-grid">
-        {/* Loan Scroll & Coupons */}
-        <div className="bonds-panel scroll-panel">
-          <div className="panel-title">{scrollTitle}</div>
-          <div className="principal-badge">📜 {principalBadge}</div>
-          <div className="coupons-stack">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className={`coupon-ticket ${i < couponsLeft ? "active" : "torn"}`}>
-                {i < couponsLeft ? `🎟️ 5 ${couponActive}` : `✓ ${couponTorn}`}
-              </div>
-            ))}
-          </div>
-          <ToyButton onClick={handleTearCoupon} disabled={couponsLeft <= 0}>
-            {tearBtn}
+    <Stage label={words.stage}>
+      <div className="bonds-toy">
+        <div className="bonds-card">
+          <KitIcon name="timeline" size={38} />
+          <strong>{words.collected}</strong>
+          <span className="bonds-value">{collected} coins</span>
+          <ToyButton onClick={collect} disabled={collected > 0}>
+            {words.coupon}
           </ToyButton>
-          <div className="collected-badge">
-            {interestLabel}{" "}
-            <strong>
-              {collectedCoins} {couponActive}
-            </strong>
-          </div>
         </div>
-
-        {/* Die Zins-Wippe (The Interest Seesaw) */}
-        <div className="bonds-panel seesaw-panel">
-          <div className="panel-title">{seesawTitle}</div>
-          <div className="seesaw-graphic">
-            <div
-              className="seesaw-beam"
-              style={{
-                transform: `rotate(${(bankRate - 5) * 5}deg)`,
-              }}
-            >
-              <div className="beam-left">
-                <span className="beam-label">{beamRateLabel}</span>
-                <span className="beam-val">{bankRate}%</span>
-              </div>
-              <div className="beam-center">⚖️ 5c</div>
-              <div className="beam-right">
-                <span className="beam-label">{beamPriceLabel}</span>
-                <span className="beam-val">{price}c</span>
-              </div>
-            </div>
-            <div className="seesaw-fulcrum" />
+        <div className="bonds-card bonds-price-card">
+          <div className="bonds-price-row">
+            <span>{words.rate}</span>
+            <strong>{bankRate}%</strong>
           </div>
-
-          <div className="seesaw-slider-wrap">
-            <label className="slider-label">{sliderLabel}</label>
-            <input
-              type="range"
-              min="1"
-              max="8"
-              value={bankRate}
-              onChange={(e) => {
-                setBankRate(Number(e.target.value));
-                setShowFeedback(false);
-              }}
-              className="rate-slider"
-            />
+          <div className="bonds-beam" style={{ transform: `rotate(${(bankRate - 5) * 4}deg)` }}>
+            <span>{bankRate}%</span>
+            <span>{price}</span>
           </div>
+          <div className="bonds-fulcrum" />
+          <strong>
+            {words.price}: {price} coins
+          </strong>
+          <Slider
+            label={words.rate}
+            min={1}
+            max={8}
+            value={bankRate}
+            onChange={changeRate}
+            left={words.low}
+            right={words.high}
+          />
         </div>
       </div>
-
-      <div className="bonds-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`feedback-msg ${bankRate >= 7 ? "success" : "warning"}`}>
-            {bankRate >= 7 ? successMsg : promptMsg}
-          </div>
-        )}
-      </div>
-    </div>
+      <div className="bonds-prompt">{mode === "toy" ? words.prompt : words.check}</div>
+      {mode === "quiz" && (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={check} />
+        </div>
+      )}
+      {feedback && (
+        <p className="bonds-feedback" role="status">
+          {feedback === "yes" ? words.yes : words.no}
+        </p>
+      )}
+    </Stage>
   );
 }
