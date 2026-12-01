@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  DangerousFoundryLaborDiagram,
-  RoboticArmActuatorDiagram,
-  PrecisionWeldingDiagram,
-  SafetySensorsCurtainDiagram,
-  HumanSupervisorSafeDiagram,
+  HotJobDiagram,
+  NewTasksDiagram,
+  RobotDiagram,
+  SensorDiagram,
+  ShoemakerBoxesDiagram,
+  TeamDiagram,
 } from "./automation.diagrams";
 import { AutomationToy } from "./automation.toy";
 
@@ -21,208 +22,241 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "automation",
+  takeaway: T(
+    "Automation lets a robot repeat heavy jobs. People choose the steps, check the work and keep everyone safe.",
+    "Automatisierung lässt einen Roboter schwere Aufgaben wiederholen. Menschen wählen die Schritte, prüfen die Arbeit und sorgen für Sicherheit.",
+    "Automatyzacja pozwala robotowi powtarzać ciężkie zadania. Ludzie wybierają kroki, sprawdzają pracę i dbają o bezpieczeństwo.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In older manufacturing plants, workers had to carry heavy pots of white-hot molten metal.",
-          "In früheren Hüttenwerken trugen Arbeiter glühende Bottiche mit flüssigem Metall.",
-          "W dawnych hutach i odlewniach pracownicy musieli ręcznie przenosić ciężkie kadzie z rozżarzonym, płynnym metalem.",
+          "Sam packs shoes into boxes.",
+          "Sam packt Schuhe in Kartons.",
+          "Sam pakuje buty do pudełek.",
+        ),
+        T("Each box is heavy.", "Jeder Karton ist schwer.", "Każde pudełko jest ciężkie."),
+        T(
+          "Carrying boxes all day hurts Sam's back.",
+          "Kartons den ganzen Tag zu tragen, tut Sams Rücken weh.",
+          "Noszenie pudełek cały dzień boli Sama w plecach.",
         ),
         T(
-          "Breathing thick paint fumes and bending down thousands of times a day injured workers' backs.",
-          "Giftige Farbgase und tausendfaches Bücken am Tag führten oft zu schweren Verletzungen.",
-          "Wdychanie oparów toksycznych lakierów i schylanie się tysiące razy dziennie niszczyło kręgosłupy robotników.",
-        ),
-        T(
-          "Factory owners and labor leaders searched for ways to protect people from hazardous tasks.",
-          "Ingenieure und Gewerkschaften suchten nach Wegen, Menschen vor Gefahr zu bewahren.",
-          "Właściciele fabryk i inżynierowie szukali sposobów, by chronić ludzkie zdrowie przed niebezpieczną pracą.",
+          "So Sam looks for a safer helper.",
+          "Also sucht Sam nach einem sichereren Helfer.",
+          "Dlatego Sam szuka bezpieczniejszego pomocnika.",
         ),
       ],
-      DangerousFoundryLaborDiagram,
+      ShoemakerBoxesDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Engineers designed *automated* machinery that could perform repetitive physical jobs reliably.",
-          "Ingenieure entwickelten *automatisierte* Maschinen, die schwere Arbeiten zuverlässig ausführen.",
-          "Inżynierowie skonstruowali *zautomatyzowane* maszyny, które potrafią niezawodnie wykonywać powtarzalną pracę fizyczną.",
+          "A *robot* can follow the same steps again and again.",
+          "Ein *Roboter* kann dieselben Schritte immer wieder ausführen.",
+          "*Robot* może powtarzać te same kroki w kółko.",
         ),
         T(
-          "Instead of a human swinging a heavy sledgehammer, a mechanical arm lifts the steel beam.",
-          "Statt dass ein Mensch schwere Vorschlaghämmer schwingt, hebt ein mechanischer Greifer den Träger.",
-          "Zamiast człowieka wymachującego ciężkim młotem kowalskim, mechaniczne ramię podnosi stalową belkę.",
+          "Pick up a box. Turn. Put it down.",
+          "Nimm einen Karton. Dreh dich. Stell ihn ab.",
+          "Podnieś pudełko. Obróć się. Odstaw je.",
         ),
         T(
-          "Electric servos and hydraulic pistons give the arm the strength of twenty draft horses.",
-          "Elektromotoren und Hydraulikzylinder verleihen dem Arm die Kraft von zwanzig Pferden.",
-          "Serwomotory elektryczne i siłowniki hydrauliczne nadają ramieniu siłę dwudziestu koni pociągowych.",
+          "Using machines for repeated jobs is called *automation*.",
+          "Maschinen für wiederholte Aufgaben zu nutzen, heißt *Automatisierung*.",
+          "Używanie maszyn do powtarzalnych zadań to *automatyzacja*.",
+        ),
+        T(
+          "Sam chooses the steps. The robot follows them.",
+          "Sam wählt die Schritte. Der Roboter folgt ihnen.",
+          "Sam wybiera kroki. Robot je wykonuje.",
         ),
       ],
-      RoboticArmActuatorDiagram,
+      RobotDiagram,
+    ),
+    animatedBeat(
+      [
+        T("Sam's oven is very hot.", "Sams Ofen ist sehr heiß.", "Piec Sama jest bardzo gorący."),
+        T(
+          "The robot moves boxes near the oven.",
+          "Der Roboter bewegt Kartons neben dem Ofen.",
+          "Robot przenosi pudełka obok pieca.",
+        ),
+        T(
+          "Sam stays away from the heat.",
+          "Sam bleibt von der Hitze fern.",
+          "Sam trzyma się z dala od gorąca.",
+        ),
+      ],
+      HotJobDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Robots follow exact mathematical coordinates to weld seams with sub-millimeter precision.",
-          "Roboter folgen mathematischen Koordinaten, um Nähte mit Millimetergenauigkeit zu schweißen.",
-          "Roboty podążają za precyzyjnymi współrzędnymi matematycznymi, by spawać łączenia z dokładnością do ułamka milimetra.",
+          "A *sensor* watches the doorway.",
+          "Ein *Sensor* beobachtet die Türöffnung.",
+          "*Czujnik* pilnuje wejścia.",
         ),
         T(
-          "They spray smooth car paint in sealed booths where human lungs would be harmed.",
-          "Sie lackieren Autokarosserien in versiegelten Kammern, in denen Menschenluft schädlich wäre.",
-          "Nakładają gładkie warstwy lakieru w szczelnych komorach, gdzie opary chemiczne byłyby szkodliwe dla ludzkich płuc.",
+          "Light beams make an invisible wall.",
+          "Lichtstrahlen machen eine unsichtbare Wand.",
+          "Wiązki światła tworzą niewidzialną ścianę.",
         ),
         T(
-          "A robot never loses focus or slips on an oily floor. It never gets a sore back.",
-          "Ein Roboter ermüdet nicht, rutscht nicht aus und leidet nie unter Rückenschmerzen.",
-          "Robot nigdy nie traci skupienia ani nie ślizga się na zaolejonej posadzce. Robotowi nigdy nie boli kręgosłup.",
+          "If Sam crosses it, the robot stops.",
+          "Wenn Sam sie überquert, stoppt der Roboter.",
+          "Gdy Sam ją przekroczy, robot się zatrzyma.",
+        ),
+        T(
+          "That gives Sam time to stay safe.",
+          "Das gibt Sam Zeit, sicher zu bleiben.",
+          "To daje Samowi czas, aby być bezpiecznym.",
         ),
       ],
-      PrecisionWeldingDiagram,
+      SensorDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Modern robotic cells are guarded by an electronic *sensor* called an optical safety light curtain.",
-          "Moderne Roboterzellen werden durch einen elektronischen *Sensor* wie ein Lichtgitter geschützt.",
-          "Współczesne gniazda zrobotyzowane są strzeżone przez elektroniczny *czujnik* zwany optyczną kurtyną świetlną.",
+          "The robot lifts and moves boxes.",
+          "Der Roboter hebt und bewegt Kartons.",
+          "Robot podnosi i przenosi pudełka.",
         ),
         T(
-          "Invisible beams of light create an invisible protective wall around the moving mechanical arm.",
-          "Unsichtbare Lichtstrahlen spannen eine schützende Wand um den beweglichen Greifarm.",
-          "Niewidoczne wiązki światła tworzą barierę ochronną wokół ruchomego ramienia mechanicznego.",
+          "Sam checks each shoe before it leaves.",
+          "Sam prüft jeden Schuh vor dem Versand.",
+          "Sam sprawdza każdy but przed wysyłką.",
         ),
         T(
-          "If a maintenance engineer steps across the line, the machine stops at once.",
-          "Tritt eine Wartungskraft über die Begrenzung, schaltet die Anlage im Bruchteil einer Sekunde ab.",
-          "Jeśli technik lub pracownik przekroczy tę linię, maszyna wyłącza się w ułamku sekundy.",
+          "Sam also plans and repairs the machine.",
+          "Sam plant auch und repariert die Maschine.",
+          "Sam także planuje i naprawia maszynę.",
         ),
       ],
-      SafetySensorsCurtainDiagram,
+      NewTasksDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Rather than replacing people, the industrial *robot* liberates humans from dangerous drudgery.",
-          "Statt Menschen zu verdrängen, befreit der industrielle *Roboter* uns von gefährlicher Plackerei.",
-          "Zamiast zastępować ludzi, *robot* przemysłowy uwalnia nas od niebezpiecznego i niszczącego zdrowie mozołu.",
+          "Sometimes a box falls the wrong way.",
+          "Manchmal fällt ein Karton in die falsche Richtung.",
+          "Czasem pudełko upada w złą stronę.",
         ),
         T(
-          "Workers step into skilled roles as software programmers, quality inspectors, and designers.",
-          "Fachkräfte übernehmen anspruchsvolle Aufgaben als Programmierer, Prüfer und Konstrukteure.",
-          "Pracownicy podejmują wykwalifikowane role programistów, kontrolerów jakości i projektantów.",
+          "Sam finds the problem and changes the steps.",
+          "Sam findet das Problem und ändert die Schritte.",
+          "Sam znajduje problem i zmienia kroki.",
         ),
         T(
-          "Automation protects human health while enabling society to build safer cars and affordable goods.",
-          "Automation schützt die Gesundheit und ermöglicht den Bau sicherer und bezahlbarer Güter.",
-          "Automatyzacja chroni zdrowie ludzi, umożliwiając produkcję bezpiecznych pojazdów i tanich towarów.",
+          "Robots, sensors and people work as a *team*.",
+          "Roboter, Sensoren und Menschen arbeiten als *Team*.",
+          "Roboty, czujniki i ludzie pracują jako *zespół*.",
         ),
       ],
-      HumanSupervisorSafeDiagram,
+      TeamDiagram,
     ),
   ],
   toyIntro: T(
-    "Set production speed and activate both distance sensors and the safety curtain for 100% worker safety.",
-    "Wähle das Tempo und schalte Sensoren und Lichtgitter ein, um 100% Arbeitssicherheit zu erreichen.",
-    "Ustaw tempo produkcji oraz włącz czujniki odległości i kurtynę świetlną dla 100% bezpieczeństwa.",
+    "Make Sam's robot cell safe before it moves.",
+    "Mach Sams Roboterzelle sicher, bevor sie sich bewegt.",
+    "Zadbaj o bezpieczeństwo celi robota Sama, zanim ruszy.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why are automated robots used for jobs like welding and spray painting in factories?",
-        "Warum setzen Fabriken Roboter zum Schweißen und Lackieren ein?",
-        "Dlaczego w fabrykach do spawania i lakierowania stosuje się automatyczne roboty?",
+        "Why does Sam use a robot for heavy boxes?",
+        "Warum nutzt Sam einen Roboter für schwere Kartons?",
+        "Dlaczego Sam używa robota do ciężkich pudełek?",
       ),
       options: [
         {
           text: T(
-            "To protect human workers from extreme heat, toxic chemical fumes, and physical injuries",
-            "Um Menschen vor extremer Hitze, giftigen chemischen Dämpfen und Verletzungen zu schützen",
-            "Aby chronić ludzi przed żarem, toksycznymi oparami chemicznymi i urazami fizycznymi",
+            "It helps Sam avoid heavy lifting near the hot oven.",
+            "Er erspart Sam schweres Heben neben dem heißen Ofen.",
+            "Pomaga Samowi unikać dźwigania przy gorącym piecu.",
           ),
           correct: true,
         },
         {
           text: T(
-            "Because robots love to eat metal chips and drink lubricating grease for lunch",
-            "Weil Roboter zum Mittagessen am liebsten Metallspäne knabbern und Öl trinken",
-            "Ponieważ roboty uwielbiają jeść wióry metalowe i pić smar maszynowy na obiad",
+            "It chooses every shoe style by itself.",
+            "Er wählt jeden Schuhstil allein aus.",
+            "Robot sam wybiera każdy styl butów.",
           ),
         },
         {
           text: T(
-            "To practice acrobatic somersaults before the circus opens on Saturday",
-            "Um akrobatische Saltos zu üben, bevor am Samstag der Zirkus beginnt",
-            "Aby ćwiczyć akrobatyczne salta przed sobotnim występem w cyrku",
+            "It eats the boxes for lunch.",
+            "Er isst die Kartons zum Mittagessen.",
+            "Zjada pudełka na obiad.",
           ),
         },
       ],
       hint: T(
-        "Robots handle hazardous and exhausting tasks, keeping human workers safe from harm.",
-        "Roboter übernehmen gefährliche Aufgaben, damit menschliche Arbeiter unversehrt bleiben.",
-        "Roboty wykonują niebezpieczne i wyczerpujące zadania, chroniąc pracowników przed urazami.",
+        "Robots can do heavy or hot jobs while people stay safe.",
+        "Roboter können schwere oder heiße Aufgaben erledigen, während Menschen sicher bleiben.",
+        "Roboty mogą robić ciężkie lub gorące zadania, a ludzie pozostają bezpieczni.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "How does an optical safety curtain protect factory workers near a robot arm?",
-        "Wie schützt ein optisches Sicherheits-Lichtgitter Menschen in der Nähe eines Roboters?",
-        "W jaki sposób optyczna kurtyna świetlna chroni ludzi w pobliżu ramienia robota?",
+        "What does the light curtain do?",
+        "Was macht das Lichtgitter?",
+        "Co robi kurtyna świetlna?",
       ),
       options: [
         {
           text: T(
-            "It stops the machine at once if a person blocks the invisible light beams",
-            "Es stoppt die Maschine sofort, sobald ein Mensch die unsichtbaren Lichtschranken unterbricht",
-            "Zatrzymuje maszynę w ułamku sekundy, gdy człowiek przetnie niewidzialne wiązki światła",
+            "It makes the oven hotter.",
+            "Es macht den Ofen heißer.",
+            "Sprawia, że piec jest gorętszy.",
+          ),
+        },
+        {
+          text: T(
+            "It stops the robot when someone crosses its beams.",
+            "Es stoppt den Roboter, wenn jemand seine Strahlen kreuzt.",
+            "Zatrzymuje robota, gdy ktoś przetnie jego wiązki.",
           ),
           correct: true,
         },
         {
           text: T(
-            "It plays disco music and flashes glitter onto the factory floor",
-            "Es spielt Discomusik und wirft Glitzer auf den Fabrikboden",
-            "Włącza muzykę disco i rozsypuje brokat na posadzce w fabryce",
-          ),
-        },
-        {
-          text: T(
-            "It drops a giant velvet curtain like in an opera theater",
-            "Es lässt einen riesigen Samtvorhang wie in der Oper herunterfallen",
-            "Opuszcza wielką aksamitną kurtynę jak na scenie w operze",
+            "It paints every box gold.",
+            "Es malt jeden Karton gold an.",
+            "Farbuje każde pudełko na złoto.",
           ),
         },
       ],
       hint: T(
-        "Safety sensors detect human presence and shut down mechanical motion instantly.",
-        "Sicherheitssensoren erkennen Menschen sofort und stoppen jede Bewegung der Maschine.",
-        "Czujniki bezpieczeństwa wykrywają obecność człowieka i natychmiast zatrzymują ruch maszyny.",
+        "The light beams tell the robot to stop when a person enters.",
+        "Die Lichtstrahlen sagen dem Roboter: Stopp, wenn jemand eintritt.",
+        "Wiązki światła mówią robotowi: zatrzymaj się, gdy ktoś wejdzie.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Arm the Distance Sensors and Safety Curtain, and select at least 2x Standard speed for 100% safety.",
-        "Schalte Sensoren und Lichtgitter scharf und wähle mindestens 2x Standard-Tempo für 100% Schutz.",
-        "Uzbrój czujniki odległości oraz kurtynę świetlną i wybierz tempo co najmniej 2x Standard dla 100% bezpieczeństwa.",
+        "Make the robot safe. Then press Check.",
+        "Mach den Roboter sicher. Drücke dann Prüfen.",
+        "Zadbaj o bezpieczeństwo robota. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Activate both safety buttons, pick 2x or 3x speed until safety shows 100%, then tap check.",
-        "Aktiviere beide Schutzschalter, wähle Tempo 2x oder 3x bis 100% Schutz erscheint, und tippe auf prüfen.",
-        "Włącz oba przyciski zabezpieczeń, wybierz tempo 2x lub 3x, aż wskaźnik pokaże 100%, a potem kliknij sprawdź.",
+        "Turn on both safety tools. Then run the robot and press Check.",
+        "Schalte beide Sicherheitswerkzeuge ein. Starte dann den Roboter und drücke Prüfen.",
+        "Włącz oba narzędzia bezpieczeństwa. Potem uruchom robota i naciśnij Sprawdź.",
       ),
     },
   ],
   askDad: T(
-    "Papa, which jobs in a hospital or factory are best done by robots, and which require human doctors and nurses?",
-    "Papa, welche Aufgaben im Krankenhaus oder in der Fabrik machen Roboter am besten, und wo braucht man menschliche Ärzte und Pfleger?",
-    "Tato, które zadania w szpitalu lub fabryce najlepiej wykonują roboty, a gdzie niezbędni są ludzie?",
+    "Papa, which jobs are safer for a robot, and which need a person?",
+    "Papa, welche Aufgaben sind für einen Roboter sicherer, und welche brauchen einen Menschen?",
+    "Tato, które zadania są bezpieczniejsze dla robota, a które potrzebują człowieka?",
   ),
   realLife: {
     title: {
