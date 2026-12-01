@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Apple, Person } from "../components/icons";
-import { ActionPrompt, CheckButton, Slider, Stage } from "../lesson/toolkit";
+import { CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { GreenApple } from "./marketshare.diagrams";
+import { MarketScene, pct, TOTAL } from "./marketshare.diagrams";
+import "./marketshare.css";
 
-export function calcMarketShare(finnShoppers: number, totalShoppers = 10) {
+export function calcMarketShare(finnShoppers: number, totalShoppers = TOTAL) {
   const claraShoppers = totalShoppers - finnShoppers;
   return {
     finnPercent: Math.round((finnShoppers / totalShoppers) * 100),
@@ -14,6 +12,15 @@ export function calcMarketShare(finnShoppers: number, totalShoppers = 10) {
     finnCount: finnShoppers,
     claraCount: claraShoppers,
   };
+}
+
+function txt(en: string, de: string, pl: string, lang: Lang): string {
+  return lang === "pl" ? pl : lang === "de" ? de : en;
+}
+
+/** What the child sees in the prompt box, from what they have tried so far. */
+export function promptStage(seenFinnBig: boolean, seenClaraBig: boolean): 0 | 1 | 2 {
+  return seenFinnBig && seenClaraBig ? 2 : seenFinnBig || seenClaraBig ? 1 : 0;
 }
 
 export function MarketShareToy({
@@ -27,190 +34,92 @@ export function MarketShareToy({
   isWidget?: boolean;
   onWidgetAnswer?: (correct: boolean) => void;
 }) {
-  const [finnCount, setFinnCount] = useState(isWidget ? 5 : 5);
-  const [seenFinnHigh, setSeenFinnHigh] = useState(false);
-  const [seenClaraHigh, setSeenClaraHigh] = useState(false);
-
-  const stats = calcMarketShare(finnCount, 10);
-
-  // SVG pie slice math
-  const R = 65;
-  const cx = 75;
-  const cy = 75;
-  const angle = (finnCount / 10) * 2 * Math.PI;
-  const endAngle = -Math.PI / 2 + angle;
-  const x2 = cx + R * Math.cos(endAngle);
-  const y2 = cy + R * Math.sin(endAngle);
-  const largeArc = finnCount > 5 ? 1 : 0;
-
-  const handleSliderChange = (val: number) => {
-    setFinnCount(val);
-    if (!isWidget) {
-      if (val >= 7) setSeenFinnHigh(true);
-      if (val <= 5) setSeenClaraHigh(true);
-    }
-  };
+  // The toy starts where the story ended (five and five). The question starts where it began.
+  const [finn, setFinn] = useState(isWidget ? 7 : 5);
+  const [seenFinnBig, setSeenFinnBig] = useState(false);
+  const [seenClaraBig, setSeenClaraBig] = useState(false);
+  const stats = calcMarketShare(finn);
 
   useEffect(() => {
-    if (!isWidget && seenFinnHigh && seenClaraHigh) {
-      onDone?.();
-    }
-  }, [seenFinnHigh, seenClaraHigh, onDone, isWidget]);
+    if (isWidget) return;
+    if (finn > 5) setSeenFinnBig(true);
+    if (finn < 5) setSeenClaraBig(true);
+  }, [finn, isWidget]);
 
-  const stageLabel =
-    lang === "pl"
-      ? "Symulator udziału w rynku owoców"
-      : lang === "de"
-        ? "Obst-Marktanteil Simulator"
-        : "Fruit market share simulator";
+  useEffect(() => {
+    if (!isWidget && seenFinnBig && seenClaraBig) onDone?.();
+  }, [seenFinnBig, seenClaraBig, onDone, isWidget]);
 
-  const canvasLabel =
-    lang === "pl"
-      ? "Podział udziału w rynku między Finna i Clarę"
-      : lang === "de"
-        ? "Marktanteile zwischen Finn und Clara"
-        : "Market share split between Finn and Clara";
+  const prompts = [
+    txt(
+      "Send shoppers to Finn or to Clara and watch the pie.",
+      "Schicke Kunden zu Finn oder zu Clara und sieh auf den Kuchen.",
+      "Wyślij klientów do Finna albo do Clary i patrz na tort.",
+      lang,
+    ),
+    txt(
+      "Now try the other way round: make the other stall the bigger one.",
+      "Probiere es jetzt andersherum: Mache den anderen Stand zum größeren.",
+      "Teraz w drugą stronę: niech większy będzie drugi stragan.",
+      lang,
+    ),
+    txt(
+      "Every shopper who switches moves a slice from one stall to the other.",
+      "Jeder Kunde, der wechselt, schiebt ein Stück von einem Stand zum anderen.",
+      "Każdy klient, który się przenosi, przesuwa kawałek z jednego straganu do drugiego.",
+      lang,
+    ),
+  ];
 
-  const shoppersLabel =
-    lang === "pl" ? "10 Kupujących" : lang === "de" ? "10 Kundinnen" : "10 Shoppers";
-
-  const promptText = !seenFinnHigh
-    ? lang === "pl"
-      ? "Najpierw przesuń suwak tak, aby Finn miał co najmniej 70% kupujących (7 z 10)!"
-      : lang === "de"
-        ? "Schiebe zuerst so, dass Finn mindestens 70% der Käufer hat (7 von 10)!"
-        : "First, adjust the slider so Finn holds at least 70% of the shoppers (7 out of 10)!"
-    : !seenClaraHigh
-      ? lang === "pl"
-        ? "Świetnie! Teraz ustaw suwak tak, aby Clara osiągnęła co najmniej 50% udziału w rynku (5 lub więcej kupujących)!"
-        : lang === "de"
-          ? "Super! Schiebe nun so, dass Clara mindestens 50% Marktanteil erreicht (5 oder mehr)!"
-          : "Great! Now adjust so Clara reaches at least 50% market share (5 or more shoppers)!"
-      : lang === "pl"
-        ? "Zobacz, jak każdy przechodzący klient natychmiast zmienia udział w rynku obu sprzedawców!"
-        : lang === "de"
-          ? "Siehst du, wie jeder wechselnde Kunde den Marktanteil beider Händler verändert!"
-          : "Notice how every customer who switches changes both sellers' market shares!";
+  const status = `Finn ${stats.finnCount}, Clara ${stats.claraCount}`;
 
   return (
-    <div className="marketshare-wrap">
-      <Stage label={stageLabel}>
-        <DiagramCanvas label={canvasLabel}>
-          {/* Left: Finn's Green Apples */}
-          <Pop x={30} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="160"
-              height="180"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <Person {...CAST.Finn} x={35} y={10} size={90} />
-            <text className="diagram-name" x={80} y={115} textAnchor="middle">
-              Finn
-            </text>
-            <GreenApple x={25} y={120} size={40} />
-            <rect x="75" y="125" width="70" height="30" rx="6" fill="#dcfce7" />
-            <text
-              x="110"
-              y="145"
-              textAnchor="middle"
-              fill="#15803d"
-              fontSize={14}
-              fontWeight="bold"
-            >
-              {stats.finnPercent}%
-            </text>
-          </Pop>
-
-          {/* Center: Dynamic Pie Chart */}
-          <Pop x={245} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="150"
-              height="180"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <text x="75" y="24" textAnchor="middle" fill="#23383f" fontSize={13} fontWeight="bold">
-              {shoppersLabel}
-            </text>
-            <g transform="translate(0, 20)">
-              {/* Clara's full base circle in red */}
-              <circle cx={cx} cy={cy} r={R} fill="#df4a3f" />
-              {/* Finn's slice in green */}
-              {finnCount === 10 ? (
-                <circle cx={cx} cy={cy} r={R} fill="#4fa75a" />
-              ) : finnCount > 0 ? (
-                <path
-                  d={`M ${cx} ${cy} L ${cx} ${cy - R} A ${R} ${R} 0 ${largeArc} 1 ${x2} ${y2} Z`}
-                  fill="#4fa75a"
-                />
-              ) : null}
-              {/* Donut hole for clean badge */}
-              <circle cx={cx} cy={cy} r={22} fill="#ffffff" stroke="#23383f" strokeWidth="2.5" />
-            </g>
-            <text x="75" y="170" textAnchor="middle" fill="#64748b" fontSize={11} fontWeight="bold">
-              {stats.finnCount} : {stats.claraCount}
-            </text>
-          </Pop>
-
-          {/* Right: Clara's Red Apples */}
-          <Pop x={440} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="160"
-              height="180"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <Person {...CAST.Clara} x={35} y={10} size={90} />
-            <text className="diagram-name" x={80} y={115} textAnchor="middle">
-              Clara
-            </text>
-            <Apple x={25} y={120} size={40} />
-            <rect x="75" y="125" width="70" height="30" rx="6" fill="#fee2e2" />
-            <text
-              x="110"
-              y="145"
-              textAnchor="middle"
-              fill="#991b1b"
-              fontSize={14}
-              fontWeight="bold"
-            >
-              {stats.claraPercent}%
-            </text>
-          </Pop>
-        </DiagramCanvas>
-      </Stage>
-
-      <div className="marketshare-controls">
-        <Slider
-          label={`Finn: ${stats.finnCount} (${stats.finnPercent}%) | Clara: ${stats.claraCount} (${stats.claraPercent}%)`}
-          min={0}
-          max={10}
-          step={1}
-          value={finnCount}
-          onChange={handleSliderChange}
-        />
-
-        {!isWidget && <ActionPrompt lang={lang}>{promptText}</ActionPrompt>}
-
-        {isWidget && onWidgetAnswer && (
-          <div className="row nav">
-            <CheckButton lang={lang} onClick={() => onWidgetAnswer(stats.claraCount === 6)} />
-          </div>
+    <div className="ms-toy">
+      <Stage
+        label={txt(
+          "Market share simulator",
+          "Marktanteil-Simulator",
+          "Symulator udziału w rynku",
+          lang,
         )}
+      >
+        <MarketScene
+          lang={lang}
+          finn={finn}
+          clara={stats.claraCount}
+          stalls={{ finn: true, clara: true }}
+          pie
+          finnTag={isWidget ? null : pct(stats.finnCount)}
+          claraTag={isWidget ? null : pct(stats.claraCount)}
+        />
+      </Stage>
+      <p className="ms-status" aria-live="polite">
+        {status}
+      </p>
+      <div className="ms-buttons">
+        <ToyButton onClick={() => setFinn((n) => Math.min(TOTAL, n + 1))} disabled={finn >= TOTAL}>
+          {txt(
+            "Send a shopper to Finn",
+            "Einen Kunden zu Finn schicken",
+            "Wyślij klienta do Finna",
+            lang,
+          )}
+        </ToyButton>
+        <ToyButton onClick={() => setFinn((n) => Math.max(0, n - 1))} disabled={finn <= 0}>
+          {txt(
+            "Send a shopper to Clara",
+            "Einen Kunden zu Clara schicken",
+            "Wyślij klienta do Clary",
+            lang,
+          )}
+        </ToyButton>
       </div>
+      {!isWidget && <p className="ms-prompt">{prompts[promptStage(seenFinnBig, seenClaraBig)]}</p>}
+      {isWidget && onWidgetAnswer && (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={() => onWidgetAnswer(stats.claraCount === 6)} />
+        </div>
+      )}
     </div>
   );
 }
