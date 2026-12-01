@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  CharteredSealDiagram,
-  CompanyFortressDiagram,
-  VillageHandloomDiagram,
-  IndustrialLoomManchesterDiagram,
-  RailwayExportPortDiagram,
+  CharterDiagram,
+  CompanyPowerDiagram,
+  CrownDiagram,
+  HandloomDiagram,
+  TradeRulesDiagram,
 } from "./britishinindia.diagrams";
 import { BritishInIndiaToy } from "./britishinindia.toy";
 
@@ -16,312 +16,273 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <BritishInIndiaToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <BritishInIndiaToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "britishinindia",
+  takeaway: T(
+    "Arjun's handloom needs fair rules to keep working.",
+    "Lukas' Handwebstuhl braucht faire Regeln, damit er weiterarbeiten kann.",
+    "Krosno Jana potrzebuje równych zasad, aby mogło dalej działać.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In 1600, Queen Elizabeth I signed a royal charter creating the British East India Company.",
-          "Im Jahr 1600 unterzeichnete Königin Elisabeth I. den Freibrief für die Britische Ostindien-Kompanie.",
-          "W 1600 roku królowa Elżbieta I podpisała przywilej królewski powołujący brytyjską Kompanię Wschodnioindyjską.",
+          "Meet Arjun. His family weaves cotton cloth in Bengal.",
+          "Das ist Lukas. Seine Familie webt Baumwollstoff in Bengalen.",
+          "To Jan. Jego rodzina tka bawełniane tkaniny w Bengalu.",
         ),
         T(
-          "It was not a nation or government, but a private *chartered company* owned by shareholders.",
-          "Es war kein Staat oder Volk, sondern eine private *Handelskompanie* im Besitz von Aktionären.",
-          "Nie było to państwo ani naród, lecz prywatna *spółka akcyjna* należąca do kupców i inwestorów.",
+          "Each day, they pull thread across a wooden *handloom*.",
+          "Jeden Tag zieht die Familie Fäden über einen hölzernen *Handwebstuhl*.",
+          "Każdego dnia rodzina przeciąga nici przez drewniane *krosno ręczne*.",
         ),
         T(
-          "Its goal was straightforward: make high profits by trading silk, tea, and spices.",
-          "Ihr Ziel war klar: Hohe Gewinne durch den Handel mit Seide, Tee und Gewürzen erwirtschaften.",
-          "Jej cel był prosty: przynosić zyski akcjonariuszom poprzez handel jedwabiem, herbatą i przyprawami.",
-        ),
-        T(
-          "At first, company merchants lived peacefully in coastal ports, paying rent to local rulers.",
-          "Zunächst lebten die Kaufleute friedlich in Küstenhäfen und zahlten Pacht an die Herrscher.",
-          "Początkowo kupcy mieszkali spokojnie w portach nadbrzeżnych, płacąc czynsz lokalnym władcom.",
+          "People buy their cloth at markets near and far.",
+          "Menschen kaufen ihre Stoffe auf Märkten nah und fern.",
+          "Ludzie kupują ich tkaniny na bliskich i dalekich targach.",
         ),
       ],
-      CharteredSealDiagram,
+      HandloomDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Over time, the Company built stone bastions and recruited its own private army of soldiers.",
-          "Mit der Zeit baute die Kompanie Steinbastionen und rekrutierte eine eigene Privatarmee.",
-          "Z biegiem lat Kompania wzniosła kamienne bastiony i powołała potężną, prywatną armię zaciężną.",
+          "In sixteen hundred, a queen gave English merchants a special *charter*.",
+          "Im Jahr sechzehnhundert gab eine Königin englischen Kaufleuten einen *Freibrief*.",
+          "W roku tysiąc sześćsetnym królowa dała angielskim kupcom specjalny *przywilej*.",
         ),
         T(
-          "In 1757, following the Battle of Plassey, the Company took over tax collection in Bengal.",
-          "1757 übernahm die Kompanie nach der Schlacht von Plassey das Recht der Steuereintreibung in Bengalen.",
-          "W 1757 roku, po bitwie pod Plassey, Kompania przejęła prawo ściągania podatków w bogatym Bengalu.",
+          "This helped them form the East India Company.",
+          "Damit konnten sie die Ostindien-Kompanie gründen.",
+          "Dzięki temu mogli stworzyć Kompanię Wschodnioindyjską.",
         ),
         T(
-          "A private corporation now collected taxes from millions of farming families.",
-          "Ein privates Unternehmen trieb nun Steuern von Millionen Bauernfamilien ein.",
-          "Prywatna korporacja handlowa pobierała teraz podatki od milionów wiejskich rodzin.",
-        ),
-        T(
-          "Profits flowed across the seas to company headquarters in London rather than staying local.",
-          "Die Gewinne flossen über die Meere nach London, anstatt vor Ort reinvestiert zu werden.",
-          "Zyski i srebro odpływały przez oceany do londyńskiej centrali, zamiast służyć lokalnemu rozwojowi.",
+          "At first, the company came to trade at Indian ports.",
+          "Zuerst kam die Kompanie zum Handel in indische Häfen.",
+          "Na początku Kompania przybyła handlować do indyjskich portów.",
         ),
       ],
-      CompanyFortressDiagram,
+      CharterDiagram,
     ),
     animatedBeat(
       [
         T(
-          "For centuries, Indian weavers had created the softest and finest cotton muslin in the world.",
-          "Jahrhundertelang hatten indische Weber den weichsten und feinsten Baumwollmusselin gefertigt.",
-          "Przez wieki indyjscy rzemieślnicy wytwarzali najdelikatniejszy muślin bawełniany na świecie.",
+          "Later, the company raised its own army.",
+          "Später stellte die Kompanie eine eigene Armee auf.",
+          "Później Kompania stworzyła własną armię.",
         ),
         T(
-          "Almost every village had skilled weavers working intricate wooden handlooms.",
-          "Fast jedes Dorf hatte geschickte Handwerker an hölzernen Webstühlen.",
-          "W niemal każdej wsi pracowali mistrzowie obsługujący misterne drewniane krosna tkackie.",
+          "It gained the right to collect money in Bengal.",
+          "Sie erhielt das Recht, in Bengalen Geld einzusammeln.",
+          "Zdobyła prawo do pobierania pieniędzy w Bengalu.",
         ),
         T(
-          "Their handloom textiles were treasured by families from Cairo to Tokyo and Amsterdam.",
-          "Ihre Stoffe wurden von Familien von Kairo bis Tokio und Amsterdam geschätzt.",
-          "Ich ręcznie tkane tkaniny były poszukiwane i podziwiane od Kairu po Tokio i Amsterdam.",
-        ),
-        T(
-          "These handcrafted traditions sustained vibrant rural communities and independent artisans.",
-          "Dieses Kunsthandwerk ernährte ganze Dörfer und unabhängige Familienbetriebe.",
-          "Tradycyjne rzemiosło dawało godne utrzymanie całym osadom i niezależnym rodzinom rzemieślniczym.",
+          "Trade and taxes now gave the company more power.",
+          "Handel und Steuern gaben der Kompanie nun mehr Macht.",
+          "Handel i podatki dały teraz Kompanii więcej władzy.",
         ),
       ],
-      VillageHandloomDiagram,
+      CompanyPowerDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In Britain, the Industrial Revolution created steam-powered spinning mills in Manchester.",
-          "In Großbritannien entstanden durch die Industrielle Revolution dampfbetriebene Spinnereien.",
-          "W Wielkiej Brytanii rewolucja przemysłowa stworzyła napędzane parą wielkie tkalnie w Manchesterze.",
+          "Rules can be unfair when only one side gets help.",
+          "Regeln können unfair sein, wenn nur eine Seite Hilfe bekommt.",
+          "Zasady mogą być niesprawiedliwe, gdy pomoc dostaje tylko jedna strona.",
         ),
         T(
-          "To protect these new mills, the British Parliament placed high tariffs on Indian cloth.",
-          "Um diese Fabriken zu schützen, belegte das britische Parlament indische Stoffe mit hohen Zöllen.",
-          "Aby chronić te fabryki, brytyjski parlament nałożył ogromne cła na import indyjskich tkanin.",
+          "Our toy shows a mill with easier rules than a weaver.",
+          "Unser Spiel zeigt eine Fabrik mit leichteren Regeln als für einen Weber.",
+          "Nasza zabawa pokazuje fabrykę z łatwiejszymi zasadami niż dla tkacza.",
         ),
         T(
-          "Meanwhile, British factory-made cloth entered India with zero import taxes.",
-          "Gleichzeitig durften britische Industriestoffe zollfrei nach Indien eingeführt werden.",
-          "W tym samym czasie brytyjskie towary fabryczne zalewały Indie bez żadnych ceł przywozowych.",
-        ),
-        T(
-          "Village handlooms could not compete against subsidized steam engines, and many shut down.",
-          "Gegen die subventionierten Dampfmaschinen konnten Dörfer nicht bestehen; viele Webstühle verstummten.",
-          "Wiejskie krosna nie mogły sprostać uprzywilejowanym maszynom parowym i tysiące warsztatów upadło.",
+          "*One-sided rules* can make a small workshop quiet.",
+          "*Einseitige Regeln* können eine kleine Werkstatt still machen.",
+          "*Jednostronne zasady* mogą uciszyć mały warsztat.",
         ),
       ],
-      IndustrialLoomManchesterDiagram,
+      TradeRulesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "A massive railway network was laid across India, built with iron tracks and steam engines.",
-          "Ein riesiges Eisenbahnnetz wurde gebaut, mit eisernen Gleisen und Dampflokomotiven.",
-          "W całych Indiach zbudowano gęstą sieć kolejową ze stalowymi torami i parowozami.",
+          "Many people resisted company rule.",
+          "Viele Menschen wehrten sich gegen die Herrschaft der Kompanie.",
+          "Wiele osób sprzeciwiało się rządom Kompanii.",
         ),
         T(
-          "The main tracks ran from inland cotton fields and coal mines to export docks.",
-          "Die Hauptstrecken führten von Baumwollfeldern und Minen direkt zu den Ausfuhrhäfen.",
-          "Główne trasy wiodły z plantacji bawełny i kopalń prosto do doków morskich portów wywozowych.",
+          "After an uprising, the British Crown took control in eighteen fifty-eight.",
+          "Nach einem Aufstand übernahm die britische Krone achtzehnhundertachtundfünfzig die Kontrolle.",
+          "Po powstaniu Korona brytyjska przejęła władzę w tysiąc osiemset pięćdziesiątym ósmym roku.",
         ),
         T(
-          "The system prioritized resource *extraction* rather than local internal prosperity.",
-          "Das System diente vor allem dem *Rohstoffexport* und weniger dem Wohlstand im Landesinneren.",
-          "Infrastruktura służyła głównie *drenażowi surowców* na eksport, a nie lokalnemu rozwojowi.",
-        ),
-        T(
-          "In 1858, following widespread uprisings, the British Crown took direct control, establishing the *Raj*.",
-          "1858 übernahm die britische Krone nach Aufständen die direkte Macht: Die Zeit des *Raj* begann.",
-          "W 1858 roku, po wielkim powstaniu, brytyjska korona przejęła bezpośrednią władzę, tworząc tzw. *Raj*.",
+          "Company rule ended, but British rule continued.",
+          "Die Herrschaft der Kompanie endete, doch die britische Herrschaft ging weiter.",
+          "Rządy Kompanii się skończyły, lecz rządy brytyjskie trwały dalej.",
         ),
       ],
-      RailwayExportPortDiagram,
+      CrownDiagram,
     ),
   ],
   toyIntro: T(
-    "Compare unfair colonial monopoly tariffs with fair reciprocal trade between weavers and factories.",
-    "Vergleiche einseitige Kolonialzölle mit fairen Handelsregeln zwischen Webern und Fabriken.",
-    "Porównaj jednostronne cła kolonialne z uczciwym, partnerskim handlem między tkaczami a fabrykami.",
+    "Try two rule cards. See which workshop can keep working.",
+    "Probiere zwei Regelkarten. Sieh, welche Werkstatt weiterarbeiten kann.",
+    "Wypróbuj dwie karty zasad. Zobacz, który warsztat może dalej działać.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What was the British East India Company originally?",
-        "Was war die Britische Ostindien-Kompanie ursprünglich?",
-        "Czym pierwotnie była brytyjska Kompania Wschodnioindyjska?",
+        "Who gave English merchants a charter?",
+        "Wer gab englischen Kaufleuten einen Freibrief?",
+        "Kto dał angielskim kupcom przywilej?",
       ),
       options: [
         {
-          text: T(
-            "A private corporation owned by shareholders seeking trade profits",
-            "Ein privates Unternehmen im Besitz von Aktionären mit dem Ziel, Handelsgewinne zu erzielen",
-            "Prywatną korporacją należącą do akcjonariuszy pragnących osiągać zyski handlowe",
-          ),
+          text: T("A queen", "Eine Königin", "Królowa"),
           correct: true,
         },
         {
-          text: T(
-            "A charity that provided free bicycles to schoolchildren",
-            "Eine Wohltatigkeitsorganisation, die Fahrräder an Schüler verteilte",
-            "Organizacją charytatywną rozdającą rowery dzieciom szkolnym",
-          ),
+          text: T("A village weaver", "Ein Weber aus dem Dorf", "Wiejski tkacz"),
         },
         {
-          text: T(
-            "An international sports team playing cricket in giant airships",
-            "Ein internationales Sportteam, das Cricket auf Luftschiffen spielte",
-            "Międzynarodową drużyną grającą w krykieta na wielkich sterowcach",
-          ),
+          text: T("A train driver", "Ein Lokführer", "Maszynista"),
         },
       ],
       hint: T(
-        "It was created by a royal charter as a joint-stock business enterprise.",
-        "Sie entstand durch einen Freibrief als frühe Aktiengesellschaft.",
-        "Powstała na mocy przywileju królewskiego jako wczesna spółka akcyjna.",
+        "The charter came from a queen, not from a trader.",
+        "Der Freibrief kam von einer Königin, nicht von einem Händler.",
+        "Przywilej dała królowa, a nie kupiec.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "How did one-sided trade rules harm local village handlooms?",
-        "Wie schadeten einseitige Zollregeln den Dörfern und ihren Handwebstühlen?",
-        "W jaki sposób jednostronne zasady handlowe zaszkodziły wiejskiemu tkactwu?",
+        "Which rule is fairer for both workshops?",
+        "Welche Regel ist für beide Werkstätten fairer?",
+        "Która zasada jest uczciwsza dla obu warsztatów?",
       ),
       options: [
         {
           text: T(
-            "High tariffs taxed Indian cloth exports, while British factory goods entered without taxes",
-            "Hohe Zölle verteuerten indische Exporte, während britische Fabrikwaren zollfrei blieben",
-            "Wysokie cła obciążały eksport tkanin indyjskich, podczas gdy brytyjskie towary fabryczne wwożono bez ceł",
+            "A hard rule for only one workshop",
+            "Eine schwere Regel für nur eine Werkstatt",
+            "Trudna zasada dla tylko jednego warsztatu",
+          ),
+        },
+        {
+          text: T(
+            "The same rule for both workshops",
+            "Die gleiche Regel für beide Werkstätten",
+            "Taka sama zasada dla obu warsztatów",
           ),
           correct: true,
         },
         {
           text: T(
-            "All cotton plants turned into broccoli overnight",
-            "Alle Baumwollpflanzen verwandelten sich über Nacht in Brokkoli",
-            "Wszystkie krzewy bawełny z dnia na dzień zamieniły się w brokuły",
-          ),
-        },
-        {
-          text: T(
-            "The rivers began flowing backwards into the mountain peaks",
-            "Die Flüsse begannen rückwärts in die Berge hinaufzufliessen",
-            "Wszystkie rzeki nagle zaczęły płynąć pod górę w stronę szczytów",
+            "No rules for the larger workshop",
+            "Keine Regeln für die größere Werkstatt",
+            "Brak zasad dla większego warsztatu",
           ),
         },
       ],
       hint: T(
-        "Tariff imbalances made handmade cloth artificially expensive in world markets.",
-        "Zollunterschiede machten handgewebte Stoffe auf den Märkten künstlich teuer.",
-        "Asymetria celna uczyniła tkaniny rzemieślnicze sztucznie drogimi na rynkach światowych.",
+        "Fair rules give both workshops the same chance.",
+        "Faire Regeln geben beiden Werkstätten die gleiche Chance.",
+        "Uczciwe zasady dają obu warsztatom taką samą szansę.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Switch trade policy to 'Fair Reciprocal Trade' to balance tariffs and allow weavers to thrive.",
-        "Schalte auf 'Faire Handelsbedingungen' um, damit die Dorfweber wieder aufblühen können.",
-        "Przełącz politykę na 'Uczciwy handel wzajemny', aby wyrównać cła i dać tkaczom szansę rozwoju.",
+        "Make both workshop rules equal. Then tap Check.",
+        "Mach die Regeln für beide Werkstätten gleich. Dann tippe auf Prüfen.",
+        "Ustaw równe zasady dla obu warsztatów. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click the Fair Reciprocal Trade button and tap check.",
-        "Klicke auf Faire Handelsbedingungen und tippe auf prüfen.",
-        "Kliknij przycisk Uczciwy handel wzajemny i naciśnij sprawdź.",
+        "Choose Equal rules before you tap Check.",
+        "Wähle Gleiche Regeln, bevor du auf Prüfen tippst.",
+        "Wybierz Równe zasady, zanim naciśniesz Sprawdź.",
       ),
     },
   ],
   askDad: T(
-    "Papa, why is it important for countries today to trade fairly so both sides benefit equally?",
-    "Papa, warum ist es für Länder heute so wichtig, fair zu handeln, damit beide Seiten gewinnen?",
-    "Tato, dlaczego dzisiaj tak ważne jest, aby handel między państwami był sprawiedliwy i korzystny dla obu stron?",
+    "Papa, where do you see rules that should be fair for everyone?",
+    "Papa, wo siehst du Regeln, die für alle fair sein sollten?",
+    "Tato, gdzie widzisz zasady, które powinny być uczciwe dla wszystkich?",
   ),
   realLife: {
-    title: {
-      en: "Colonial Trade History in Museums",
-      de: "Koloniale Handelsgeschichte im Museum",
-      pl: "Historia handlu kolonialnego w muzeach",
-    },
-    body: {
-      en: "The Deutsches Historisches Museum (DHM) in Berlin and the Victoria Memorial in Kolkata preserve historical shipping ledgers, textile swatches, and currency tokens from the East India Company era. Historians study these primary records to explain how trade monopolies and tariffs affected global economic development.",
-      de: "Das Deutsche Historische Museum in Berlin und das Victoria Memorial in Kolkata bewahren Frachtbücher, Stoffmuster und Handelsmünzen aus der Zeit der Ostindien-Kompanie auf. Historiker erforschen diese Originaldokumente, um die Auswirkungen von Monopolen und Zöllen zu verstehen.",
-      pl: "Zbiory Muzeum Narodowego i Muzeum Azji i Pacyfiku w Warszawie oraz Victoria Memorial w Kolkacie przechowują zabytkowe rejestry okrętowe, próbki tkanin i monety z czasów Kompanii Wschodnioindyjskiej. Historycy badają te archiwa, aby zrozumieć, jak monopole i jednostronne cła wpłynęły na rozwój światowej gospodarki.",
-    },
+    title: T("A fair class market", "Ein fairer Klassenmarkt", "Uczciwy klasowy targ"),
+    body: T(
+      "At a class market in Germany, you could use play euros. Give one shop a hard rule and the other the same rule. Then compare which shop can keep selling.",
+      "Auf einem Klassenmarkt in Deutschland könnt ihr Spiel-Euros nutzen. Gebt einem Laden eine schwere Regel und dem anderen die gleiche Regel. Vergleicht dann, welcher Laden weiterverkaufen kann.",
+      "Na klasowym targu w Niemczech możecie użyć zabawkowych euro. Dajcie jednemu sklepowi trudną zasadę, a drugiemu taką samą zasadę. Potem porównajcie, który sklep może dalej sprzedawać.",
+    ),
   },
   factCard: {
     claims: [
       {
-        text: {
-          en: "The East India Company was granted an exclusive English trade monopoly charter by Queen Elizabeth I on 31 December 1600.",
-          de: "Die Ostindien-Kompanie erhielt am 31. Dezember 1600 ein königliches Handelsmonopol von Königin Elisabeth I.",
-          pl: "Brytyjska Kompania Wschodnioindyjska otrzymała wyłączny przywilej monopolowy na handel azjatycki od królowej Elżbiety I w dniu 31 grudnia 1600 roku.",
-        },
-        source: "https://www.britannica.com/topic/East-India-Company",
+        text: T(
+          "Elizabeth I's letters patent dated 31 December 1600 gave the named merchants power to form the East India Company.",
+          "Elisabeth I. gab den genannten Kaufleuten am 31. Dezember 1600 das Recht, die Ostindien-Kompanie zu bilden.",
+          "Listy patentowe Elżbiety I z 31 grudnia 1600 roku dały wskazanym kupcom prawo do utworzenia Kompanii Wschodnioindyjskiej.",
+        ),
+        source: "https://searcharchives.bl.uk/catalog/040-000178602",
       },
       {
-        text: {
-          en: "The Company acquired the Diwani (revenue collection rights) over Bengal following the Treaty of Allahabad in 1765.",
-          de: "Die Kompanie erlangte 1765 durch den Vertrag von Allahabad das Recht der Steuereinziehung (Diwani) in Bengalen.",
-          pl: "Kompania uzyskała prawo poboru podatków gruntowych (Diwani) w Bengalu po traktacie w Allahabadzie w 1765 roku.",
-        },
-        source: "https://www.britannica.com/event/Treaty-of-Allahabad",
-      },
-      {
-        text: {
-          en: "Indian share of world industrial manufacturing dropped from approximately 25 percent in 1750 to under 3 percent by 1900.",
-          de: "Indiens Anteil an der weltweiten Industrieproduktion sank von rund 25 Prozent im Jahr 1750 auf unter 3 Prozent im Jahr 1900.",
-          pl: "Udział Indii w światowej produkcji przemysłowej spadł z około 25 procent w 1750 roku do poniżej 3 procent w roku 1900.",
-        },
+        text: T(
+          "The British Parliament says Company charters were extended for only twenty years at a time after 1785.",
+          "Das britische Parlament erklärt, dass die Satzungen der Kompanie nach 1785 jeweils nur für zwanzig Jahre verlängert wurden.",
+          "Brytyjski parlament podaje, że po 1785 roku przywileje Kompanii przedłużano tylko na dwadzieścia lat naraz.",
+        ),
         source:
-          "https://www.cambridge.org/core/books/economic-history-of-india-18571947/72F18A370EF5EF4C2161A28A6993CEF7",
+          "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/east-india-company-and-raj-1785-1858",
       },
       {
-        text: {
-          en: "The Government of India Act 1858 transferred corporate control from the East India Company directly to the British Crown.",
-          de: "Der Government of India Act 1858 übertrug die Herrschaft von der Handelsgesellschaft direkt auf die britische Krone.",
-          pl: "Ustawa Government of India Act z 1858 roku odebrała władzę prywatnej Kompanii i przekazała bezpośrednią kontrolę Koronie Brytyjskiej.",
-        },
-        source: "https://www.britannica.com/topic/Government-of-India-Act-1858",
-      },
-      {
-        text: {
-          en: "Railway construction in colonial India connected interior agricultural hinterlands directly to coastal export ports.",
-          de: "Der Eisenbahnbau im kolonialen Indien verband das landwirtschaftliche Binnenland direkt mit den Exportseehäfen.",
-          pl: "Budowa kolei w Indiach kolonialnych łączyła rolnicze i surowcowe zaplecze kraju bezpośrednio z portami morskimi służącymi do eksportu surowców.",
-        },
+        text: T(
+          "By 1856, much of the Indian subcontinent was ruled by the Company or local allied rulers.",
+          "Bis 1856 wurde ein großer Teil des indischen Subkontinents von der Kompanie oder verbündeten lokalen Herrschern regiert.",
+          "Do 1856 roku dużą częścią subkontynentu indyjskiego rządziła Kompania lub miejscowi sprzymierzeni władcy.",
+        ),
         source:
-          "https://www.cambridge.org/core/books/railways-in-modern-india/E341F758C5A3764831B39F29E0436FF0",
+          "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/east-india-company-and-raj-1785-1858",
+      },
+      {
+        text: T(
+          "The Government of India Act 1858 ended the Company's administrative powers in India and transferred its possessions and armed forces to the Crown.",
+          "Der Government of India Act von 1858 beendete die Verwaltungsgewalt der Kompanie in Indien und übertrug Besitz und Streitkräfte an die Krone.",
+          "Ustawa o rządzie Indii z 1858 roku zakończyła władzę administracyjną Kompanii w Indiach i przekazała jej posiadłości oraz wojska Koronie.",
+        ),
+        source:
+          "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/east-india-company-and-raj-1785-1858",
+      },
+      {
+        text: T(
+          "The East India Company was formally dissolved by an Act of Parliament in 1874.",
+          "Die Ostindien-Kompanie wurde 1874 durch ein Parlamentsgesetz formell aufgelöst.",
+          "Kompania Wschodnioindyjska została formalnie rozwiązana ustawą parlamentu w 1874 roku.",
+        ),
+        source:
+          "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/east-india-company-and-raj-1785-1858",
       },
     ],
     simplified: [
-      {
-        en: "We explain the East India Company as a private chartered business corporation driven by shareholder dividends.",
-        de: "Wir erklären die Ostindien-Kompanie als privates Unternehmen, das Dividenden an Aktionäre zahlte.",
-        pl: "Wyjaśniamy rolę Kompanii Wschodnioindyjskiej jako prywatnej spółki akcyjnej wypłacającej zyski udziałowcom.",
-      },
-      {
-        en: "We show how tariff policies affected artisan cottage industries and factory production.",
-        de: "Wir zeigen, wie Zollgesetze das Handwerk und Fabriken beeinflussten.",
-        pl: "Pokazujemy, w jaki sposób polityka celna wpłynęła na tradycyjne rzemiosło wiejskie oraz fabryki.",
-      },
-      {
-        en: "We emphasize economic mechanisms and trade balance over caricature.",
-        de: "Wir betonen ökonomische Mechanismen und Handelsbilanzen statt Klischees.",
-        pl: "Podkreślamy mechanizmy ekonomiczne i równowagę handlową zamiast uproszczeń.",
-      },
+      T(
+        "The toy uses simple rule cards. They are not historic tariff rates.",
+        "Das Spiel nutzt einfache Regelkarten. Sie sind keine historischen Zollsätze.",
+        "Zabawa używa prostych kart zasad. Nie są one historycznymi stawkami celnymi.",
+      ),
+      T(
+        "The story follows one family. It cannot show every Indian community or experience under colonial rule.",
+        "Die Geschichte folgt einer Familie. Sie kann nicht jede indische Gemeinschaft oder Erfahrung unter Kolonialherrschaft zeigen.",
+        "Historia śledzi jedną rodzinę. Nie może pokazać każdej indyjskiej społeczności ani każdego doświadczenia pod rządami kolonialnymi.",
+      ),
     ],
   },
 };

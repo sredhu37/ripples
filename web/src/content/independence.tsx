@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  SaltCrystalDiagram,
-  DandiMarchCoastDiagram,
-  CharkhaSpinningWheelDiagram,
-  TriColorAshokaDiagram,
-  ConstitutionAssemblyDiagram,
+  CharkhaDiagram,
+  ConstitutionDiagram,
+  SaltLawDiagram,
+  SaltMarchDiagram,
+  PeacefulProtestDiagram,
 } from "./independence.diagrams";
 import { IndependenceToy } from "./independence.toy";
 
@@ -16,311 +16,312 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <IndependenceToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <IndependenceToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "independence",
+  takeaway: T(
+    "The Salt March used an everyday thing to challenge a law. A charkha showed self-reliance.",
+    "Der Salzmarsch nutzte etwas Alltägliches, um ein Gesetz herauszufordern. Ein Charkha zeigte Selbstständigkeit.",
+    "Marsz solny wykorzystał zwykłą rzecz, by zakwestionować prawo. Charkha pokazywała samowystarczalność.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "By the twentieth century, millions of people across South Asia shared a heartfelt dream.",
-          "Im zwanzigsten Jahrhundert teilten Millionen Menschen in Südasien einen tiefen Traum.",
-          "W dwudziestym wieku miliony ludzi w Azji Południowej łączyło gorące marzenie.",
+          "Salt was an everyday thing many families needed.",
+          "Salz war etwas Alltägliches, das viele Familien brauchten.",
+          "Sól była zwykłą rzeczą potrzebną wielu rodzinom.",
         ),
         T(
-          "They dreamed of self-rule, democratic freedom, and deciding their own laws in peace.",
-          "Sie träumten von Selbstbestimmung, demokratischer Freiheit und eigenen Gesetzen.",
-          "Marzyli o samostanowieniu, demokratycznej wolności i stanowieniu własnych praw w pokoju.",
+          "India was under British colonial rule in nineteen thirty.",
+          "Indien stand im Jahr neunzehnhundertdreißig unter britischer Kolonialherrschaft.",
+          "W tysiąc dziewięćset trzydziestym roku Indie były pod brytyjskimi rządami kolonialnymi.",
         ),
         T(
-          "Yet foreign rulers held all military weapons, stone prisons, and armed police forces.",
-          "Doch die Kolonialmacht kontrollierte Militärwaffen, Gefängnisse und Polizeitruppen.",
-          "Jednak obca władza kontrolowała broń, kamienne więzienia i uzbrojone formacje policyjne.",
+          "A salt law stopped people making their own salt.",
+          "Ein Salzgesetz verbot Menschen, eigenes Salz herzustellen.",
+          "Prawo solne zakazywało ludziom samodzielnego robienia soli.",
         ),
         T(
-          "How could ordinary farmers and families win freedom against such overwhelming force?",
-          "Wie konnten Bauern und Familien ihre Freiheit gegen solche Übermacht erringen?",
-          "Jak zwykli rolnicy, tkacze i rodziny mogli odzyskać wolność w obliczu tak wielkiej siły militarnej?",
+          "Many people wanted a say in their future.",
+          "Viele Menschen wollten über ihre Zukunft mitentscheiden.",
+          "Wiele osób chciało współdecydować o swojej przyszłości.",
         ),
       ],
-      SaltCrystalDiagram,
+      SaltLawDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "A thoughtful lawyer named Mahatma Gandhi proposed a revolutionary path: *Ahimsa* and *Satyagraha*.",
-          "Ein nachdenklicher Anwalt namens Mahatma Gandhi schlug einen neuen Weg vor: *Ahimsa* und *Satyagraha*.",
-          "Prawnik Mahatma Gandhi zaproponował rewolucyjną drogę: zasady *Ahimsa* oraz *Satyagraha*.",
+          "Gandhi chose *non-violence* for a protest.",
+          "Gandhi wählte *Gewaltfreiheit* für einen Protest.",
+          "Gandhi wybrał *niestosowanie przemocy* dla protestu.",
         ),
         T(
-          "Ahimsa means choosing complete *non-violence* in words, thoughts, and actions.",
-          "Ahimsa bedeutet vollkommene *Gewaltfreiheit* in Worten, Gedanken und Taten.",
-          "Ahimsa oznacza całkowite wyrzeczenie się *przemocy* w słowach, myślach i czynach.",
+          "People could refuse a rule without hurting anyone.",
+          "Menschen konnten eine Regel ablehnen, ohne jemanden zu verletzen.",
+          "Ludzie mogli odmówić przestrzegania prawa, nie krzywdząc nikogo.",
         ),
         T(
-          "Satyagraha means holding firmly to moral truth with quiet, fearless determination.",
-          "Satyagraha bedeutet, mutig und friedlich für die Gerechtigkeit einzustehen.",
-          "Satyagraha oznacza niezłomne trwanie przy prawdzie moralnej ze spokojną, odważną determinacją.",
+          "That kind of protest is *civil disobedience*.",
+          "Diese Art Protest heißt *ziviler Ungehorsam*.",
+          "Taki protest to *obywatelskie nieposłuszeństwo*.",
         ),
         T(
-          "Gandhi taught that when people refuse to cooperate with unfair rules, injustice collapses.",
-          "Gandhi lehrte: Wenn Menschen sich friedlich weigern, Ungerechtigkeit mitzumachen, verliert sie ihre Macht.",
-          "Gandhi nauczał, że gdy obywatele pokojowo odmawiają współpracy z niesprawiedliwym prawem, zło traci swą siłę.",
+          "Everyone could decide whether to take part.",
+          "Alle konnten selbst entscheiden, ob sie mitmachen.",
+          "Każdy mógł zdecydować, czy chce w nim uczestniczyć.",
         ),
       ],
-      DandiMarchCoastDiagram,
+      PeacefulProtestDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "In 1930, the colonial government strictly forbade citizens from gathering natural sea salt.",
-          "1930 verbot die Kolonialregierung den Bürgern, Meersalz selbst zu gewinnen, und erhob eine Salzsteuer.",
-          "W 1930 roku władze kolonialne surowo zabroniły zbierania naturalnej soli morskiej i nałożyły podatek solny.",
+          "In nineteen thirty, the march began.",
+          "Im Jahr neunzehnhundertdreißig begann der Marsch.",
+          "W tysiąc dziewięćset trzydziestym roku zaczął się marsz.",
         ),
         T(
-          "Gandhi walked two hundred and forty dusty miles to the coastal village of Dandi.",
-          "Gandhi marschierte zweihundertvierzig Meilen zu Fuss an die Küste nach Dandi.",
-          "Gandhi przeszedł pieszo dwieście czterdzieści mil pylistymi drogami aż do nadmorskiej wsi Dandi.",
+          "Walkers travelled from Sabarmati towards Dandi by the sea.",
+          "Die Wandernden gingen von Sabarmati Richtung Dandi ans Meer.",
+          "Maszerujący szli z Sabarmati w stronę Dandi nad morzem.",
         ),
         T(
-          "He bent down, lifted a handful of pure white sea salt, and smiled.",
-          "Er bückte sich, hob eine Handvoll weißes Meersalz auf und lächelte.",
-          "Schylił się ku falom, podniósł garść czystej, białej soli morskiej i uśmiechnął się.",
+          "At Dandi, Gandhi picked up salt.",
+          "In Dandi hob Gandhi Salz auf.",
+          "W Dandi Gandhi podniósł sól.",
         ),
         T(
-          "By this simple, peaceful act, millions joined in making their own salt without fear.",
-          "Mit dieser einfachen, friedlichen Geste begannen Millionen Menschen furchtlos, ihr eigenes Salz zu gewinnen.",
-          "Tym prostym, pokojowym gestem natchnął miliony ludzi, którzy bez lęku zaczęli pozyskiwać własną sól.",
+          "The act challenged the salt law.",
+          "Diese Tat stellte das Salzgesetz infrage.",
+          "Ten czyn podważył prawo solne.",
         ),
       ],
-      CharkhaSpinningWheelDiagram,
+      SaltMarchDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Citizens also turned to the *Charkha*, the traditional wooden spinning wheel.",
-          "Die Menschen nutzten auch das *Charkha*, das traditionelle hölzerne Spinnrad.",
-          "Obywatele sięgnęli również po *Charkha*, tradycyjny drewniany kołowrotek tkacki.",
+          "Families spun cotton with a *charkha*.",
+          "Familien spannen Baumwolle mit einem *Charkha*.",
+          "Rodziny przędły bawełnę na *charkha*.",
         ),
         T(
-          "Families gathered on verandahs to spin their own cotton thread and weave homespun Khadi cloth.",
-          "Familien saßen zusammen, spannen ihr eigenes Garn und woben einfache Khadi-Kleidung.",
-          "Rodziny siadały razem na gankach, aby prząść własną nić bawełnianą i tkać prostą odzież khadi.",
+          "The wheel helped make thread for cloth.",
+          "Das Rad half dabei, Garn für Stoff herzustellen.",
+          "Koło pomagało robić nić na materiał.",
         ),
         T(
-          "By wearing homespun cloth, they boycotted foreign goods and supported local artisan neighbors.",
-          "Durch die selbstgemachte Kleidung unterstützten sie Nachbarn und wurden unabhängig.",
-          "Nosząc własnoręcznie utkaną odzież, bojkotowali importowane towary i wspierali miejscowych rzemieślników.",
+          "Using local cloth showed *self-reliance*.",
+          "Lokaler Stoff zeigte *Eigenständigkeit*.",
+          "Lokalny materiał pokazywał *samowystarczalność*.",
         ),
         T(
-          "Patience, dignity, and collective solidarity proved stronger than any military fleet.",
-          "Geduld, Würde und Zusammenhalt erwiesen sich als stärker als jede Militärflotte.",
-          "Cierpliwość, ludzka godność i wspólna solidarność okazały się silniejsze niż jakiekolwiek armie.",
+          "Small choices can carry a public message.",
+          "Kleine Entscheidungen können eine öffentliche Botschaft tragen.",
+          "Małe wybory mogą nieść publiczne przesłanie.",
         ),
       ],
-      TriColorAshokaDiagram,
+      CharkhaDiagram,
     ),
     animatedBeat(
       [
         T(
-          "At midnight on August 15, 1947, India celebrated its hard-won national *independence*.",
-          "Um Mitternacht am 15. August 1947 feierte Indien seine erkämpfte *Unabhängigkeit*.",
-          "O północy 15 sierpnia 1947 roku Indie świętowały upragnioną, wywalczoną pokojem *niepodległość*.",
+          "India became independent in nineteen forty-seven.",
+          "Indien wurde im Jahr neunzehnhundertsiebenundvierzig unabhängig.",
+          "Indie uzyskały niepodległość w tysiąc dziewięćset czterdziestym siódmym roku.",
         ),
         T(
-          "To safeguard liberty for all, Dr. B. R. Ambedkar guided the drafting of a democratic *constitution*.",
-          "Um die Freiheit zu schützen, leitete Dr. B. R. Ambedkar den Entwurf einer demokratischen *Verfassung*.",
-          "Aby strzec wolności wszystkich obywateli, dr B. R. Ambedkar pokierował pracami nad demokratyczną *konstytucją*.",
+          "Later, a *constitution* set rules for government.",
+          "Später legte eine *Verfassung* Regeln für die Regierung fest.",
+          "Później *konstytucja* ustaliła zasady rządzenia.",
         ),
         T(
-          "It abolished discrimination, guaranteed equality before the law, and established universal voting rights.",
-          "Sie schaffte Diskriminierung ab, garantierte Gleichheit vor dem Gesetz und führte das Wahlrecht ein.",
-          "Konstytucja zniosła dyskryminację, zagwarantowała równość wobec prawa i powszechne prawo głosu.",
+          "Bhimrao Ramji Ambedkar chaired the Drafting Committee.",
+          "Bhimrao Ramji Ambedkar leitete den Verfassungsausschuss.",
+          "Bhimrao Ramji Ambedkar przewodniczył komisji redakcyjnej.",
         ),
         T(
-          "The peaceful journey inspired civil rights leaders around the globe. Martin Luther King and Nelson Mandela were among them.",
-          "Dieser friedliche Weg inspirierte Bürgerrechtler weltweit, von Martin Luther King bis Nelson Mandela.",
-          "Ta droga pokojowego oporu zainspirowała na całym świecie obrońców praw obywatelskich. Byli wśród nich Martin Luther King i Nelson Mandela.",
+          "People continue discussing how laws can be fair.",
+          "Menschen diskutieren weiter darüber, wie Gesetze fair sein können.",
+          "Ludzie wciąż rozmawiają o tym, jak prawa mogą być sprawiedliwe.",
         ),
       ],
-      ConstitutionAssemblyDiagram,
+      ConstitutionDiagram,
+      "think",
     ),
   ],
   toyIntro: T(
-    "Turn the wooden Charkha wheel to spin spools of thread and build community solidarity.",
-    "Drehe das hölzerne Charkha-Spinnrad, um Garn zu spinnen und Verbundenheit zu stärken.",
-    "Obróć drewniany kołowrotek Charkha, aby uprząść szpulki nici i zbudować solidarność wspólnoty.",
+    "Turn the charkha and watch thread fill the three spools.",
+    "Drehe das Charkha und sieh zu, wie Garn drei Spulen füllt.",
+    "Obracaj charkhę i patrz, jak nić wypełnia trzy szpulki.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What does the term 'Ahimsa' mean in the philosophy of peaceful independence?",
-        "Was bedeutet der Begriff 'Ahimsa' auf dem Weg zur Unabhängigkeit?",
-        "Co oznacza pojęcie 'Ahimsa' w filozofii pokojowej walki o niepodległość?",
+        "Why did Gandhi choose salt for a protest?",
+        "Warum wählte Gandhi Salz für einen Protest?",
+        "Dlaczego Gandhi wybrał sól na protest?",
       ),
       options: [
         {
           text: T(
-            "Complete non-violence and respect for all living beings",
-            "Vollkommene Gewaltfreiheit und Respekt für alle Lebewesen",
-            "Całkowite wyrzeczenie się przemocy i poszanowanie dla wszelkich żywych istot",
+            "Many families needed it every day",
+            "Viele Familien brauchten es täglich",
+            "Wiele rodzin potrzebowało jej codziennie",
           ),
           correct: true,
         },
         {
           text: T(
-            "A fast racing car with shiny golden wheels",
-            "Ein schneller Rennwagen mit glänzenden Goldrädern",
-            "Wyścigowy bolid z lśniącymi złotymi kołami",
+            "Salt makes louder music than drums",
+            "Salz macht lautere Musik als Trommeln",
+            "Sól gra głośniej niż bębny",
           ),
         },
         {
           text: T(
-            "The secret art of hiding coins under sofa cushions",
-            "Die geheime Kunst, Münzen unter Sofakissen zu verstecken",
-            "Tajemną sztukę chowania monet pod poduszkami na kanapie",
+            "Salt turns coins into cloth",
+            "Salz verwandelt Münzen in Stoff",
+            "Sól zamienia monety w materiał",
           ),
         },
       ],
       hint: T(
-        "Gandhi insisted that freedom must be achieved without violence or physical harm.",
-        "Gandhi betonte, dass Freiheit ohne Gewalt und Schaden erreicht werden muss.",
-        "Gandhi stanowczo twierdził, że prawdziwą wolność osiąga się wyłącznie bez użycia siły.",
+        "Salt was an everyday thing. That made the law easy to understand.",
+        "Salz war etwas Alltägliches. Dadurch war das Gesetz leicht zu verstehen.",
+        "Sól była zwykłą rzeczą. Dzięki temu łatwo było zrozumieć to prawo.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why was the traditional wooden spinning wheel (Charkha) such a powerful symbol?",
-        "Warum war das traditionelle Spinnrad (Charkha) ein so starkes Symbol?",
-        "Dlaczego tradycyjny drewniany kołowrotek (Charkha) stał się tak potężnym symbolem?",
+        "What did spinning on a charkha help families make?",
+        "Was konnten Familien mit dem Charkha herstellen?",
+        "Co rodziny mogły zrobić na charkha?",
       ),
       options: [
         {
-          text: T(
-            "It represented self-reliance, local craftsmanship, and peaceful collective unity",
-            "Es stand für Selbstbestimmung, eigenes Handwerk und friedlichen Zusammenhalt",
-            "Reprezentował samowystarczalność, lokalne rzemiosło i pokojową solidarność ludzi",
-          ),
+          text: T("Water for salt pans", "Wasser für Salzbecken", "Wodę do basenów solnych"),
+        },
+        {
+          text: T("A new law", "Ein neues Gesetz", "Nowe prawo"),
+        },
+        {
+          text: T("Thread for cloth", "Garn für Stoff", "Nić na materiał"),
           correct: true,
-        },
-        {
-          text: T(
-            "It was used to play musical tunes during lunch breaks",
-            "Man spielte damit Musikstücke in den Mittagspausen",
-            "Służył do grania wesołych melodii podczas przerw obiadowych",
-          ),
-        },
-        {
-          text: T(
-            "It turned sand directly into strawberry ice cream",
-            "Es verwandelte Sand direkt in Erdbeereis",
-            "Zamieniał piasek morski w lody truskawkowe",
-          ),
         },
       ],
       hint: T(
-        "Spinning thread allowed families to produce their own clothes without relying on foreign mills.",
-        "Das Spinnen ermöglichte es Familien, eigene Kleidung ohne fremde Fabriken herzustellen.",
-        "Własnoręczne przędzenie pozwalało rodzinom ubierać się bez zależności od obcych monopoli.",
+        "A charkha is a spinning wheel. It twists cotton into thread.",
+        "Ein Charkha ist ein Spinnrad. Es dreht Baumwolle zu Garn.",
+        "Charkha to kołowrotek. Skręca bawełnę w nić.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Spin the wooden Charkha wheel to produce at least 3 spools of thread and achieve solidarity.",
-        "Drehe das Charkha-Spinnrad, um mindestens 3 Spulen Garn zu fertigen und Einheit zu erreichen.",
-        "Obróć drewniany kołowrotek Charkha, aby wyprodukować co najmniej 3 szpulki nici i osiągnąć jedność.",
+        "Turn the charkha three times. Then press Check.",
+        "Drehe das Charkha dreimal. Drücke dann auf Prüfen.",
+        "Obróć charkhę trzy razy. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click the Spin Thread button until you have at least 3 spools, then tap check.",
-        "Klicke auf Rad drehen, bis du mindestens 3 Spulen hast, und tippe auf prüfen.",
-        "Klikaj przycisk obracania koła, aż uzyskasz 3 szpulki nici, a następnie naciśnij sprawdź.",
+        "Keep turning until every spool has thread. Then check again.",
+        "Drehe weiter, bis jede Spule Garn hat. Prüfe dann erneut.",
+        "Obracaj dalej, aż każda szpulka ma nić. Potem sprawdź ponownie.",
       ),
     },
   ],
   askDad: T(
-    "Papa, how can we use peaceful words and patience when solving disagreements with our friends?",
-    "Papa, wie können wir friedliche Worte und Geduld nutzen, wenn wir uns mit Freunden streiten?",
-    "Tato, jak możemy używać spokojnych słów i cierpliwości, gdy rozwiązujemy spory z przyjaciółmi?",
+    "Papa, when can a calm group help solve a disagreement?",
+    "Papa, wann kann eine ruhige Gruppe helfen, einen Streit zu lösen?",
+    "Tato, kiedy spokojna grupa może pomóc rozwiązać spór?",
   ),
   realLife: {
-    title: {
-      en: "Peaceful Resistance in History",
-      de: "Friedlicher Protest in der deutschen Geschichte",
-      pl: "Pokojowy opór i ruch Solidarności w Polsce",
-    },
-    body: {
-      en: "The power of non-violent civic courage was demonstrated in Germany during the autumn of 1989. In Leipzig and other East German cities, tens of thousands of citizens carried candles during peaceful Monday demonstrations (Montagsdemonstrationen), chanting 'Wir sind das Volk' (We are the people). Their peaceful courage brought down the Berlin Wall without weapons.",
-      de: "Die Kraft friedlicher Zivilcourage zeigte sich in Deutschland im Herbst 1989. In Leipzig und anderen Städten trugen zehntausende Bürger Kerzen bei den friedlichen Montagsdemonstrationen und riefen 'Wir sind das Volk'. Ihr gewaltloser Mut brachte die Berliner Mauer ohne Waffen zu Fall.",
-      pl: "W Polsce siła pokojowego oporu ujawniła się w powstaniu Niezależnego Samorządnego Związku Zawodowego „Solidarność” w sierpniu 1980 roku. Miliony pracowników, intelektualistów i całych rodzin zjednoczyły się w pokojowych strajkach, domagając się godności, wolności słowa i praw człowieka. Podobnie jak marsz solny Gandhiego czy demonstracje w Lipsku w 1989 roku, ruch Solidarności dowiódł, że cierpliwa odwaga obywatelska potrafi obalić autorytaryzm bez użycia przemocy.",
-    },
+    title: T(
+      "Germany: peaceful voices",
+      "Deutschland: friedliche Stimmen",
+      "Niemcy: pokojowe głosy",
+    ),
+    body: T(
+      "In nineteen eighty-nine, people joined peaceful demonstrations in Leipzig. Today, Germany uses euros. Imagine friends planning a shared project with euro coins. How can they listen to one another?",
+      "Im Jahr neunzehnhundertneunundachtzig gingen Menschen in Leipzig friedlich demonstrieren. Heute benutzt Deutschland Euro. Stell dir Freunde vor, die ein gemeinsames Projekt mit Euromünzen planen. Wie können sie einander zuhören?",
+      "W tysiąc dziewięćset osiemdziesiątym dziewiątym roku ludzie pokojowo demonstrowali w Lipsku. Dziś Niemcy używają euro. Wyobraź sobie przyjaciół planujących wspólny projekt z monetami euro. Jak mogą się wzajemnie słuchać?",
+    ),
   },
   factCard: {
     claims: [
       {
-        text: {
-          en: "The Dandi Salt March covered 240 miles from Sabarmati Ashram to the Arabian Sea in March-April 1930.",
-          de: "Der Salzmarsch nach Dandi führte im März und April 1930 über 240 Meilen vom Sabarmati-Ashram an das Arabische Meer.",
-          pl: "Marsz solny do Dandi przebył 240 mil z aśramu Sabarmati nad Morze Arabskie w marcu i kwietniu 1930 roku.",
-        },
-        source: "https://www.britannica.com/event/Salt-March",
+        text: T(
+          "Gandhi began the Dandi March from Ahmedabad on 12 March 1930 with 78 ashramites.",
+          "Gandhi begann den Dandi-Marsch am 12. März 1930 mit 78 Ashram-Bewohnern in Ahmedabad.",
+          "Gandhi rozpoczął marsz do Dandi 12 marca 1930 roku z Ahmedabadu wraz z 78 mieszkańcami aśramu.",
+        ),
+        source: "https://rajghat.gov.in/chronology",
       },
       {
-        text: {
-          en: "The Indian Independence Act 1947 granted legislative independence to India on 15 August 1947.",
-          de: "Der Indian Independence Act 1947 gewährte Indien am 15. August 1947 die volle Unabhängigkeit.",
-          pl: "Ustawa Indian Independence Act z 1947 roku przyznała Indiom pełną suwerenność państwową w dniu 15 sierpnia 1947 roku.",
-        },
+        text: T(
+          "The Indian Independence Act set up independent Dominions of India and Pakistan from 15 August 1947.",
+          "Der Indian Independence Act schuf ab dem 15. August 1947 die unabhängigen Dominions Indien und Pakistan.",
+          "Ustawa o niepodległości Indii utworzyła od 15 sierpnia 1947 roku niezależne dominia Indii i Pakistanu.",
+        ),
         source: "https://www.legislation.gov.uk/ukpga/1947/30/enacted",
       },
       {
-        text: {
-          en: "Dr. Bhimrao Ramji Ambedkar served as the chairman of the Drafting Committee for the Constitution of India.",
-          de: "Dr. Bhimrao Ramji Ambedkar leitete den Verfassungsausschuss für die demokratische Verfassung Indiens.",
-          pl: "Dr Bhimrao Ramji Ambedkar przewodniczył komisji redagującej demokratyczną konstytucję Indii uchwaloną w 1949 roku.",
-        },
-        source: "https://www.britannica.com/biography/Bhimrao-Ramji-Ambedkar",
+        text: T(
+          "B. R. Ambedkar was appointed Chairman of the Constitution Drafting Committee on 29 August 1947.",
+          "B. R. Ambedkar wurde am 29. August 1947 Vorsitzender des Verfassungsausschusses.",
+          "B. R. Ambedkar został przewodniczącym komisji redagującej konstytucję 29 sierpnia 1947 roku.",
+        ),
+        source: "https://www.mea.gov.in/about-amb.htm",
       },
       {
-        text: {
-          en: "The Constitution of India came into effect on 26 January 1950, establishing universal adult franchise without property or gender restrictions.",
-          de: "Die Verfassung Indiens trat am 26. Januar 1950 in Kraft und verankerte das allgemeine Wahlrecht ohne Standes- oder Geschlechtergrenzen.",
-          pl: "Konstytucja Indii weszła w życie 26 stycznia 1950 roku, ustanawiając powszechne prawo wyborcze bez cenzusu majątku czy płci.",
-        },
-        source: "https://www.india.gov.in/my-government/constitution-india",
-      },
-      {
-        text: {
-          en: "The 1980 Polish Solidarity movement and the 1989 peaceful Leipzig demonstrations demonstrated that non-violent civic solidarity can overcome authoritarian rule.",
-          de: "Die Montagsdemonstrationen 1989 in Leipzig und die polnische Solidarność-Bewegung von 1980 bewiesen die Kraft gewaltlosen Bürgermuts.",
-          pl: "Powstanie Solidarności w 1980 roku w Polsce oraz demonstracje ze świecami w Lipsku w 1989 roku dowiodły, że pokojowa solidarność obywatelska potrafi przełamać dyktaturę.",
-        },
+        text: T(
+          "The Constitution of India came into force on 26 January 1950.",
+          "Die Verfassung Indiens trat am 26. Januar 1950 in Kraft.",
+          "Konstytucja Indii weszła w życie 26 stycznia 1950 roku.",
+        ),
         source:
-          "https://www.bundesarchiv.de/themen-entdecken/online-ausstellungen/die-friedliche-revolution-1989/",
+          "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=2&NoteId=157078&lang=1&reg=3",
+      },
+      {
+        text: T(
+          "About 70,000 people joined a peaceful demonstration in Leipzig on 9 October 1989.",
+          "Etwa 70.000 Menschen nahmen am 9. Oktober 1989 an einer friedlichen Demonstration in Leipzig teil.",
+          "Około 70 tysięcy osób uczestniczyło w pokojowej demonstracji w Lipsku 9 października 1989 roku.",
+        ),
+        source:
+          "https://www.bundesarchiv.de/themen-entdecken/online-entdecken/storys/die-stasi-im-jahr-1989/oktober-1989/",
+      },
+      {
+        text: T(
+          "Germany's currency is the euro.",
+          "Die Währung Deutschlands ist der Euro.",
+          "Walutą Niemiec jest euro.",
+        ),
+        source:
+          "https://european-union.europa.eu/principles-countries-history/eu-countries/germany_en",
       },
     ],
     simplified: [
-      {
-        en: "We explain non-violent civil resistance through the physical metaphors of the Salt March and the Charkha spinning wheel.",
-        de: "Wir erklären gewaltlosen Widerstand anhand des Salzmarsches und des Spinnrads.",
-        pl: "Wyjaśniamy pokojowy opór obywatelski na przykładzie marszu solnego oraz kołowrotka Charkha.",
-      },
-      {
-        en: "We focus on self-reliance, moral dignity, and constitutional equality under the rule of law.",
-        de: "Wir betonen Selbstbestimmung, Würde und demokratische Gleichheit vor dem Gesetz.",
-        pl: "Kładziemy nacisk na samowystarczalność, godność osobistą i równość konstytucyjną wobec prawa.",
-      },
-      {
-        en: "We draw direct parallels to modern peaceful movements in German and world history.",
-        de: "Wir ziehen Parallelen zu friedlichen Bewegungen in Deutschland und Europa.",
-        pl: "Wskazujemy analogie do pokojowych ruchów wolnościowych w Europie, w tym polskiej Solidarności.",
-      },
+      T(
+        "We focus on the Salt March and the charkha. The independence movement involved many people and events.",
+        "Wir betrachten den Salzmarsch und das Charkha. Die Unabhängigkeitsbewegung umfasste viele Menschen und Ereignisse.",
+        "Skupiamy się na marszu solnym i charkha. Ruch niepodległościowy obejmował wiele osób i wydarzeń.",
+      ),
+      T(
+        "We use one peaceful protest method as an example. People held many different views and made different choices.",
+        "Wir nutzen eine friedliche Protestform als Beispiel. Menschen hatten unterschiedliche Ansichten und trafen verschiedene Entscheidungen.",
+        "Używamy jednej pokojowej metody protestu jako przykładu. Ludzie mieli różne poglądy i podejmowali różne decyzje.",
+      ),
     ],
   },
 };

@@ -1,190 +1,182 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, TermChip } from "../components/diagram";
+import { CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
-import { resolveText, type Text } from "../lesson/types";
+import { tradeScene, type TradeRules } from "./britishinindia.logic";
 import "./britishinindia.css";
 
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Two workshops",
+    oneSided: "One-sided rules",
+    equal: "Equal rules",
+    weaver: "Weaver",
+    mill: "Mill",
+    high: "Hard rule",
+    none: "Same rule",
+    quiet: "Workshop quiet",
+    busy: "Workshop busy",
+    choose: "Try both rule cards. See who can work.",
+    balanced: "Both workshops can work under equal rules.",
+    check: "Make both rules equal. Then check.",
+  },
+  de: {
+    stage: "Zwei Werkstätten",
+    oneSided: "Einseitige Regeln",
+    equal: "Gleiche Regeln",
+    weaver: "Weber",
+    mill: "Fabrik",
+    high: "Schwere Regel",
+    none: "Gleiche Regel",
+    quiet: "Werkstatt still",
+    busy: "Werkstatt aktiv",
+    choose: "Probiere beide Regelkarten. Sieh, wer arbeiten kann.",
+    balanced: "Unter gleichen Regeln können beide Werkstätten arbeiten.",
+    check: "Mach beide Regeln gleich. Dann prüfe.",
+  },
+  pl: {
+    stage: "Dwa warsztaty",
+    oneSided: "Jednostronne zasady",
+    equal: "Równe zasady",
+    weaver: "Tkacz",
+    mill: "Fabryka",
+    high: "Trudna zasada",
+    none: "Taka sama zasada",
+    quiet: "Warsztat cichy",
+    busy: "Warsztat działa",
+    choose: "Wypróbuj obie karty zasad. Zobacz, kto może pracować.",
+    balanced: "Przy równych zasadach oba warsztaty mogą pracować.",
+    check: "Ustaw równe zasady. Potem sprawdź.",
+  },
+};
+
 export function calcColonialTrade(policy: "colonial" | "fair") {
-  if (policy === "colonial") {
-    return {
-      artisanTariff: 30,
-      factoryTariff: 0,
-      artisanIncome: 1,
-      factoryIncome: 12,
-      artisanStatus: "struggling",
-      statusText: {
-        en: "Heavy export taxes crushed the village handlooms.",
-        de: "Hohe Exportzölle brachten die Dörfer in Not.",
-        pl: "Wysokie cła eksportowe zniszczyły wiejskie krosna tkackie.",
-      } as Text,
-    };
-  }
+  const scene = tradeScene(policy === "fair" ? "equal" : "one-sided");
   return {
-    artisanTariff: 0,
-    factoryTariff: 0,
-    artisanIncome: 8,
+    artisanTariff: scene.weaverRule === "high" ? 30 : 0,
+    factoryTariff: scene.millRule === "high" ? 30 : 0,
+    artisanIncome: scene.weaverState === "busy" ? 8 : 1,
     factoryIncome: 7,
-    artisanStatus: "thriving",
-    statusText: {
-      en: "Fair trade allows weavers and factories to thrive on merit.",
-      de: "Faire Bedingungen lassen Handwerker und Fabriken aufblühen.",
-      pl: "Uczciwe warunki handlu pozwalają tkaczom i fabrykom rozwijać się dzięki pracy.",
-    } as Text,
+    artisanStatus: scene.weaverState === "busy" ? "thriving" : "struggling",
   };
 }
 
-interface BritishInIndiaToyProps {
+function TradeScene({ lang, rules }: { lang: Lang; rules: TradeRules }) {
+  const t = copy[lang];
+  const scene = tradeScene(rules);
+  return (
+    <DiagramCanvas label={t.stage}>
+      <rect width="640" height="280" rx="32" fill="var(--color-sun-tint)" />
+      <rect x="26" y="32" width="270" height="216" rx="28" fill="var(--color-surface)" />
+      <rect x="344" y="32" width="270" height="216" rx="28" fill="var(--color-surface)" />
+      <CastPerson
+        who="Pip"
+        mood={scene.weaverState === "busy" ? "happy" : "sad"}
+        x={40}
+        y={118}
+        size={104}
+      />
+      <path d="M144 210 V112 H278 V210" fill="none" stroke="var(--color-ink)" strokeWidth="7" />
+      {[166, 192, 218, 244].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="116"
+          x2={x}
+          y2="198"
+          stroke={scene.weaverState === "busy" ? "var(--color-teal)" : "var(--color-disabled)"}
+          strokeWidth="6"
+        />
+      ))}
+      <path d="M152 158 H270" stroke="var(--color-accent)" strokeWidth="10" strokeLinecap="round" />
+      <path d="M390 128 L478 70 L566 128 Z" fill="var(--color-accent)" />
+      <rect x="402" y="128" width="152" height="84" rx="14" fill="var(--color-teal-tint)" />
+      <circle
+        cx="446"
+        cy="172"
+        r="19"
+        fill="var(--color-surface)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+      <circle
+        cx="510"
+        cy="172"
+        r="19"
+        fill="var(--color-surface)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+      <text className="diagram-name" x="160" y="76">
+        {t.weaver}
+      </text>
+      <text className="diagram-name" x="450" y="76">
+        {t.mill}
+      </text>
+      {scene.weaverRule === "high" && (
+        <>
+          <path
+            d="M164 96 H276"
+            stroke="var(--color-accent)"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <text className="diagram-name" x="220" y="104" textAnchor="middle">
+            {t.high}
+          </text>
+        </>
+      )}
+      {scene.weaverRule === "none" && (
+        <>
+          <Arrow from={[292, 144]} to={[338, 144]} />
+          <TermChip x={236} y={212} w={170}>
+            {t.none}
+          </TermChip>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function BritishInIndiaToy({
+  lang,
+  mode = "toy",
+  onDone,
+  onAnswer,
+}: {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
-}
+  onAnswer?: (correct: boolean) => void;
+}) {
+  const [rules, setRules] = useState<TradeRules>("one-sided");
+  const t = copy[lang];
+  const equal = rules === "equal";
 
-export function BritishInIndiaToy({ lang, mode = "toy", onDone }: BritishInIndiaToyProps) {
-  const [policy, setPolicy] = useState<"colonial" | "fair">(
-    mode === "quiz" ? "colonial" : "colonial",
-  );
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const { artisanTariff, factoryTariff, artisanIncome, factoryIncome, artisanStatus, statusText } =
-    calcColonialTrade(policy);
-
-  useEffect(() => {
-    if (mode === "toy" && policy === "fair" && onDone) {
-      onDone();
-    }
-  }, [policy, mode, onDone]);
-
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (policy === "fair" && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
+  const choose = (next: TradeRules) => {
+    setRules(next);
+    if (next === "equal" && mode === "toy") onDone?.();
   };
 
   return (
-    <div className="colonial-wrap">
-      {/* Policy Bar */}
-      <div className="policy-bar">
-        <button
-          type="button"
-          className={`pol-btn ${policy === "colonial" ? "active warning" : ""}`}
-          onClick={() => {
-            setPolicy("colonial");
-            setShowFeedback(false);
-          }}
-        >
-          {lang === "en"
-            ? "Colonial Monopoly Tariffs"
-            : lang === "de"
-              ? "Koloniale Schutzzölle"
-              : "Kolonialne cła monopolistyczne"}
-        </button>
-        <button
-          type="button"
-          className={`pol-btn ${policy === "fair" ? "active" : ""}`}
-          onClick={() => {
-            setPolicy("fair");
-            setShowFeedback(false);
-          }}
-        >
-          {lang === "en"
-            ? "Fair Reciprocal Trade"
-            : lang === "de"
-              ? "Faire Handelsbedingungen"
-              : "Uczciwy handel wzajemny"}
-        </button>
-      </div>
-
-      {/* Trade Balance Comparison */}
-      <div className="trade-grid">
-        {/* Bengal Handloom */}
-        <div className={`producer-box ${artisanStatus}`}>
-          <div className="prod-title">
-            {lang === "en"
-              ? "Bengal Village Weaver"
-              : lang === "de"
-                ? "Weber im Dorf"
-                : "Wiejski tkacz"}
-          </div>
-          <div className="tariff-tag">
-            {lang === "en" ? "Export Tariff:" : lang === "de" ? "Exportzoll:" : "Cło eksportowe:"}{" "}
-            <strong>{artisanTariff}%</strong>
-          </div>
-          <div className="income-badge">
-            {artisanIncome}{" "}
-            {lang === "en" ? "Coins/day" : lang === "de" ? "Münzen/Tag" : "Monet/dzień"}
-          </div>
-          <div className="prod-state">
-            {artisanStatus === "thriving"
-              ? lang === "en"
-                ? "Handloom Busy & Thriving!"
-                : lang === "de"
-                  ? "Webstuhl aktiv & erfolgreich!"
-                  : "Krosno działa i prosperuje!"
-              : lang === "en"
-                ? "Loom Silent (Crushed by Tax)"
-                : lang === "de"
-                  ? "Webstuhl still (Überlastet)"
-                  : "Krosno milczy (zniszczone podatkiem)"}
-          </div>
+    <div className="british-toy">
+      <Stage label={t.stage}>
+        <TradeScene lang={lang} rules={rules} />
+      </Stage>
+      <div className="british-controls">
+        <div className="british-options" role="group" aria-label={t.stage}>
+          <ToyButton onClick={() => choose("one-sided")} pressed={rules === "one-sided"}>
+            {t.oneSided}
+          </ToyButton>
+          <ToyButton onClick={() => choose("equal")} pressed={equal} hint={!equal}>
+            {t.equal}
+          </ToyButton>
         </div>
-
-        {/* Manchester Mill */}
-        <div className="producer-box factory">
-          <div className="prod-title">
-            {lang === "en"
-              ? "Industrial Steam Mill"
-              : lang === "de"
-                ? "Industrie-Dampfmühle"
-                : "Fabryka parowa"}
-          </div>
-          <div className="tariff-tag">
-            {lang === "en" ? "Import Tariff:" : lang === "de" ? "Importzoll:" : "Cło importowe:"}{" "}
-            <strong>{factoryTariff}%</strong>
-          </div>
-          <div className="income-badge">
-            {factoryIncome}{" "}
-            {lang === "en" ? "Coins/day" : lang === "de" ? "Münzen/Tag" : "Monet/dzień"}
-          </div>
-          <div className="prod-state">
-            {policy === "colonial"
-              ? lang === "en"
-                ? "Monopoly Advantage"
-                : lang === "de"
-                  ? "Monopol-Vorteil"
-                  : "Przewaga monopolu"
-              : lang === "en"
-                ? "Healthy Competition"
-                : lang === "de"
-                  ? "Gesunder Wettbewerb"
-                  : "Zdrowa konkurencja"}
-          </div>
-        </div>
-      </div>
-
-      <div className="status-note">{resolveText(statusText, lang)}</div>
-
-      <div className="colonial-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`feedback-msg ${policy === "fair" ? "success" : "warning"}`}>
-            {policy === "fair"
-              ? lang === "en"
-                ? "Excellent! Removing unfair colonial tariffs restored balance and protected local weavers."
-                : lang === "de"
-                  ? "Ausgezeichnet! Faire Handelsregeln schützen Handwerker und schaffen Balance."
-                  : "Wspaniale! Usunięcie niesprawiedliwych ceł przywróciło równowagę i ochroniło tkaczy."
-              : lang === "en"
-                ? "Switch to Fair Reciprocal Trade to give local artisans an equal chance."
-                : lang === "de"
-                  ? "Wechsle zu Faire Handelsbedingungen, um Handwerkern gleiche Chancen zu geben."
-                  : "Przełącz na uczciwe warunki handlu, aby dać rzemieślnikom równe szanse."}
-          </div>
-        )}
+        <p className="british-feedback" role="status">
+          {equal ? t.balanced : t.choose}
+        </p>
+        {mode === "quiz" && <CheckButton lang={lang} onClick={() => onAnswer?.(equal)} />}
       </div>
     </div>
   );

@@ -1,252 +1,308 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
+import { Box, Coin, NoSign } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 
-export function SaltCrystalDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Bryłka soli morskiej"
-      : lang === "de"
-        ? "Ein Brocken Meersalz"
-        : "Lump of sea salt";
+const copy = {
+  saltLaw: { en: "Salt law", de: "Salzgesetz", pl: "Prawo solne" },
+  nonViolence: { en: "Non-violence", de: "Gewaltfreiheit", pl: "Bez przemocy" },
+  civil: {
+    en: "Civil disobedience",
+    de: "Ziviler Ungehorsam",
+    pl: "Obywatelskie nieposłuszeństwo",
+  },
+  charkha: { en: "Charkha", de: "Charkha", pl: "Charkha" },
+  selfReliance: { en: "Self-reliance", de: "Eigenständigkeit", pl: "Samowystarczalność" },
+  constitution: { en: "Constitution", de: "Verfassung", pl: "Konstytucja" },
+} as const;
 
-  const sub =
-    lang === "pl"
-      ? "Dar oceanu, obłożony podatkiem"
-      : lang === "de"
-        ? "Geschenk des Meeres, besteuert"
-        : "Sea's gift, but taxed";
-
+function SaltPan({ x, y, size = 100 }: { x: number; y: number; size?: number }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Natural Sea Salt Crystal">
-      <defs>
-        <linearGradient id="saltGlow" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#e2e8f0" />
-        </linearGradient>
-      </defs>
-      {/* Hand holding lump of salt */}
-      <circle cx="200" cy="110" r="50" fill="url(#saltGlow)" stroke="#cbd5e1" strokeWidth="3" />
-      <path d="M170 95 L200 70 L230 95 L200 120 Z" fill="#f8fafc" stroke="#94a3b8" />
-      <path d="M185 115 L200 140 L215 115 Z" fill="#f1f5f9" stroke="#94a3b8" />
-      <text x="200" y="180" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a">
-        {title}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="205" textAnchor="middle" fontSize="11" fill="#475569">
-          {sub}
-        </text>
-      )}
-    </svg>
+    <g transform={`translate(${x} ${y}) scale(${size / 100})`}>
+      <path d="M6 66 C16 48 84 48 94 66 L82 90 H18 Z" fill="var(--color-surface)" />
+      <path d="M6 66 C24 77 76 77 94 66" fill="none" stroke="var(--color-ink)" strokeWidth="4" />
+      <path
+        d="M20 70 H80"
+        stroke="var(--color-river-light)"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M30 47 L40 31 L50 47 L60 26 L72 47"
+        fill="var(--color-surface)"
+        stroke="var(--color-ink)"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+    </g>
   );
 }
 
-export function DandiMarchCoastDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "240 mil do Dandi"
-      : lang === "de"
-        ? "Der 240-Meilen-Marsch nach Dandi"
-        : "240-Mile March to Dandi";
-
-  const sub =
-    lang === "pl"
-      ? "Pokojowy marsz, niesprawiedliwy podatek"
-      : lang === "de"
-        ? "Friedlicher Marsch, ungerechte Steuer"
-        : "Peaceful march, unfair tax";
-
+function Coast({ showSun = true }: { showSun?: boolean }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="The 240-Mile Dandi March">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#bfdbfe"
-        strokeWidth="2"
+    <>
+      <rect width="640" height="280" rx="28" fill="var(--color-teal-tint)" />
+      {showSun && <circle cx="560" cy="54" r="28" fill="var(--color-sun)" />}
+      <path
+        d="M0 182 C140 154 275 198 420 174 C510 160 570 164 640 149 V280 H0 Z"
+        fill="var(--color-ground)"
       />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e40af">
-        {title}
-      </text>
-      {/* Coastline */}
-      <path d="M50 170 Q180 120 350 170 L350 210 L50 210 Z" fill="#fde68a" />
-      {/* Ocean */}
-      <path d="M50 170 Q180 120 350 170 L350 140 Q180 90 50 140 Z" fill="#60a5fa" opacity="0.6" />
-      {/* Footsteps */}
-      <circle cx="100" cy="165" r="4" fill="#92400e" />
-      <circle cx="150" cy="155" r="4" fill="#92400e" />
-      <circle cx="200" cy="150" r="4" fill="#92400e" />
-      <circle cx="250" cy="155" r="4" fill="#92400e" />
-      <circle cx="300" cy="165" r="4" fill="#92400e" />
-      {step >= 2 && (
-        <text x="200" y="95" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#1e3a8a">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function CharkhaSpinningWheelDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Kołowrotek Charkha: Symbol samowystarczalności"
-      : lang === "de"
-        ? "Charkha: Symbol der Selbstbestimmung"
-        : "Charkha: Symbol of Self-Reliance";
-
-  const sub =
-    lang === "pl"
-      ? "Własna nić, cierpliwość, godność"
-      : lang === "de"
-        ? "Eigenes Garn, Geduld, Würde"
-        : "Homespun thread, patience, dignity";
-
-  return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="The Wooden Charkha Spinning Wheel"
-    >
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="180"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fef08a"
-        strokeWidth="2"
+      <path
+        d="M0 205 C180 185 325 223 470 194 C550 178 598 184 640 174 V280 H0 Z"
+        fill="var(--color-river-light)"
       />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#854d0e">
-        {title}
-      </text>
-      {/* Large Wheel */}
-      <circle cx="140" cy="130" r="40" fill="none" stroke="#78350f" strokeWidth="4" />
-      {/* Spokes */}
-      <line x1="140" y1="90" x2="140" y2="170" stroke="#b45309" strokeWidth="2" />
-      <line x1="100" y1="130" x2="180" y2="130" stroke="#b45309" strokeWidth="2" />
-      {/* Spindle */}
-      <rect x="230" y="125" width="50" height="10" rx="4" fill="#78350f" />
-      {/* Thread connecting */}
-      <line
-        x1="140"
-        y1="90"
-        x2="230"
-        y2="130"
-        stroke="#d97706"
-        strokeWidth="2"
-        strokeDasharray="3 3"
-      />
-      {step >= 2 && (
-        <text x="200" y="195" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#713f12">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function TriColorAshokaDiagram({ lang, step }: DiagramProps) {
-  const sub =
-    lang === "pl"
-      ? "15 sierpnia 1947: Niepodległość"
-      : lang === "de"
-        ? "15. August 1947: Unabhängigkeit"
-        : "15 August 1947: Independence";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Tricolor and Ashoka Chakra">
-      {/* Flag Stripes */}
-      <rect x="70" y="50" width="260" height="40" fill="#f97316" rx="2" />
-      <rect x="70" y="90" width="260" height="40" fill="#ffffff" stroke="#e2e8f0" />
-      <rect x="70" y="130" width="260" height="40" fill="#15803d" rx="2" />
-      {/* Border */}
-      <rect
-        x="70"
-        y="50"
-        width="260"
-        height="120"
+      <path
+        d="M0 236 C180 216 345 248 505 220 C566 210 610 214 640 207"
         fill="none"
-        stroke="#1e293b"
-        strokeWidth="2"
-        rx="4"
+        stroke="var(--color-sea)"
+        strokeWidth="5"
+        strokeLinecap="round"
       />
-      {/* 24-spoke Chakra */}
-      <circle cx="200" cy="110" r="16" fill="none" stroke="#1e3a8a" strokeWidth="2" />
-      <circle cx="200" cy="110" r="3" fill="#1e3a8a" />
-      {step >= 2 && (
-        <text x="200" y="200" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a">
-          {sub}
-        </text>
-      )}
-    </svg>
+    </>
   );
 }
 
-export function ConstitutionAssemblyDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Demokratyczna Konstytucja"
-      : lang === "de"
-        ? "Die demokratische Verfassung"
-        : "The Democratic Constitution";
-
-  const weThePeople =
-    lang === "pl" ? "MY, NARÓD" : lang === "de" ? "WIR, DAS VOLK" : "WE, THE PEOPLE";
-
-  const values =
-    lang === "pl"
-      ? "Sprawiedliwość, Wolność, Równość"
-      : lang === "de"
-        ? "Gerechtigkeit, Freiheit, Gleichheit"
-        : "Justice, Liberty, Equality";
-
-  const sub =
-    lang === "pl"
-      ? "Ambedkar: równe prawa"
-      : lang === "de"
-        ? "Ambedkar: gleiche Rechte"
-        : "Ambedkar: equal rights";
-
+export function CharkhaWheel({
+  x = 0,
+  y = 0,
+  size = 100,
+  turns = 0,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  turns?: number;
+}) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="The Constitutional Assembly">
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
+    <Box x={x} y={y} size={size}>
+      <rect x="12" y="69" width="76" height="12" rx="6" fill="var(--color-accent)" />
+      <rect x="66" y="47" width="25" height="8" rx="4" fill="var(--color-ink-muted)" />
+      <g transform={`rotate(${turns * 45} 42 48)`}>
+        <circle
+          cx="42"
+          cy="48"
+          r="29"
+          fill="var(--color-sun-tint)"
+          stroke="var(--color-ink)"
+          strokeWidth="4"
+        />
+        <circle cx="42" cy="48" r="5" fill="var(--color-accent)" />
+        <path
+          d="M42 19 V77 M13 48 H71 M21 27 L63 69 M63 27 L21 69"
+          stroke="var(--color-ink)"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </g>
+      <path
+        d="M67 50 C76 38 84 41 89 50"
+        fill="none"
+        stroke="var(--color-teal)"
+        strokeWidth="3"
+        strokeLinecap="round"
       />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f172a">
-        {title}
-      </text>
-      {/* Constitution Book */}
-      <rect
-        x="130"
-        y="80"
-        width="140"
-        height="85"
-        rx="6"
-        fill="#1e3a8a"
-        stroke="#0f172a"
-        strokeWidth="2"
-      />
-      <text x="200" y="115" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#fde047">
-        {weThePeople}
-      </text>
-      <text x="200" y="135" textAnchor="middle" fontSize="10" fill="#ffffff">
-        {values}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="195" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e40af">
-          {sub}
-        </text>
+    </Box>
+  );
+}
+
+export function SaltLawDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="Salt pans by the sea">
+      <Coast />
+      {step >= 1 && (
+        <Pop x={78} y={104}>
+          <SaltPan x={0} y={0} size={155} />
+        </Pop>
       )}
-    </svg>
+      {step >= 2 && (
+        <Pop x={362} y={126}>
+          <CastPerson who="Mira" mood="think" size={130} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={270} y={72}>
+          <NoSign size={102} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Label x={320} y={201}>
+          {copy.saltLaw[lang]}
+        </Label>
+      )}
+      {step >= 4 && (
+        <Pop x={490} y={132}>
+          <CastPerson who="Pip" mood="think" size={120} />
+        </Pop>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function PeacefulProtestDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="People choosing a peaceful protest">
+      <rect width="640" height="280" rx="28" fill="var(--color-surface-sunken)" />
+      <path d="M0 218 C145 194 360 230 640 204 V280 H0 Z" fill="var(--color-meadow)" />
+      {step >= 1 && (
+        <Pop x={95} y={106}>
+          <CastPerson who="Maya" mood="think" size={130} />
+        </Pop>
+      )}
+      {step >= 1 && (
+        <TermChip x={56} y={42} w={208}>
+          {copy.nonViolence[lang]}
+        </TermChip>
+      )}
+      {step >= 2 && (
+        <Pop x={398} y={112}>
+          <CastPerson who="Clara" mood="happy" size={128} />
+        </Pop>
+      )}
+      {step >= 2 && <Arrow from={[258, 152]} to={[375, 152]} color="var(--color-teal)" />}
+      {step >= 3 && (
+        <TermChip x={262} y={42} w={270}>
+          {copy.civil[lang]}
+        </TermChip>
+      )}
+      {step >= 4 && (
+        <Pop x={500} y={130}>
+          <Coin size={82} />
+        </Pop>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function SaltMarchDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="Walk towards Dandi by the sea">
+      <Coast />
+      <path
+        d="M45 205 C178 166 310 204 468 163"
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth="14"
+        strokeLinecap="round"
+        opacity="0.84"
+      />
+      {step >= 1 && (
+        <Pop x={52} y={125}>
+          <CastPerson who="Sam" mood="happy" size={118} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={214} y={108}>
+          <CastPerson who="Finn" mood="happy" size={125} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={340} y={124}>
+          <CastPerson who="Bea" mood="happy" size={118} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={498} y={104}>
+          <SaltPan x={0} y={0} size={122} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Label x={553} y={218}>
+          Dandi
+        </Label>
+      )}
+      {step >= 4 && <Arrow from={[443, 168]} to={[494, 155]} color="var(--color-accent)" />}
+      {step >= 4 && (
+        <Label x={363} y={76}>
+          {copy.saltLaw[lang]}
+        </Label>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function CharkhaDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="Charkha spinning wheel and thread">
+      <rect width="640" height="280" rx="28" fill="var(--color-sun-tint)" />
+      <path d="M0 214 C170 188 395 234 640 203 V280 H0 Z" fill="var(--color-ground)" />
+      {step >= 1 && (
+        <Pop x={112} y={82}>
+          <CharkhaWheel size={180} />
+        </Pop>
+      )}
+      {step >= 1 && (
+        <TermChip x={84} y={36} w={190}>
+          {copy.charkha[lang]}
+        </TermChip>
+      )}
+      {step >= 2 && (
+        <Pop x={375} y={112}>
+          <CastPerson who="Mira" mood="happy" size={128} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <path
+          className="pop"
+          d="M278 136 C324 112 354 124 390 145"
+          fill="none"
+          stroke="var(--color-teal)"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+      )}
+      {step >= 3 && (
+        <TermChip x={346} y={44} w={220}>
+          {copy.selfReliance[lang]}
+        </TermChip>
+      )}
+      {step >= 4 && (
+        <Pop x={484} y={135}>
+          <Coin size={72} />
+        </Pop>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function ConstitutionDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="A constitution and people discussing laws">
+      <rect width="640" height="280" rx="28" fill="var(--color-teal-tint)" />
+      <path d="M0 216 C150 195 386 231 640 204 V280 H0 Z" fill="var(--color-ground)" />
+      {step >= 1 && (
+        <Pop x={74} y={80}>
+          <CastPerson who="Moss" mood="happy" size={132} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={251} y={62}>
+          <rect
+            width="170"
+            height="150"
+            rx="18"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="4"
+          />
+          <path
+            d="M38 46 H132 M38 76 H132 M38 106 H104"
+            stroke="var(--color-teal)"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <TermChip x={238} y={30} w={196}>
+          {copy.constitution[lang]}
+        </TermChip>
+      )}
+      {step >= 3 && (
+        <Pop x={452} y={108}>
+          <CastPerson who="Pim" mood="think" size={125} />
+        </Pop>
+      )}
+      {step >= 4 && <Arrow from={[429, 144]} to={[451, 149]} color="var(--color-accent)" />}
+    </DiagramCanvas>
   );
 }

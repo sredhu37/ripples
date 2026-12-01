@@ -1,123 +1,301 @@
 .spicetrade-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-.route-bar {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-
-.r-btn {
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid #cbd5e1;
-  background: var(--card, #ffffff);
-  cursor: pointer;
-}
-
-.r-btn.active {
-  background: #d97706;
-  color: #ffffff;
-  border-color: #b45309;
-}
-
-.wind-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.wind-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted-foreground, #64748b);
-}
-
-.w-pill {
-  padding: 6px 12px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 14px;
-  border: 1px solid #cbd5e1;
-  background: var(--card, #ffffff);
-  cursor: pointer;
-}
-
-.w-pill.active {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #0369a1;
-}
-
-.voyage-card {
-  background: var(--card, #ffffff);
-  border: 2px solid var(--border, #e2e8f0);
-  border-radius: 10px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.voyage-card.favorable {
-  border-color: #86efac;
-  background: #f0fdf4;
-}
-
-.voyage-card.headwind {
-  border-color: #fde047;
-  background: #fefce8;
-}
-
-.voyage-card.slow {
-  border-color: #fed7aa;
-  background: #fff7ed;
-}
-
-.voyage-title {
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.stats-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.spicetrade-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(92px, 1fr) minmax(120px, 1.5fr) minmax(92px, 1fr);
   gap: 8px;
+  align-items: center;
+  min-height: 218px;
+  padding: 20px;
+  overflow: hidden;
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-sunken);
+}
+
+.spicetrade-place {
+  z-index: 1;
+  display: grid;
+  min-height: 128px;
+  place-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 20px;
   text-align: center;
 }
 
-.s-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.spicetrade-source {
+  background: var(--color-sun-tint);
 }
 
-.s-lbl {
-  font-size: 11px;
-  color: var(--muted-foreground, #64748b);
+.spicetrade-kitchen {
+  background: var(--color-accent-tint);
 }
 
-.s-val {
-  font-size: 14px;
+.spicetrade-place strong,
+.spicetrade-status,
+.spicetrade-ready {
+  color: var(--color-ink);
   font-weight: 800;
-  color: #0f172a;
 }
 
-.s-item.highlight .s-val {
-  color: #15803d;
+.spicetrade-pepper {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 62px;
+  border: 3px solid var(--color-ink);
+  border-radius: 14px 14px 24px 24px;
+  background: var(--color-sun);
 }
 
-.spicetrade-actions {
+.spicetrade-pepper::before {
+  position: absolute;
+  top: -10px;
+  left: 7px;
+  width: 52px;
+  height: 18px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-sun-tint);
+  content: "";
+}
+
+.spicetrade-pepper i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+.spicetrade-pepper i:nth-child(1) {
+  top: 21px;
+  left: 15px;
+}
+.spicetrade-pepper i:nth-child(2) {
+  top: 32px;
+  left: 30px;
+}
+.spicetrade-pepper i:nth-child(3) {
+  top: 21px;
+  right: 14px;
+}
+.spicetrade-pepper i:nth-child(4) {
+  right: 20px;
+  bottom: 10px;
+}
+.spicetrade-pepper i:nth-child(5) {
+  bottom: 12px;
+  left: 19px;
+}
+
+.spicetrade-bowl {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 40px;
+  border: 3px solid var(--color-ink);
+  border-radius: 0 0 42px 42px;
+  background: var(--color-sun);
+}
+
+.spicetrade-bowl::before {
+  position: absolute;
+  top: -12px;
+  left: -3px;
+  width: 76px;
+  height: 22px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: "";
+}
+
+.spicetrade-route-line {
+  position: relative;
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+}
+
+.spicetrade-route-line::before {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 7px dashed var(--color-teal);
+  content: "";
+}
+
+.spicetrade-land .spicetrade-route-line::before {
+  border-top-color: var(--color-accent);
+}
+
+.spicetrade-boat,
+.spicetrade-cart {
+  z-index: 1;
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 44px;
+  border: 3px solid var(--color-ink);
+  background: var(--color-accent);
+}
+
+.spicetrade-boat {
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 20% 100%);
+}
+
+.spicetrade-boat::before {
+  position: absolute;
+  bottom: 35px;
+  left: 29px;
+  width: 3px;
+  height: 60px;
+  background: var(--color-ink);
+  content: "";
+}
+
+.spicetrade-boat::after {
+  position: absolute;
+  bottom: 38px;
+  left: 32px;
+  width: 41px;
+  height: 37px;
+  border: 3px solid var(--color-ink);
+  border-radius: 0 28px 0 0;
+  background: var(--color-surface);
+  content: "";
+}
+
+.spicetrade-cart {
+  border-radius: 12px 12px 8px 8px;
+  background: var(--color-sun);
+}
+
+.spicetrade-cart::before,
+.spicetrade-cart::after {
+  position: absolute;
+  bottom: -17px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-teal);
+  content: "";
+}
+
+.spicetrade-cart::before {
+  left: 8px;
+}
+.spicetrade-cart::after {
+  right: 8px;
+}
+
+.spicetrade-wind {
+  z-index: 2;
+  position: absolute;
+  top: 9px;
+  right: 4px;
+  width: 48px;
+  height: 28px;
+  border-top: 5px solid var(--color-ink-subtle);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+
+.spicetrade-wind::before,
+.spicetrade-wind::after {
+  position: absolute;
+  right: -2px;
+  width: 30px;
+  border-top: 5px solid var(--color-ink-subtle);
+  border-radius: 50%;
+  content: "";
+}
+
+.spicetrade-wind::before {
+  top: 9px;
+}
+.spicetrade-wind::after {
+  top: 20px;
+  width: 20px;
+}
+
+.spicetrade-wind-on,
+.spicetrade-wind-on::before,
+.spicetrade-wind-on::after {
+  border-color: var(--color-teal);
+}
+
+.spicetrade-wind-on {
+  animation: spicetrade-push 0.8s ease-in-out infinite alternate;
+}
+
+.spicetrade-status {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  left: 14px;
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.spicetrade-controls,
+.spicetrade-wrap .row.nav {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  justify-content: center;
+}
+
+.spicetrade-controls .btn {
+  min-height: 56px;
+}
+
+.spicetrade-ready,
+.spicetrade-feedback {
+  margin: 0;
+  padding: 12px 16px;
+  border: 3px solid var(--color-teal);
+  border-radius: var(--radius-card);
+  background: var(--color-teal-tint);
+  text-align: center;
+}
+
+.spicetrade-feedback {
+  border-color: var(--color-hint-border);
+  background: var(--color-sun-tint);
+  color: var(--color-hint-ink);
+  font-weight: 800;
+}
+
+@keyframes spicetrade-push {
+  to {
+    transform: translateX(-8px) rotate(-14deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .spicetrade-scene {
+    grid-template-columns: 1fr;
+  }
+
+  .spicetrade-route-line {
+    min-height: 82px;
+    transform: rotate(90deg);
+  }
+
+  .spicetrade-place {
+    min-height: 100px;
+  }
+
+  .spicetrade-status {
+    position: static;
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
 }
