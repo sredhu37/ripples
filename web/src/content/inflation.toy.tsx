@@ -1,8 +1,9 @@
-import { Coin, InlineIcon, Tag } from "../components/icons";
+import { InlineIcon } from "../components/icons";
 import { Slider, Stage } from "../lesson/toolkit";
 import type { Text } from "../lesson/types";
 import type { Lang } from "../progress";
-import { IceCream } from "./inflation.icons";
+import { IceCream, PriceTagShape } from "./inflation.icons";
+import { KitImg } from "./inflation.kit";
 import "./inflation.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
@@ -25,7 +26,11 @@ export interface Setting {
   percent: number;
 }
 
+/** The toy opens with some years gone, so the child sees a change at once. */
 export const START: Setting = { years: 3, percent: 5 };
+
+/** The widget question opens at "now, no rise": 10 coins buy 10 scoops. */
+export const ZERO: Setting = { years: 0, percent: 0 };
 
 const fmt = (tenths: number, lang: Lang) => {
   const s = (tenths / 10).toFixed(1);
@@ -139,12 +144,10 @@ export function TimeMachine({
             </span>
             <strong className="inf-price">
               <InlineIcon size={36}>
-                <Tag />
+                <PriceTagShape />
               </InlineIcon>
               {fmt(tenths, lang)}
-              <InlineIcon size={36}>
-                <Coin />
-              </InlineIcon>
+              <KitImg name="coin" size={36} />
             </strong>
           </div>
           <div>
@@ -165,10 +168,7 @@ export function TimeMachine({
               <span className="sr-only">{srSummary}</span>
               <span className="btn-icons" aria-hidden="true">
                 10
-                <InlineIcon size={30}>
-                  <Coin />
-                </InlineIcon>
-                →{scoops}
+                <KitImg name="coin" size={30} />→{scoops}
                 <InlineIcon size={30}>
                   <IceCream />
                 </InlineIcon>
