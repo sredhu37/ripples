@@ -4,8 +4,9 @@ import {
   BorrowDiagram,
   BrakeDiagram,
   DebtGrowsDiagram,
-  GapDiagram,
+  DeficitDiagram,
   InterestDiagram,
+  PotWishesDiagram,
   WallVsLampDiagram,
 } from "./deficit.diagrams";
 import { DeficitToy } from "./deficit.toy";
@@ -22,6 +23,11 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "deficit",
+  takeaway: T(
+    "A deficit is the gap in one year. All the gaps together are the debt, and the town pays interest on it.",
+    "Ein Defizit ist die Lücke in einem Jahr. Alle Lücken zusammen sind die Schulden, und auf sie zahlt die Stadt Zinsen.",
+    "Deficyt to luka w jednym roku. Wszystkie luki razem to dług, a od niego miasteczko płaci odsetki.",
+  ),
   story: [
     animatedBeat(
       [
@@ -40,14 +46,29 @@ export const lesson: Lesson = {
           "Zusammen kosten sie 12 Münzen. Im Topf fehlen 2 Münzen.",
           "Razem kosztują 12 monet. W garnku brakuje 2 monet.",
         ),
+      ],
+      PotWishesDiagram,
+      "think",
+    ),
+    animatedBeat(
+      [
         T(
-          "When a town spends more than it collects, there is a gap. That gap is a *deficit*.",
-          "Gibt eine Stadt mehr aus, als sie einnimmt, entsteht eine Lücke. Diese Lücke heißt *Defizit*.",
-          "Gdy miasteczko wydaje więcej, niż zbiera, powstaje luka. Ta luka to *deficyt*.",
+          "When a town spends more than it collects, there is a gap.",
+          "Gibt eine Stadt mehr aus, als sie einnimmt, entsteht eine Lücke.",
+          "Gdy miasteczko wydaje więcej, niż zbiera, powstaje luka.",
+        ),
+        T(
+          "That gap has a name. It is a *deficit*.",
+          "Diese Lücke hat einen Namen. Sie heißt *Defizit*.",
+          "Ta luka ma nazwę. To *deficyt*.",
+        ),
+        T(
+          "This year the deficit is 2 coins.",
+          "In diesem Jahr beträgt das Defizit 2 Münzen.",
+          "W tym roku deficyt wynosi 2 monety.",
         ),
       ],
-      GapDiagram,
-      "think",
+      DeficitDiagram,
     ),
     animatedBeat(
       [
@@ -87,9 +108,9 @@ export const lesson: Lesson = {
           "Moss pożycza jeszcze 2 monety. Teraz miasteczko jest winne 4 monety.",
         ),
         T(
-          "Year after year the gaps pile up. All the borrowed coins together are the town's debt.",
-          "Jahr für Jahr wachsen die Lücken. Alle geliehenen Münzen zusammen sind die Schulden der Stadt.",
-          "Rok po roku luki się sumują. Wszystkie pożyczone monety razem to dług miasteczka.",
+          "One year's gap is the deficit. All the gaps together are the debt.",
+          "Die Lücke eines Jahres ist das Defizit. Alle Lücken zusammen sind die Schulden.",
+          "Luka jednego roku to deficyt. Wszystkie luki razem to dług.",
         ),
         T(
           "For a whole country, this pile has a name. It is called the *national debt*.",
@@ -237,14 +258,6 @@ export const lesson: Lesson = {
       options: [
         {
           text: T(
-            "Interest takes coins from the pot every year",
-            "Zinsen nehmen jedes Jahr Münzen aus dem Topf",
-            "Odsetki co roku zabierają monety z garnka",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
             "Schools cost more when a town owes coins",
             "Schulen werden teurer, wenn eine Stadt Schulden hat",
             "Szkoły drożeją, gdy miasteczko ma dług",
@@ -256,6 +269,14 @@ export const lesson: Lesson = {
             "Die Geldgeber nehmen die Schule sofort weg",
             "Pożyczkodawcy od razu zabierają szkołę",
           ),
+        },
+        {
+          text: T(
+            "Interest takes coins from the pot every year",
+            "Zinsen nehmen jedes Jahr Münzen aus dem Topf",
+            "Odsetki co roku zabierają monety z garnka",
+          ),
+          correct: true,
         },
       ],
       hint: T(
@@ -273,9 +294,9 @@ export const lesson: Lesson = {
       ),
       Widget,
       hint: T(
-        "Interest takes 2 coins, so 8 are left. The harbour wall is too much on top.",
-        "Zinsen nehmen 2 Münzen, also bleiben 8. Die Hafenmauer wäre zusätzlich zu viel.",
-        "Odsetki zabierają 2 monety, zostaje 8. Mur w porcie byłby do tego za dużo.",
+        "Interest takes 2 coins, so 8 are left. School and road cost 6. The harbour wall would open a gap again.",
+        "Zinsen nehmen 2 Münzen, also bleiben 8. Schule und Straße kosten 6. Die Hafenmauer würde die Lücke wieder öffnen.",
+        "Odsetki zabierają 2 monety, zostaje 8. Szkoła i droga kosztują 6. Mur w porcie znów otworzyłby lukę.",
       ),
     },
   ],
@@ -286,12 +307,12 @@ export const lesson: Lesson = {
   ),
   realLife: {
     title: T(
-      "India has a law to keep the deficit small",
+      "Germany has a debt brake",
       "Deutschland hat eine Schuldenbremse",
       "Polska ma w konstytucji limit długu",
     ),
     body: T(
-      "In 2003 India passed the FRBM Act. It is a law that asks the government to keep its deficit small. Its rules set a goal of a deficit of 3 percent of GDP, which is all that the country makes in a year.",
+      "Article 115 of the Basic Law contains the debt brake. In normal times the federal government may borrow only very little new money, about 0.35 percent of what the country makes in a year. After a natural disaster the Bundestag may allow more, with a plan to pay it back.",
       "Im Grundgesetz steht in Artikel 115 die Schuldenbremse. Der Bund darf in normalen Zeiten nur sehr wenig neue Kredite aufnehmen, etwa 0,35 Prozent der Wirtschaftsleistung. Bei einer Naturkatastrophe darf der Bundestag mehr erlauben, mit einem Plan zum Zurückzahlen.",
       "Konstytucja Polski zabrania pożyczek, przez które dług publiczny przekroczyłby trzy piąte PKB. PKB to wszystko, co kraj wytwarza w ciągu roku. Zasada jest zapisana w artykule 216.",
     ),
