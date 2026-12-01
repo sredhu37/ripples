@@ -2,11 +2,11 @@ import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
   BeaAloneDiagram,
-  BeaHiresLeoDiagram,
-  EmergencyReserveDiagram,
-  RiskAndWageDiagram,
-  StormyDayQuietDiagram,
-  SunnyDayBusyDiagram,
+  HireLeoDiagram,
+  ReserveDiagram,
+  RiskDiagram,
+  StormDayDiagram,
+  SunnyDayDiagram,
 } from "./hiring.diagrams";
 import { HiringToy } from "./hiring.toy";
 import "./hiring.css";
@@ -23,221 +23,226 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "hiring",
+  takeaway: T(
+    "Bea hires Leo and pays him a wage, even on stormy days. A reserve of saved coins helps her pay it.",
+    "Bea stellt Leo ein und zahlt ihm auch an Sturmtagen ein Gehalt. Eine Rücklage aus gesparten Münzen hilft ihr dabei.",
+    "Bea zatrudnia Leo i płaci mu także w burzowe dni. Rezerwa z odłożonych monet pomaga jej w tym.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Bea's bakery has become very popular in Ripple Town.",
-          "Beas Bäckerei ist in Ripple Town sehr beliebt geworden.",
-          "Piekarnia Bei stała się bardzo popularna w Ripple Town.",
+          "Bea bakes bread in Ripple Town.",
+          "Bea backt Brot in Ripple Town.",
+          "Bea piecze chleb w Ripple Town.",
         ),
         T(
-          "Working alone all day, she can bake only 4 loaves of bread.",
-          "Ganz allein von früh bis spät kann sie täglich nur 4 Laibe Brot backen.",
-          "Pracując sama od świtu do zmierzchu, jest w stanie upiec zaledwie 4 bochenki dziennie.",
+          "Alone, she can bake only 4 loaves a day.",
+          "Allein schafft sie nur 4 Brote am Tag.",
+          "Sama upiecze tylko 4 bochenki dziennie.",
         ),
         T(
-          "A long line of hungry villagers waits outside. But Bea has run out of time and hands.",
-          "Draußen wartet eine lange Schlange, doch Bea fehlen Zeit und helfende Hände.",
-          "Na zewnątrz czeka długa kolejka głodnych mieszkańców, ale Bei brakuje czasu i rąk do pracy.",
+          "A long line of hungry villagers waits.",
+          "Eine lange Schlange hungriger Leute wartet.",
+          "Czeka długa kolejka głodnych mieszkańców.",
         ),
       ],
       BeaAloneDiagram,
     ),
     animatedBeat(
       [
+        T("Bea needs a helper.", "Bea braucht Hilfe.", "Bea potrzebuje pomocnika."),
         T(
-          "Bea decides to *hire* Leo as an assistant baker.",
-          "Bea beschließt, Leo als Gesellen *einzustellen*.",
-          "Bea postanawia *zatrudnić* Leo jako pomocnika piekarza.",
+          "She wants to *hire* Leo. Then Leo works in her bakery.",
+          "Sie will Leo *einstellen*. Dann arbeitet Leo in ihrer Bäckerei.",
+          "Chce *zatrudnić* Leo. Wtedy Leo pracuje w jej piekarni.",
         ),
         T(
-          "Leo kneads the dough and tends the oven. Now the bakery makes 8 loaves a day.",
-          "Weil Leo Teig knetet und den Ofen hütet, schafft die Backstube 8 Brote am Tag.",
-          "Gdy Leo wyrabia ciasto i pilnuje pieca, piekarnia może wyprodukować 8 bochenków dziennie.",
+          "Together they bake 8 loaves a day.",
+          "Zusammen backen sie 8 Brote am Tag.",
+          "Razem pieką 8 bochenków dziennie.",
         ),
         T(
-          "Bea promises to pay Leo a guaranteed *wage* of 5 coins every day.",
-          "Bea verspricht Leo ein garantiertes tägliches *Gehalt* von 5 Münzen für seine Arbeit.",
-          "Bea obiecuje wypłacać Leo gwarantowaną stałą dzienną *płacę* w wysokości 5 monet za jego pracę.",
+          "Bea pays Leo a *wage*: 5 coins every day.",
+          "Bea zahlt Leo ein *Gehalt*: jeden Tag 5 Münzen.",
+          "Bea płaci Leo *płacę*: codziennie 5 monet.",
         ),
       ],
-      BeaHiresLeoDiagram,
+      HireLeoDiagram,
     ),
     animatedBeat(
       [
         T(
-          "On sunny days, villagers fill the square and buy all 8 fresh loaves.",
-          "An sonnigen Tagen füllt sich der Marktplatz und alle 8 frischen Brote werden gekauft.",
-          "W słoneczne dni mieszkańcy wypełniają rynek i kupują wszystkie 8 świeżych bochenków.",
+          "On a sunny day, everyone wants bread.",
+          "An einem Sonnentag will jeder Brot.",
+          "W słoneczny dzień każdy chce chleb.",
         ),
         T(
-          "Bea collects 32 coins in sales.",
-          "Bea nimmt 32 Münzen durch Verkäufe ein.",
-          "Bea zbiera 32 monety ze sprzedaży.",
+          "Bea sells 8 loaves and gets 32 coins.",
+          "Bea verkauft 8 Brote und bekommt 32 Münzen.",
+          "Bea sprzedaje 8 bochenków i dostaje 32 monety.",
         ),
         T(
-          "Bea pays 16 coins for flour and 5 coins for Leo's wage. She keeps 11 coins profit!",
-          "Bea zahlt 16 Münzen für Mehl und 5 Münzen für Leos Lohn. Ihr bleiben 11 Münzen Reingewinn!",
-          "Bea płaci 16 monet za mąkę i 5 monet za płacę Leo. Zostaje jej 11 monet czystego zysku!",
+          "Flour costs 16 coins. Leo's wage is 5. Bea keeps 11 coins!",
+          "Mehl kostet 16 Münzen. Leos Gehalt sind 5. Bea behält 11 Münzen!",
+          "Mąka kosztuje 16 monet. Płaca Leo to 5. Bei zostaje 11 monet!",
         ),
       ],
-      SunnyDayBusyDiagram,
+      SunnyDayDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The next morning, heavy rain and wind storm across the island.",
-          "Am nächsten Morgen fegen schwerer Regen und stürmischer Wind über die Insel.",
-          "Następnego ranka nad wyspę nadciąga ulewny deszcz i porywisty wiatr.",
+          "The next day, a storm comes.",
+          "Am nächsten Tag kommt ein Sturm.",
+          "Następnego dnia przychodzi burza.",
         ),
         T(
-          "Villagers stay indoors by their fireplaces.",
-          "Die Leute bleiben drinnen an ihren gemütlichen Kaminfeuern.",
-          "Mieszkańcy zostają w ciepłych domach przy swoich kominkach.",
+          "Everyone stays home, warm and dry.",
+          "Alle bleiben zu Hause, warm und trocken.",
+          "Wszyscy siedzą w domu, w cieple i suchu.",
         ),
         T(
-          "Bea and Leo only manage to sell 2 loaves of bread all day.",
-          "Bea und Leo verkaufen den ganzen Tag über nur 2 Laibe Brot.",
-          "Bea i Leo przez cały dzień sprzedają tylko 2 bochenki chleba.",
+          "Bea and Leo sell only 2 loaves.",
+          "Bea und Leo verkaufen nur 2 Brote.",
+          "Bea i Leo sprzedają tylko 2 bochenki.",
         ),
       ],
-      StormyDayQuietDiagram,
+      StormDayDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Even though sales were low, Leo worked his full hours in the hot kitchen.",
-          "Obwohl wenig verkauft wurde, hat Leo seine volle Arbeitszeit in der Backstube verbracht.",
-          "Mimo że sprzedaż była znikoma, Leo przepracował pełne godziny w gorącej piekarni.",
+          "Leo still worked all day.",
+          "Leo hat trotzdem den ganzen Tag gearbeitet.",
+          "Leo i tak pracował cały dzień.",
         ),
         T(
-          "A worker is paid for their work, not for how many people walked past.",
-          "Ein Angestellter bekommt Lohn für seine Arbeit, nicht für den Kundenandrang auf der Straße.",
-          "Pracownik otrzymuje wynagrodzenie za wykonaną pracę, a nie za to, ilu przechodniów spacerowało po ulicy.",
+          "Bea sold bread for 8 coins and spent 4 on flour.",
+          "Bea hat Brot für 8 Münzen verkauft und 4 für Mehl ausgegeben.",
+          "Bea sprzedała chleb za 8 monet i wydała 4 na mąkę.",
         ),
         T(
-          "Paying fixed wages when income drops is called business *risk*.",
-          "Feste Löhne zu zahlen, selbst wenn Einnahmen sinken, nennt man unternehmerisches *Risiko*.",
-          "Konieczność wypłaty stałych pensji przy spadku dochodów to *ryzyko gospodarcze* przedsiębiorcy.",
+          "Leo's wage is still 5 coins. Bea ends with 1 coin less.",
+          "Leos Gehalt bleibt 5 Münzen. Bea hat am Ende 1 Münze weniger.",
+          "Płaca Leo nadal wynosi 5 monet. Bea kończy dzień z 1 monetą mniej.",
+        ),
+        T(
+          "Paying a wage on slow days is a *risk*.",
+          "Ein Gehalt auch an ruhigen Tagen zu zahlen, ist ein *Risiko*.",
+          "Wypłacanie płacy w spokojne dni to *ryzyko*.",
         ),
       ],
-      RiskAndWageDiagram,
+      RiskDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Wise business owners prepare for stormy days in advance.",
-          "Kluge Unternehmerinnen und Unternehmer sorgen rechtzeitig für stürmische Tage vor.",
-          "Mądrzy przedsiębiorcy przygotowują się na trudniejsze dni ze sporym wyprzedzeniem.",
+          "On sunny days, Bea puts spare coins in a piggy bank.",
+          "An Sonnentagen legt Bea übrige Münzen ins Sparschwein.",
+          "W słoneczne dni Bea wrzuca zbędne monety do skarbonki.",
         ),
         T(
-          "On busy sunny days, Bea saves a jar of spare coins as an emergency reserve.",
-          "An sonnigen Tagen spart Bea Münzen in einem Notfallglas als Reserve an.",
-          "W pogodne dni Bea odkłada część monet do słoika jako rezerwę awaryjną.",
+          "Savings for slow days are a *reserve*.",
+          "Das Ersparte für ruhige Tage ist eine *Rücklage*.",
+          "Oszczędności na spokojne dni to *rezerwa*.",
         ),
         T(
-          "When storms arrive, she pays Leo's wage safely without fear.",
-          "Wenn Stürme kommen, zahlt sie Leos Lohn sicher und ohne Angst aus der Reserve.",
-          "Gdy nadchodzą burze, wypłaca pensję Leo bez obaw z odłożonych oszczędności.",
+          "On a stormy day, the reserve pays what is missing.",
+          "An einem Sturmtag zahlt die Rücklage, was fehlt.",
+          "W burzowy dzień rezerwa pokrywa to, czego brakuje.",
         ),
       ],
-      EmergencyReserveDiagram,
+      ReserveDiagram,
+      "happy",
     ),
   ],
   toyIntro: T(
-    "Explore how hiring an assistant baker increases production, but brings wage commitments on rainy days!",
-    "Erkunde, wie ein Mitarbeiter die Produktion verdoppelt, aber an Regentagen Lohnrisiken mit sich bringt!",
-    "Sprawdź, jak zatrudnienie pomocnika zwiększa produkcję, lecz niesie zobowiązanie płacowe w deszczowe dni!",
+    "Hire Leo and try a sunny day and a stormy day. Watch Bea's coins!",
+    "Stell Leo ein und probiere einen Sonnentag und einen Sturmtag aus. Schau auf Beas Münzen!",
+    "Zatrudnij Leo i wypróbuj słoneczny i burzowy dzień. Patrz na monety Bei!",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
-      prompt: T(
-        "What is a wage in a business?",
-        "Was ist ein Gehalt in einem Unternehmen?",
-        "Czym jest wynagrodzenie za pracę?",
-      ),
+      prompt: T("What is a wage?", "Was ist ein Gehalt?", "Czym jest płaca?"),
       options: [
-        {
-          text: T(
-            "A guaranteed agreed payment for an employee's working time",
-            "Eine vereinbarte feste Bezahlung für die Arbeitszeit eines Mitarbeiters",
-            "Gwarantowaną, umówioną zapłatą za czas i wysiłek włożony w pracę",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "A gift given only on birthdays",
-            "Ein Geschenk, das es nur zum Geburtstag gibt",
-            "Prezentem wręczanym wyłącznie w dniu urodzin",
-          ),
-        },
         {
           text: T(
             "The price of a bag of flour",
             "Der Preis für einen Sack Mehl",
-            "Ceną worka mąki",
+            "Cena worka mąki",
           ),
+        },
+        {
+          text: T(
+            "Coins Bea pays Leo for his work",
+            "Münzen, die Bea Leo für seine Arbeit zahlt",
+            "Monety, które Bea płaci Leo za pracę",
+          ),
+          correct: true,
+        },
+        {
+          text: T("A present for a birthday", "Ein Geschenk zum Geburtstag", "Prezent na urodziny"),
         },
       ],
       hint: T(
-        "A wage compensates a worker reliably for their labor and time.",
-        "Ein Gehalt entschädigt Beschäftigte verlässlich für Zeit und geleistete Arbeit.",
-        "Wynagrodzenie jest pewną zapłatą dla pracownika za przepracowany czas i wysiłek.",
+        "A wage is what Leo gets for his work, every day Bea agreed.",
+        "Ein Gehalt bekommt Leo für seine Arbeit, so wie Bea es vereinbart hat.",
+        "Płacę Leo dostaje za swoją pracę, tak jak ustaliła z nim Bea.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why does hiring an employee create business risk for the owner?",
-        "Warum bedeutet das Einstellen von Mitarbeitern ein unternehmerisches Risiko?",
-        "Dlaczego zatrudnienie pracownika wiąże się z ryzykiem gospodarczym dla właściciela?",
+        "Why is hiring Leo a risk for Bea?",
+        "Warum ist es für Bea ein Risiko, Leo einzustellen?",
+        "Dlaczego zatrudnienie Leo to dla Bei ryzyko?",
       ),
       options: [
         {
           text: T(
-            "Wages must still be paid even if bad weather causes sales to drop",
-            "Gehälter müssen auch gezahlt werden, wenn schlechtes Wetter den Umsatz drückt",
-            "Wynagrodzenie musi zostać wypłacone nawet wtedy, gdy zła pogoda obniży sprzedaż",
+            "Leo might eat all the bread",
+            "Leo könnte das ganze Brot essen",
+            "Leo mógłby zjeść cały chleb",
+          ),
+        },
+        {
+          text: T(
+            "Two bakers cannot share one oven",
+            "Zwei Bäcker passen nicht an einen Ofen",
+            "Dwóch piekarzy nie zmieści się przy jednym piecu",
+          ),
+        },
+        {
+          text: T(
+            "She pays his wage even when few people buy",
+            "Sie zahlt sein Gehalt, auch wenn kaum jemand kauft",
+            "Płaci mu, nawet gdy prawie nikt nie kupuje",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Ovens stop working when two people enter the room",
-            "Backöfen gehen kaputt, sobald zwei Personen im Raum stehen",
-            "Piec przestaje działać, gdy w pomieszczeniu znajdują się dwie osoby",
-          ),
-        },
-        {
-          text: T(
-            "Employees are not allowed to touch bread",
-            "Mitarbeiter dürfen niemals Brot anfassen",
-            "Pracownikom nie wolno dotykać pieczywa",
-          ),
-        },
       ],
       hint: T(
-        "Wages are a fixed obligation that must be honored regardless of sales fluctuations.",
-        "Gehälter sind feste Pflichten, die unabhängig von Verkaufszahlen erfüllt werden müssen.",
-        "Płaca to stałe zobowiązanie, które należy uregulować niezależnie od wahań utargu.",
+        "On the stormy day Bea sold little, but Leo's 5 coins were still due.",
+        "Am Sturmtag hat Bea wenig verkauft, aber Leos 5 Münzen waren trotzdem fällig.",
+        "W burzowy dzień Bea sprzedała mało, ale 5 monet dla Leo trzeba było zapłacić.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Sales were low in the storm, but Leo worked a full shift. Pay his wage from the reserve jar.",
-        "Am stürmischen Tag war der Verkauf schwach, doch Leo hat voll gearbeitet. Zahle Leos garantierten Lohn aus der Rücklage.",
-        "W burzowy dzień sprzedaż była niska, ale Leo przepracował całą zmianę. Wypłać gwarantowaną płacę Leo z rezerwy.",
+        "Stormy day: Leo needs 5 coins. Add the missing coins from the piggy bank, then press Check.",
+        "Sturmtag: Leo braucht 5 Münzen. Nimm die fehlenden Münzen aus dem Sparschwein und tippe auf Prüfen.",
+        "Burzowy dzień: Leo potrzebuje 5 monet. Dodaj brakujące monety ze skarbonki i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Tap the button to pay Leo his guaranteed 5 coins wage from the reserve and press Check.",
-        "Tippe auf den Knopf, um Leos garantierten Lohn aus der Rücklage zu zahlen, und drücke Prüfen.",
-        "Naciśnij przycisk, aby wypłacić Leo 5 monet gwarantowanej pensji z rezerwy, a następnie kliknij Sprawdź.",
+        "Today's sales left 4 coins. Leo needs 5, so the piggy bank adds 1 coin.",
+        "Vom Verkauf sind 4 Münzen übrig. Leo braucht 5, also gibt das Sparschwein 1 Münze dazu.",
+        "Ze sprzedaży zostały 4 monety. Leo potrzebuje 5, więc skarbonka dokłada 1 monetę.",
       ),
     },
   ],
