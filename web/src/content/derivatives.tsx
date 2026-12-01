@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  DroughtWithContractDiagram,
-  EurexExchangeDiagram,
-  FloodWithContractDiagram,
-  HandshakeContractDiagram,
-  SpringWorriesDiagram,
+  BeaWorryDiagram,
+  DroughtDiagram,
+  FloodDiagram,
+  HedgingDiagram,
+  MayaWorryDiagram,
+  PromiseDiagram,
 } from "./derivatives.diagrams";
 import { DerivativesToy } from "./derivatives.toy";
 
@@ -16,231 +17,258 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <DerivativesToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <DerivativesToy lang={lang} mode="quiz" onCheck={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "derivatives",
+  takeaway: T(
+    "A derivative is a promise about a price, made early. Maya and Bea knew their price in spring, so the weather could not hurt them.",
+    "Ein Derivat ist ein früh gegebenes Versprechen über einen Preis. Maya und Bea kannten ihren Preis schon im Frühling, das Wetter konnte ihnen nichts anhaben.",
+    "Instrument pochodny to obietnica o cenie, dana z wyprzedzeniem. Maya i Bea znały swoją cenę już wiosną, więc pogoda nie mogła im zaszkodzić.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In spring, Farmer Maya spends one hundred and fifty coins planting fifty sacks of wheat.",
-          "Im Frühling investiert Bäuerin Maya einhundertfünfzig Münzen, um fünfzig Säcke Weizen anzubauen.",
-          "Wiosną rolniczka Maya wydaje sto pięćdziesiąt monet na zasianie pola, by zebrać pięćdziesiąt worków pszenicy.",
+          "Maya is a farmer. In spring she plants wheat.",
+          "Maya ist Bäuerin. Im Frühling sät sie Weizen.",
+          "Maya jest rolniczką. Wiosną sieje pszenicę.",
         ),
         T(
-          "Each sack costs Maya three coins in tractor fuel, seeds, and field labor.",
-          "Jeder Sack kostet Maya drei Münzen an Treibstoff, Saatgut und Feldarbeit.",
-          "Każdy worek kosztuje Mayę trzy monety w postaci paliwa, nasion i ciężkiej pracy.",
+          "Growing one sack of wheat costs her three coins.",
+          "Einen Sack Weizen anzubauen kostet sie drei Münzen.",
+          "Wyhodowanie jednego worka pszenicy kosztuje ją trzy monety.",
         ),
         T(
-          "Maya worries about autumn floods elsewhere. They could flood the market and crash wheat to one coin.",
-          "Maya sorgt sich vor Überschwemmungen anderswo. Sie könnten den Markt fluten und den Preis auf eine Münze drücken.",
-          "Maya boi się urodzaju lub powodzi w innych krainach. Rynek zaleje tanie ziarno, a cena spadnie do jednej monety.",
-        ),
-        T(
-          "Meanwhile, Baker Bea fears summer heatwaves will spike wheat to eight coins, ruining her bakery.",
-          "Gleichzeitig fürchtet Bäckerin Bea eine Hitzewelle. Die könnte den Weizen auf acht Münzen treiben und ihre Bäckerei ruinieren.",
-          "Tymczasem piekarka Bea obawia się letniej suszy. Pszenica mogłaby zdrożeć do ośmiu monet i zrujnować jej piekarnię.",
+          "But in autumn, wheat might be cheap. Then Maya gets less than she spent.",
+          "Aber im Herbst könnte Weizen billig sein. Dann bekommt Maya weniger, als sie ausgegeben hat.",
+          "Ale jesienią pszenica może być tania. Wtedy Maya dostanie mniej, niż wydała.",
         ),
       ],
-      SpringWorriesDiagram,
+      MayaWorryDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Maya and Bea meet at the harbor table in spring, before any seed sprouts.",
-          "Maya und Bea treffen sich im Frühling am Hafentisch, noch bevor ein einziger Halm sprießt.",
-          "Maya i Bea spotykają się wiosną przy portowym stole, zanim cokolwiek wykiełkuje.",
+          "Bea is a baker. Her job is to bake bread.",
+          "Bea ist Bäckerin. Ihr Job ist es, Brot zu backen.",
+          "Bea jest piekarką. Jej praca to pieczenie chleba.",
         ),
         T(
-          "They sign an agreement: in autumn, Maya will deliver fifty sacks at four coins each.",
-          "Sie unterzeichnen einen Vertrag: Im Herbst liefert Maya fünfzig Säcke für je vier Münzen.",
-          "Podpisują porozumienie: jesienią Maya dostarczy pięćdziesiąt worków mąki po cztery monety za każdy.",
+          "She needs flour, and flour is made from wheat.",
+          "Sie braucht Mehl, und Mehl wird aus Weizen gemacht.",
+          "Potrzebuje mąki, a mąka powstaje z pszenicy.",
         ),
         T(
-          "Bea promises to buy all fifty sacks at exactly four coins, whatever the weather does.",
-          "Bea verspricht, alle fünfzig Säcke für genau vier Münzen zu kaufen, bei jedem Wetter.",
-          "Bea zobowiązuje się kupić wszystkie pięćdziesiąt worków dokładnie po cztery monety, bez względu na pogodę.",
-        ),
-        T(
-          "This contract is a *derivative*, derived from real wheat, designed for *hedging* risk.",
-          "Dieser Vertrag ist ein *Derivat*, abgeleitet von echtem Weizen, geschaffen zur *Absicherung* von Risiken.",
-          "Ten kontrakt to *instrument pochodny (derywatyw)* powiązany z pszenicą, służący do *zabezpieczenia ryzyka (hedgingu)*.",
+          "But in autumn, wheat might be very expensive. Then baking bread costs too much.",
+          "Aber im Herbst könnte Weizen sehr teuer sein. Dann lohnt sich das Backen nicht mehr.",
+          "Ale jesienią pszenica może być bardzo droga. Wtedy pieczenie chleba przestaje się opłacać.",
         ),
       ],
-      HandshakeContractDiagram,
+      BeaWorryDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Autumn arrives with a harsh continent-wide drought that burns distant crops.",
-          "Der Herbst kommt mit einer harten Dürre, die Ernten auf dem Kontinent verbrennt.",
-          "Jesień przynosi dotkliwą suszę na całym kontynencie, która niszczy zbiory na polach.",
+          "In spring, Maya and Bea sit down together at one table.",
+          "Im Frühling setzen sich Maya und Bea an einen Tisch.",
+          "Wiosną Maya i Bea siadają razem przy jednym stole.",
         ),
         T(
-          "On the open market, wheat prices shoot up to eight coins per sack.",
-          "Auf dem freien Markt schießt der Weizenpreis auf acht Münzen pro Sack hinauf.",
-          "Na wolnym rynku ceny pszenicy natychmiast szybują w górę do ośmiu monet za worek.",
+          "They make a promise: in autumn, Maya brings fifty sacks of wheat.",
+          "Sie geben sich ein Versprechen: Im Herbst bringt Maya fünfzig Säcke Weizen.",
+          "Obiecują sobie: jesienią Maya przyniesie pięćdziesiąt worków pszenicy.",
         ),
         T(
-          "Other bakeries panic and close their ovens because flour is far too expensive.",
-          "Andere Bäckereien geraten in Panik und schließen ihre Öfen, weil Mehl unbezahlbar ist.",
-          "Inne piekarnie wpadają w panikę i wygaszają piece, bo mąka stała się za droga.",
+          "Bea will pay four coins for each sack, whatever the weather does.",
+          "Bea zahlt für jeden Sack vier Münzen, egal wie das Wetter wird.",
+          "Bea zapłaci cztery monety za każdy worek, bez względu na pogodę.",
         ),
         T(
-          "Bea smiles and shows her signed contract. She buys flour at four coins to bake school bread.",
-          "Bea lächelt und zeigt ihren Vertrag. Sie kauft Mehl zu vier Münzen und backt Schulbrote.",
-          "Bea uśmiecha się i pokazuje podpisany kontrakt. Kupuje mąkę po cztery monety i piecze chleb dla szkół.",
+          "This promise is a contract. It is called a *derivative*.",
+          "Dieses Versprechen ist ein Vertrag. Er heißt *Derivat*.",
+          "Ta obietnica to umowa. Nazywa się *instrument pochodny*.",
+        ),
+        T(
+          "Its value comes from real wheat.",
+          "Sein Wert kommt vom echten Weizen.",
+          "Jego wartość pochodzi od prawdziwej pszenicy.",
         ),
       ],
-      DroughtWithContractDiagram,
+      PromiseDiagram,
     ),
     animatedBeat(
       [
         T(
-          "What if the season had brought super floods instead?",
-          "Was aber, wenn die Jahreszeit stattdessen Riesenüberflutungen gebracht hätte?",
-          "A co, gdyby ten rok przyniósł gwałtowne ulewy i załamanie cen?",
+          "In autumn, a drought dries up wheat fields everywhere.",
+          "Im Herbst trocknet eine Dürre überall die Weizenfelder aus.",
+          "Jesienią susza wysusza pola pszenicy wszędzie wokół.",
         ),
         T(
-          "Open market prices would have plunged to one coin per sack.",
-          "Die freien Marktpreise wären auf eine einzige Münze pro Sack abgestürzt.",
-          "Ceny na wolnym rynku spadłyby do zaledwie jednej monety za worek.",
+          "Wheat is rare now. On the open market, a sack costs eight coins.",
+          "Weizen ist jetzt knapp. Auf dem freien Markt kostet ein Sack acht Münzen.",
+          "Pszenicy jest mało. Na wolnym rynku worek kosztuje osiem monet.",
         ),
         T(
-          "Unprotected farmers would have lost two coins per sack and faced bankruptcy.",
-          "Ungeschützte Bauern hätten zwei Münzen pro Sack verloren und wären pleitegegangen.",
-          "Niezabezpieczeni rolnicy straciliby po dwie monety na każdym worku i zbankrutowali.",
+          "Other bakers cannot pay that. They switch off their ovens.",
+          "Andere Bäcker können das nicht bezahlen. Sie schalten ihre Öfen aus.",
+          "Inni piekarze nie mogą tyle zapłacić. Wyłączają piece.",
         ),
         T(
-          "With the price lock contract, Maya still delivers at four coins. She earns her honest one-coin profit.",
-          "Mit dem Festpreisvertrag liefert Maya zu vier Münzen und sichert ihren ehrlichen Gewinn.",
-          "Dzięki kontraktowi blokującemu cenę Maya sprzedaje pszenicę po cztery monety i zachowuje swój uczciwy zysk.",
+          "Bea shows her promise. She pays only four coins and keeps baking.",
+          "Bea zeigt ihr Versprechen. Sie zahlt nur vier Münzen und backt weiter.",
+          "Bea pokazuje swoją obietnicę. Płaci tylko cztery monety i piecze dalej.",
         ),
       ],
-      FloodWithContractDiagram,
+      DroughtDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Around the globe, airlines, coffee roasters, and power grids use derivatives daily.",
-          "Weltweit nutzen Fluggesellschaften, Kaffeeröster und Stromnetze täglich Derivate.",
-          "Na całym świecie linie lotnicze, palarnie kawy i sieci energetyczne codziennie używają instrumentów pochodnych.",
+          "Next year, the harvest is huge. There is wheat everywhere.",
+          "Im nächsten Jahr ist die Ernte riesig. Es gibt überall Weizen.",
+          "W następnym roku zbiory są ogromne. Pszenicy jest pod dostatkiem.",
         ),
         T(
-          "Lufthansa locks jet fuel prices months ahead so holiday ticket prices stay predictable.",
-          "Die Lufthansa sichert Treibstoffpreise Monate im Voraus, damit Urlaubsflüge planbar bleiben.",
-          "Linie lotnicze blokują ceny paliwa lotniczego na wiele miesięcy w przód. Dzięki temu ceny biletów wakacyjnych są stabilne.",
+          "On the open market, a sack costs only one coin.",
+          "Auf dem freien Markt kostet ein Sack nur eine Münze.",
+          "Na wolnym rynku worek kosztuje tylko jedną monetę.",
         ),
         T(
-          "Derivatives help real businesses protect jobs and keep production running smoothly.",
-          "Derivate helfen echten Unternehmen, Arbeitsplätze zu sichern und verlässlich zu wirtschaften.",
-          "Instrumenty pochodne pomagają prawdziwym firmom chronić miejsca pracy i bezpiecznie planować produkcję.",
+          "Other farmers lose coins, because growing a sack cost three.",
+          "Andere Bauern verlieren Münzen, denn ein Sack hat sie drei gekostet.",
+          "Inni rolnicy tracą monety, bo wyhodowanie worka kosztowało ich trzy.",
         ),
         T(
-          "Used prudently for hedging, they turn wild storms into calm, steady waters.",
-          "Klug zur Absicherung eingesetzt, verwandeln sie stürmische Wogen in ruhiges Fahrwasser.",
-          "Używane rozważnie do zabezpieczania ryzyka, zamieniają rynkowe sztormy w spokojne wody.",
+          "Maya still gets four coins from Bea. One coin is left over for each sack.",
+          "Maya bekommt von Bea trotzdem vier Münzen. Für jeden Sack bleibt ihr eine Münze übrig.",
+          "Maya i tak dostaje od Bei cztery monety. Na każdym worku zostaje jej jedna moneta.",
         ),
       ],
-      EurexExchangeDiagram,
+      FloodDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Sometimes the open market would have paid one of them more.",
+          "Manchmal hätte der freie Markt einer von beiden mehr gebracht.",
+          "Czasem wolny rynek byłby lepszy dla jednej z nich.",
+        ),
+        T(
+          "But in spring, both knew their price and could plan.",
+          "Aber schon im Frühling kannten beide ihren Preis und konnten planen.",
+          "Ale już wiosną obie znały swoją cenę i mogły planować.",
+        ),
+        T(
+          "Protecting yourself from price jumps like this is called *hedging*.",
+          "Sich so vor Preissprüngen zu schützen, heißt *Hedging*.",
+          "Ochrona przed skokami cen w ten sposób nazywa się *hedging*.",
+        ),
+        T(
+          "Airlines do it too. They lock in fuel prices months before flights.",
+          "Fluggesellschaften machen das auch. Sie sichern Spritpreise Monate vor dem Flug.",
+          "Linie lotnicze robią to samo. Ustalają cenę paliwa na wiele miesięcy przed lotem.",
+        ),
+      ],
+      HedgingDiagram,
     ),
   ],
   toyIntro: T(
-    "Switch between gambling on weather and using the price lock shield to protect farm and bakery.",
-    "Wechsle zwischen Wetter-Poker und dem Preisschild, um Hof und Bäckerei abzusichern.",
-    "Przełączaj między ryzykiem pogodowym a tarczą cenową, aby zabezpieczyć gospodarstwo i piekarnię.",
+    "Pick the weather. Then switch Maya and Bea's promise on or off and watch their coins.",
+    "Such das Wetter aus. Schalte dann das Versprechen von Maya und Bea ein oder aus und schau auf ihre Münzen.",
+    "Wybierz pogodę. Potem włącz albo wyłącz obietnicę Mayi i Bei i patrz na ich monety.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why do producers like farmers and bakeries use price lock contracts (derivatives)?",
-        "Warum nutzen Betriebe wie Bauernhöfe und Bäckereien Festpreisverträge (Derivate)?",
-        "Dlaczego przedsiębiorstwa, takie jak rolnicy i piekarnie, zawierają kontrakty blokujące cenę (derywatywy)?",
+        "Why do Maya and Bea make their promise in spring?",
+        "Warum geben sich Maya und Bea ihr Versprechen schon im Frühling?",
+        "Dlaczego Maya i Bea składają obietnicę już wiosną?",
       ),
       options: [
         {
           text: T(
-            "To hedge against unexpected price swings and protect their businesses from losses",
-            "Um sich gegen unvorhersehbare Preisschwankungen abzusichern und Verluste zu vermeiden",
-            "Aby zabezpieczyć się przed niespodziewanymi wahaniami cen i ochronić firmę przed stratami",
+            "So the wheat grows faster in summer",
+            "Damit der Weizen im Sommer schneller wächst",
+            "Żeby pszenica rosła szybciej latem",
+          ),
+        },
+        {
+          text: T(
+            "So both know the price before the harvest",
+            "Damit beide den Preis vor der Ernte kennen",
+            "Żeby obie znały cenę przed żniwami",
           ),
           correct: true,
         },
         {
           text: T(
-            "To make the wheat harvest turn into glitter and gold",
-            "Damit die Weizenernte zu Glitzer und Gold wird",
-            "Aby zbiory pszenicy zamieniły się w złoty brokat",
-          ),
-        },
-        {
-          text: T(
-            "To avoid having to bake bread ever again",
-            "Um nie wieder Brot backen zu müssen",
-            "Aby nikt już nigdy nie musiał piec chleba",
+            "So Bea gets all the wheat for free",
+            "Damit Bea den ganzen Weizen umsonst bekommt",
+            "Żeby Bea dostała całą pszenicę za darmo",
           ),
         },
       ],
       hint: T(
-        "Hedging locks in certainty so bad weather does not bankrupt the business.",
-        "Absicherung schafft Planbarkeit, damit schlechtes Wetter nicht in die Pleite führt.",
-        "Hedging daje pewność i stabilność, dzięki czemu zła pogoda nie doprowadzi firmy do upadłości.",
+        "They agree on four coins early. Then neither one has to fear the autumn price.",
+        "Sie einigen sich früh auf vier Münzen. Dann muss keine den Herbstpreis fürchten.",
+        "Umawiają się wcześnie na cztery monety. Wtedy żadna nie musi bać się jesiennej ceny.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What does the term 'derivative' mean?",
-        "Was bedeutet der Begriff 'Derivat'?",
-        "Co oznacza pojęcie 'instrument pochodny' (derywatyw)?",
+        "Where does the value of a derivative come from?",
+        "Woher kommt der Wert eines Derivats?",
+        "Skąd bierze się wartość instrumentu pochodnego?",
       ),
       options: [
         {
           text: T(
-            "A contract whose value comes from a real thing, like wheat or fuel",
-            "Ein Vertrag, dessen Wert von einem realen Basiswert wie Weizen oder Treibstoff abhängt",
-            "Umowa finansowa, której wartość pochodzi od rzeczywistego dobra, takiego jak pszenica czy paliwo",
+            "From the colour of the contract paper",
+            "Von der Farbe des Vertragspapiers",
+            "Z koloru papieru, na którym jest umowa",
+          ),
+        },
+        {
+          text: T(
+            "From how many ovens the town has",
+            "Davon, wie viele Backöfen es im Ort gibt",
+            "Z tego, ile pieców jest w mieście",
+          ),
+        },
+        {
+          text: T(
+            "From a real thing, like wheat or fuel",
+            "Von etwas Echtem, wie Weizen oder Treibstoff",
+            "Z czegoś prawdziwego, jak pszenica czy paliwo",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "A special type of tractor with twelve giant wheels",
-            "Ein spezieller Traktor mit zwölf riesigen Rädern",
-            "Specjalny typ traktora z dwunastoma wielkimi kołami",
-          ),
-        },
-        {
-          text: T(
-            "A secret cooking recipe found in ancient caves",
-            "Ein geheimes Kochrezept, das in alten Höhlen gefunden wurde",
-            "Sekretny przepis kucharski odnaleziony w starożytnych jaskiniach",
-          ),
-        },
       ],
       hint: T(
-        "The value of Maya's contract comes from the real sacks of wheat delivered in autumn.",
-        "Der Wert von Mayas Vertrag stammt von den echten Säcken Weizen im Herbst.",
-        "Wartość umowy Mayi i Bei wynika z realnych worków pszenicy dostarczanych jesienią.",
+        "Maya and Bea's promise is about real wheat and its price.",
+        "Das Versprechen von Maya und Bea handelt von echtem Weizen und seinem Preis.",
+        "Obietnica Mayi i Bei dotyczy prawdziwej pszenicy i jej ceny.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "A severe drought drove open market wheat to 8 coins. Activate the 4-Coin Price Lock Shield to honor the contract.",
-        "Eine Dürre treibt Weizen auf 8 Münzen. Aktiviere das 4-Münzen-Preisschild, um den Vertrag einzuhalten.",
-        "Gwałtowna susza wywindowała cenę pszenicy do 8 monet. Włącz Tarczę Cenową 4 Monet, by zrealizować kontrakt.",
+        "A drought pushed wheat to eight coins. Switch the promise on so Bea pays four, then check.",
+        "Eine Dürre treibt Weizen auf acht Münzen. Schalte das Versprechen ein, damit Bea vier zahlt, und prüfe.",
+        "Susza podniosła cenę pszenicy do ośmiu monet. Włącz obietnicę, żeby Bea płaciła cztery, i sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click the 4-Coin Price Lock Shield button and tap check.",
-        "Klicke auf das 4-Münzen-Preisschild und tippe auf prüfen.",
-        "Kliknij przycisk Tarczy Cenowej 4 Monet i naciśnij Sprawdź.",
+        "The promise is still off, so Bea pays the market price. Press the promise button, then check again.",
+        "Das Versprechen ist noch aus, also zahlt Bea den Marktpreis. Tippe auf den Versprechen-Knopf und prüfe noch einmal.",
+        "Obietnica jest wyłączona, więc Bea płaci cenę rynkową. Naciśnij przycisk obietnicy i sprawdź jeszcze raz.",
       ),
     },
   ],
