@@ -54,9 +54,9 @@ export const stoneCopy: Record<string, StoneCopy> = {
   },
   stocksvsbonds: {
     place: {
-      en: "Coral's Ship",
-      de: "Corals Schiff",
-      pl: "Statek Coral",
+      en: "Sam's Boat",
+      de: "Sams Boot",
+      pl: "Łódź Sama",
     },
   },
   derivatives: {

@@ -1,407 +1,328 @@
+import type { ReactNode } from "react";
+import { Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import coin from "../kit/objects/coin.svg";
+import coinGone from "../kit/objects/coin-gone.svg";
+import coins from "../kit/objects/coins.svg";
+import piggy from "../kit/objects/piggy-bank.svg";
 
-export function ExpeditionShipDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Statek ekspedycyjny w doku"
-      : lang === "de"
-        ? "Expeditionsschiff im Dock"
-        : "Expedition Ship In Dock";
-  const subtext =
-    lang === "pl"
-      ? "Wyprawa: akcje i obligacje"
-      : lang === "de"
-        ? "Seereise: Aktien & Anleihen"
-        : "Voyage: Stocks & Bonds";
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
 
+const INK = "var(--color-ink)";
+const TEAL = "var(--color-teal)";
+
+/** Warm backdrop with the sea in the middle. */
+export function Harbor({ children, sea = true }: { children?: ReactNode; sea?: boolean }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <defs>
-        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#0369a1" />
-        </linearGradient>
-      </defs>
-      <rect x="0" y="140" width="400" height="100" fill="url(#seaGrad)" />
-      {/* Ship */}
+    <>
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-sun-tint)" />
+      {sea && (
+        <>
+          <rect x="225" y="176" width="190" height="52" rx="26" fill="var(--color-river-light)" />
+          <path
+            d="M243 200 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"
+            fill="none"
+            stroke="var(--color-sea)"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+      {children}
+    </>
+  );
+}
+
+/** Sam's little boat: flat shapes with the kit's ink outline. */
+export function Boat({ pop = true }: { pop?: boolean }) {
+  const body = (
+    <g>
+      <line x1="290" y1="88" x2="290" y2="152" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <polygon
+        points="296,92 346,128 296,128"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
       <path
-        d="M100 130 L280 130 L250 170 L130 170 Z"
-        fill="#78350f"
-        stroke="#451a03"
-        strokeWidth="3"
+        d="M255 150 H385 L362 196 H278 Z"
+        fill="var(--color-accent)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
       />
-      <line x1="180" y1="50" x2="180" y2="130" stroke="#451a03" strokeWidth="4" />
-      <polygon points="180,60 250,90 180,120" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-      {/* Captain Coral */}
-      <circle cx="210" cy="115" r="12" fill="#fbbf24" />
-      {step >= 2 && (
-        <text x="200" y="210" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#f8fafc">
-          {subtext}
-        </text>
-      )}
-    </svg>
+      <path
+        d="M262 164 H378"
+        stroke="var(--color-accent-shadow)"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+  return pop ? <Pop>{body}</Pop> : body;
+}
+
+function Count({ x, y, n }: { x: number; y: number; n: number | string }) {
+  return (
+    <text className="diagram-name" x={x} y={y} textAnchor="middle">
+      {n}
+    </text>
   );
 }
 
-export function EquityVsDebtDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Porównanie kapitału własnego i dłużnego"
-      : lang === "de"
-        ? "Eigenkapital vs Fremdkapital"
-        : "Equity vs Debt Comparison";
-  const title =
-    lang === "pl"
-      ? "Dwa sposoby sfinansowania statku"
-      : lang === "de"
-        ? "Zwei Wege zur Finanzierung"
-        : "Two Ways to Fund";
-
-  const finnTitle =
-    lang === "pl"
-      ? "Finn: Akcje (Własność)"
-      : lang === "de"
-        ? "Finn: Aktie (Eigenkapital)"
-        : "Finn: Stock (Equity)";
-  const finnDesc =
-    lang === "pl"
-      ? "Współwłaściciel statku"
-      : lang === "de"
-        ? "Miteigentümer des Schiffes"
-        : "Co-owner of the ship";
-  const finnUpside =
-    lang === "pl"
-      ? "Nieograniczony zysk"
-      : lang === "de"
-        ? "Unbegrenzte Gewinnchancen"
-        : "Unlimited Upside";
-
-  const beaTitle =
-    lang === "pl"
-      ? "Bea: Obligacja (Dług)"
-      : lang === "de"
-        ? "Bea: Anleihe (Fremdkapital)"
-        : "Bea: Bond (Debt)";
-  const beaDesc =
-    lang === "pl"
-      ? "Pożyczkodawca wyprawy"
-      : lang === "de"
-        ? "Geldgeberin der Reise"
-        : "Lender to the voyage";
-  const beaCoupon =
-    lang === "pl"
-      ? "Stały kupon: 5 monet"
-      : lang === "de"
-        ? "Fester 5-Münzen-Kupon"
-        : "Fixed 5c Coupon";
-
-  const subtext =
-    lang === "pl"
-      ? "Finn: udział. Bea: obietnica"
-      : lang === "de"
-        ? "Finn: Anteil. Bea: Zusage"
-        : "Finn: share. Bea: promise";
-
+/** A little heap of coins with a number under it. `x` is its centre. */
+function Heap({ x, y = 96, n, big = false }: { x: number; y?: number; n: number; big?: boolean }) {
+  const w = big ? 92 : 72;
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f172a">
-        {title}
-      </text>
-      {/* Stock (Finn) */}
-      <rect
-        x="65"
-        y="90"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#ffedd5"
-        stroke="#ea580c"
-        strokeWidth="2"
-      />
-      <text x="125" y="115" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#c2410c">
-        {finnTitle}
-      </text>
-      <text x="125" y="132" textAnchor="middle" fontSize="10" fill="#9a3412">
-        {finnDesc}
-      </text>
-      <text x="125" y="148" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#c2410c">
-        {finnUpside}
-      </text>
-      {/* Bond (Bea) */}
-      <rect
-        x="215"
-        y="90"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#e0f2fe"
-        stroke="#0284c7"
-        strokeWidth="2"
-      />
-      <text x="275" y="115" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0369a1">
-        {beaTitle}
-      </text>
-      <text x="275" y="132" textAnchor="middle" fontSize="10" fill="#075985">
-        {beaDesc}
-      </text>
-      <text x="275" y="148" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0369a1">
-        {beaCoupon}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fill="#475569">
-          {subtext}
-        </text>
-      )}
-    </svg>
+    <Pop>
+      <image href={coins} x={x - w / 2} y={y} width={w} height={w * 0.75} />
+      <Count x={x} y={y + w * 0.75 + 26} n={n} />
+    </Pop>
   );
 }
 
-export function GrandTreasureDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Wielki skarb wyprawy"
-      : lang === "de"
-        ? "Großer Schatz-Erfolg"
-        : "Grand Treasure Outcome";
-  const title =
-    lang === "pl"
-      ? "Skarb: przywieziono 100 monet!"
-      : lang === "de"
-        ? "Schatz: 100 Münzen erlöst!"
-        : "Treasure: 100 Coins Back!";
-  const finnRole =
-    lang === "pl"
-      ? "Finn (Akcjonariusz)"
-      : lang === "de"
-        ? "Finn (Aktionär)"
-        : "Finn (Stockholder)";
-  const finnPayout = lang === "pl" ? "95 monet!" : lang === "de" ? "95 Münzen!" : "95 Coins!";
-  const beaRole =
-    lang === "pl"
-      ? "Bea (Obligatariuszka)"
-      : lang === "de"
-        ? "Bea (Anleihehalterin)"
-        : "Bea (Bondholder)";
-  const beaPayout = lang === "pl" ? "5 monet" : lang === "de" ? "5 Münzen" : "5 Coins";
-  const subtext =
-    lang === "pl"
-      ? "Akcjonariusze dostają olbrzymie zyski"
-      : lang === "de"
-        ? "Aktionäre bekommen riesige Gewinne"
-        : "Stockholders get big profits";
-
+function One({
+  x,
+  y = 110,
+  n,
+  gone = false,
+}: {
+  x: number;
+  y?: number;
+  n: number;
+  gone?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fde68a"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#92400e">
-        {title}
-      </text>
-      <g transform="translate(60, 85)">
-        <rect
-          x="0"
-          y="0"
-          width="130"
-          height="65"
-          rx="6"
-          fill="#dcfce7"
-          stroke="#15803d"
-          strokeWidth="2"
-        />
-        <text x="65" y="24" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#15803d">
-          {finnRole}
-        </text>
-        <text x="65" y="48" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#166534">
-          {finnPayout}
-        </text>
-
-        <rect
-          x="150"
-          y="0"
-          width="130"
-          height="65"
-          rx="6"
-          fill="#e0f2fe"
-          stroke="#0284c7"
-          strokeWidth="2"
-        />
-        <text x="215" y="24" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0369a1">
-          {beaRole}
-        </text>
-        <text x="215" y="48" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#0369a1">
-          {beaPayout}
-        </text>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#15803d">
-          {subtext}
-        </text>
-      )}
-    </svg>
+    <Pop>
+      <image href={gone ? coinGone : coin} x={x - 22} y={y} width="44" height="44" />
+      <Count x={x} y={y + 76} n={n} />
+    </Pop>
   );
 }
 
-export function ShipwreckPriorityDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Kolejność zaspokajania roszczeń po katastrofie"
-      : lang === "de"
-        ? "Gläubigervorrang bei Havarie"
-        : "Creditor Priority in Scrape";
-  const title =
-    lang === "pl"
-      ? "Katastrofa: tylko 4 monety!"
-      : lang === "de"
-        ? "Schiffbruch: Nur 4 Münzen!"
-        : "Shipwreck: Only 4 Coins!";
-  const finnRole =
-    lang === "pl"
-      ? "Finn (Akcjonariusz)"
-      : lang === "de"
-        ? "Finn (Aktionär)"
-        : "Finn (Stockholder)";
-  const finnPayout = lang === "pl" ? "0 monet" : lang === "de" ? "0 Münzen" : "0 Coins";
-  const beaRole =
-    lang === "pl"
-      ? "Bea (Obligatariuszka)"
-      : lang === "de"
-        ? "Bea (Anleihehalterin)"
-        : "Bea (Bondholder)";
-  const beaPayout = lang === "pl" ? "4 monety" : lang === "de" ? "4 Münzen" : "4 Coins";
-  const subtext =
-    lang === "pl"
-      ? "Wierzyciele dostają pieniądze pierwsi"
-      : lang === "de"
-        ? "Gläubiger werden zuerst bezahlt"
-        : "Lenders are paid first";
+const LEFT_GAP = 212;
+const RIGHT_GAP = 428;
 
+export function BoatDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#fef2f2"
-        stroke="#fca5a5"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#991b1b">
-        {title}
-      </text>
-      <g transform="translate(60, 85)">
-        <rect
-          x="0"
-          y="0"
-          width="130"
-          height="65"
-          rx="6"
-          fill="#fee2e2"
-          stroke="#ef4444"
-          strokeWidth="2"
-        />
-        <text x="65" y="24" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#991b1b">
-          {finnRole}
-        </text>
-        <text x="65" y="48" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#b91c1c">
-          {finnPayout}
-        </text>
-
-        <rect
-          x="150"
-          y="0"
-          width="130"
-          height="65"
-          rx="6"
-          fill="#e0f2fe"
-          stroke="#0284c7"
-          strokeWidth="2"
-        />
-        <text x="215" y="24" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0369a1">
-          {beaRole}
-        </text>
-        <text x="215" y="48" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#0369a1">
-          {beaPayout}
-        </text>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#dc2626">
-          {subtext}
-        </text>
-      )}
-    </svg>
+    <DiagramCanvas label={text(lang, "Sam and his boat", "Sam und sein Boot", "Sam i jego łódź")}>
+      <Harbor>
+        {step >= 1 && <Boat />}
+        {step >= 1 && <Villager who="Sam" x={25} y={50} size={150} mood="think" />}
+        {step >= 2 && (
+          <Pop x={LEFT_GAP - 36} y={86}>
+            <image href={coins} width="72" height="54" />
+            <text className="diagram-name" x="36" y="90" textAnchor="middle">
+              ?
+            </text>
+          </Pop>
+        )}
+        {step >= 3 && <Villager who="Finn" x={415} y={80} size={120} />}
+        {step >= 3 && <Villager who="Bea" x={500} y={80} size={120} />}
+      </Harbor>
+    </DiagramCanvas>
   );
 }
 
-export function PortfolioBalanceDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Zrównoważony portfel"
-      : lang === "de"
-        ? "Ausgewogenes Portfolio"
-        : "Balanced Portfolio";
-  const title =
-    lang === "pl"
-      ? "Mądra mieszanka: wzrost, bezpieczeństwo"
-      : lang === "de"
-        ? "Kluge Mischung: Wachstum & Sicherheit"
-        : "Wise Mix: Growth & Safety";
-  const stocksLabel = lang === "pl" ? "Akcje" : lang === "de" ? "Aktien" : "Stocks";
-  const bondsLabel = lang === "pl" ? "Obligacje" : lang === "de" ? "Anleihen" : "Bonds";
-  const subtext =
-    lang === "pl"
-      ? "Akcje rosną, obligacje chronią"
-      : lang === "de"
-        ? "Aktien wachsen, Anleihen schützen"
-        : "Stocks grow, bonds protect";
-
+export function StockDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
+    <DiagramCanvas
+      label={text(lang, "Finn owns a part", "Finn besitzt einen Teil", "Finn ma część")}
+    >
+      <Harbor>
+        <Boat pop={false} />
+        <Villager who="Finn" x={25} y={50} size={150} />
+        {step >= 1 && step <= 2 && (
+          <>
+            <Heap x={LEFT_GAP} n={10} />
+            <Arrow from={[172, 200]} to={[246, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 2 && (
+          <TermChip x={245} y={26} w={150}>
+            {text(lang, "stock", "Aktie", "akcja")}
+          </TermChip>
+        )}
+        {step === 3 && (
+          <>
+            <Heap x={LEFT_GAP} n={20} big />
+            <Arrow from={[246, 200]} to={[172, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 4 && (
+          <>
+            <One x={LEFT_GAP} n={3} />
+            <Arrow from={[246, 200]} to={[172, 200]} color={TEAL} width={3} />
+          </>
+        )}
+      </Harbor>
+    </DiagramCanvas>
+  );
+}
+
+function Equals({ x, y }: { x: number; y: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <rect width="34" height="8" rx="4" fill={TEAL} />
+      <rect y="16" width="34" height="8" rx="4" fill={TEAL} />
+    </Pop>
+  );
+}
+
+export function BondDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "Bea lends coins", "Bea leiht Münzen", "Bea pożycza monety")}>
+      <Harbor>
+        <Boat pop={false} />
+        <Villager who="Bea" x={465} y={50} size={150} />
+        {step === 1 && (
+          <>
+            <Heap x={RIGHT_GAP} n={10} />
+            <Arrow from={[466, 200]} to={[392, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 2 && (
+          <>
+            <Heap x={RIGHT_GAP} n={12} />
+            <Arrow from={[392, 200]} to={[466, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 3 && (
+          <TermChip x={245} y={26} w={150}>
+            {text(lang, "bond", "Anleihe", "obligacja")}
+          </TermChip>
+        )}
+        {step >= 4 && <Equals x={RIGHT_GAP + 52} y={120} />}
+      </Harbor>
+    </DiagramCanvas>
+  );
+}
+
+function Storm() {
+  return (
+    <Pop y={-14}>
+      <path
+        d="M250 92 C232 92 230 68 248 64 C250 42 280 38 290 54 C300 38 332 42 334 62 C354 60 360 90 340 92 Z"
+        fill="var(--color-stone-locked-shadow)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
       />
-      <text x="200" y="65" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-      <circle cx="150" cy="120" r="32" fill="#ea580c" opacity="0.9" />
-      <text x="150" y="125" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#ffffff">
-        {stocksLabel}
-      </text>
-      <circle cx="250" cy="120" r="32" fill="#0284c7" opacity="0.9" />
-      <text x="250" y="125" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#ffffff">
-        {bondsLabel}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#15803d">
-          {subtext}
-        </text>
-      )}
-    </svg>
+      {[262, 292, 322].map((x) => (
+        <path
+          key={x}
+          d={`M${x} 104 l-6 16`}
+          stroke="var(--color-sea)"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      ))}
+    </Pop>
+  );
+}
+
+export function GoodTripDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "A good trip", "Eine gute Fahrt", "Dobry rejs")}>
+      <Harbor>
+        <Boat pop={false} />
+        <Villager who="Finn" x={25} y={50} size={150} mood={step >= 4 ? "happy" : "think"} />
+        <Villager who="Bea" x={465} y={50} size={150} />
+        {step >= 1 && (
+          <Pop x={324} y={116}>
+            <image href={coins} width="64" height="48" />
+            <text className="diagram-name" x="40" y="-8" textAnchor="middle">
+              30
+            </text>
+          </Pop>
+        )}
+        {step >= 2 && (
+          <>
+            <Heap x={RIGHT_GAP} n={12} />
+            <Arrow from={[392, 200]} to={[466, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 3 && (
+          <>
+            <Heap x={LEFT_GAP} n={18} big />
+            <Arrow from={[246, 200]} to={[172, 200]} color={TEAL} />
+          </>
+        )}
+      </Harbor>
+    </DiagramCanvas>
+  );
+}
+
+export function StormTripDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "A stormy trip", "Eine stürmische Fahrt", "Burzliwy rejs")}>
+      <Harbor>
+        <Boat pop={false} />
+        <Villager who="Finn" x={25} y={50} size={150} mood={step >= 3 ? "sad" : "think"} />
+        <Villager who="Bea" x={465} y={50} size={150} mood={step >= 4 ? "sad" : "happy"} />
+        {step >= 1 && <Storm />}
+        {step >= 1 && (
+          <Pop x={348} y={116}>
+            <image href={coin} width="36" height="36" />
+            <text className="diagram-name" x="18" y="-8" textAnchor="middle">
+              5
+            </text>
+          </Pop>
+        )}
+        {step >= 2 && (
+          <>
+            <Heap x={RIGHT_GAP} n={5} />
+            <Arrow from={[392, 200]} to={[466, 200]} color={TEAL} />
+          </>
+        )}
+        {step >= 3 && <One x={LEFT_GAP} n={0} gone />}
+      </Harbor>
+    </DiagramCanvas>
+  );
+}
+
+function Wobble({ x, y }: { x: number; y: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <Arrow from={[0, 70]} to={[0, 0]} color="var(--color-accent)" />
+      <Arrow from={[44, 0]} to={[44, 70]} color={TEAL} />
+    </Pop>
+  );
+}
+
+export function MixDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "Stock and bond", "Aktie und Anleihe", "Akcja i obligacja")}>
+      <Harbor sea={false}>
+        <Villager who="Finn" x={25} y={50} size={150} />
+        <Villager who="Bea" x={465} y={50} size={150} />
+        {step >= 1 && (
+          <>
+            <TermChip x={25} y={0} w={150}>
+              {text(lang, "stock", "Aktie", "akcja")}
+            </TermChip>
+            <Wobble x={206} y={92} />
+          </>
+        )}
+        {step >= 2 && (
+          <>
+            <TermChip x={465} y={0} w={150}>
+              {text(lang, "bond", "Anleihe", "obligacja")}
+            </TermChip>
+            <Pop x={392} y={128}>
+              <Arrow from={[0, 0]} to={[60, 0]} color={TEAL} />
+            </Pop>
+          </>
+        )}
+        {step >= 3 && (
+          <Pop x={282} y={110}>
+            <image href={piggy} width="110" height="84" />
+          </Pop>
+        )}
+      </Harbor>
+    </DiagramCanvas>
   );
 }

@@ -1,225 +1,162 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CastPerson } from "../components/cast";
+import { DiagramCanvas } from "../components/diagram";
+import { KitIcon } from "../components/KitIcon";
+import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { Obj } from "./money.kit";
+import { Chest, WishIcon, type WishKind } from "./democracy.diagrams";
+import "./democracy.css";
 
-interface DemocracyToyProps {
-  lang: Lang;
-  mode?: "toy" | "quiz";
-  onDone?: () => void;
+export const TOTAL_COINS = 10;
+export const MIN_SHARE = 2;
+
+/** The chest holds ten coins. Everyone needs at least two, and the chest must be empty. */
+export function calcShare(shares: number[]) {
+  const left = TOTAL_COINS - shares.reduce((sum, n) => sum + n, 0);
+  const happy = shares.map((n) => n >= MIN_SHARE);
+  return { left, happy, done: left === 0 && happy.every(Boolean) };
 }
 
-export function DemocracyToy({ lang, mode = "toy", onDone }: DemocracyToyProps) {
-  const [lighthouseTokens, setLighthouseTokens] = useState(4);
-  const [grainTokens, setGrainTokens] = useState(3);
-  const [parkTokens, setParkTokens] = useState(3);
-  const [showQuizResult, setShowQuizResult] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(false);
+const WHO = ["Finn", "Bea", "Pip"] as const;
+const KINDS: WishKind[] = ["lamp", "grain", "park"];
 
-  const totalTokens = lighthouseTokens + grainTokens + parkTokens;
-  const isBalanced =
-    totalTokens === 10 && lighthouseTokens >= 2 && grainTokens >= 2 && parkTokens >= 2;
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "The town chest and three wishes",
+    lamp: "Finn: lighthouse lamp",
+    grain: "Bea: grain store",
+    park: "Pip: safe park",
+    more: "More coins for",
+    fewer: "Fewer coins for",
+    first: "Press plus to give a coin from the chest. Everyone needs at least two.",
+    keep: "Keep going until the chest is empty and everyone smiles.",
+    stuck: "The chest is empty. Take a coin back from one person and give it to someone sad.",
+    done: "Everyone has at least two coins. That is a compromise.",
+  },
+  de: {
+    stage: "Die Dorftruhe und drei Wünsche",
+    lamp: "Finn: Leuchtturmlampe",
+    grain: "Bea: Kornspeicher",
+    park: "Pip: sicherer Park",
+    more: "Mehr Münzen für",
+    fewer: "Weniger Münzen für",
+    first: "Tippe auf Plus, um eine Münze aus der Truhe zu geben. Jeder braucht mindestens zwei.",
+    keep: "Mach weiter, bis die Truhe leer ist und alle lächeln.",
+    stuck:
+      "Die Truhe ist leer. Nimm einer Person eine Münze weg und gib sie jemandem, der traurig ist.",
+    done: "Alle haben mindestens zwei Münzen. Das ist ein Kompromiss.",
+  },
+  pl: {
+    stage: "Skrzynia miasteczka i trzy życzenia",
+    lamp: "Finn: lampa latarni",
+    grain: "Bea: spichlerz",
+    park: "Pip: bezpieczny park",
+    more: "Więcej monet dla",
+    fewer: "Mniej monet dla",
+    first: "Naciśnij plus, żeby dać monetę ze skrzyni. Każdy potrzebuje co najmniej dwóch.",
+    keep: "Rób tak dalej, aż skrzynia będzie pusta, a wszyscy się uśmiechną.",
+    stuck: "Skrzynia jest pusta. Zabierz monetę jednej osobie i daj ją komuś smutnemu.",
+    done: "Każdy ma co najmniej dwie monety. To jest kompromis.",
+  },
+};
 
-  const handleCheck = () => {
-    if (mode === "quiz") {
-      const isCorrect = isBalanced;
-      setQuizCorrect(isCorrect);
-      setShowQuizResult(true);
-      if (isCorrect && onDone) {
-        onDone();
-      }
-    } else {
-      if (isBalanced && onDone) {
-        onDone();
-      }
-    }
-  };
+function Pile({ x, count }: { x: number; count: number }) {
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => (
+        <Obj key={i} name="coin" x={x + (i % 4) * 37} y={236 - Math.floor(i / 4) * 36} w={34} />
+      ))}
+    </>
+  );
+}
 
-  const chamberTitle =
-    lang === "pl"
-      ? "Sala obrad rady: sztuka kompromisu"
-      : lang === "de"
-        ? "Gemeinderat Kompromiss-Kammer"
-        : "Town Council Compromise Chamber";
-  const chamberSub =
-    lang === "pl"
-      ? "Podziel 10 żetonów budżetu sprawiedliwie, by wszystkie 3 grupy doszły do zgody!"
-      : lang === "de"
-        ? "Teile 10 Budget-Münzen fair auf, damit alle 3 Gruppen zustimmen!"
-        : "Divide 10 budget tokens fairly so all 3 groups agree!";
+export function DemocracyToy({
+  lang,
+  onDone,
+  isWidget = false,
+  onWidgetAnswer,
+}: {
+  lang: Lang;
+  onDone?: () => void;
+  isWidget?: boolean;
+  onWidgetAnswer?: (correct: boolean) => void;
+}) {
+  const [shares, setShares] = useState([0, 0, 0]);
+  const text = copy[lang];
+  const result = calcShare(shares);
 
-  const budgetUsedLabel =
-    lang === "pl"
-      ? "Wykorzystany budżet:"
-      : lang === "de"
-        ? "Verwendetes Budget:"
-        : "Total Budget Used:";
+  useEffect(() => {
+    if (!isWidget && result.done) onDone?.();
+  }, [isWidget, onDone, result.done]);
 
-  const sailorsTitle =
-    lang === "pl"
-      ? "Żeglarze (Latarnia morska)"
-      : lang === "de"
-        ? "Seeleute (Leuchtturm)"
-        : "Sailors (Lighthouse)";
-  const bakersTitle =
-    lang === "pl"
-      ? "Piekarze (Spichlerz zbożowy)"
-      : lang === "de"
-        ? "Bäcker (Kornspeicher)"
-        : "Bakers (Grain Store)";
-  const familiesTitle =
-    lang === "pl"
-      ? "Rodziny (Park miejski)"
-      : lang === "de"
-        ? "Familien (Dorf-Park)"
-        : "Families (Town Park)";
+  const change = (index: number, delta: number) =>
+    setShares((current) => current.map((n, i) => (i === index ? n + delta : n)));
 
-  const satisfiedLabel =
-    lang === "pl" ? "✓ Zadowoleni" : lang === "de" ? "✓ Zufrieden" : "✓ Satisfied";
-  const needTokensLabel =
-    lang === "pl" ? "✗ Potrzeba ≥2 żetonów" : lang === "de" ? "✗ Braucht ≥2" : "✗ Need ≥2 tokens";
-
-  const quizSuccess =
-    lang === "pl"
-      ? "✓ Demokratyczny kompromis osiągnięty! Podstawowe potrzeby wszystkich zostały spełnione."
-      : lang === "de"
-        ? "✓ Demokratischer Kompromiss erzielt! Alle wichtigen Bedürfnisse erfüllt."
-        : "✓ Democratic compromise achieved! Everyone's core needs are met.";
-
-  const quizRetry =
-    lang === "pl"
-      ? "Upewnij się, że suma wynosi dokładnie 10 i każda grupa ma co najmniej 2 żetony."
-      : lang === "de"
-        ? "Stelle sicher, dass die Gesamtsumme 10 ist und jede Gruppe mindestens 2 erhält."
-        : "Ensure total budget is 10 and each group gets at least 2 tokens.";
+  const prompt = result.done
+    ? text.done
+    : result.left === 0
+      ? text.stuck
+      : shares.some((n) => n > 0)
+        ? text.keep
+        : text.first;
 
   return (
-    <div className="democracy-toy p-4 bg-slate-50 rounded-xl max-w-md mx-auto">
-      <div className="text-center mb-3">
-        <h4 className="font-bold text-slate-800">{chamberTitle}</h4>
-        <p className="text-xs text-slate-500">{chamberSub}</p>
-      </div>
-
-      <div className="bg-white p-3 rounded-lg border border-slate-200 mb-4 shadow-sm">
-        <div className="flex justify-between items-center mb-1">
-          <span className="text-xs font-semibold text-slate-600">{budgetUsedLabel}</span>
-          <span
-            className={`text-sm font-bold ${totalTokens === 10 ? "text-green-600" : "text-amber-600"}`}
-          >
-            {totalTokens} / 10
-          </span>
-        </div>
-        <div className="w-full bg-slate-100 rounded-full h-2">
-          <div
-            className={`h-2 rounded-full ${totalTokens === 10 ? "bg-green-500" : "bg-amber-400"}`}
-            style={{ width: `${Math.min(100, (totalTokens / 10) * 100)}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="space-y-3 mb-4">
-        {/* Lighthouse Group */}
-        <div className="bg-blue-50 border border-blue-200 p-2.5 rounded-lg flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">⛵</span>
-            <div>
-              <div className="text-xs font-bold text-blue-900">{sailorsTitle}</div>
-              <div className="text-[10px] text-blue-600">
-                {lighthouseTokens >= 2 ? satisfiedLabel : needTokensLabel}
-              </div>
+    <div className="democracy-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          <g transform="translate(6 96) scale(1.2)">
+            <Chest />
+          </g>
+          {Array.from({ length: result.left }, (_, i) => (
+            <Obj key={i} name="coin" x={10 + (i % 4) * 26} y={74 - Math.floor(i / 4) * 28} w={26} />
+          ))}
+          <text className="democracy-count" x={65} y={222} textAnchor="middle">
+            {result.left}
+          </text>
+          {WHO.map((who, i) => {
+            const x0 = 170 + i * 155;
+            return (
+              <g key={who}>
+                <g transform={`translate(${x0 + 36} 0) scale(1.05)`}>
+                  <WishIcon kind={KINDS[i]} />
+                </g>
+                <CastPerson
+                  who={who}
+                  x={x0 + 17}
+                  y={74}
+                  size={125}
+                  mood={result.happy[i] ? "happy" : "sad"}
+                />
+                <Pile x={x0 + 7} count={shares[i]} />
+              </g>
+            );
+          })}
+        </DiagramCanvas>
+      </Stage>
+      <div className="democracy-controls">
+        {WHO.map((who, i) => (
+          <div key={who} className="democracy-card" data-happy={result.happy[i]}>
+            <span className="democracy-card-name">{text[KINDS[i]]}</span>
+            <div className="democracy-card-row">
+              <ToyButton onClick={() => change(i, -1)} disabled={shares[i] === 0}>
+                <KitIcon name="minus" label={`${text.fewer} ${who}`} />
+              </ToyButton>
+              <span className="democracy-card-count">{shares[i]}</span>
+              <ToyButton onClick={() => change(i, 1)} disabled={result.left === 0}>
+                <KitIcon name="plus" label={`${text.more} ${who}`} />
+              </ToyButton>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLighthouseTokens(Math.max(0, lighthouseTokens - 1))}
-              className="w-6 h-6 rounded bg-white border border-blue-300 font-bold text-blue-800"
-            >
-              -
-            </button>
-            <span className="w-4 text-center text-sm font-bold text-blue-900">
-              {lighthouseTokens}
-            </span>
-            <button
-              type="button"
-              onClick={() => setLighthouseTokens(Math.min(10, lighthouseTokens + 1))}
-              className="w-6 h-6 rounded bg-white border border-blue-300 font-bold text-blue-800"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        {/* Grain Storage Group */}
-        <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-lg flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🌾</span>
-            <div>
-              <div className="text-xs font-bold text-amber-900">{bakersTitle}</div>
-              <div className="text-[10px] text-amber-600">
-                {grainTokens >= 2 ? satisfiedLabel : needTokensLabel}
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setGrainTokens(Math.max(0, grainTokens - 1))}
-              className="w-6 h-6 rounded bg-white border border-amber-300 font-bold text-amber-800"
-            >
-              -
-            </button>
-            <span className="w-4 text-center text-sm font-bold text-amber-900">{grainTokens}</span>
-            <button
-              type="button"
-              onClick={() => setGrainTokens(Math.min(10, grainTokens + 1))}
-              className="w-6 h-6 rounded bg-white border border-amber-300 font-bold text-amber-800"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        {/* Park Group */}
-        <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🌳</span>
-            <div>
-              <div className="text-xs font-bold text-emerald-900">{familiesTitle}</div>
-              <div className="text-[10px] text-emerald-600">
-                {parkTokens >= 2 ? satisfiedLabel : needTokensLabel}
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setParkTokens(Math.max(0, parkTokens - 1))}
-              className="w-6 h-6 rounded bg-white border border-emerald-300 font-bold text-emerald-800"
-            >
-              -
-            </button>
-            <span className="w-4 text-center text-sm font-bold text-emerald-900">{parkTokens}</span>
-            <button
-              type="button"
-              onClick={() => setParkTokens(Math.min(10, parkTokens + 1))}
-              className="w-6 h-6 rounded bg-white border border-emerald-300 font-bold text-emerald-800"
-            >
-              +
-            </button>
-          </div>
-        </div>
+        ))}
       </div>
-
-      <div className="flex flex-col items-center">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showQuizResult && (
-          <div
-            className={`mt-2 text-xs font-bold ${quizCorrect ? "text-green-600" : "text-amber-600"}`}
-          >
-            {quizCorrect ? quizSuccess : quizRetry}
-          </div>
-        )}
-      </div>
+      {isWidget ? (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(result.done)} />
+        </div>
+      ) : (
+        <ActionPrompt lang={lang}>{prompt}</ActionPrompt>
+      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { calcCommodityPrice } from "./commodities.toy";
 import { calcGoldPrice } from "./gold.toy";
 import { calcStockDividends } from "./stocks.toy";
 import { calcBondPrice } from "./bonds.toy";
-import { calcVoyagePayouts } from "./stocksvsbonds.toy";
+import { splitVoyage } from "./stocksvsbonds.toy";
 import { calcDerivativeOutcome } from "./derivatives.toy";
 import { calcEndowmentDistribution } from "./philanthropy.toy";
 
@@ -103,16 +103,13 @@ describe("Group 3: Markets Mechanics", () => {
   });
 
   describe("Lesson 24: Stocks vs Bonds", () => {
-    it("gives unlimited upside to equity holders in treasure voyage", () => {
-      const res = calcVoyagePayouts("treasure");
-      expect(res.bondPayout).toBe(5);
-      expect(res.stockPayout).toBe(95);
+    it("gives the owner everything above the promise on a good trip", () => {
+      expect(splitVoyage(30)).toEqual({ bea: 12, finn: 18 });
     });
 
-    it("enforces creditor priority in shipwreck salvage", () => {
-      const res = calcVoyagePayouts("shipwreck");
-      expect(res.bondPayout).toBe(4);
-      expect(res.stockPayout).toBe(0);
+    it("pays the lender first when the trip brings home too little", () => {
+      expect(splitVoyage(5)).toEqual({ bea: 5, finn: 0 });
+      expect(splitVoyage(0)).toEqual({ bea: 0, finn: 0 });
     });
   });
 

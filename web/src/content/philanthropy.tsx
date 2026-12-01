@@ -1,246 +1,281 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  EndowmentTreeDiagram,
-  GermanFoundationsDiagram,
-  PerpetualCommunityDiagram,
-  SavingsChestDiagram,
-  SpendingVsPreservingDiagram,
+  AppleTreeDiagram,
+  FoundationDiagram,
+  GrandmaChestDiagram,
+  HandoutDiagram,
+  LawDiagram,
+  UsefulYearsDiagram,
 } from "./philanthropy.diagrams";
 import { PhilanthropyToy } from "./philanthropy.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
 function Toy({ lang, onDone }: ToyProps) {
-  return <PhilanthropyToy lang={lang} onDone={onDone} />;
+  return <PhilanthropyToy lang={lang} onDone={() => onDone?.()} />;
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <PhilanthropyToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return (
+    <PhilanthropyToy lang={lang} mode="quiz" onDone={(correct) => onAnswer(correct ?? false)} />
+  );
 }
 
 export const lesson: Lesson = {
   id: "philanthropy",
+  takeaway: T(
+    "A foundation keeps its coins safe and spends only the interest. So it can help for many years.",
+    "Eine Stiftung hält ihre Münzen sicher und gibt nur die Zinsen aus. So kann sie viele Jahre helfen.",
+    "Fundacja chroni swoje monety i wydaje tylko odsetki. Dzięki temu może pomagać przez wiele lat.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Old Captain Coral has saved one thousand coins over a long career of sea trading.",
-          "Der alte Kapitän Coral hat über eine lange Laufbahn im Seehandel eintausend Münzen gespart.",
-          "Stary kapitan Coral zaoszczędził tysiąc monet podczas swojej wieloletniej służby na morzu.",
+          "Grandma Aish has saved one thousand coins.",
+          "Oma Lena hat tausend Münzen gespart.",
+          "Babcia Zofia zaoszczędziła tysiąc monet.",
         ),
         T(
-          "Coral wants to help Ripple Town children learn to read and swim safely. The help should last for centuries.",
-          "Coral möchte den Kindern von Ripple Town helfen, sicher lesen und schwimmen zu lernen. Diese Hilfe soll Jahrhunderte dauern.",
-          "Coral chce pomóc dzieciom z Ripple Town nauczyć się czytać i bezpiecznie pływać. Ta pomoc ma trwać całe stulecia.",
+          "She wants every child in Ripple Town to learn to read and swim.",
+          "Sie möchte, dass jedes Kind in Ripple Town lesen und schwimmen lernt.",
+          "Chce, żeby każde dziecko w Ripple Town nauczyło się czytać i pływać.",
         ),
         T(
-          "Coral wonders how best to use this treasure to create lasting good.",
-          "Coral überlegt, wie dieser Schatz am besten dauerhaft Gutes bewirken kann.",
-          "Coral zastanawia się, jak najlepiej wykorzystać ten skarb, by czynić trwałe dobro.",
+          "And she wants this help to last for many, many years.",
+          "Und sie möchte, dass diese Hilfe viele, viele Jahre dauert.",
+          "I chce, żeby ta pomoc trwała bardzo, bardzo długo.",
         ),
         T(
-          "A lifetime of wealth can either be spent quickly or preserved forever.",
-          "Ein Lebenswerk an Wohlstand kann entweder rasch ausgegeben oder für immer bewahrt werden.",
-          "Dorobek całego życia można albo szybko roztrwonić, albo zachować na zawsze.",
+          "How can her coins help for so long?",
+          "Wie können ihre Münzen so lange helfen?",
+          "Jak jej monety mogą pomagać tak długo?",
         ),
       ],
-      SavingsChestDiagram,
+      GrandmaChestDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Imagine Coral gives away the one thousand coins as cash gifts today. In two years, they are gone.",
-          "Verteilt Coral die eintausend Münzen heute als Bargeldgeschenke, sind sie in zwei Jahren weg.",
-          "Gdyby Coral rozdał tysiąc monet jako prezenty gotówkowe dzisiaj, monety zniknęłyby w dwa lata.",
+          "What if Grandma gives all the coins away today?",
+          "Was ist, wenn Oma Lena heute alle Münzen verschenkt?",
+          "A gdyby babcia Zofia rozdała dziś wszystkie monety?",
         ),
         T(
-          "People would buy extra sweets, and then the money would be gone forever.",
-          "Die Menschen würden Süßigkeiten kaufen, und danach wäre das Geld für immer verloren.",
-          "Mieszkańcy kupiliby słodycze i drobiazgi, a potem po skarbie nie zostałby nawet ślad.",
+          "Children buy sweets and little toys with them.",
+          "Die Kinder kaufen davon Süßigkeiten und kleine Spielsachen.",
+          "Dzieci kupują za nie słodycze i małe zabawki.",
         ),
         T(
-          "Instead, Coral establishes a charitable institution called a *foundation*.",
-          "Stattdessen gründet Coral eine gemeinnützige Institution: eine *Stiftung*.",
-          "Zamiast tego Coral powołuje instytucję dobroczynną: *fundację*.",
+          "After two years, every coin is gone.",
+          "Nach zwei Jahren ist keine Münze mehr da.",
+          "Po dwóch latach nie ma już ani jednej monety.",
         ),
         T(
-          "The one thousand coins become the protected *endowment*, never to be touched or spent.",
-          "Die eintausend Münzen werden zum geschützten *Stiftungsvermögen*, das niemals angetastet wird.",
-          "Tysiąc monet staje się chronionym *kapitałem żelaznym*, którego nikomu nie wolno naruszyć ani wydać.",
+          "Grandma needs a better plan.",
+          "Oma Lena braucht einen besseren Plan.",
+          "Babcia Zofia potrzebuje lepszego planu.",
         ),
       ],
-      SpendingVsPreservingDiagram,
+      HandoutDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The foundation acts like an apple tree with deep, protected roots.",
-          "Die Stiftung funktioniert wie ein Apfelbaum mit tiefen, geschützten Wurzeln.",
-          "Fundacja działa jak jabłoń o mocnych, bezpiecznych korzeniach.",
+          "So Grandma starts a *foundation*. It looks after money for good causes.",
+          "Also gründet Oma Lena eine *Stiftung*. Sie verwaltet Geld für gute Zwecke.",
+          "Więc babcia Zofia zakłada *fundację*. Zarządza pieniędzmi na dobre cele.",
         ),
         T(
-          "The one thousand coins are invested safely in town harbor bonds.",
-          "Die eintausend Münzen werden sicher in den Hafenanleihen der Stadt angelegt.",
-          "Tysiąc monet zostaje bezpiecznie ulokowane w obligacjach portowych miasteczka.",
+          "Grandma puts her one thousand coins into the foundation.",
+          "Oma Lena legt ihre tausend Münzen in die Stiftung.",
+          "Babcia Zofia wkłada swoje tysiąc monet do fundacji.",
         ),
         T(
-          "Every year, the bonds yield forty coins of fresh interest.",
-          "Jedes Jahr werfen die Anleihen vierzig Münzen frische Zinsen ab.",
-          "Każdego roku obligacje przynoszą czterdzieści monet świeżych odsetek.",
+          "These coins are called the *endowment*.",
+          "Diese Münzen heißen das *Stiftungsvermögen*.",
+          "Te monety to *kapitał żelazny*.",
         ),
         T(
-          "Only the annual harvest of forty coins is spent, leaving the living tree completely intact.",
-          "Nur die jährliche Ernte von vierzig Münzen wird ausgegeben, der Baum bleibt unversehrt.",
-          "Wydawany jest wyłącznie coroczny plon czterdziestu monet, a żywe drzewo kapitału pozostaje nienaruszone.",
+          "The endowment is never spent. It stays safe.",
+          "Das Stiftungsvermögen wird nie ausgegeben. Es bleibt sicher.",
+          "Kapitału żelaznego nigdy się nie wydaje. Jest bezpieczny.",
         ),
       ],
-      EndowmentTreeDiagram,
+      FoundationDiagram,
     ),
     animatedBeat(
       [
         T(
-          "With forty coins every year, the foundation buys new books for the town library.",
-          "Mit vierzig Münzen jedes Jahr kauft die Stiftung neue Bücher für die Dorfbücherei.",
-          "Za czterdzieści monet każdego roku fundacja kupuje nowe książki do biblioteki.",
+          "Think of the endowment as an apple tree.",
+          "Stell dir das Stiftungsvermögen wie einen Apfelbaum vor.",
+          "Wyobraź sobie kapitał żelazny jak jabłoń.",
         ),
         T(
-          "It pays a swimming instructor so every girl and boy learns water safety.",
-          "Sie bezahlt einen Schwimmlehrer, damit jedes Kind sicher im Meer schwimmen lernt.",
-          "Opłaca ratownika i instruktora, by każde dziecko nauczyło się bezpiecznie pływać w morzu.",
+          "The foundation lends the coins to Town Hall as a bond.",
+          "Die Stiftung leiht die Münzen dem Rathaus als Anleihe.",
+          "Fundacja pożycza monety ratuszowi w formie obligacji.",
         ),
         T(
-          "Decades from now, when Otto has grandchildren, the foundation will still be funding swimming lessons.",
-          "In Jahrzehnten, wenn Otto Enkel hat, wird die Stiftung noch immer Schwimmunterricht bezahlen.",
-          "Za wiele dziesięcioleci, gdy Otto doczeka się wnuków, fundacja wciąż będzie opłacać lekcje pływania.",
+          "Every year, Town Hall pays forty coins of interest. These are the apples.",
+          "Jedes Jahr zahlt das Rathaus vierzig Münzen Zinsen. Das sind die Äpfel.",
+          "Co roku ratusz płaci czterdzieści monet odsetek. To są jabłka.",
         ),
         T(
-          "This is how private wealth transforms into an eternal *public good*.",
-          "So verwandelt sich privater Wohlstand in ein ewiges *Gemeinwohl*.",
-          "W ten sposób prywatne oszczędności stają się wiecznym *dobrem wspólnym*.",
+          "The foundation spends only the apples. The tree keeps standing.",
+          "Die Stiftung gibt nur die Äpfel aus. Der Baum bleibt stehen.",
+          "Fundacja wydaje tylko jabłka. Drzewo dalej stoi.",
         ),
       ],
-      PerpetualCommunityDiagram,
+      AppleTreeDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In Germany, more than twenty-five thousand foundations fund research, culture, and nature.",
-          "In Deutschland fördern über fünfundzwanzigtausend Stiftungen Forschung, Kultur und Natur.",
-          "W Polsce i na świecie tysiące fundacji wspiera edukację, leczenie dzieci, kulturę i przyrodę.",
+          "With forty coins, the foundation buys new books for the library.",
+          "Mit vierzig Münzen kauft die Stiftung neue Bücher für die Bücherei.",
+          "Za czterdzieści monet fundacja kupuje nowe książki do biblioteki.",
         ),
         T(
-          "Pioneers like Robert Bosch and Carl Zeiss dedicated their companies to foundations.",
-          "Pioniere wie Robert Bosch und Carl Zeiss übertrugen ihre Unternehmen an Stiftungen.",
-          "Wielcy twórcy i darczyńcy przekazywali majątki fundacjom, by służyły całemu społeczeństwu.",
+          "It also pays for swim lessons, so every child learns to swim safely.",
+          "Sie bezahlt auch den Schwimmunterricht, damit jedes Kind sicher schwimmen lernt.",
+          "Płaci też za lekcje pływania, żeby każde dziecko nauczyło się bezpiecznie pływać.",
         ),
         T(
-          "By law, their endowment capital must be preserved for eternity.",
-          "Per Gesetz muss ihr Stiftungsvermögen auf ewig erhalten bleiben.",
-          "Zgodnie z prawem ich kapitał żelazny musi być chroniony i zachowany na wieczność.",
+          "Next year, the tree grows forty coins of new apples.",
+          "Nächstes Jahr wachsen am Baum wieder vierzig Münzen an neuen Äpfeln.",
+          "Za rok na drzewie wyrosną nowe jabłka za czterdzieści monet.",
         ),
         T(
-          "Philanthropy shows that the greatest reward of creating wealth is giving it back.",
-          "Philanthropie zeigt: Der schönste Lohn für Wohlstand ist es, der Welt etwas zurückzugeben.",
-          "Filantropia uczy nas, że największą radością z budowania majątku jest dzielenie się nim z innymi.",
+          "Many years later, children still read and swim. The help never runs out.",
+          "Viele Jahre später lesen und schwimmen Kinder noch immer. Die Hilfe geht nie aus.",
+          "Wiele lat później dzieci nadal czytają i pływają. Pomoc się nie kończy.",
         ),
       ],
-      GermanFoundationsDiagram,
+      UsefulYearsDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Many real foundations work like Grandma's.",
+          "Viele echte Stiftungen funktionieren wie die von Oma Lena.",
+          "Wiele prawdziwych fundacji działa tak jak fundacja babci Zofii.",
+        ),
+        T(
+          "The law says the money must keep serving the foundation's goal.",
+          "Das Gesetz sagt: Das Geld muss dauerhaft dem Ziel der Stiftung dienen.",
+          "Prawo mówi: pieniądze mają stale służyć celowi fundacji.",
+        ),
+        T(
+          "That is why a foundation can help for a very long time.",
+          "Darum kann eine Stiftung sehr lange helfen.",
+          "Dlatego fundacja może pomagać bardzo długo.",
+        ),
+        T(
+          "Sharing what you have can help people long after you.",
+          "Wer teilt, was er hat, kann Menschen noch lange danach helfen.",
+          "Dzielenie się tym, co masz, może pomagać ludziom długo po tobie.",
+        ),
+      ],
+      LawDiagram,
+      "happy",
     ),
   ],
   toyIntro: T(
-    "Allocate the 40-coin annual endowment harvest to community projects while keeping capital intact.",
-    "Verteile die 40 Münzen Jahresertrag auf Dorfprojekte und schütze das Stiftungsvermögen.",
-    "Rozdziel 40 monet rocznego plonu zysków na projekty społeczności, chroniąc nienaruszalny kapitał żelazny.",
+    "Give the forty coins of apples to the projects. Then see what happens if the tree is cut.",
+    "Gib die vierzig Münzen Äpfel an die Projekte. Sieh dann, was passiert, wenn der Baum gefällt wird.",
+    "Rozdaj czterdzieści monet z jabłek projektom. Zobacz, co się stanie, gdy drzewo zostanie ścięte.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "How does a philanthropic foundation fund community projects indefinitely?",
-        "Wie finanziert eine gemeinnützige Stiftung Projekte auf unbegrenzte Zeit?",
-        "W jaki sposób fundacja dobroczynna finansuje projekty społeczne przez nieskończenie wiele lat?",
+        "How can a foundation help children for many years?",
+        "Wie kann eine Stiftung Kindern viele Jahre lang helfen?",
+        "Jak fundacja może pomagać dzieciom przez wiele lat?",
       ),
       options: [
         {
           text: T(
-            "It preserves its endowment capital permanently and only spends the annual earnings",
-            "Sie bewahrt ihr Stiftungsvermögen dauerhaft und gibt nur die jährlichen Erträge aus",
-            "Trwale chroni kapitał żelazny i wydaje wyłącznie corocznie wypracowane zyski",
+            "It spends all its coins on the first day",
+            "Sie gibt alle Münzen am ersten Tag aus",
+            "Wydaje wszystkie monety pierwszego dnia",
+          ),
+        },
+        {
+          text: T(
+            "It keeps its coins safe and spends only the interest",
+            "Sie hält ihre Münzen sicher und gibt nur die Zinsen aus",
+            "Chroni swoje monety i wydaje tylko odsetki",
           ),
           correct: true,
         },
         {
           text: T(
-            "It spends all its money on fireworks on the very first day",
-            "Sie gibt ihr gesamtes Geld am ersten Tag für ein Feuerwerk aus",
-            "Wydaje wszystkie pieniądze na fajerwerki już pierwszego dnia",
-          ),
-        },
-        {
-          text: T(
-            "It forces citizens to pay a daily coin tax to the tree",
-            "Sie zwingt die Bürger, dem Baum täglich eine Münzsteuer zu zahlen",
-            "Zmusza mieszkańców do płacenia codziennego podatku na rzecz drzewa",
+            "It asks the town for new coins every morning",
+            "Sie bittet die Stadt jeden Morgen um neue Münzen",
+            "Co rano prosi miasto o nowe monety",
           ),
         },
       ],
       hint: T(
-        "Think of the apple tree: harvest the apples, but never cut down the trunk.",
-        "Denke an den Apfelbaum: Ernte die Äpfel, aber fälle niemals den Stamm.",
-        "Pomyśl o jabłoni: zbieraj dojrzałe jabłka, lecz nigdy nie ścinaj pnia.",
+        "Think of the apple tree: pick the apples, but never cut down the tree.",
+        "Denk an den Apfelbaum: Pflücke die Äpfel, aber fälle nie den Baum.",
+        "Pomyśl o jabłoni: zrywaj jabłka, ale nigdy nie ścinaj drzewa.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What is an endowment (Stiftungsvermögen)?",
+        "What is the endowment?",
         "Was ist das Stiftungsvermögen?",
-        "Czym jest kapitał żelazny fundacji (endowment / fundusz założycielski)?",
+        "Czym jest kapitał żelazny?",
       ),
       options: [
         {
           text: T(
-            "The protected capital of a foundation that generates annual income for charitable causes",
-            "Das geschützte Grundkapital einer Stiftung, das jährliche Erträge für gute Zwecke abwirft",
-            "Nienaruszalny kapitał fundacji, który stale wypracowuje roczne zyski na cele społeczne",
+            "The sweets a foundation gives to children",
+            "Die Süßigkeiten, die eine Stiftung Kindern schenkt",
+            "Słodycze, które fundacja daje dzieciom",
+          ),
+        },
+        {
+          text: T(
+            "The interest a foundation spends each year",
+            "Die Zinsen, die eine Stiftung jedes Jahr ausgibt",
+            "Odsetki, które fundacja wydaje co roku",
+          ),
+        },
+        {
+          text: T(
+            "The safe coins a foundation never spends",
+            "Die sicheren Münzen, die eine Stiftung nie ausgibt",
+            "Bezpieczne monety, których fundacja nigdy nie wydaje",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "A pile of pirate treasure buried under a beach palm tree",
-            "Ein Piratenschatz, der unter einer Strandpalme vergraben liegt",
-            "Stos pirackich skarbów zakopany na plaży pod palmą",
-          ),
-        },
-        {
-          text: T(
-            "A type of warm woolly hat worn in winter",
-            "Eine warme Wollmütze, die man im Winter trägt",
-            "Ciepła wełniana czapka noszona w mroźne dni",
-          ),
-        },
       ],
       hint: T(
-        "Under foundation law, the endowment capital must be preserved forever.",
-        "Nach deutschem Recht muss das Stiftungsvermögen für immer erhalten bleiben.",
-        "W prawie fundacyjnym kapitał założycielski i żelazny musi być chroniony i nienaruszalny.",
+        "The endowment is the tree, not the apples. The foundation keeps it safe.",
+        "Das Stiftungsvermögen ist der Baum, nicht die Äpfel. Die Stiftung hält es sicher.",
+        "Kapitał żelazny to drzewo, a nie jabłka. Fundacja go chroni.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "The foundation earned 40 coins in bond interest. Give 20 coins each to the Library and the Swim Dock.",
-        "Die Stiftung erwirtschaftete 40 Münzen Zinsen. Teile 20 Münzen der Bücherei und 20 dem Schwimmsteg zu.",
-        "Fundacja zarobiła 40 monet z rocznych odsetek. Przydziel 20 monet Bibliotece i 20 monet Przystani Pływackiej.",
+        "The tree gave forty coins. Give twenty to the Library and twenty to the Swim Dock.",
+        "Der Baum hat vierzig Münzen gebracht. Gib zwanzig der Bücherei und zwanzig dem Schwimmsteg.",
+        "Drzewo dało czterdzieści monet. Daj dwadzieścia bibliotece i dwadzieścia pływalni.",
       ),
       Widget,
       hint: T(
-        "Click +10 twice on Library, and +10 twice on Swimming Dock, then tap check.",
-        "Klicke je zweimal auf +10 bei Bücherei und Schwimmsteg, dann auf prüfen.",
-        "Kliknij dwukrotnie +10 przy Bibliotece i dwukrotnie +10 przy Przystani, a potem naciśnij Sprawdź.",
+        "Tap the Library twice and the Swim Dock twice. Each tap gives ten coins.",
+        "Tippe zweimal auf die Bücherei und zweimal auf den Schwimmsteg. Jeder Tipp gibt zehn Münzen.",
+        "Dotknij dwa razy biblioteki i dwa razy pływalni. Każde dotknięcie daje dziesięć monet.",
       ),
     },
   ],
