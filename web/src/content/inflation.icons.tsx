@@ -1,13 +1,17 @@
-import { Pop } from "../components/diagram";
-import { Box, Person } from "../components/icons";
-import type { IconProps, Mood } from "../components/icons";
+import type { ReactNode } from "react";
+import { Box } from "../components/icons";
+import type { IconProps } from "../components/icons";
 
-/** Flat SVG icons for the Inflation lesson. Each sits in a 100x100 box, like the shared icons. */
+/** Flat SVG icons only the Inflation lesson needs. Each sits in a 100x100 box and uses the kit colours. */
 
-const INK = "#23383f";
-export const RISE = "#d6403a";
-export const FALL = "#4fa75a";
-const SCOOP = "#f4a3ba";
+const INK = "var(--color-ink)";
+const SURFACE = "var(--color-surface)";
+export const RISE = "var(--color-accent)";
+export const FALL = "var(--color-teal)";
+const CONE = "#D9954A";
+const CONE_LINE = "#B8742E";
+const SCOOP = "#F2A7A0";
+const SCOOP_LIGHT = "#FBD2CE";
 
 /** A cone with a pink scoop. `half` shows half a scoop (the other half dashed). `opacity` fades it out. */
 export function IceCream({
@@ -20,12 +24,12 @@ export function IceCream({
       <g opacity={opacity}>
         <path
           d="M30 54 L70 54 L50 96 Z"
-          fill="#d9a35b"
-          stroke="#b97f3a"
+          fill={CONE}
+          stroke={CONE_LINE}
           strokeWidth="3"
           strokeLinejoin="round"
         />
-        <path d="M40 64 H60 M44 76 H56" stroke="#b97f3a" strokeWidth="3" strokeLinecap="round" />
+        <path d="M40 64 H60 M44 76 H56" stroke={CONE_LINE} strokeWidth="3" strokeLinecap="round" />
         {half ? (
           <>
             <path d="M50 10 A26 26 0 0 0 50 62 Z" fill={SCOOP} />
@@ -38,27 +42,20 @@ export function IceCream({
               strokeWidth="3"
               strokeDasharray="6 5"
             />
-            <path
-              d="M30 28 C32 22 36 18 41 16"
-              stroke="#fbd0dd"
-              strokeWidth="5"
-              strokeLinecap="round"
-              fill="none"
-            />
           </>
         ) : (
           <>
             <circle cx="50" cy="36" r="26" fill={SCOOP} />
-            <path
-              d="M30 28 C32 22 36 18 41 16"
-              stroke="#fbd0dd"
-              strokeWidth="5"
-              strokeLinecap="round"
-              fill="none"
-            />
             <path d="M26 50 C30 60 38 56 42 52 Z" fill={SCOOP} />
           </>
         )}
+        <path
+          d="M30 28 C32 22 36 18 41 16"
+          stroke={SCOOP_LIGHT}
+          strokeWidth="5"
+          strokeLinecap="round"
+          fill="none"
+        />
       </g>
     </Box>
   );
@@ -70,13 +67,22 @@ export function Milk(pos: IconProps) {
     <Box {...pos}>
       <path
         d="M28 34 L50 10 L72 34 Z"
-        fill="#dff1f6"
+        fill="var(--color-teal-tint)"
         stroke={INK}
         strokeWidth="4"
         strokeLinejoin="round"
       />
-      <rect x="28" y="34" width="44" height="58" rx="3" fill="#fff" stroke={INK} strokeWidth="4" />
-      <path d="M50 48 C42 60 42 70 50 74 C58 70 58 60 50 48 Z" fill="#2f7fb8" />
+      <rect
+        x="28"
+        y="34"
+        width="44"
+        height="58"
+        rx="3"
+        fill={SURFACE}
+        stroke={INK}
+        strokeWidth="4"
+      />
+      <path d="M50 48 C42 60 42 70 50 74 C58 70 58 60 50 48 Z" fill="var(--color-sea)" />
     </Box>
   );
 }
@@ -91,13 +97,13 @@ export function Sugar(pos: IconProps) {
         width="36"
         height="30"
         rx="5"
-        fill="#fff"
-        stroke="#8aa3ad"
+        fill={SURFACE}
+        stroke="var(--color-ink-subtle)"
         strokeWidth="3"
       />
       <path
         d={`M${x + 6} ${y + 8} H${x + 18}`}
-        stroke="#dbe6ea"
+        stroke="var(--color-surface-sunken)"
         strokeWidth="4"
         strokeLinecap="round"
       />
@@ -116,16 +122,16 @@ export function Sugar(pos: IconProps) {
 export function Jar(pos: IconProps) {
   return (
     <Box {...pos}>
-      <rect x="26" y="8" width="48" height="14" rx="5" fill="#a86f3c" />
+      <rect x="26" y="8" width="48" height="14" rx="5" fill="var(--color-accent-shadow)" />
       <path
         d="M30 22 H70 V82 Q70 92 60 92 H40 Q30 92 30 82 Z"
-        fill="#dff1f6"
-        fillOpacity="0.75"
+        fill="var(--color-teal-tint)"
+        fillOpacity="0.8"
         stroke={INK}
         strokeWidth="4"
         strokeLinejoin="round"
       />
-      <g fill="#e3a91a" stroke="#c98d0e" strokeWidth="3">
+      <g fill="#EDAE3A" stroke="#B9822A" strokeWidth="3">
         <circle cx="42" cy="80" r="9" />
         <circle cx="58" cy="80" r="9" />
         <circle cx="50" cy="64" r="9" />
@@ -136,7 +142,7 @@ export function Jar(pos: IconProps) {
   );
 }
 
-/** A thick arrow pointing up (price rises, or interest) or down (price falls). */
+/** A thick arrow pointing up (price rises) or down (price falls). */
 export function Trend({ down, color, ...pos }: IconProps & { down?: boolean; color?: string }) {
   const c = color ?? (down ? FALL : RISE);
   return (
@@ -154,7 +160,7 @@ export function Trend({ down, color, ...pos }: IconProps & { down?: boolean; col
   );
 }
 
-/** A door with a handle. */
+/** A door with a handle: a worker leaving. */
 export function Door(pos: IconProps) {
   return (
     <Box {...pos}>
@@ -164,59 +170,46 @@ export function Door(pos: IconProps) {
         width="56"
         height="86"
         rx="4"
-        fill="#a86f3c"
+        fill="var(--color-accent-shadow)"
         stroke={INK}
         strokeWidth="4"
       />
-      <rect x="32" y="20" width="36" height="30" rx="3" fill="#c28a52" />
-      <circle cx="66" cy="60" r="4.5" fill="#e3a91a" />
+      <rect x="32" y="20" width="36" height="30" rx="3" fill="var(--color-accent)" opacity="0.7" />
+      <circle cx="66" cy="60" r="4.5" fill="var(--color-sun)" />
     </Box>
   );
 }
 
-/** The ice cream seller: a cook's cap over the shared Person look, so nobody from the cast is confused with them. */
-export function SellerFace({ mood = "happy", ...pos }: IconProps & { mood?: Mood }) {
+/** A clock: time passes. */
+export function Clock(pos: IconProps) {
   return (
-    <>
-      <Person hat="none" shirt="#1b8a9a" mood={mood} {...pos} />
-      <Box {...pos}>
-        <path
-          d="M30 24 C28 6 44 4 50 10 C56 4 72 6 70 24 Z"
-          fill="#fff"
-          stroke={INK}
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <rect
-          x="30"
-          y="20"
-          width="40"
-          height="7"
-          rx="3"
-          fill="#f4a3ba"
-          stroke={INK}
-          strokeWidth="3"
-        />
-      </Box>
-    </>
+    <Box {...pos}>
+      <circle cx="50" cy="50" r="40" fill={SURFACE} stroke={INK} strokeWidth="6" />
+      <path
+        d="M50 24 V50 L68 60"
+        stroke={INK}
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </Box>
   );
 }
 
-/** The seller, popping in at (x, y). */
-export function Seller({
-  x,
-  y = 90,
-  size = 130,
-  mood = "happy",
-}: {
-  x: number;
-  y?: number;
-  size?: number;
-  mood?: Mood;
-}) {
+/** A price tag. Put a coin picture or a trend arrow in `children` (drawn in the 100x100 box). */
+export function PriceTagShape({ children, ...pos }: IconProps & { children?: ReactNode }) {
   return (
-    <Pop x={x} y={y}>
-      <SellerFace size={size} mood={mood} />
-    </Pop>
+    <Box {...pos}>
+      <path
+        d="M8 50 L30 20 H90 V80 H30 Z"
+        fill={SURFACE}
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <circle cx="28" cy="50" r="6" fill="var(--color-river-light)" stroke={INK} strokeWidth="4" />
+      {children}
+    </Box>
   );
 }
