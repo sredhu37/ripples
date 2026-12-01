@@ -1,6 +1,7 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
+  CentralBankDiagram,
   GoldStandardDiagram,
   HeavyGoldDiagram,
   NoteBuysBreadDiagram,
@@ -8,20 +9,25 @@ import {
   TrustDiagram,
   VaultNoteDiagram,
 } from "./currencies.diagrams";
-import { VaultSwapToy } from "./currencies.toy";
+import { CurrenciesToy } from "./currencies.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
 function Toy({ lang, onDone }: ToyProps) {
-  return <VaultSwapToy lang={lang} onDone={onDone} />;
+  return <CurrenciesToy lang={lang} onDone={onDone} />;
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <VaultSwapToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
+  return <CurrenciesToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "currencies",
+  takeaway: T(
+    "A note was once a promise of gold. Today it is worth something because everyone trusts it and takes it.",
+    "Ein Schein war einmal ein Versprechen auf Gold. Heute ist er etwas wert, weil alle ihm vertrauen und ihn annehmen.",
+    "Banknot był kiedyś obietnicą złota. Dziś ma wartość, bo wszyscy mu ufają i go przyjmują.",
+  ),
   story: [
     animatedBeat(
       [
@@ -31,9 +37,9 @@ export const lesson: Lesson = {
           "Dawno temu Finn płacił złotymi monetami.",
         ),
         T(
-          "Gold is heavy. His bag hurts his shoulder.",
-          "Gold ist schwer. Der Beutel drückt auf seine Schulter.",
-          "Złoto jest ciężkie. Worek uwiera go w ramię.",
+          "Gold is heavy. The bag pulls on his shoulder.",
+          "Gold ist schwer. Der Beutel zieht an seiner Schulter.",
+          "Złoto jest ciężkie. Worek ciąży mu na ramieniu.",
         ),
         T(
           "A thief could grab the bag and run. That is risky.",
@@ -41,7 +47,7 @@ export const lesson: Lesson = {
           "Złodziej mógłby złapać worek i uciec. To ryzykowne.",
         ),
         T(
-          "The money used in a place has a name. It is called a *currency*.",
+          "The money a place uses has a name. It is called a *currency*.",
           "Das Geld, das an einem Ort benutzt wird, hat einen Namen: *Währung*.",
           "Pieniądze używane w jakimś miejscu mają swoją nazwę. To *waluta*.",
         ),
@@ -52,17 +58,17 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Otto has an idea. Keep the gold in a vault.",
-          "Otto hat eine Idee. Das Gold kommt in einen Tresor.",
-          "Otto ma pomysł. Złoto trafi do skarbca.",
+          "Otto has an idea: keep the gold in a vault.",
+          "Otto hat eine Idee: Das Gold kommt in einen Tresor.",
+          "Otto ma pomysł: złoto trafi do skarbca.",
         ),
         T(
-          "A vault is a room with a very thick door.",
-          "Ein Tresor ist ein Raum mit einer ganz dicken Tür.",
-          "Skarbiec to pokój z bardzo grubymi drzwiami.",
+          "A vault is a strong room with a very thick door.",
+          "Ein Tresor ist ein sicherer Raum mit einer ganz dicken Tür.",
+          "Skarbiec to mocny pokój z bardzo grubymi drzwiami.",
         ),
         T(
-          "The vault keeps Finn's gold safe. It hands him a paper note.",
+          "The vault keeps Finn's gold safe. It gives him a paper note.",
           "Der Tresor bewahrt Finns Gold sicher auf. Er gibt ihm einen Zettel aus Papier.",
           "Skarbiec chroni złoto Finna. W zamian daje mu papierową kartkę.",
         ),
@@ -77,9 +83,9 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The note is light. Finn walks to Bea.",
-          "Der Schein ist leicht. Finn geht zu Bea.",
-          "Banknot jest lekki. Finn idzie do Bei.",
+          "The note is light. Finn walks to Bea's bakery.",
+          "Der Schein ist leicht. Finn geht zu Beas Bäckerei.",
+          "Banknot jest lekki. Finn idzie do piekarni Bei.",
         ),
         T(
           "Bea takes the note. She knows the vault will give her gold for it.",
@@ -162,60 +168,86 @@ export const lesson: Lesson = {
           "Geld, das funktioniert, weil Menschen ihm vertrauen, heißt *Fiatgeld*.",
           "Pieniądze, które działają, bo ludzie im ufają, to *pieniądz fiducjarny*.",
         ),
+      ],
+      TrustDiagram,
+    ),
+    animatedBeat(
+      [
         T(
-          "The central bank is the big bank that looks after a country's money. It is like the vault.",
-          "Die Zentralbank ist die große Bank, die auf das Geld eines Landes aufpasst. Sie ist wie der Tresor.",
-          "Bank centralny to wielki bank, który dba o pieniądze kraju, jak skarbiec.",
+          "Remember the central bank? It looks after a country's money.",
+          "Weißt du noch, die Zentralbank? Sie passt auf das Geld eines Landes auf.",
+          "Pamiętasz bank centralny? Dba o pieniądze całego kraju.",
         ),
         T(
-          "The central bank works to keep prices steady. That keeps the note's worth steady.",
+          "It is like the vault for a whole country.",
+          "Sie ist wie der Tresor für ein ganzes Land.",
+          "To jak skarbiec dla całego kraju.",
+        ),
+        T(
+          "It works to keep prices steady. That keeps the note's worth steady.",
           "Die Zentralbank sorgt für stabile Preise. So bleibt der Schein gleich viel wert.",
           "Bank centralny dba o stabilne ceny. Dzięki temu banknot trzyma swoją wartość.",
         ),
       ],
-      TrustDiagram,
+      CentralBankDiagram,
     ),
   ],
   toyIntro: T(
-    "Try the vault swap. Read what to do now, then tap the action button.",
-    "Probiere den Tresor-Tausch aus. Lies, was du tun kannst, und tippe auf den Knopf.",
-    "Wypróbuj wymianę w skarbcu. Przeczytaj instrukcję i naciśnij przycisk.",
+    "Try the vault toy. Switch the gold swap and move the slider.",
+    "Probiere den Tresor aus. Schalte den Gold-Tausch um und bewege den Regler.",
+    "Wypróbuj skarbiec. Przełącz wymianę na złoto i przesuń suwak.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What did the vault give Finn for his gold?",
-        "Was gab der Tresor Finn für sein Gold?",
-        "Co skarbiec dał Finnowi za jego złoto?",
+        "Why did Finn like the paper note better than a bag of gold?",
+        "Warum mochte Finn den Geldschein lieber als einen Beutel Gold?",
+        "Dlaczego Finn wolał banknot od worka złota?",
       ),
       options: [
-        { text: T("More gold coins", "Mehr Goldmünzen", "Więcej złotych monet") },
         {
-          text: T("A paper note", "Einen Geldschein aus Papier", "Papierowy banknot"),
+          text: T(
+            "It was made of even more gold",
+            "Er bestand aus noch mehr Gold",
+            "Był zrobiony z jeszcze większej ilości złota",
+          ),
+        },
+        {
+          text: T(
+            "It let Finn buy things for free",
+            "Damit konnte Finn alles umsonst kaufen",
+            "Dzięki niemu Finn kupował wszystko za darmo",
+          ),
+        },
+        {
+          text: T(
+            "It was light and safe to carry",
+            "Er war leicht und sicher zu tragen",
+            "Był lekki i bezpieczny w noszeniu",
+          ),
           correct: true,
         },
-        { text: T("A loaf of bread", "Einen Laib Brot", "Bochenek chleba") },
       ],
       hint: T(
-        "Remember the thick door? The vault kept the gold and gave Finn a paper note.",
-        "Weißt du noch, die dicke Tür? Der Tresor behielt das Gold und gab Finn einen Geldschein.",
-        "Pamiętasz grube drzwi? Skarbiec zatrzymał złoto i dał Finnowi papierowy banknot.",
+        "Remember the heavy sack and the thief? The note was light, and the vault kept the gold safe.",
+        "Weißt du noch, der schwere Beutel und der Dieb? Der Schein war leicht, und der Tresor hielt das Gold sicher.",
+        "Pamiętasz ciężki worek i złodzieja? Banknot był lekki, a skarbiec chronił złoto.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Do the vault swap. Press each button until you see the note still buys bread.",
-        "Mach den Tresor-Tausch. Tippe auf die Knöpfe, bis du siehst, dass der Schein noch Brot kauft.",
-        "Zrób wymianę w skarbcu. Naciskaj przyciski, aż zobaczysz, że banknot nadal kupuje chleb.",
+        "Switch the gold swap off. Make all three shops take the note. Then press Check.",
+        "Schalte den Gold-Tausch aus. Alle drei Läden sollen den Schein nehmen. Drücke dann auf Prüfen.",
+        "Wyłącz wymianę na złoto. Niech wszystkie trzy sklepy biorą banknot. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Read what to do now, then tap the action button.",
-        "Lies, was du tun kannst, und tippe auf den Knopf.",
-        "Przeczytaj instrukcję i naciśnij przycisk.",
+        "The vault's gold swap does not decide what a note buys. Shut it off, then let every shop take the note.",
+        "Der Gold-Tausch im Tresor entscheidet nicht, was ein Schein kauft. Schalte ihn aus, und lass jeden Laden den Schein nehmen.",
+        "Wymiana na złoto w skarbcu nie decyduje, co można kupić banknotem. Wyłącz ją i niech każdy sklep bierze banknot.",
       ),
     },
     {
@@ -235,18 +267,18 @@ export const lesson: Lesson = {
         },
         {
           text: T(
-            "It has a nice picture on it",
-            "Er hat ein schönes Bild drauf",
-            "Ma na sobie ładny obrazek",
-          ),
-        },
-        {
-          text: T(
             "Everyone accepts it and trusts it",
             "Alle nehmen ihn an und vertrauen ihm",
             "Wszyscy go przyjmują i mu ufają",
           ),
           correct: true,
+        },
+        {
+          text: T(
+            "It has a nice picture on it",
+            "Er hat ein schönes Bild drauf",
+            "Ma na sobie ładny obrazek",
+          ),
         },
       ],
       hint: T(
