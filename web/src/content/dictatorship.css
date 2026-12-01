@@ -1,0 +1,95 @@
+.dict-toy {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.9fr) minmax(240px, 1.1fr);
+  gap: 16px;
+  width: 100%;
+}
+.dict-cellar {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 230px;
+  overflow: hidden;
+  border: 3px solid var(--color-ink);
+  border-radius: 24px;
+  background: var(--color-teal-tint);
+}
+.dict-street {
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-bottom: 4px solid var(--color-ink);
+}
+.dict-pipe {
+  padding: 6px 16px;
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-accent-tint);
+  color: var(--color-ink);
+  font-weight: 800;
+}
+.dict-pipe-fixed {
+  background: var(--color-meadow);
+}
+.dict-hole {
+  position: relative;
+  min-height: 130px;
+  background: var(--color-stone-locked);
+}
+.dict-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--color-river);
+  border-top: 4px solid var(--color-sea);
+  transition: height 0.35s ease;
+}
+.dict-controls {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: 18px;
+  border: 3px solid var(--color-ink);
+  border-radius: 24px;
+  background: var(--color-sun-tint);
+  color: var(--color-ink);
+}
+.dict-readout {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.3rem;
+}
+.dict-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dict-prompt {
+  margin-top: 14px;
+  padding: 12px;
+  border: 2px dashed var(--color-teal);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .dict-toy {
+    grid-template-columns: 1fr;
+  }
+  .dict-cellar {
+    min-height: 190px;
+  }
+}
+
+.dict-toggle .btn[aria-pressed="false"] {
+  background: var(--color-surface);
+  color: var(--color-teal);
+  border-color: var(--color-teal);
+  box-shadow: 0 4px 0 var(--color-choice-shadow);
+}
+.dict-toggle .btn[aria-pressed="true"] {
+  outline: 4px solid var(--color-sun);
+  outline-offset: 2px;
+}
