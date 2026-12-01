@@ -19,15 +19,15 @@
   margin: 0;
   font-weight: 700;
   font-size: 0.92rem;
-  background: var(--white);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 4px 10px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-tag);
+  padding: 6px 10px;
 }
 
 .bk-say-bad {
-  border-color: #c0392b;
-  background: #fdeaea;
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
 }
 
 .bk-controls {
@@ -60,4 +60,20 @@
   min-height: 50px;
   padding-left: 14px;
   padding-right: 14px;
+}
+
+@media (max-width: 640px) {
+  .bk-controls {
+    flex-wrap: wrap;
+  }
+
+  .bk-controls .slider {
+    width: 100%;
+  }
+
+  .bk-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
