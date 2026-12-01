@@ -15,7 +15,12 @@ export interface BusinessSimProps {
   onWidgetAnswer?: (correct: boolean) => void;
 }
 
-export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: BusinessSimProps) {
+export function BusinessCartToy({
+  lang,
+  onDone,
+  isWidget,
+  onWidgetAnswer,
+}: BusinessSimProps) {
   const [weather, setWeather] = useState<"sunny" | "rainy">("sunny");
   const [hasHelper, setHasHelper] = useState<boolean>(true);
   const [scoops, setScoops] = useState<number>(20);
@@ -23,7 +28,8 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
   // If rainy, scoops sold is always 0.
   const actualScoops = weather === "sunny" ? scoops : 0;
   const revenue = actualScoops * 1;
-  const creamCost = weather === "sunny" ? Math.max(2, Math.round(actualScoops * 0.2)) : 2; // melted cream waste
+  const creamCost =
+    weather === "sunny" ? Math.max(2, Math.round(actualScoops * 0.2)) : 2; // melted cream waste
   const helperWage = hasHelper ? 4 : 0;
   const totalCosts = creamCost + helperWage;
   const netProfit = revenue - totalCosts;
@@ -48,16 +54,33 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       }}
     >
       <Stage
-        label={txt("Finn's Ice Cream Business", "Finns Eisgeschäft", "Lodziarnia Finna", lang)}
+        label={txt(
+          "Finn's Ice Cream Business",
+          "Finns Eisgeschäft",
+          "Lodziarnia Finna",
+          lang,
+        )}
       >
-        <svg viewBox="0 0 400 160" width="100%" height="160" style={{ display: "block" }}>
+        <svg
+          viewBox="0 0 400 160"
+          width="100%"
+          height="160"
+          style={{ display: "block" }}
+        >
           {weather === "sunny" ? (
             <SunIcon x={30} y={15} size={50} />
           ) : (
             <RainCloudIcon x={25} y={15} size={65} />
           )}
           <IceCreamCart x={150} y={15} size={130} />
-          <text x={200} y={145} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#334155">
+          <text
+            x={200}
+            y={148}
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="bold"
+            fill="var(--color-ink)"
+          >
             {weather === "sunny"
               ? `${actualScoops} ${txt("scoops sold", "Kugeln verkauft", "sprzedanych gałek", lang)}`
               : txt(
@@ -71,7 +94,14 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       </Stage>
 
       {/* Weather and Helper Controls */}
-      <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "12px",
+          justifyContent: "center",
+          flexWrap: "wrap",
+        }}
+      >
         <ToyButton
           pressed={weather === "sunny"}
           onClick={() => {
@@ -98,8 +128,18 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
           }}
         >
           {hasHelper
-            ? txt("Helper Leo (4 coins)", "Helfer Leo (4 Münzen)", "Pomocnik Leo (4 monety)", lang)
-            : txt("Solo (No helper)", "Allein (Kein Helfer)", "Sam (Bez pomocnika)", lang)}
+            ? txt(
+                "Helper Leo (4 coins)",
+                "Helfer Leo (4 Münzen)",
+                "Pomocnik Leo (4 monety)",
+                lang,
+              )
+            : txt(
+                "Solo (No helper)",
+                "Allein (Kein Helfer)",
+                "Sam (Bez pomocnika)",
+                lang,
+              )}
         </ToyButton>
       </div>
 
@@ -126,7 +166,9 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       )}
 
       {/* Financial statement card */}
-      <div className={`business-statement ${isProfit ? "business-profit" : "business-loss"}`}>
+      <div
+        className={`business-statement ${isProfit ? "business-profit" : "business-loss"}`}
+      >
         <div>
           <span className="business-income">
             {txt("Sales Revenue", "Einnahmen", "Przychód", lang)}:
@@ -155,7 +197,7 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
         >
           <strong
             className={isProfit ? "business-income" : "business-cost"}
-            style={{ fontSize: "16px" }}
+            style={{ fontSize: "19px" }}
           >
             {isProfit
               ? `${txt("Owner's Profit", "Finns Gewinn", "Zysk właściciela", lang)}: +${netProfit} ${txt("coins", "Münzen", "monet", lang)}`
@@ -165,7 +207,13 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       </div>
 
       {isWidget && (
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "6px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "6px",
+          }}
+        >
           <CheckButton lang={lang} onClick={handleCheck} />
         </div>
       )}
