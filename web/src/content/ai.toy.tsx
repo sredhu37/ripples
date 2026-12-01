@@ -1,192 +1,318 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { DiagramCanvas } from "../components/diagram";
+import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { Cross, FruitPic, Pear, Robot, Tick, type Fruit } from "./ai.diagrams";
 import "./ai.css";
 
+export const EXAMPLE_CHOICES = [2, 5, 10] as const;
+export const SURE_AT = 90;
+
+export type Guess = "sure" | "unsure" | "wrong";
+
+/**
+ * How well the program knows the red pear, as a percent. Many photos with right name tags
+ * teach it well. Mixed-up name tags teach it a wrong pattern, so more photos barely help.
+ */
+export function calcLearning(examples: number, tagsRight: boolean) {
+  const table = tagsRight
+    ? { 2: 50, 5: 80, 10: 98 }
+    : ({ 2: 35, 5: 35, 10: 35 } as Record<number, number>);
+  const accuracy = (table as Record<number, number>)[examples] ?? 30;
+  const guess: Guess = accuracy >= SURE_AT ? "sure" : accuracy >= 75 ? "unsure" : "wrong";
+  return { accuracy, guess, trained: accuracy >= SURE_AT };
+}
+
 export function calcPatternRecognition(sampleCount: number, hasCleanLabels: boolean) {
-  let accuracy = 40;
-  if (hasCleanLabels) {
-    if (sampleCount === 2) accuracy = 50;
-    else if (sampleCount === 5) accuracy = 80;
-    else if (sampleCount >= 10) accuracy = 98;
-  } else {
-    accuracy = 35;
-  }
-
-  const isTrained = accuracy >= 90;
-  const status = isTrained
-    ? ("trained" as const)
-    : accuracy >= 75
-      ? ("partial" as const)
-      : ("untrained" as const);
-
+  const result = calcLearning(sampleCount, hasCleanLabels);
   return {
     sampleCount,
     hasCleanLabels,
-    accuracy,
-    isTrained,
-    status,
-  };
+    accuracy: result.accuracy,
+    isTrained: result.trained,
+    status: result.trained ? "trained" : result.guess === "unsure" ? "partial" : "untrained",
+  } as const;
 }
 
-interface AiToyProps {
+/** The photo at slot i: kind of fruit and whether its name tag is wrong. */
+export function slotInfo(i: number, tagsRight: boolean): { kind: Fruit; tag: Fruit; bad: boolean } {
+  const kind: Fruit = i % 2 === 0 ? "apple" : "pear";
+  const bad = !tagsRight && i % 3 === 1;
+  const tag: Fruit = bad ? (kind === "apple" ? "pear" : "apple") : kind;
+  return { kind, tag, bad };
+}
+
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Photo cards go into the sorting program, which guesses what the red pear is",
+    redPear: "Red pear",
+    photos: "Photos to learn from",
+    tags: "Name tags",
+    right: "Right tags",
+    mixed: "Mixed-up tags",
+    photosFor: "photos",
+    accuracy: "Chance of a right guess",
+    start: "Pick more photos. The program learns from every one.",
+    moreTags: "The name tags are mixed up, so the program learns a wrong pattern. Try right tags.",
+    morePhotos: "Right tags help. Now show it more photos.",
+    unsure: "The program thinks it is a pear, but it is not sure.",
+    wrong: "The program says apple. That is a mistake.",
+    sure: "The program is sure: it is a pear. Many right examples did that.",
+  },
+  de: {
+    stage: "Fotokarten gehen ins Sortierprogramm, das rät, was die rote Birne ist",
+    redPear: "Rote Birne",
+    photos: "Fotos zum Lernen",
+    tags: "Namensschilder",
+    right: "Richtige Schilder",
+    mixed: "Durcheinander",
+    photosFor: "Fotos",
+    accuracy: "Chance auf einen richtigen Tipp",
+    start: "Wähle mehr Fotos. Das Programm lernt von jedem.",
+    moreTags:
+      "Die Namensschilder sind durcheinander, also lernt das Programm ein falsches Muster. Probier richtige Schilder.",
+    morePhotos: "Richtige Schilder helfen. Zeig ihm jetzt mehr Fotos.",
+    unsure: "Das Programm denkt, es ist eine Birne, aber es ist nicht sicher.",
+    wrong: "Das Programm sagt Apfel. Das ist ein Fehler.",
+    sure: "Das Programm ist sicher: Es ist eine Birne. Viele richtige Beispiele haben das geschafft.",
+  },
+  pl: {
+    stage: "Karty ze zdjęciami trafiają do programu, który zgaduje, czym jest czerwona gruszka",
+    redPear: "Czerwona gruszka",
+    photos: "Zdjęcia do nauki",
+    tags: "Podpisy",
+    right: "Dobre podpisy",
+    mixed: "Pomieszane podpisy",
+    photosFor: "zdjęć",
+    accuracy: "Szansa na dobry typ",
+    start: "Wybierz więcej zdjęć. Program uczy się z każdego.",
+    moreTags:
+      "Podpisy są pomieszane, więc program uczy się złego wzorca. Spróbuj dobrych podpisów.",
+    morePhotos: "Dobre podpisy pomagają. Pokaż mu teraz więcej zdjęć.",
+    unsure: "Program myśli, że to gruszka, ale nie jest pewny.",
+    wrong: "Program mówi jabłko. To błąd.",
+    sure: "Program jest pewny: to gruszka. Dużo dobrych przykładów to zrobiło.",
+  },
+};
+
+/** One photo card in the pile: the fruit, and a small name tag that may be wrong. */
+function ToyCard({
+  x,
+  y,
+  kind,
+  tag,
+  bad,
+}: {
+  x: number;
+  y: number;
+  kind: Fruit;
+  tag: Fruit;
+  bad: boolean;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        width="48"
+        height="66"
+        rx="9"
+        fill="var(--color-surface)"
+        stroke="var(--color-ink)"
+        strokeWidth={2.5}
+      />
+      <FruitPic kind={kind} x={7} y={4} scale={0.58} />
+      <rect
+        x="6"
+        y="46"
+        width="36"
+        height="14"
+        rx="7"
+        fill={bad ? "var(--color-accent-tint)" : "var(--color-sun-tint)"}
+        stroke={bad ? "var(--color-accent)" : "var(--color-ink)"}
+        strokeWidth={2}
+      />
+      <circle
+        cx="24"
+        cy="53"
+        r="4.5"
+        fill={tag === "apple" ? "var(--color-accent)" : "var(--color-sun)"}
+        stroke="var(--color-ink)"
+        strokeWidth={1.5}
+      />
+      {bad && <Cross x={42} y={6} r={9} />}
+    </g>
+  );
+}
+
+function SlotBox({ x, y }: { x: number; y: number }) {
+  return (
+    <rect
+      x={x}
+      y={y}
+      width="48"
+      height="66"
+      rx="9"
+      fill="none"
+      stroke="var(--color-choice-border)"
+      strokeWidth={2.5}
+      strokeDasharray="6 5"
+    />
+  );
+}
+
+export function AiToy({
+  lang,
+  onDone,
+  isWidget = false,
+  onWidgetAnswer,
+}: {
   lang: Lang;
-  mode?: "toy" | "quiz";
   onDone?: () => void;
-}
-
-export function AiToy({ lang, mode = "toy", onDone }: AiToyProps) {
-  const [sampleCount, setSampleCount] = useState(mode === "quiz" ? 2 : 5);
-  const [hasCleanLabels, setHasCleanLabels] = useState(mode !== "quiz");
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const { accuracy, isTrained, status } = calcPatternRecognition(sampleCount, hasCleanLabels);
+  isWidget?: boolean;
+  onWidgetAnswer?: (correct: boolean) => void;
+}) {
+  const [examples, setExamples] = useState<number>(isWidget ? 2 : 5);
+  const [tagsRight, setTagsRight] = useState(!isWidget);
+  const text = copy[lang];
+  const result = calcLearning(examples, tagsRight);
 
   useEffect(() => {
-    if (mode === "toy" && isTrained && onDone) {
-      onDone();
-    }
-  }, [isTrained, mode, onDone]);
+    if (!isWidget && result.trained) onDone?.();
+  }, [isWidget, onDone, result.trained]);
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (isTrained && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
-  };
+  const prompt = result.trained
+    ? text.sure
+    : !tagsRight
+      ? text.moreTags
+      : examples < EXAMPLE_CHOICES[2]
+        ? text.morePhotos
+        : text.start;
 
-  const getCardsLabel = (count: number) => {
-    if (lang === "pl") {
-      if (count === 2) return "2 karty";
-      return `${count} kart`;
-    }
-    if (lang === "de") {
-      return `${count} Karten`;
-    }
-    return `${count} Cards`;
-  };
+  const guessText =
+    result.guess === "sure" ? text.sure : result.guess === "unsure" ? text.unsure : text.wrong;
 
   return (
-    <div className="ai-wrap">
-      {/* Sample Count selector */}
-      <div className="ai-control-row">
-        <span className="control-label">
-          {lang === "pl"
-            ? "Przykłady treningowe:"
-            : lang === "de"
-              ? "Trainingsbeispiele:"
-              : "Training Examples:"}
-        </span>
-        <div className="sample-btns">
-          {[2, 5, 10].map((count) => (
-            <button
-              key={count}
-              type="button"
-              className={`sample-btn ${sampleCount === count ? "active" : ""}`}
-              onClick={() => {
-                setSampleCount(count);
-                setShowFeedback(false);
-              }}
-            >
-              {getCardsLabel(count)}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="ai-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          {Array.from({ length: 10 }, (_, i) => {
+            const x = 12 + (i % 5) * 58;
+            const y = 14 + Math.floor(i / 5) * 80;
+            const info = slotInfo(i, tagsRight);
+            return i < examples ? (
+              <ToyCard key={i} x={x} y={y} {...info} />
+            ) : (
+              <SlotBox key={i} x={x} y={y} />
+            );
+          })}
+          <Robot
+            x={326}
+            y={62}
+            scale={1.1}
+            mood={
+              result.guess === "sure" ? "happy" : result.guess === "wrong" ? "confused" : "idle"
+            }
+          />
+          <g transform="translate(470 6)">
+            <path
+              d="M18 80 L8 104 L46 80"
+              fill="var(--color-surface)"
+              stroke="var(--color-ink)"
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            <rect
+              width="104"
+              height="84"
+              rx="22"
+              fill="var(--color-surface)"
+              stroke="var(--color-ink)"
+              strokeWidth={3}
+            />
+            <rect x="21" y="77" width="24" height="7" fill="var(--color-surface)" />
+            {result.guess === "wrong" ? (
+              <>
+                <FruitPic kind="apple" x={14} y={10} scale={1.05} />
+                <Cross x={84} y={20} r={16} />
+              </>
+            ) : (
+              <>
+                <Pear x={14} y={4} scale={0.95} />
+                {result.guess === "sure" ? (
+                  <Tick x={84} y={20} r={16} />
+                ) : (
+                  <text
+                    x="86"
+                    y="34"
+                    textAnchor="middle"
+                    fontFamily="var(--font-heading)"
+                    fontSize="34"
+                    fontWeight="700"
+                    fill="var(--color-ink)"
+                  >
+                    ?
+                  </text>
+                )}
+              </>
+            )}
+          </g>
+          <ellipse cx="548" cy="248" rx="52" ry="10" fill="var(--color-choice-border)" />
+          <Pear red x={514} y={168} scale={1.1} />
+          <text className="diagram-name" x="548" y="274" textAnchor="middle">
+            {text.redPear}
+          </text>
+        </DiagramCanvas>
+      </Stage>
 
-      {/* Label quality toggle */}
-      <div className="ai-label-toggle">
-        <button
-          type="button"
-          className={`label-quality-btn ${hasCleanLabels ? "active" : ""}`}
-          onClick={() => {
-            setHasCleanLabels((prev) => !prev);
-            setShowFeedback(false);
-          }}
+      <div className="ai-meter" data-guess={result.guess}>
+        <span className="ai-meter-label">{text.accuracy}</span>
+        <div
+          className="ai-meter-bar"
+          role="meter"
+          aria-label={text.accuracy}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={result.accuracy}
         >
-          {hasCleanLabels
-            ? lang === "pl"
-              ? "Zweryfikowane etykiety: Czyste (Jabłka i gruszki)"
-              : lang === "de"
-                ? "Verifizierte Beschriftung: Sauber"
-                : "Verified Labels: Clean (Apples & Pears)"
-            : lang === "pl"
-              ? "Błędne / Zaszumione dane (Włącz czyste etykiety)"
-              : lang === "de"
-                ? "Falsche / Fehlerhafte Daten (Saubere Daten aktivieren)"
-                : "Mislabeled / Noisy Data (Turn On Clean Labels)"}
-        </button>
+          <span className="ai-meter-fill" style={{ width: `${result.accuracy}%` }} />
+          <span className="ai-meter-goal" style={{ left: `${SURE_AT}%` }} />
+        </div>
+        <strong className="ai-meter-value">{result.accuracy}%</strong>
       </div>
 
-      {/* Training and Accuracy Visualizer */}
-      <div className={`ai-accuracy-card ${status}`}>
-        <div className="accuracy-header">
-          <span>
-            {lang === "pl"
-              ? "Dokładność rozpoznawania wzorców:"
-              : lang === "de"
-                ? "Mustererkennungs-Genauigkeit:"
-                : "Pattern Recognition Accuracy:"}
-          </span>
-          <strong className="accuracy-val">{accuracy}%</strong>
-        </div>
-
-        <div className="accuracy-meter-bar">
-          <div className="accuracy-fill" style={{ width: `${accuracy}%` }} />
-        </div>
-
-        <div className="inference-test-box">
-          <span className="test-label">
-            {lang === "pl"
-              ? "Obraz testowy (Okrągły + czerwony owoc):"
-              : lang === "de"
-                ? "Testbild (Rund + Rote Frucht):"
-                : "Test Image (Round + Red Fruit):"}
-          </span>
-          <strong className="test-prediction">
-            {accuracy >= 90
-              ? lang === "pl"
-                ? "Rozpoznano: Jabłko (98% pewności)"
-                : lang === "de"
-                  ? "Erkannt: Apfel (98% Zuversicht)"
-                  : "Predicted: Apple (98% confidence)"
-              : accuracy >= 75
-                ? lang === "pl"
-                  ? "Rozpoznano: Jabłko (80% pewności)"
-                  : lang === "de"
-                    ? "Erkannt: Apfel (80% Zuversicht)"
-                    : "Predicted: Apple (80% confidence)"
-                : lang === "pl"
-                  ? "Niepewne: Jabłko czy gruszka? (Dezorientacja)"
-                  : lang === "de"
-                    ? "Unsicher: Apfel oder Birne? (Verwirrt)"
-                    : "Uncertain: Apple or Pear? (Confused)"}
-          </strong>
-        </div>
-      </div>
-
-      <div className="ai-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`ai-feedback ${isTrained ? "success" : "warning"}`}>
-            {isTrained
-              ? lang === "pl"
-                ? "Sukces! 10 czystych przykładów treningowych pozwala algorytmowi rozpoznawać wzorce z dokładnością 98%."
-                : lang === "de"
-                  ? "Erfolg! 10 saubere Beispiele ermöglichen eine 98% zuverlässige Mustererkennung."
-                  : "Success! 10 clean training examples allow the algorithm to spot patterns with 98% accuracy."
-              : lang === "pl"
-                ? "Wybierz 10 kart i upewnij się, że Zweryfikowane etykiety są włączone, aby osiągnąć dokładność >90%."
-                : lang === "de"
-                  ? "Wähle 10 Karten und saubere Daten, um über 90% Genauigkeit zu erreichen."
-                  : "Select 10 Cards and make sure Verified Labels are active to reach >90% accuracy."}
+      <div className="ai-controls">
+        <div className="ai-group" role="group" aria-label={text.photos}>
+          <span className="ai-group-label">{text.photos}</span>
+          <div className="ai-group-row">
+            {EXAMPLE_CHOICES.map((n) => (
+              <ToyButton key={n} pressed={examples === n} onClick={() => setExamples(n)}>
+                <span aria-label={`${n} ${text.photosFor}`}>{n}</span>
+              </ToyButton>
+            ))}
           </div>
-        )}
+        </div>
+        <div className="ai-group" role="group" aria-label={text.tags}>
+          <span className="ai-group-label">{text.tags}</span>
+          <div className="ai-group-row">
+            <ToyButton pressed={tagsRight} onClick={() => setTagsRight(true)}>
+              {text.right}
+            </ToyButton>
+            <ToyButton pressed={!tagsRight} onClick={() => setTagsRight(false)}>
+              {text.mixed}
+            </ToyButton>
+          </div>
+        </div>
       </div>
+
+      {isWidget ? (
+        <>
+          <p className="ai-say">{guessText}</p>
+          <div className="row nav">
+            <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(result.trained)} />
+          </div>
+        </>
+      ) : (
+        <ActionPrompt lang={lang}>{prompt}</ActionPrompt>
+      )}
     </div>
   );
 }

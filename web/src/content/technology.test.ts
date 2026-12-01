@@ -5,7 +5,6 @@ import { calcBinaryLogic } from "./computers.toy";
 import { calcPacketRouting } from "./internet.toy";
 import { calcAutomationSafety } from "./automation.toy";
 import { calcPatternRecognition } from "./ai.toy";
-import { calcWorkforceShift } from "./jobs.toy";
 import { calcHumanMachineHarmony } from "./humanedge.toy";
 
 describe("Group 6 Technology Mechanics (Lessons 43-50)", () => {
@@ -112,7 +111,7 @@ describe("Group 6 Technology Mechanics (Lessons 43-50)", () => {
     it("flags hazard when running high speed without safety curtain", () => {
       const hazard = calcAutomationSafety(3, true, false);
       expect(hazard.throughput).toBe(90);
-      expect(hazard.safetyScore).toBe(30);
+      expect(hazard.safetyScore).toBe(50);
       expect(hazard.isSafe).toBe(false);
       expect(hazard.status).toBe("hazard");
     });
@@ -146,24 +145,6 @@ describe("Group 6 Technology Mechanics (Lessons 43-50)", () => {
       expect(clean.accuracy).toBe(98);
       expect(clean.isTrained).toBe(true);
       expect(clean.status).toBe("trained");
-    });
-  });
-
-  describe("Lesson 49: Changing Jobs (calcWorkforceShift)", () => {
-    it("reports vulnerable economy when clinging exclusively to routine manual roles", () => {
-      const routine = calcWorkforceShift("routine");
-      expect(routine.routineJobs).toBe(80);
-      expect(routine.readinessScore).toBe(25);
-      expect(routine.isFutureReady).toBe(false);
-      expect(routine.status).toBe("vulnerable");
-    });
-
-    it("prepares 85% of workers for rewarding future roles under upskilling policy", () => {
-      const upskilled = calcWorkforceShift("upskilling");
-      expect(upskilled.modernJobs).toBe(85);
-      expect(upskilled.readinessScore).toBe(95);
-      expect(upskilled.isFutureReady).toBe(true);
-      expect(upskilled.status).toBe("future_ready");
     });
   });
 

@@ -1,469 +1,271 @@
-import { useState } from "react";
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
+import {
+  BoxesDiagram,
+  EngineDiagram,
+  OddPebbleDiagram,
+  OffersDiagram,
+  PebblesDiagram,
+  SharesDiagram,
+  YourSkillDiagram,
+} from "./scarcity_prices.diagrams";
+import { ScarcityToy } from "./scarcity_prices.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
-function TalentScarcityDiagram({ step }: { step: number }) {
-  return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      role="img"
-      aria-label="Skill and asset scarcity diagram"
-    >
-      <rect
-        x="10"
-        y="10"
-        width="380"
-        height="220"
-        rx="14"
-        fill="#f8fafc"
-        stroke="#1d3f47"
-        strokeWidth="2"
-      />
-
-      {step === 0 && (
-        <g>
-          {/* Common task vs rare skill */}
-          <rect
-            x="30"
-            y="40"
-            width="155"
-            height="150"
-            rx="10"
-            fill="#e2e8f0"
-            stroke="#64748b"
-            strokeWidth="1.5"
-          />
-          <text x="107" y="65" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#1e293b">
-            Common Skills
-          </text>
-          <text x="107" y="85" textAnchor="middle" fontSize="11" fill="#475569">
-            Thousands can do it
-          </text>
-          <circle cx="107" cy="115" r="22" fill="#cbd5e1" />
-          <text x="107" y="120" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#334155">
-            Many
-          </text>
-          <text x="107" y="165" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#64748b">
-            Basic Wage
-          </text>
-
-          <rect
-            x="215"
-            y="40"
-            width="155"
-            height="150"
-            rx="10"
-            fill="#fef3c7"
-            stroke="#d97706"
-            strokeWidth="2"
-          />
-          <text x="292" y="65" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#92400e">
-            Rare Specialization
-          </text>
-          <text x="292" y="85" textAnchor="middle" fontSize="11" fill="#78350f">
-            Years of training
-          </text>
-          <circle cx="292" cy="115" r="22" fill="#fde68a" />
-          <text x="292" y="120" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#b45309">
-            Few
-          </text>
-          <text x="292" y="165" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#b45309">
-            High Salary!
-          </text>
-        </g>
-      )}
-
-      {step === 1 && (
-        <g>
-          {/* Scarcity sets salaries: bidding */}
-          <rect
-            x="40"
-            y="50"
-            width="320"
-            height="140"
-            rx="12"
-            fill="#ecfeff"
-            stroke="#0891b2"
-            strokeWidth="2"
-          />
-          <text x="200" y="80" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#155e75">
-            Five Clinics, One Surgeon
-          </text>
-          <text x="200" y="105" textAnchor="middle" fontSize="11" fill="#334155">
-            Clinics bid higher pay
-          </text>
-          <rect
-            x="70"
-            y="125"
-            width="260"
-            height="40"
-            rx="8"
-            fill="#cffafe"
-            stroke="#06b6d4"
-            strokeWidth="1.5"
-          />
-          <text x="200" y="150" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0e7490">
-            Scarcity Creates Earning Power
-          </text>
-        </g>
-      )}
-
-      {step >= 2 && (
-        <g>
-          {/* Asset Scarcity: Gold vs Abundant stone */}
-          <rect
-            x="35"
-            y="45"
-            width="150"
-            height="145"
-            rx="10"
-            fill="#f3f4f6"
-            stroke="#9ca3af"
-            strokeWidth="1.5"
-          />
-          <text x="110" y="70" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#374151">
-            Common Stones
-          </text>
-          <text x="110" y="90" textAnchor="middle" fontSize="10" fill="#6b7280">
-            Trillions on every river
-          </text>
-          <text x="110" y="145" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#9ca3af">
-            Price: 0 Coins
-          </text>
-
-          <rect
-            x="215"
-            y="45"
-            width="150"
-            height="145"
-            rx="10"
-            fill="#fffbeb"
-            stroke="#f59e0b"
-            strokeWidth="2"
-          />
-          <text x="290" y="70" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#92400e">
-            Rare Gold
-          </text>
-          <text x="290" y="90" textAnchor="middle" fontSize="10" fill="#b45309">
-            Strict natural limit
-          </text>
-          <polygon
-            points="270,125 280,105 300,105 310,125 290,135"
-            fill="#facc15"
-            stroke="#b45309"
-            strokeWidth="1.5"
-          />
-          <text x="290" y="165" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#b45309">
-            Permanent Value
-          </text>
-        </g>
-      )}
-    </svg>
-  );
+function Toy({ lang, onDone }: ToyProps) {
+  return <ScarcityToy lang={lang} onDone={onDone} />;
 }
 
-function Toy({ onDone }: ToyProps) {
-  const [selectedRole, setSelectedRole] = useState<"engineer" | "runner">("engineer");
-
-  const isRare = selectedRole === "engineer";
-  const salary = isRare ? 120 : 25;
-  const supplyCount = isRare ? "Only 3 people" : "500 people";
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px", alignItems: "center" }}>
-      <p style={{ margin: 0, fontWeight: 700, fontSize: "1.05rem" }}>
-        Weekly Earnings: {salary} Coins ({isRare ? "Rare Specialization" : "Abundant Talent"})
-      </p>
-
-      <div style={{ display: "flex", gap: "10px" }}>
-        <button
-          type="button"
-          className={isRare ? "btn" : "btn btn-quiet"}
-          onClick={() => {
-            setSelectedRole("engineer");
-            onDone?.();
-          }}
-        >
-          Master Jet Mechanic
-        </button>
-        <button
-          type="button"
-          className={!isRare ? "btn" : "btn btn-quiet"}
-          onClick={() => {
-            setSelectedRole("runner");
-            onDone?.();
-          }}
-        >
-          Errand Helper
-        </button>
-      </div>
-
-      <div
-        style={{
-          padding: "10px 14px",
-          background: isRare ? "#fef3c7" : "#f1f5f9",
-          borderRadius: "10px",
-          textAlign: "center",
-          fontSize: "0.9rem",
-          maxWidth: "360px",
-        }}
-      >
-        Candidate Supply: {supplyCount} available.
-        <br />
-        {isRare
-          ? "Because jet mechanics are super rare, airlines bid high salaries to hire them!"
-          : "Because many people can help with errands, wages reflect abundant supply."}
-      </div>
-    </div>
-  );
-}
-
-function ScarcityPricesWidget({ onAnswer }: WidgetProps) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
-      <p style={{ margin: 0 }}>
-        Why does a heart surgeon earn a higher salary than a task that takes ten minutes to learn?
-      </p>
-      <button type="button" className="btn btn-quiet" onClick={() => onAnswer(false)}>
-        Because surgeons are given magical gold crowns
-      </button>
-      <button type="button" className="btn" onClick={() => onAnswer(true)}>
-        Because mastering surgery takes years of rare training, so qualified doctors are scarce
-      </button>
-      <button type="button" className="btn btn-quiet" onClick={() => onAnswer(false)}>
-        Because hospitals have too many doctors and need to get rid of them
-      </button>
-    </div>
-  );
+function ScarcityWidget({ lang, onAnswer }: WidgetProps) {
+  return <ScarcityToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "scarcity_prices",
+  takeaway: T(
+    "Mira earns more coins because her useful skill is rare and wanted.",
+    "Mira verdient mehr Münzen, weil ihr nützliches Können knapp und gefragt ist.",
+    "Mira zarabia więcej monet, bo jej przydatna umiejętność jest rzadka i potrzebna.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Have you ever wondered why different jobs in the world offer such different paychecks?",
-          "Hast du dich je gefragt, warum verschiedene Berufe so unterschiedlich bezahlt werden?",
-          "Czy zastanawiałeś się kiedyś, dlaczego różne zawody oferują tak różne wypłaty?",
+          "Meet Pim. He carries boxes at the dock.",
+          "Das ist Pim. Er trägt Kisten am Hafen.",
+          "To Pim. Nosi skrzynki w porcie.",
         ),
         T(
-          "Anyone can learn to carry a light box in just ten minutes.",
-          "Jeder kann in zehn Minuten lernen, eine leichte Kiste von A nach B zu tragen.",
-          "Każdy może w dziesięć minut nauczyć się przenosić lekkie pudełko z pokoju do pokoju.",
+          "He learns this job in ten minutes.",
+          "Er lernt diese Arbeit in zehn Minuten.",
+          "Uczy się tej pracy w dziesięć minut.",
         ),
         T(
-          "Hundreds of people can do simple tasks. So those skills are abundant and pay modest wages.",
-          "Weil viele das können, sind solche Fähigkeiten reichlich vorhanden und bringen Grundlohn.",
-          "Ponieważ setki osób potrafią to robić, takie umiejętności są powszechne i dają podstawową płacę.",
+          "Many helpers can carry boxes too.",
+          "Viele Helfer können auch Kisten tragen.",
+          "Wielu pomocników też umie nosić skrzynki.",
         ),
         T(
-          "The secret behind wages is not just sweat: it is *skill scarcity*.",
-          "Das Geheimnis hinter Löhnen ist nicht nur Anstrengung: Es ist *Fähigkeitenknappheit*.",
-          "Tajemnicą zarobków jest nie tylko wysiłek: to *rzadkość umiejętności*.",
+          "This *skill* is common, so Pim earns two coins each week.",
+          "Diese *Fähigkeit* ist häufig, darum verdient Pim zwei Münzen pro Woche.",
+          "Ta *umiejętność* jest powszechna, więc Pim zarabia dwie monety tygodniowo.",
         ),
       ],
-      TalentScarcityDiagram,
+      BoxesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Now imagine a giant airplane engine breaks down at the airport.",
-          "Stell dir vor, ein riesiges Flugzeugtriebwerk fällt am Flughafen aus.",
-          "Wyobraź sobie teraz, że na lotnisku psuje się silnik wielkiego samolotu.",
+          "Finn's boat engine stops.",
+          "Finns Bootsmotor bleibt stehen.",
+          "Silnik łodzi Finna przestaje działać.",
+        ),
+        T("Mira can fix it.", "Mira kann ihn reparieren.", "Mira potrafi go naprawić."),
+        T(
+          "She practised with books for years.",
+          "Sie hat jahrelang mit Büchern geübt.",
+          "Przez lata ćwiczyła z książkami.",
         ),
         T(
-          "Fixing a jet engine requires ten years of advanced engineering school and rigorous safety exams.",
-          "Die Reparatur erfordert zehn Jahre Ingenieurstudium und strengste Sicherheitsprüfungen.",
-          "Naprawa silnika odrzutowego wymaga dziesięciu lat studiów inżynierskich i trudnych egzaminów.",
-        ),
-        T(
-          "Only three people in the entire region possess the certification to complete the repair.",
-          "Nur drei Menschen in der gesamten Region besitzen die nötige Lizenz dafür.",
-          "Tylko trzy osoby w całym regionie mają certyfikat pozwalający wykonać tę naprawę.",
-        ),
-        T(
-          "Airlines gladly offer high salaries because qualified candidates are extremely *scarce*.",
-          "Fluggesellschaften zahlen gerne hohe Gehälter, weil Fachkräfte extrem *knapp* sind.",
-          "Linie lotnicze chętnie oferują wysokie pensje, ponieważ wykwalifikowani specjaliści są niezwykle *rzadcy*.",
+          "Only a few people have this *skill*.",
+          "Nur wenige Menschen haben diese *Fähigkeit*.",
+          "Tylko kilka osób ma tę *umiejętność*.",
         ),
       ],
-      TalentScarcityDiagram,
+      EngineDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The exact same scarcity rule governs precious physical assets like *gold*.",
-          "Dieselbe Knappheitsregel gilt für wertvolle Sachschätze wie *Gold*.",
-          "Dokładnie ta sama reguła rzadkości rządzi cennymi aktywami, takimi jak *złoto*.",
+          "Finn, Bea, and Sam need Mira's help.",
+          "Finn, Bea und Sam brauchen Miras Hilfe.",
+          "Finn, Bea i Sam potrzebują pomocy Miry.",
         ),
         T(
-          "River pebbles sit everywhere in unlimited quantities, so nobody pays coins for a common stone.",
-          "Kieselsteine gibt es an jedem Fluss unbegrenzt, niemand zahlt Geld dafür.",
-          "Kamyki rzeczne leżą wszędzie w nieskończonych ilościach, więc nikt za nie nie płaci.",
+          "They each offer Mira more coins.",
+          "Alle bieten Mira mehr Münzen an.",
+          "Każde z nich oferuje Mirze więcej monet.",
         ),
         T(
-          "All the gold ever mined by humans fits in one cube. The cube is about twenty-two meters wide.",
-          "Alles jemals geförderte Gold der Menschheit passt in einen Würfel von nur 22 Metern Kantenlänge.",
-          "Całe złoto wydobyte w dziejach ludzkości zmieściłoby się w sześcianie o boku zaledwie 22 metrów.",
+          "Weekly pay for a job is a *salary*.",
+          "Wöchentlicher Lohn für eine Arbeit ist ein *Gehalt*.",
+          "Tygodniowa płaca za pracę to *pensja*.",
         ),
         T(
-          "Nature made gold rare and difficult to extract, preserving its purchasing power across centuries.",
-          "Die Natur machte Gold selten und mühsam zu fördern, was seinen Wert über Jahrhunderte bewahrt.",
-          "Natura uczyniła złoto rzadkim i trudnym do wydobycia, co chroni jego wartość od stuleci.",
+          "Mira chooses the highest offer.",
+          "Mira wählt das höchste Angebot.",
+          "Mira wybiera najwyższą ofertę.",
         ),
       ],
-      TalentScarcityDiagram,
+      OffersDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Scarcity also explains why company *shares and stocks* gain great value.",
-          "Knappheit erklärt auch, warum Firmenanteile und *Aktien* wertvoll werden.",
-          "Rzadkość wyjaśnia także, dlaczego udziały w firmach i *akcje* zyskują dużą wartość.",
+          "Pip finds pebbles on every riverbank.",
+          "Pip findet Kiesel an jedem Flussufer.",
+          "Pip znajduje kamyki na każdym brzegu rzeki.",
         ),
         T(
-          "When a brilliant company invents something helpful, millions of investors want to own a slice.",
-          "Erfindet ein Unternehmen etwas Geniales, wollen Millionen Anleger einen Anteil besitzen.",
-          "Gdy wspaniała firma tworzy przełomowy produkt, miliony inwestorów pragną mieć jej cząstkę.",
+          "Nobody pays coins for common pebbles.",
+          "Niemand zahlt Münzen für gewöhnliche Kiesel.",
+          "Nikt nie płaci monet za zwykłe kamyki.",
         ),
         T(
-          "Yet the business only issues a strictly limited number of ownership shares.",
-          "Doch das Unternehmen gibt nur eine streng begrenzte Anzahl an Aktien aus.",
-          "Firma emituje jednak ściśle ograniczoną liczbę akcji własnościowych.",
+          "Then Pip finds a gold nugget.",
+          "Dann findet Pip einen Goldklumpen.",
+          "Potem Pip znajduje bryłkę złota.",
         ),
         T(
-          "With many buyers chasing a fixed pool of shares, the price per share shoots higher.",
-          "Wenn viele Käufer um wenige Aktien wetteifern, klettert der Börsenpreis nach oben.",
-          "Gdy wielu chętnych rywalizuje o stałą pulę akcji, cena za jedną akcję szybuje w górę.",
+          "Something you own worth coins is an *asset*.",
+          "Etwas, das dir gehört und Münzen wert ist, ist ein *Vermögenswert*.",
+          "Coś, co posiadasz i co jest warte monet, to *aktywo*.",
         ),
       ],
-      TalentScarcityDiagram,
+      PebblesDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Understanding scarcity gives you a roadmap for your own education and career.",
-          "Knappheit zu verstehen gibt dir einen Kompass für Ausbildung und Zukunft.",
-          "Zrozumienie rzadkości daje kompas dla twojej edukacji i przyszłej kariery.",
+          "Bea splits her bakery into ten pieces.",
+          "Bea teilt ihre Bäckerei in zehn Teile.",
+          "Bea dzieli swoją piekarnię na dziesięć części.",
         ),
         T(
-          "Instead of competing where everyone else is doing easy tasks, focus on building *rare skills*.",
-          "Statt um einfache Aufgaben zu konkurrieren, baue gezielt *seltene Fähigkeiten* auf.",
-          "Zamiast konkurować przy prostych zadaniach, skup się na zdobywaniu *rzadkich umiejętności*.",
+          "Each piece is a *share*.",
+          "Jeder Teil ist eine *Aktie*.",
+          "Każda część to jedna *akcja*.",
         ),
         T(
-          "When your knowledge is hard to replace and useful, your future is bright and secure.",
-          "Wenn dein Können schwer ersetzbar und nützlich ist, wird deine Zukunft sicher und erfolgreich.",
-          "Gdy twoja wiedza jest trudna do zastąpienia i naprawdę przydatna, twoja przyszłość będzie bezpieczna.",
+          "Many town people want one.",
+          "Viele Menschen in der Stadt wollen eine.",
+          "Wiele osób w miasteczku chce jedną.",
+        ),
+        T(
+          "More buyers can push the price higher.",
+          "Mehr Käufer können den Preis erhöhen.",
+          "Więcej kupujących może podnieść cenę.",
         ),
       ],
-      TalentScarcityDiagram,
+      SharesDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Pip has a one-of-a-kind pebble.",
+          "Pip hat einen einzigartigen Kiesel.",
+          "Pip ma jedyny taki kamyk.",
+        ),
+        T(
+          "It is rare, but nobody wants it.",
+          "Er ist selten, aber niemand will ihn.",
+          "Jest rzadki, ale nikt go nie chce.",
+        ),
+        T(
+          "Rare alone does not make something valuable.",
+          "Selten allein macht etwas nicht wertvoll.",
+          "Sama rzadkość nie czyni czegoś wartościowym.",
+        ),
+        T(
+          "It must be rare and *wanted*.",
+          "Es muss selten und *gefragt* sein.",
+          "Musi być rzadkie i *pożądane*.",
+        ),
+      ],
+      OddPebbleDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Mira practised until her skill was useful.",
+          "Mira übte, bis ihr Können nützlich war.",
+          "Mira ćwiczyła, aż jej umiejętność stała się przydatna.",
+        ),
+        T(
+          "You can practise helpful skills too.",
+          "Auch du kannst hilfreiche Fähigkeiten üben.",
+          "Ty też możesz ćwiczyć przydatne umiejętności.",
+        ),
+        T(
+          "Rare and wanted things can earn more coins.",
+          "Seltene und gefragte Dinge können mehr Münzen bringen.",
+          "Rzadkie i pożądane rzeczy mogą przynosić więcej monet.",
+        ),
+      ],
+      YourSkillDiagram,
     ),
   ],
   toyIntro: T(
-    "Compare common jobs with rare specializations to discover how skill scarcity drives earnings.",
-    "Vergleiche einfache Tätigkeiten mit seltenen Spezialberufen und entdecke die Wirkung von Knappheit.",
-    "Porównaj proste zajęcia z rzadkimi specjalizacjami i zobacz, jak rzadkość talentu podnosi zarobki.",
+    "Change supply and demand. Watch the price move.",
+    "Ändere Angebot und Nachfrage. Beobachte den Preis.",
+    "Zmień podaż i popyt. Obserwuj cenę.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why do specialized engineers or surgeons earn higher salaries than entry-level helpers?",
-        "Warum verdienen Fachingenieure oder Chirurgen höhere Gehälter als Hilfskräfte?",
-        "Dlaczego wyspecjalizowani inżynierowie lub chirurdzy zarabiają więcej niż pracownicy pomocniczy?",
+        "Why can Mira ask for more coins?",
+        "Warum kann Mira mehr Münzen verlangen?",
+        "Dlaczego Mira może prosić o więcej monet?",
       ),
       options: [
-        {
-          text: T(
-            "Their specialized skills take years of study and are scarce in the job market",
-            "Ihre Spezialfähigkeiten erfordern jahrelange Ausbildung und sind auf dem Arbeitsmarkt knapp",
-            "Ich specjalistyczne umiejętności wymagają lat trudnej nauki i są rzadkie na rynku pracy",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "They are given special shoes that walk faster than everyone else",
-            "Sie bekommen Spezialschuhe geschenkt, mit denen man schneller gehen kann",
-            "Dostają specjalne buty, w których chodzi się szybciej niż inni",
-          ),
-        },
-        {
-          text: T(
-            "Because their job requires only three minutes of practice per week",
-            "Weil ihre Arbeit nur drei Minuten Übung pro Woche erfordert",
-            "Ponieważ ich praca wymaga zaledwie trzech minut ćwiczeń w tygodniu",
-          ),
-        },
-      ],
+        T(
+          "Her useful skill is rare",
+          "Ihre nützliche Fähigkeit ist knapp",
+          "Jej przydatna umiejętność jest rzadka",
+        ),
+        T(
+          "Her boat is painted gold",
+          "Ihr Boot ist goldfarben",
+          "Jej łódź jest pomalowana na złoto",
+        ),
+        T("She carries fewer books", "Sie trägt weniger Bücher", "Nosi mniej książek"),
+      ].map((text, index) => ({ text, correct: index === 0 })),
       hint: T(
-        "Hard-to-replace skills give workers higher bargaining power.",
-        "Schwer ersetzbare Fähigkeiten stärken die Verhandlungsposition.",
-        "Trudne do zastąpienia umiejętności dają pracownikom silniejszą pozycję negocjacyjną.",
+        "Few people can fix Finn's engine.",
+        "Nur wenige Menschen können Finns Motor reparieren.",
+        "Niewiele osób potrafi naprawić silnik Finna.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why has physical gold kept its high purchasing value across thousands of human generations?",
-        "Warum hat echtes Gold seinen hohen Wert über Jahrtausende hinweg bewahrt?",
-        "Dlaczego fizyczne złoto utrzymało wysoką wartość przez tysiące pokoleń?",
+        "Why does Pip's odd pebble cost zero coins?",
+        "Warum kostet Pips seltsamer Kiesel null Münzen?",
+        "Dlaczego dziwny kamyk Pipa kosztuje zero monet?",
       ),
       options: [
-        {
-          text: T(
-            "Because its total supply in nature is strictly scarce and difficult to mine",
-            "Weil sein natürliches Vorkommen streng knapp und schwer abzubauen ist",
-            "Ponieważ jego zasoby w naturze są ściśle ograniczone i trudne do wydobycia",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "Because gold can be made in any kitchen blender from honey and butter",
-            "Weil Gold in jedem Küchenmixer aus Honig und Butter hergestellt werden kann",
-            "Ponieważ złoto można zrobić w blenderze kuchennym z miodu i masła",
-          ),
-        },
-        {
-          text: T(
-            "Because governments print five tons of gold paper every morning",
-            "Weil Regierungen jeden Morgen fünf Tonnen Goldpapier drucken",
-            "Ponieważ rządy drukują każdego ranka pięć ton złotego papieru",
-          ),
-        },
-      ],
+        T("It has three bumps", "Er hat drei Beulen", "Ma trzy guzki"),
+        T("It is too shiny", "Er ist zu glänzend", "Jest zbyt błyszczący"),
+        T("Nobody wants it", "Niemand will ihn", "Nikt go nie chce"),
+      ].map((text, index) => ({ text, correct: index === 2 })),
       hint: T(
-        "You cannot artificially duplicate or inflate the physical supply of gold.",
-        "Der physische Goldbestand lässt sich nicht beliebig vermehren.",
-        "Fizycznych zasobów złota nie da się dowolnie powielić ani dodrukować.",
+        "A rare thing needs buyers too.",
+        "Auch eine seltene Sache braucht Käufer.",
+        "Rzadka rzecz też potrzebuje kupujących.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Identify why mastering a complex discipline creates high earning potential.",
-        "Finde heraus, warum das Beherrschen einer komplexen Disziplin hohe Verdienstchancen schafft.",
-        "Wskaż, dlaczego opanowanie trudnej dziedziny daje wysoki potencjał zarobkowy.",
+        "Make Mira's weekly pay eight coins or more.",
+        "Mache Miras Wochenlohn auf acht Münzen oder mehr.",
+        "Ustaw tygodniową płacę Miry na osiem monet lub więcej.",
       ),
-      Widget: ScarcityPricesWidget,
+      Widget: ScarcityWidget,
       hint: T(
-        "When qualified candidates are few, employers offer higher compensation.",
-        "Gibt es wenige qualifizierte Bewerber, bieten Arbeitgeber mehr Geld.",
-        "Gdy wykwalifikowanych kandydatów jest niewielu, pracodawcy oferują wyższe płace.",
+        "Try fewer skilled people and more shops.",
+        "Probiere weniger Fachleute und mehr Läden.",
+        "Spróbuj mniej fachowców i więcej sklepów.",
       ),
     },
   ],
   askDad: T(
-    "Ask your parent: What difficult, specialized skill did you spend years learning that helped you stand out?",
-    "Frage deine Eltern: Welche schwierige Spezialfähigkeit habt ihr euch mühsam angeeignet, die euch beruflich geholfen hat?",
-    "Zapytaj rodziców: Jakiej trudnej, specjalistycznej umiejętności uczyliście się latami, która pomogła Wam w karierze?",
+    "Ask your parent: Which useful skill took them a long time to learn?",
+    "Frage deine Eltern: Welche nützliche Fähigkeit brauchte bei ihnen lange zum Lernen?",
+    "Zapytaj rodzica: Jakiej przydatnej umiejętności uczył się długo?",
   ),
   realLife: {
     title: T(
@@ -522,9 +324,9 @@ export const lesson: Lesson = {
     ],
     simplified: [
       T(
-        "Complex institutional labor collective bargaining models are simplified into direct skill supply scarcity.",
-        "Tarifverträge und institutionelle Arbeitsmarktregeln wurden auf das Grundprinzip der Fähigkeitenknappheit vereinfacht.",
-        "Układy zbiorowe i złożone regulacje rynku pracy uproszczono do kluczowej zasady rzadkości umiejętności.",
+        "The story shows one reason pay and prices can differ. Real pay and prices have many causes.",
+        "Die Geschichte zeigt einen Grund für unterschiedliche Löhne und Preise. Echte Löhne und Preise haben viele Ursachen.",
+        "Historia pokazuje jeden powód różnic w płacach i cenach. Prawdziwe płace i ceny mają wiele przyczyn.",
       ),
     ],
   },
