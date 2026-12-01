@@ -106,6 +106,31 @@ test("rates toy: changing the key rate unlocks questions", async ({ page }) => {
   await expect(toy.locator(".rates-meter-track")).toHaveCount(2);
 });
 
+test("spice trade toy: sea route and summer wind unlock questions", async ({ page }) => {
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await fakeFamily(page, { kids: [{ lang: "en", badges: ["spicetrade"], muted: true }] });
+  await openTrail(page);
+  await openLessonFromMap(page);
+
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  const toy = page.locator(".spicetrade-wrap").first();
+  for (let i = 0; i < MAX_STORY_STEPS && (await toy.count()) === 0; i += 1) await next.click();
+
+  const quiz = page.locator(".lesson-body .row.nav .btn:not(.btn-toy)");
+  await expect(toy).toBeVisible();
+  await expect(quiz).toBeDisabled();
+  await toy.getByRole("button", { name: "Use sea route", exact: true }).click();
+  await toy.getByRole("button", { name: "Use summer wind", exact: true }).click();
+  await expect(toy.locator(".spicetrade-ready")).toBeVisible();
+  await expect(quiz).toBeEnabled();
+
+  const widths = await page.evaluate(() => [
+    document.documentElement.scrollWidth,
+    window.innerWidth,
+  ]);
+  expect(widths[0]).toBe(widths[1]);
+});
+
 for (const id of LESSON_IDS) {
   for (const lang of LANGS) {
     test(`lesson: ${id} story to toy in ${lang}`, async ({ page }) => {
