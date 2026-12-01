@@ -57,7 +57,7 @@ function Coin({ x, y, size = 40 }: { x: number; y: number; size?: number }) {
 }
 
 function Ground() {
-  return <rect x="0" y="236" width="640" height="44" fill={GROUND} />;
+  return <rect x="16" y="238" width="608" height="34" rx="16" fill={GROUND} />;
 }
 
 /** A painted sign on a post. `bad` greys it out and crosses it. */
@@ -242,11 +242,11 @@ export function FinnWearsDiagram({ lang, step }: DiagramProps) {
       )}
     >
       <Ground />
-      <Puddle x={190} y={252} w={190} />
+      <Puddle x={300} y={250} w={190} />
       <Villager who="Finn" x={110} y={80} />
       {step >= 2 && (
         <Pop>
-          <Boots x={150} y={218} size={64} />
+          <Boots x={268} y={208} size={64} />
         </Pop>
       )}
       {step >= 3 && (

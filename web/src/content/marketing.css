@@ -85,13 +85,15 @@
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
+  align-items: stretch;
 }
 
 .marketing-buttons .btn-toy {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-height: 48px;
+  justify-content: center;
+  min-height: 56px;
 }
 
 .marketing-btn-detail {
