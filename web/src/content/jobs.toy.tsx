@@ -1,203 +1,179 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { CastPerson } from "../components/cast";
+import { DiagramCanvas } from "../components/diagram";
+import { ActionPrompt, CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { Book, Lamp, Street } from "./jobs.diagrams";
+import {
+  isAllNewJobsOpen,
+  JOB_IDS,
+  jobStates,
+  MAX_LEARNED,
+  personMood,
+  promptStage,
+  type JobId,
+  type JobState,
+} from "./jobs.logic";
 import "./jobs.css";
 
-export type WorkforcePolicy = "routine" | "balanced" | "upskilling";
-
-export function calcWorkforceShift(policy: WorkforcePolicy) {
-  let routineJobs = 80;
-  let modernJobs = 15;
-  let readinessScore = 25;
-
-  if (policy === "balanced") {
-    routineJobs = 45;
-    modernJobs = 50;
-    readinessScore = 65;
-  } else if (policy === "upskilling") {
-    routineJobs = 15;
-    modernJobs = 85;
-    readinessScore = 95;
-  }
-
-  const isFutureReady = readinessScore >= 90;
-  const status = isFutureReady
-    ? ("future_ready" as const)
-    : readinessScore >= 60
-      ? ("transitioning" as const)
-      : ("vulnerable" as const);
-
-  return {
-    policy,
-    routineJobs,
-    modernJobs,
-    readinessScore,
-    isFutureReady,
-    status,
-  };
+interface Words {
+  stage: string;
+  lampsOn: string;
+  lampsOff: string;
+  learn: string;
+  learnEnds: [string, string];
+  state: Record<JobState, string>;
+  jobs: Record<JobId, string>;
+  prompt: [string, string, string];
+  done: string;
 }
 
-interface JobsToyProps {
+const words: Record<Lang, Words> = {
+  en: {
+    stage: "Lamp Street with Aish, the lamps and the skills she has learned",
+    lampsOn: "Switch on electric lamps",
+    lampsOff: "Back to gas lamps",
+    learn: "Skills learned",
+    learnEnds: ["none", "three"],
+    state: { open: "open", gone: "gone", locked: "learn more", notyet: "not yet" },
+    jobs: {
+      lamplighter: "Lamplighter",
+      electrician: "Electrician",
+      turbine: "Turbine helper",
+      app: "App maker",
+    },
+    prompt: [
+      "Switch on the electric lamps and see what happens to the lamplighter job.",
+      "Aish is worried. Move the slider to let her learn a skill.",
+      "Keep learning. Every skill opens one more new job.",
+    ],
+    done: "Aish learned three skills. Three new jobs are open.",
+  },
+  de: {
+    stage: "Die Lampenstraße mit Mia, den Lampen und ihren gelernten Fähigkeiten",
+    lampsOn: "Elektrische Lampen einschalten",
+    lampsOff: "Zurück zu Gaslampen",
+    learn: "Gelernte Fähigkeiten",
+    learnEnds: ["keine", "drei"],
+    state: { open: "offen", gone: "weg", locked: "weiterlernen", notyet: "noch nicht" },
+    jobs: {
+      lamplighter: "Lampenanzünder",
+      electrician: "Elektriker",
+      turbine: "Windradhelfer",
+      app: "App-Entwickler",
+    },
+    prompt: [
+      "Schalte die elektrischen Lampen ein und sieh, was mit der Lampenanzünder-Arbeit passiert.",
+      "Mia macht sich Sorgen. Schiebe den Regler, damit sie eine Fähigkeit lernt.",
+      "Lerne weiter. Jede Fähigkeit öffnet einen weiteren neuen Beruf.",
+    ],
+    done: "Mia hat drei Fähigkeiten gelernt. Drei neue Berufe sind offen.",
+  },
+  pl: {
+    stage: "Ulica Latarni z Zofią, lampami i umiejętnościami, których się nauczyła",
+    lampsOn: "Włącz lampy elektryczne",
+    lampsOff: "Wróć do lamp gazowych",
+    learn: "Poznane umiejętności",
+    learnEnds: ["żadnej", "trzy"],
+    state: { open: "otwarty", gone: "zniknął", locked: "ucz się dalej", notyet: "jeszcze nie" },
+    jobs: {
+      lamplighter: "Zapalacz lamp",
+      electrician: "Elektryk",
+      turbine: "Pomocnik przy turbinie",
+      app: "Twórca aplikacji",
+    },
+    prompt: [
+      "Włącz lampy elektryczne i zobacz, co stanie się z pracą zapalacza lamp.",
+      "Zofia się martwi. Przesuń suwak, żeby nauczyła się umiejętności.",
+      "Ucz się dalej. Każda umiejętność otwiera jeszcze jeden nowy zawód.",
+    ],
+    done: "Zofia nauczyła się trzech umiejętności. Trzy nowe zawody są otwarte.",
+  },
+};
+
+const LAMP_X = [250, 340, 430];
+
+export function JobsToy({
+  lang,
+  onDone,
+  isWidget = false,
+  onWidgetAnswer,
+}: {
   lang: Lang;
-  mode?: "toy" | "quiz";
   onDone?: () => void;
-}
-
-export function JobsToy({ lang, mode = "toy", onDone }: JobsToyProps) {
-  const [policy, setPolicy] = useState<WorkforcePolicy>(mode === "quiz" ? "routine" : "balanced");
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const { routineJobs, modernJobs, readinessScore, isFutureReady, status } =
-    calcWorkforceShift(policy);
+  isWidget?: boolean;
+  onWidgetAnswer?: (correct: boolean) => void;
+}) {
+  const [electric, setElectric] = useState(false);
+  const [learned, setLearned] = useState(0);
+  const text = words[lang];
+  const states = jobStates(electric, learned);
+  const allOpen = isAllNewJobsOpen(electric, learned);
 
   useEffect(() => {
-    if (mode === "toy" && isFutureReady && onDone) {
-      onDone();
-    }
-  }, [isFutureReady, mode, onDone]);
+    if (!isWidget && allOpen) onDone?.();
+  }, [allOpen, isWidget, onDone]);
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (isFutureReady && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
-  };
+  const prompt = allOpen ? text.done : text.prompt[promptStage(electric, learned)];
 
   return (
-    <div className="jobs-wrap">
-      {/* Education & Economic Strategy Selector */}
-      <div className="jobs-policy-selector">
-        <span className="selector-title">
-          {lang === "pl"
-            ? "Strategia szkolenia i rozwoju kadr:"
-            : lang === "de"
-              ? "Bildungs- und Förderstrategie:"
-              : "Workforce Training Policy:"}
-        </span>
-        <div className="policy-buttons">
-          <button
-            type="button"
-            className={`policy-btn ${policy === "routine" ? "active" : ""}`}
-            onClick={() => {
-              setPolicy("routine");
-              setShowFeedback(false);
-            }}
-          >
-            {lang === "pl"
-              ? "Zachowaj stare zawody"
-              : lang === "de"
-                ? "Alte Berufe bewahren"
-                : "Keep Routine Roles"}
-          </button>
-          <button
-            type="button"
-            className={`policy-btn ${policy === "balanced" ? "active" : ""}`}
-            onClick={() => {
-              setPolicy("balanced");
-              setShowFeedback(false);
-            }}
-          >
-            {lang === "pl"
-              ? "Stopniowa zmiana"
-              : lang === "de"
-                ? "Schrittweiser Wandel"
-                : "Gradual Shift"}
-          </button>
-          <button
-            type="button"
-            className={`policy-btn ${policy === "upskilling" ? "active" : ""}`}
-            onClick={() => {
-              setPolicy("upskilling");
-              setShowFeedback(false);
-            }}
-          >
-            {lang === "pl"
-              ? "Inwestycja w zawody przyszłości"
-              : lang === "de"
-                ? "Investition in Zukunftsberufe"
-                : "Invest in Green & Tech Skills"}
-          </button>
-        </div>
+    <div className="jobs-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          <Street />
+          {LAMP_X.map((x) => (
+            <Lamp key={x} x={x} y={62} electric={electric} />
+          ))}
+          <CastPerson
+            who="Mira"
+            x={30}
+            y={10}
+            size={230}
+            mood={personMood(electric, learned) === "sad" ? "sad" : "happy"}
+          />
+          {Array.from({ length: MAX_LEARNED }, (_, i) => (
+            <g
+              key={i}
+              transform={`translate(560 ${50 + i * 56}) scale(0.5)`}
+              opacity={i < learned ? 1 : 0.25}
+            >
+              <Book x={0} y={0} open={i < learned} />
+            </g>
+          ))}
+        </DiagramCanvas>
+      </Stage>
+
+      <div className="jobs-controls">
+        <ToyButton onClick={() => setElectric((on) => !on)} pressed={electric} hint={!electric}>
+          {electric ? text.lampsOff : text.lampsOn}
+        </ToyButton>
+        <Slider
+          label={text.learn}
+          value={learned}
+          min={0}
+          max={MAX_LEARNED}
+          onChange={setLearned}
+          left={text.learnEnds[0]}
+          right={text.learnEnds[1]}
+        />
       </div>
 
-      {/* Workforce composition cards */}
-      <div className="workforce-metrics-row">
-        <div className="workforce-metric-card routine">
-          <span className="card-label">
-            {lang === "pl"
-              ? "Rutynowa praca fizyczna"
-              : lang === "de"
-                ? "Reine Routinearbeiten"
-                : "Routine Manual Work"}
-          </span>
-          <strong className="card-val">{routineJobs}%</strong>
-          <span className="card-sub">
-            {lang === "pl"
-              ? "Powtarzalne zadania podatne na automatyzację"
-              : lang === "de"
-                ? "Anfällig für Automatisierung"
-                : "Repetitive tasks vulnerable to machines"}
-          </span>
-        </div>
-
-        <div className="workforce-metric-card modern">
-          <span className="card-label">
-            {lang === "pl"
-              ? "Zawody technologiczne, zielone i opiekuńcze"
-              : lang === "de"
-                ? "Tech-, Umwelt- & Pflegeberufe"
-                : "Tech, Green & Care Roles"}
-          </span>
-          <strong className="card-val">{modernJobs}%</strong>
-          <span className="card-sub">
-            {lang === "pl"
-              ? "Wysokie kwalifikacje, twórczość i relacje z ludźmi"
-              : lang === "de"
-                ? "Kreativ, technisch & zwischenmenschlich"
-                : "High skill, creative & interpersonal"}
-          </span>
-        </div>
-      </div>
-
-      {/* Future readiness meter */}
-      <div className={`readiness-dashboard ${status}`}>
-        <div className="readiness-header">
-          <span>
-            {lang === "pl"
-              ? "Odporność gospodarki na zmiany:"
-              : lang === "de"
-                ? "Zukunftsfähigkeit der Wirtschaft:"
-                : "Future Workforce Resilience:"}
-          </span>
-          <strong className="readiness-val">{readinessScore}%</strong>
-        </div>
-        <div className="readiness-bar">
-          <div className="readiness-fill" style={{ width: `${readinessScore}%` }} />
-        </div>
-      </div>
-
-      <div className="jobs-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`jobs-feedback ${isFutureReady ? "success" : "warning"}`}>
-            {isFutureReady
-              ? lang === "pl"
-                ? "Doskonale! Inwestycja w podnoszenie kwalifikacji przygotowuje 85% pracowników na zawody przyszłości."
-                : lang === "de"
-                  ? "Hervorragend! Weiterbildung bereitet 85% der Arbeitskräfte auf zukunftssichere Berufe vor."
-                  : "Excellent! Investing in upskilling prepares 85% of workers for rewarding future careers."
-              : lang === "pl"
-                ? "Wybierz 'Inwestycja w zawody przyszłości', aby uzyskać >90% odporności gospodarki."
-                : lang === "de"
-                  ? "Wähle 'Investition in Zukunftsberufe', um über 90% Zukunftsfähigkeit zu erreichen."
-                  : "Select 'Invest in Green & Tech Skills' to achieve >90% future workforce resilience."}
+      <div className="jobs-cards">
+        {JOB_IDS.map((id) => (
+          <div className="jobs-card" data-state={states[id]} data-job={id} key={id}>
+            <span className="jobs-card-name">{text.jobs[id]}</span>
+            <strong className="jobs-card-state">{text.state[states[id]]}</strong>
           </div>
-        )}
+        ))}
       </div>
+
+      {isWidget ? (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(allOpen)} />
+        </div>
+      ) : (
+        <ActionPrompt lang={lang}>{prompt}</ActionPrompt>
+      )}
     </div>
   );
 }

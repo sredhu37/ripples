@@ -1,0 +1,90 @@
+.scp-price {
+  font:
+    700 22px ui-rounded,
+    "SF Pro Rounded",
+    "Nunito",
+    system-ui,
+    sans-serif;
+  fill: var(--color-ink);
+}
+
+.scp-price-big {
+  font-size: 34px;
+}
+
+.scp-note {
+  font:
+    600 15px ui-rounded,
+    "SF Pro Rounded",
+    "Nunito",
+    system-ui,
+    sans-serif;
+  fill: var(--color-ink);
+}
+
+.scp-toy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.scp-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.scp-picker .btn-toy:not([aria-pressed="true"]) {
+  background: var(--surface);
+  color: var(--teal-deep);
+  border: 2px solid var(--color-choice-border);
+  border-bottom: 5px solid var(--color-choice-shadow);
+  box-shadow: none;
+}
+
+.scp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.scp-controls .slider {
+  flex: 1 1 240px;
+}
+
+.scp-status {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.scp-prompt {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  background: var(--color-sun-tint);
+  border-radius: var(--radius-tag);
+  color: var(--color-ink);
+}
+
+.scp-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  border-radius: var(--radius-tag);
+  color: var(--color-ink);
+  background: var(--color-teal-tint);
+}
+
+.scp-feedback[data-mood="scarce"] {
+  background: var(--color-sun-tint);
+}
+
+.scp-feedback[data-mood="nobody"] {
+  background: var(--color-surface-sunken);
+}

@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  HistoricalVanishedTradesDiagram,
-  ElectricSwitchboardAutomatedDiagram,
-  NewTechCareersWindCyberDiagram,
-  TransitionCareerShiftDiagram,
-  LifelongLearningCuriosityDiagram,
+  LampStreetDiagram,
+  LearnDiagram,
+  LearningPathDiagram,
+  NewJobsDiagram,
+  SwitchOnDiagram,
 } from "./jobs.diagrams";
 import { JobsToy } from "./jobs.toy";
 
@@ -16,206 +16,215 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <JobsToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <JobsToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "jobs",
+  takeaway: T(
+    "When a machine takes over a job, new jobs begin. Keep learning and you can do them.",
+    "Wenn eine Maschine eine Arbeit übernimmt, entstehen neue Berufe. Lerne weiter, dann kannst du sie machen.",
+    "Gdy maszyna przejmuje pracę, powstają nowe zawody. Ucz się dalej, a znajdziesz dla siebie nowe zajęcia.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "A hundred years ago, cities employed people to light gas lanterns every evening.",
-          "Vor hundert Jahren beschäftigten Städte tausende Menschen, um abends Straßenlaternen von Hand anzünden.",
-          "Sto lat temu miasta zatrudniały tysiące ludzi do zapalania latarni gazowych każdego wieczoru.",
+          "On Lamp Street, the lamps burn gas.",
+          "In der Lampenstraße brennen die Lampen mit Gas.",
+          "Na Ulicy Latarni lampy palą się gazem.",
         ),
         T(
-          "Telephone exchanges were full of operators plugging cords into wooden boards by hand.",
-          "In Telefonzentralen steckten hunderte Vermittlerinnen den ganzen Tag Verbindungskabel in Stecktafeln.",
-          "W centralach telefonicznych setki telefonistek przez cały dzień ręcznie wciskały kable w drewniane pulpity łączeniowe.",
+          "Aish walks along and lights every lamp by hand.",
+          "Mia geht die Straße entlang und zündet jede Lampe von Hand an.",
+          "Zofia idzie ulicą i ręcznie zapala każdą lampę.",
         ),
         T(
-          "At bowling alleys, young pin-setters stood the fallen pins up after each roll.",
-          "Auf Kegelbahnen stellten fleißige Helfer nach jedem Wurf die umgefallenen Holzkegel mühsam wieder auf.",
-          "Na torach kręglarskich pomocnicy po każdym rzucie mozolnie ustawiali przewrócone kręgle.",
+          "That is her job. She is a *lamplighter*.",
+          "Das ist ihr Beruf. Sie ist *Lampenanzünderin*.",
+          "To jest jej praca. Zofia jest *zapalaczką lamp*.",
         ),
       ],
-      HistoricalVanishedTradesDiagram,
+      LampStreetDiagram,
     ),
     animatedBeat(
       [
         T(
-          "When electric streetlights and automatic telephone switches were invented, those jobs disappeared.",
-          "Als elektrische Laternen und automatische Telefonvermittlungen kamen, verschwanden diese alten Berufe.",
-          "Gdy wynaleziono elektryczne oświetlenie ulic i automatyczne centrale, te dawne zawody bezpowrotnie zniknęły.",
+          "One day, electric lamps arrive on the street.",
+          "Eines Tages kommen elektrische Lampen in die Straße.",
+          "Pewnego dnia na ulicy pojawiają się lampy elektryczne.",
+        ),
+        T("They switch on by themselves.", "Sie gehen von allein an.", "Zapalają się same."),
+        T(
+          "When a machine does the work, that is *automation*.",
+          "Wenn eine Maschine die Arbeit macht, heißt das *Automatisierung*.",
+          "Gdy maszyna wykonuje pracę, nazywa się to *automatyzacją*.",
         ),
         T(
-          "This continuous transformation of human work caused by technology is called *automation*.",
-          "Diesen fortlaufenden Wandel der Arbeitswelt durch neue Maschinen nennt man *Automatisierung*.",
-          "Tę nieustanną transformację rynku pracy pod wpływem technologii nazywamy *automatyzacją*.",
-        ),
-        T(
-          "While repetitive tasks vanish, society becomes more productive and discovers new needs.",
-          "Während monotone Handgriffe weichen, wird die Gesellschaft produktiver und neue Bedürfnisse entstehen.",
-          "Podczas gdy monotonne czynności znikają, społeczeństwo staje się bardziej produktywne i odkrywa nowe potrzeby.",
+          "The lamplighter job is gone. Aish feels sad.",
+          "Die Arbeit der Lampenanzünderin ist weg. Mia ist traurig.",
+          "Praca zapalaczki lamp zniknęła. Zofia jest smutna.",
         ),
       ],
-      ElectricSwitchboardAutomatedDiagram,
+      SwitchOnDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Technology has never eliminated human work: it continuously creates jobs our ancestors never imagined.",
-          "Technik hat menschliche Arbeit nie abgeschafft: Sie schafft ständig Berufe, die früher undenkbar waren.",
-          "Technologia nigdy nie zlikwidowała ludzkiej pracy. Stale tworzy zawody, o jakich nasi przodkowie nie śnili.",
+          "Aish does not give up. She wants to learn something new.",
+          "Mia gibt nicht auf. Sie will etwas Neues lernen.",
+          "Zofia się nie poddaje. Chce nauczyć się czegoś nowego.",
         ),
         T(
-          "In 1900 nobody could be an aerospace engineer, a web designer, or an app developer.",
-          "Um 1900 konnte niemand als Luftfahrtingenieur, Webdesigner oder Smartphone-Entwickler arbeiten.",
-          "W 1900 roku nie było jeszcze inżynierów lotniczych, projektantów stron WWW ani twórców aplikacji.",
+          "A book shows how electric lamps work.",
+          "Ein Buch zeigt, wie elektrische Lampen funktionieren.",
+          "Książka pokazuje, jak działają lampy elektryczne.",
         ),
         T(
-          "Each invention unlocks hundreds of new specializations, services, and creative fields.",
-          "Jede Erfindung eröffnet hunderte neue Fachgebiete, Dienstleistungen und kreative Tätigkeiten.",
-          "Każdy wynalazek otwiera setki nowych specjalizacji, usług i fascynujących obszarów twórczości.",
+          "Now Aish can mend the lamps. She is an *electrician*.",
+          "Jetzt kann Mia die Lampen reparieren. Sie ist *Elektrikerin*.",
+          "Teraz Zofia umie naprawiać lampy. Jest *elektrykiem*.",
         ),
       ],
-      NewTechCareersWindCyberDiagram,
+      LearnDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Today, growing fields like clean energy and environmental engineering offer thousands of *green jobs*.",
-          "Heute bieten erneuerbare Energien und Umweltschutz tausende neue *Zukunftsberufe*.",
-          "Dziś czysta energia i ochrona środowiska oferują tysiące *zielonych miejsc pracy*.",
+          "New tools bring new work. Wind turbines make power from the wind.",
+          "Neue Werkzeuge bringen neue Arbeit. Windräder machen Strom aus Wind.",
+          "Nowe narzędzia przynoszą nową pracę. Turbiny wiatrowe robią prąd z wiatru.",
         ),
         T(
-          "Wind turbine technicians climb high towers, and battery chemists engineer cleaner electric buses.",
-          "Windkraft-Techniker klettern auf hohe Türme, während Batterie-Forscher saubere Busse ermöglichen.",
-          "Technicy turbin wiatrowych wspinają się na wysokie maszty, a chemicy baterii projektują czyste autobusy elektryczne.",
+          "Aish learns more. Now she helps look after a turbine.",
+          "Mia lernt mehr. Jetzt hilft sie bei einem Windrad.",
+          "Zofia uczy się dalej. Teraz pomaga przy turbinie.",
         ),
         T(
-          "Hospitals need healthcare workers and therapists who bring genuine human warmth to patient care.",
-          "Kliniken brauchen Pflegekräfte und Therapeuten, die Patienten echte menschliche Wärme schenken.",
-          "Szpitale potrzebują opiekunów, pielęgniarek i terapeutów, którzy wnoszą prawdziwe ludzkie ciepło do opieki nad chorymi.",
+          "Next she makes an app for phones.",
+          "Als Nächstes baut sie eine App fürs Handy.",
+          "Potem robi aplikację na telefon.",
+        ),
+        T(
+          "Work that did not exist before is a *new job*.",
+          "Arbeit, die es früher nicht gab, ist ein *neuer Beruf*.",
+          "Praca, której kiedyś nie było, to *nowy zawód*.",
         ),
       ],
-      TransitionCareerShiftDiagram,
+      NewJobsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The greatest skill you can build for the future is a mindset of *lifelong learning*.",
-          "Die wertvollste Fähigkeit für deine Zukunft ist die Freude an *lebenslanges Lernen*.",
-          "Najwspanialszą umiejętnością na przyszłość jest postawa *uczenia się przez całe życie*.",
+          "Aish tries something new.",
+          "Mia probiert etwas Neues aus.",
+          "Zofia próbuje czegoś nowego.",
         ),
         T(
-          "Curiosity, adaptability, and learning how to learn matter more than memorizing any single tool.",
-          "Neugier und die Bereitschaft, Neues zu probieren, zählen weit mehr als starres Auswendiglernen.",
-          "Ciekawość świata, elastyczność i umiejętność uczenia się liczą się bardziej niż wkuwanie jednego narzędzia.",
+          "Then she learns how it works.",
+          "Dann lernt sie, wie es geht.",
+          "Potem uczy się, jak to działa.",
         ),
         T(
-          "By exploring new ideas, you can comfortably master whatever tools the future brings.",
-          "Wer neugierig bleibt, meistert mit Leichtigkeit jedes neue Werkzeug, das die Zukunft bringt.",
-          "Poznając nowe idee, ze spokojem opanujesz każde narzędzie, jakie przyniesie nadchodząca przyszłość.",
+          "Then she makes something of her own.",
+          "Dann baut sie etwas Eigenes.",
+          "Potem tworzy coś własnego.",
+        ),
+        T(
+          "Learning never stops. That is *lifelong learning*.",
+          "Lernen hört nie auf. Das heißt *lebenslanges Lernen*.",
+          "Nauka nigdy się nie kończy. To jest *uczenie się przez całe życie*.",
         ),
       ],
-      LifelongLearningCuriosityDiagram,
+      LearningPathDiagram,
     ),
   ],
   toyIntro: T(
-    "Choose a workforce training policy to invest in green and tech skills and reach over 90% resilience.",
-    "Wähle die Förderstrategie für Zukunftsberufe, um über 90% Zukunftsfähigkeit zu erreichen.",
-    "Wybierz strategię szkolenia i rozwoju kadr, aby zainwestować w zawody przyszłości i osiągnąć ponad 90% odporności.",
+    "Switch on the electric lamps. Then learn skills and watch new jobs open.",
+    "Schalte die elektrischen Lampen ein. Lerne dann Fähigkeiten und sieh zu, wie neue Berufe aufgehen.",
+    "Włącz lampy elektryczne. Potem ucz się umiejętności i patrz, jak otwierają się nowe zawody.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What happened to jobs like street lamplighters and telephone switchboard operators?",
-        "Was geschah mit Berufen wie Laternenanzünder und Telefon-Stöpselvermittler?",
-        "Co stało się z zawodami takimi jak latarnicy uliczni czy telefonistki w centrali?",
+        "Electric lamps arrive on Lamp Street. What happens to the lamplighter job?",
+        "Elektrische Lampen kommen in die Lampenstraße. Was passiert mit der Arbeit der Lampenanzünderin?",
+        "Na Ulicę Latarni przychodzą lampy elektryczne. Co dzieje się z pracą zapalaczki lamp?",
       ),
       options: [
         {
           text: T(
-            "They were automated by electricity and digital circuits, opening room for new modern careers",
-            "Sie wurden durch Strom und Digitaltechnik ersetzt und machten Platz für moderne Zukunftsberufe",
-            "Zostały zautomatyzowane przez elektryczność i układy cyfrowe, otwierając miejsce na nowoczesne zawody",
+            "Lamps and jobs stay the same",
+            "Lampen und Berufe bleiben gleich",
+            "Lampy i zawody zostają takie same",
+          ),
+        },
+        {
+          text: T(
+            "It ends, and new jobs begin",
+            "Sie endet, und neue Berufe beginnen",
+            "Kończy się, a zaczynają się nowe zawody",
           ),
           correct: true,
         },
         {
           text: T(
-            "They were turned into stone statues and moved to an underwater museum",
-            "Sie wurden in Steinstatuen verwandelt und in ein Unterwassermuseum gebracht",
-            "Zostali zamienieni w kamienne posągi i przeniesieni do podwodnego muzeum",
-          ),
-        },
-        {
-          text: T(
-            "They moved to Mars to set up bowling alleys on the red dunes",
-            "Sie zogen auf den Mars, um Bowlingbahnen auf den roten Dünen zu bauen",
-            "Przeprowadzili się na Marsa, aby budować kręgielnie na czerwonych wydmach",
+            "Everybody becomes a lamplighter",
+            "Alle werden Lampenanzünder",
+            "Wszyscy zostają zapalaczami lamp",
           ),
         },
       ],
       hint: T(
-        "Routine tasks were replaced by automatic systems, paving the way for newer, higher-skilled jobs.",
-        "Monotone Handgriffe wurden automatisiert und schufen Raum für anspruchsvollere Berufe.",
-        "Rutynowe czynności zostały zastąpione automatyzacją, torując drogę nowym, ciekawszym zawodom.",
+        "Now the lamps switch on by themselves, so that job ends. But new lamps need people who can mend them.",
+        "Jetzt gehen die Lampen von allein an, also endet diese Arbeit. Aber neue Lampen brauchen Leute, die sie reparieren.",
+        "Teraz lampy zapalają się same, więc ta praca się kończy. Ale nowe lampy potrzebują ludzi, którzy je naprawią.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why is lifelong learning the most valuable mindset for navigating the future?",
-        "Warum ist lebenslanges Lernen die wichtigste Fähigkeit für die Zukunft?",
-        "Dlaczego uczenie się przez całe życie to najcenniejsza umiejętność na przyszłość?",
+        "Aish wants new work. What helps her most?",
+        "Mia sucht neue Arbeit. Was hilft ihr am meisten?",
+        "Zofia szuka nowej pracy. Co pomaga jej najbardziej?",
       ),
       options: [
         {
+          text: T("Waiting at home", "Zu Hause warten", "Czekanie w domu"),
+        },
+        {
           text: T(
-            "Because technology evolves constantly, and curiosity helps us adopt new tools and skills",
-            "Weil Technik sich ständig wandelt und Neugier uns hilft, neue Werkzeuge schnell zu lernen",
-            "Ponieważ technologia ciągle się zmienia, a ciekawość pomaga nam szybko opanowywać nowe narzędzia",
+            "Doing only the old job",
+            "Nur die alte Arbeit machen",
+            "Robienie tylko starej pracy",
           ),
+        },
+        {
+          text: T("Learning a new skill", "Eine neue Fähigkeit lernen", "Nauka nowej umiejętności"),
           correct: true,
-        },
-        {
-          text: T(
-            "Because it allows people to avoid brushing their teeth before going to bed",
-            "Weil man sich dadurch abends vor dem Schlafen nicht mehr die Zähne putzen muss",
-            "Ponieważ pozwala unikać mycia zębów wieczorem przed pójściem spać",
-          ),
-        },
-        {
-          text: T(
-            "Because it lets you win every board game without reading the rules",
-            "Weil man dadurch jedes Brettspiel gewinnt, ohne jemals die Regeln gelesen zu haben",
-            "Ponieważ pozwala wygrać każdą grę planszową bez czytania jej zasad",
-          ),
         },
       ],
       hint: T(
-        "Being adaptable and eager to learn allows workers to thrive through economic changes.",
-        "Wer anpassungsfähig und lernbereit bleibt, meistert wirtschaftliche Veränderungen souverän.",
-        "Elastyczność i chęć do nauki pozwalają ze spokojem odnaleźć się w zmieniającej się gospodarce.",
+        "A new skill opens new doors. That is how Aish found work after the lamps changed.",
+        "Eine neue Fähigkeit öffnet neue Türen. So hat Mia nach den neuen Lampen wieder Arbeit gefunden.",
+        "Nowa umiejętność otwiera nowe drzwi. Tak Zofia znalazła pracę, gdy lampy się zmieniły.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Select 'Invest in Green & Tech Skills' to achieve over 90% future workforce resilience.",
-        "Wähle 'Investition in Zukunftsberufe', um über 90% Zukunftsfähigkeit der Wirtschaft zu erreichen.",
-        "Wybierz opcję 'Inwestycja w zawody przyszłości', aby uzyskać ponad 90% odporności gospodarki.",
+        "Switch on the electric lamps and learn all three skills. Then press Check.",
+        "Schalte die elektrischen Lampen ein und lerne alle drei Fähigkeiten. Drücke dann Prüfen.",
+        "Włącz lampy elektryczne i naucz się trzech umiejętności. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Tap the green button for skills investment, check the resilience bar, and tap check.",
-        "Tippe auf den Button für Zukunftsberufe, prüfe den Balken und drücke auf prüfen.",
-        "Kliknij przycisk inwestycji w umiejętności, sprawdź pasek odporności i kliknij sprawdź.",
+        "Press the lamp button first. Then move the slider to three, until three new jobs are open.",
+        "Drücke zuerst den Lampenknopf. Schiebe dann den Regler auf drei, bis drei neue Berufe offen sind.",
+        "Najpierw naciśnij przycisk lamp. Potem ustaw suwak na trzy, aż trzy nowe zawody będą otwarte.",
       ),
     },
   ],
@@ -286,9 +295,9 @@ export const lesson: Lesson = {
         pl: "Tłumaczymy, że technologia automatyzuje rutynowe czynności, tworząc jednocześnie zupełnie nowe zawody.",
       },
       {
-        en: "We highlight emerging jobs in clean energy, healthcare, and digital technology.",
-        de: "Wir heben neue Berufsfelder in erneuerbaren Energien, Pflege und Digitaltechnik hervor.",
-        pl: "Wskazujemy rozwijające się branże czystej energii, opieki zdrowotnej i technologii cyfrowych.",
+        en: "We show new jobs near clean energy and digital technology, using a made-up child and a made-up street.",
+        de: "Wir zeigen neue Berufe rund um saubere Energie und Digitaltechnik, mit einem ausgedachten Kind und einer ausgedachten Straße.",
+        pl: "Pokazujemy nowe zawody związane z czystą energią i technologią cyfrową, na przykładzie wymyślonego dziecka i wymyślonej ulicy.",
       },
       {
         en: "We show that lifelong learning, curiosity, and adaptability are key skills for the future.",

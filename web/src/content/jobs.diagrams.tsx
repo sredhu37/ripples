@@ -1,387 +1,280 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
+import type { Mood } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
+import type { Lang } from "../progress";
 
-export function HistoricalVanishedTradesDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Zawody z przeszłości"
-      : lang === "de"
-        ? "Berufe von gestern"
-        : "Jobs of Yesterday";
+const txt = (lang: Lang, en: string, de: string, pl: string) =>
+  lang === "en" ? en : lang === "de" ? de : pl;
 
-  const lamplighterLabel =
-    lang === "pl" ? "Latarnik" : lang === "de" ? "Laternenanzünder" : "Lamplighter";
+/** The story child has a name that fits each language. */
+export const heroName = (lang: Lang) => txt(lang, "Aish", "Mia", "Zofia");
 
-  const switchboardLabel =
-    lang === "pl" ? "Centrala tel." : lang === "de" ? "Telefonzentrale" : "Switchboard";
+const line = {
+  stroke: "var(--color-ink)",
+  strokeWidth: 4,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
 
-  const sub =
-    lang === "pl"
-      ? "Zapalanie latarni, łączenie kabli"
-      : lang === "de"
-        ? "Laternen anzünden, Kabel stecken"
-        : "Lighting lamps, plugging cords";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Historical Vanished Trades">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fde68a"
-        strokeWidth="2"
-      />
-      <text x="200" y="58" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#78350f">
-        {title}
-      </text>
-
-      {/* Street lamplighter silhouette */}
-      <g transform="translate(90, 80)">
-        <line x1="20" y1="20" x2="20" y2="90" stroke="#451a03" strokeWidth="3" />
-        <circle cx="20" cy="15" r="8" fill="#f59e0b" />
-        {/* Worker pole */}
-        <line x1="45" y1="90" x2="25" y2="20" stroke="#78350f" strokeWidth="2" />
-        <circle cx="50" cy="55" r="8" fill="#92400e" />
-        <line x1="50" y1="63" x2="50" y2="85" stroke="#92400e" strokeWidth="4" />
-        <text x="35" y="105" textAnchor="middle" fontSize="9" fill="#92400e">
-          {lamplighterLabel}
-        </text>
-      </g>
-
-      {/* Switchboard operator */}
-      <g transform="translate(240, 80)">
-        <rect x="10" y="20" width="60" height="50" rx="4" fill="#78350f" />
-        <circle cx="25" cy="35" r="3" fill="#fde68a" />
-        <circle cx="40" cy="35" r="3" fill="#fde68a" />
-        <circle cx="55" cy="35" r="3" fill="#fde68a" />
-        <circle cx="25" cy="50" r="3" fill="#fde68a" />
-        <circle cx="40" cy="50" r="3" fill="#fde68a" />
-        <circle cx="55" cy="50" r="3" fill="#fde68a" />
-        {/* Plug cable */}
-        <path d="M25 35 Q40 65 55 50" stroke="#ef4444" strokeWidth="2" fill="none" />
-        <text x="40" y="105" textAnchor="middle" fontSize="9" fill="#92400e">
-          {switchboardLabel}
-        </text>
-      </g>
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#78350f">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
+/** The ground strip the story people and lamps stand on. */
+export function Street() {
+  return <rect x="14" y="230" width="612" height="44" rx="22" fill="var(--color-surface-sunken)" />;
 }
 
-export function ElectricSwitchboardAutomatedDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Automatyzacja zastępuje rutynowe zadania"
-      : lang === "de"
-        ? "Automation ersetzt Routinearbeiten"
-        : "Automation Replaces Routine Tasks";
-
-  const timerLabel =
-    lang === "pl" ? "Wyłącznik czasowy" : lang === "de" ? "Zeitschaltuhr" : "Electric Timer";
-
-  const routingLabel =
-    lang === "pl" ? "Cyfrowe łączenie" : lang === "de" ? "Digitales Routing" : "Digital Routing";
-
-  const sub =
-    lang === "pl"
-      ? "Zegary i obwody cyfrowe"
-      : lang === "de"
-        ? "Zeitschaltuhren und digitale Schaltungen"
-        : "Automatic timers, digital circuits";
-
+/** A street lamp. Gas lamps have an amber hood. Electric lamps are sun colored, lit or not. */
+export function Lamp({
+  x,
+  y,
+  electric = false,
+  lit = true,
+}: {
+  x: number;
+  y: number;
+  electric?: boolean;
+  lit?: boolean;
+}) {
+  const glass = electric && lit ? "var(--color-sun-tint)" : "var(--color-surface)";
   return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="Automatic Switching and Electric Lamps"
-    >
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f0f9ff"
-        stroke="#bae6fd"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0369a1">
-        {title}
-      </text>
-
-      {/* Electric lamp post with timer */}
-      <g transform="translate(100, 80)">
-        <line x1="20" y1="20" x2="20" y2="90" stroke="#334155" strokeWidth="3" />
-        <circle cx="20" cy="15" r="9" fill="#fef08a" stroke="#eab308" strokeWidth="2" />
-        <rect x="12" y="50" width="16" height="16" rx="2" fill="#0284c7" />
-        <text x="20" y="105" textAnchor="middle" fontSize="9" fill="#0369a1">
-          {timerLabel}
-        </text>
-      </g>
-
-      {/* Electronic chip switch */}
-      <g transform="translate(240, 80)">
-        <rect
-          x="10"
-          y="20"
-          width="60"
-          height="50"
-          rx="6"
-          fill="#0f172a"
-          stroke="#38bdf8"
-          strokeWidth="2"
-        />
-        <circle cx="25" cy="45" r="4" fill="#22c55e" />
-        <circle cx="40" cy="45" r="4" fill="#22c55e" />
-        <circle cx="55" cy="45" r="4" fill="#22c55e" />
-        <text x="40" y="105" textAnchor="middle" fontSize="9" fill="#0369a1">
-          {routingLabel}
-        </text>
-      </g>
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0c4a6e">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function NewTechCareersWindCyberDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Powstają zupełnie nowe zawody"
-      : lang === "de"
-        ? "Völlig neue Berufe entstehen"
-        : "Entirely New Professions Emerge";
-
-  const windLabel =
-    lang === "pl" ? "Technik wiatrowy" : lang === "de" ? "Wind-Techniker" : "Wind Technician";
-
-  const securityLabel =
-    lang === "pl" ? "Analityk ochrony" : lang === "de" ? "Sicherheits-Analyst" : "Security Analyst";
-
-  const sub =
-    lang === "pl"
-      ? "Czysta energia, oprogramowanie, zdrowie"
-      : lang === "de"
-        ? "Erneuerbare Energien, Software, Pflege"
-        : "Clean energy, software, healthcare";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Modern Emerging Professions">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#ecfdf5"
-        stroke="#a7f3d0"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#065f46">
-        {title}
-      </text>
-
-      {/* Wind Turbine Technician */}
-      <g transform="translate(100, 75)">
-        <line x1="25" y1="30" x2="25" y2="95" stroke="#64748b" strokeWidth="3" />
-        <circle cx="25" cy="30" r="5" fill="#334155" />
-        <line x1="25" y1="30" x2="25" y2="10" stroke="#059669" strokeWidth="2" />
-        <line x1="25" y1="30" x2="45" y2="40" stroke="#059669" strokeWidth="2" />
-        <line x1="25" y1="30" x2="5" y2="40" stroke="#059669" strokeWidth="2" />
-        <text x="25" y="110" textAnchor="middle" fontSize="9" fill="#065f46">
-          {windLabel}
-        </text>
-      </g>
-
-      {/* Cybersecurity Analyst */}
-      <g transform="translate(240, 75)">
-        <rect
-          x="10"
-          y="25"
-          width="60"
-          height="45"
-          rx="5"
-          fill="#0f172a"
-          stroke="#10b981"
-          strokeWidth="2"
-        />
-        <polygon points="40,32 50,37 50,47 40,53 30,47 30,37" fill="#10b981" />
-        <text x="40" y="110" textAnchor="middle" fontSize="9" fill="#065f46">
-          {securityLabel}
-        </text>
-      </g>
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#064e3b">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function TransitionCareerShiftDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Ścieżki podnoszenia kwalifikacji pracowników"
-      : lang === "de"
-        ? "Weiterbildungspfade für Beschäftigte"
-        : "Upskilling Pathways for Workers";
-
-  const manualTitle = lang === "pl" ? "Montaż" : lang === "de" ? "Fertigung" : "Assembly";
-
-  const manualSub =
-    lang === "pl" ? "Praca fizyczna" : lang === "de" ? "Handarbeit" : "Manual Worker";
-
-  const trainingLabel = lang === "pl" ? "Szkolenie" : lang === "de" ? "Schulung" : "Training";
-
-  const roboticsTitle = lang === "pl" ? "Robotyka" : lang === "de" ? "Robotik" : "Robotics";
-
-  const roboticsSub =
-    lang === "pl" ? "Programista" : lang === "de" ? "Programmierer" : "Programmer";
-
-  const sub =
-    lang === "pl"
-      ? "Mechanicy zostają specjalistami robotyki"
-      : lang === "de"
-        ? "Mechaniker werden Robotik-Fachkräfte"
-        : "Mechanics become robotics technicians";
-
-  return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="Career Transition and Upskilling"
-    >
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#faf5ff"
-        stroke="#e9d5ff"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#6b21a8">
-        {title}
-      </text>
-
-      {/* Left box: Manual Mechanic */}
-      <rect
-        x="60"
-        y="90"
-        width="90"
-        height="45"
-        rx="6"
-        fill="#f3e8ff"
-        stroke="#a855f7"
-        strokeWidth="1.5"
-      />
-      <text x="105" y="110" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#6b21a8">
-        {manualTitle}
-      </text>
-      <text x="105" y="125" textAnchor="middle" fontSize="9" fill="#7e22ce">
-        {manualSub}
-      </text>
-
-      {/* Arrow */}
-      <line x1="160" y1="112" x2="230" y2="112" stroke="#9333ea" strokeWidth="3" />
-      <polygon points="230,107 240,112 230,117" fill="#9333ea" />
-      <text x="195" y="102" textAnchor="middle" fontSize="9" fill="#9333ea">
-        {trainingLabel}
-      </text>
-
-      {/* Right box: Robotics Specialist */}
-      <rect
-        x="250"
-        y="90"
-        width="95"
-        height="45"
-        rx="6"
-        fill="#dcfce7"
-        stroke="#16a34a"
-        strokeWidth="1.5"
-      />
-      <text x="297" y="110" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#15803d">
-        {roboticsTitle}
-      </text>
-      <text x="297" y="125" textAnchor="middle" fontSize="9" fill="#166534">
-        {roboticsSub}
-      </text>
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#581c87">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function LifelongLearningCuriosityDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Nauka to Twoja supermoc"
-      : lang === "de"
-        ? "Lernen ist deine Superkraft"
-        : "Learning Is Your Superpower";
-
-  const sub =
-    lang === "pl"
-      ? "Ciekawość, empatia, ciągła nauka"
-      : lang === "de"
-        ? "Neugier, Empathie, ständiges Lernen"
-        : "Curiosity, empathy, continuous learning";
-
-  return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="Lifelong Learning and Human Curiosity"
-    >
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#bfdbfe"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e40af">
-        {title}
-      </text>
-
-      {/* Open book with glowing lightbulb */}
+    <g transform={`translate(${x} ${y})`}>
+      {electric && lit && <circle cx="28" cy="64" r="44" fill="var(--color-sun)" opacity="0.28" />}
+      <path d="M28 170 V82" fill="none" {...line} />
       <path
-        d="M160 140 C175 130 195 130 200 135 C205 130 225 130 240 140 L240 110 C225 100 205 100 200 105 C195 100 175 100 160 110 Z"
-        fill="#ffffff"
-        stroke="#2563eb"
-        strokeWidth="2"
+        d="M12 46 Q28 8 44 46"
+        fill={electric ? "var(--color-teal)" : "var(--color-amber)"}
+        {...line}
       />
-      <circle cx="200" cy="80" r="14" fill="#fef08a" stroke="#ca8a04" strokeWidth="2" />
-      <line x1="200" y1="60" x2="200" y2="52" stroke="#eab308" strokeWidth="2" />
-      <line x1="180" y1="70" x2="173" y2="65" stroke="#eab308" strokeWidth="2" />
-      <line x1="220" y1="70" x2="227" y2="65" stroke="#eab308" strokeWidth="2" />
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e3a8a">
-          {sub}
-        </text>
+      <rect x="8" y="46" width="40" height="36" rx="8" fill={glass} {...line} />
+      {!electric && <path d="M28 52 Q20 64 28 76 Q36 64 28 52Z" fill="var(--color-accent)" />}
+      {electric && lit && (
+        <path
+          d="M17 64 H39"
+          stroke="var(--color-sun-shadow)"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
       )}
-    </svg>
+      <path d="M6 170 H50" fill="none" {...line} />
+    </g>
+  );
+}
+
+export function Book({ x, y, open = false }: { x: number; y: number; open?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d={open ? "M0 18 Q42 0 84 18 V90 Q42 72 0 90 Z" : "M8 12 H78 V94 H8 Z"}
+        fill="var(--color-sun-tint)"
+        {...line}
+      />
+      {open && <path d="M42 14 V78" {...line} />}
+      <path
+        d="M18 38 H66 M18 56 H58"
+        fill="none"
+        stroke="var(--color-ink-subtle)"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+export function Turbine({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M60 176 L72 68 H88 L100 176 Z" fill="var(--color-surface)" {...line} />
+      <circle cx="80" cy="56" r="13" fill="var(--color-teal)" {...line} />
+      <path d="M80 43 L80 4 M68 62 L28 82 M92 62 L132 82" fill="none" {...line} />
+    </g>
+  );
+}
+
+export function Phone({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="82" height="132" rx="16" fill="var(--color-teal-tint)" {...line} />
+      <rect x="12" y="18" width="58" height="78" rx="7" fill="var(--color-surface)" {...line} />
+      <circle cx="41" cy="112" r="5" fill="var(--color-ink)" />
+      <path
+        d="M24 54 H58 M24 70 H46"
+        stroke="var(--color-teal)"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function Hero({
+  lang,
+  x = 30,
+  y = 10,
+  size = 230,
+  mood = "happy",
+  name = true,
+}: {
+  lang: Lang;
+  x?: number;
+  y?: number;
+  size?: number;
+  mood?: Mood;
+  name?: boolean;
+}) {
+  return (
+    <>
+      <Pop x={x} y={y}>
+        <CastPerson who="Mira" size={size} mood={mood} />
+      </Pop>
+      {name && (
+        <Label x={x + size / 2} y={y + size + 24}>
+          {heroName(lang)}
+        </Label>
+      )}
+    </>
+  );
+}
+
+const LAMP_X = [270, 370, 470];
+
+export function LampStreetDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Aish lights the gas lamps on Lamp Street.",
+        "Mia zündet die Gaslampen in der Lampenstraße an.",
+        "Zofia zapala gazowe lampy na Ulicy Latarni.",
+      )}
+    >
+      <Street />
+      {step >= 1 && LAMP_X.map((x) => <Lamp key={x} x={x} y={62} />)}
+      {step >= 2 && <Hero lang={lang} />}
+      {step >= 3 && (
+        <TermChip x={330} y={6} w={290}>
+          {txt(lang, "lamplighter", "Lampenanzünderin", "zapalaczka lamp")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function SwitchOnDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Electric lamps switch on by themselves and the lamplighter job is gone.",
+        "Elektrische Lampen gehen von allein an und die Arbeit der Lampenanzünderin ist weg.",
+        "Lampy elektryczne zapalają się same, a praca zapalaczki lamp zniknęła.",
+      )}
+    >
+      <Street />
+      {step >= 1 && LAMP_X.map((x) => <Lamp key={x} x={x} y={62} electric lit={step >= 2} />)}
+      {step >= 3 && (
+        <TermChip x={330} y={6} w={290}>
+          {txt(lang, "automation", "Automatisierung", "automatyzacja")}
+        </TermChip>
+      )}
+      {step >= 4 && <Hero lang={lang} mood="sad" />}
+    </DiagramCanvas>
+  );
+}
+
+export function LearnDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Aish reads a book and learns to mend electric lamps.",
+        "Mia liest ein Buch und lernt, elektrische Lampen zu reparieren.",
+        "Zofia czyta książkę i uczy się naprawiać lampy elektryczne.",
+      )}
+    >
+      <Street />
+      {step >= 1 && <Hero lang={lang} mood="think" />}
+      {step >= 2 && (
+        <Pop x={270} y={96}>
+          <Book x={0} y={0} open={step >= 3} />
+        </Pop>
+      )}
+      {step >= 3 && <Arrow from={[370, 140]} to={[430, 140]} color="var(--color-teal)" />}
+      {step >= 3 && <Lamp x={470} y={62} electric />}
+      {step >= 3 && (
+        <TermChip x={340} y={6} w={280}>
+          {txt(lang, "electrician", "Elektrikerin", "elektryk")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function NewJobsDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Aish looks after a wind turbine and makes a phone app.",
+        "Mia kümmert sich um ein Windrad und baut eine Handy-App.",
+        "Zofia opiekuje się turbiną wiatrową i robi aplikację na telefon.",
+      )}
+    >
+      <Street />
+      {step >= 1 && <Turbine x={190} y={44} />}
+      {step >= 2 && <Hero lang={lang} x={20} y={40} size={200} />}
+      {step >= 3 && <Phone x={430} y={78} />}
+      {step >= 4 && (
+        <TermChip x={380} y={10} w={240}>
+          {txt(lang, "new jobs", "neue Berufe", "nowe zawody")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function LearningPathDiagram({ lang, step }: DiagramProps) {
+  const labels = [
+    txt(lang, "try", "probieren", "próbuj"),
+    txt(lang, "learn", "lernen", "ucz się"),
+    txt(lang, "make", "bauen", "twórz"),
+  ];
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Aish tries, learns and makes new things.",
+        "Mia probiert, lernt und baut neue Dinge.",
+        "Zofia próbuje, uczy się i tworzy nowe rzeczy.",
+      )}
+    >
+      <Street />
+      {step >= 1 && <Hero lang={lang} y={30} size={210} />}
+      {labels.map(
+        (label, index) =>
+          step >= index + 1 && (
+            <Pop key={label} x={250 + index * 130} y={64}>
+              <circle
+                cx="40"
+                cy="40"
+                r="40"
+                fill={index === 1 ? "var(--color-sun-tint)" : "var(--color-teal-tint)"}
+                {...line}
+              />
+              <text x="40" y="52" textAnchor="middle" className="diagram-name">
+                {index + 1}
+              </text>
+              <text x="40" y="106" textAnchor="middle" className="diagram-name">
+                {label}
+              </text>
+            </Pop>
+          ),
+      )}
+      {step >= 2 && <Arrow from={[334, 104]} to={[374, 104]} color="var(--color-teal)" />}
+      {step >= 3 && <Arrow from={[464, 104]} to={[504, 104]} color="var(--color-teal)" />}
+      {step >= 4 && (
+        <TermChip x={290} y={186} w={300}>
+          {txt(lang, "lifelong learning", "lebenslang lernen", "nauka na całe życie")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }

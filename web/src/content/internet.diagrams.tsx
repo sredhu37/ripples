@@ -1,424 +1,675 @@
+import type { ReactNode } from "react";
+import { CastPerson, Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import type { Lang } from "../progress";
 
-export function IsolatedTapesDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Komputery przed siecią"
-      : lang === "de"
-        ? "Computer vor dem Netzwerk"
-        : "Computers Before the Network";
+type Words = Record<Lang, string>;
 
-  const roomA = lang === "pl" ? "Pokój A" : lang === "de" ? "Raum A" : "Room A";
-  const roomB = lang === "pl" ? "Pokój B" : lang === "de" ? "Raum B" : "Room B";
+const copy = {
+  days: { en: "Days", de: "Tage", pl: "Dni" },
+  packet: { en: "Packet", de: "Paket", pl: "Pakiet" },
+  packetSwitching: {
+    en: "Packet switching",
+    de: "Paketvermittlung",
+    pl: "Komutacja pakietów",
+  },
+  router: { en: "Router", de: "Router", pl: "Router" },
+  web: { en: "World Wide Web", de: "World Wide Web", pl: "World Wide Web" },
+  browser: { en: "Browser", de: "Browser", pl: "Przeglądarka" },
+  webLabel: { en: "Web", de: "Web", pl: "Web" },
+  internetLabel: { en: "Internet", de: "Internet", pl: "Internet" },
+  fiber: { en: "Optical fiber", de: "Glasfaser", pl: "Światłowód" },
+  anjali: { en: "Anjali", de: "Lena", pl: "Maja" },
+  friend: { en: "Arjun", de: "Jonas", pl: "Jan" },
+} as const satisfies Record<string, Words>;
 
-  const sub =
-    lang === "pl"
-      ? "Ludzie noszą szpule taśm"
-      : lang === "de"
-        ? "Menschen tragen Magnetbänder"
-        : "Humans carry tape reels";
+/** Names of the story friends, shared with the toy. */
+export const GIRL_NAME: Words = copy.anjali;
+export const FRIEND_NAME: Words = copy.friend;
 
+const INK = "var(--color-ink)";
+
+function Scene({ tint = "var(--color-teal-tint)" }: { tint?: string }) {
+  return <rect width="640" height="280" rx="28" fill={tint} />;
+}
+
+/** One third of the story drawing: sun, tree or house on a meadow. `n` is 1, 2 or 3. */
+export function PicTile({
+  x = 0,
+  y = 0,
+  w = 44,
+  h = 60,
+  n,
+}: {
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+  n: 1 | 2 | 3;
+}) {
   return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="Isolated Computers and Tape Reels"
-    >
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f172a">
-        {title}
-      </text>
-
-      {/* Computer A */}
-      <rect x="70" y="90" width="80" height="65" rx="6" fill="#334155" />
-      <rect x="80" y="100" width="60" height="40" rx="3" fill="#64748b" />
-      <circle cx="95" cy="120" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-      <circle cx="125" cy="120" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-      <text x="110" y="170" textAnchor="middle" fontSize="10" fill="#475569">
-        {roomA}
-      </text>
-
-      {/* Barrier wall */}
-      <line
-        x1="200"
-        y1="85"
-        x2="200"
-        y2="175"
-        stroke="#94a3b8"
-        strokeWidth="3"
-        strokeDasharray="6 4"
-      />
-
-      {/* Computer B */}
-      <rect x="250" y="90" width="80" height="65" rx="6" fill="#334155" />
-      <rect x="260" y="100" width="60" height="40" rx="3" fill="#64748b" />
-      <circle cx="275" cy="120" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-      <circle cx="305" cy="120" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-      <text x="290" y="170" textAnchor="middle" fontSize="10" fill="#475569">
-        {roomB}
-      </text>
-
-      {step >= 2 && (
-        <text x="200" y="200" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e293b">
-          {sub}
-        </text>
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={w} height={h} rx={4} fill="var(--color-surface)" />
+      <rect width={w} height={h * 0.72} rx={4} fill="var(--color-teal-tint)" />
+      <rect y={h * 0.72} width={w} height={h * 0.28} fill="var(--color-meadow)" />
+      {n === 1 && <circle cx={w * 0.55} cy={h * 0.3} r={h * 0.16} fill="var(--color-sun)" />}
+      {n === 2 && (
+        <g>
+          <rect
+            x={w * 0.44}
+            y={h * 0.5}
+            width={w * 0.12}
+            height={h * 0.26}
+            fill="var(--color-accent-shadow)"
+          />
+          <circle cx={w * 0.5} cy={h * 0.42} r={w * 0.28} fill="var(--color-teal)" />
+        </g>
       )}
-    </svg>
+      {n === 3 && (
+        <g>
+          <rect
+            x={w * 0.2}
+            y={h * 0.5}
+            width={w * 0.6}
+            height={h * 0.28}
+            fill="var(--color-accent-tint)"
+            stroke={INK}
+            strokeWidth={1.5}
+          />
+          <path
+            d={`M${w * 0.14} ${h * 0.5} L${w * 0.5} ${h * 0.26} L${w * 0.86} ${h * 0.5} Z`}
+            fill="var(--color-accent)"
+          />
+        </g>
+      )}
+      <rect width={w} height={h} rx={4} fill="none" stroke={INK} strokeWidth={2} />
+    </g>
   );
 }
 
-export function PacketSlicingDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl" ? "Komutacja pakietów" : lang === "de" ? "Paketvermittlung" : "Packet Switching";
-
-  const p1 = lang === "pl" ? "Pakiet 1/3" : lang === "de" ? "Paket 1/3" : "Packet 1/3";
-  const p2 = lang === "pl" ? "Pakiet 2/3" : lang === "de" ? "Paket 2/3" : "Packet 2/3";
-  const p3 = lang === "pl" ? "Pakiet 3/3" : lang === "de" ? "Paket 3/3" : "Packet 3/3";
-
-  const sub =
-    lang === "pl"
-      ? "Ponumerowane paczki podróżują osobno"
-      : lang === "de"
-        ? "Nummerierte Päckchen reisen getrennt"
-        : "Numbered parcels travel separately";
-
+/** The whole drawing: three tiles side by side. */
+export function FullPicture({
+  x = 0,
+  y = 0,
+  w = 44,
+  h = 60,
+}: {
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+}) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Packet Switching Envelopes">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#bfdbfe"
-        strokeWidth="2"
-      />
-      <text x="200" y="58" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e40af">
-        {title}
-      </text>
-
-      {/* Original message banner */}
-      <rect x="120" y="80" width="160" height="28" rx="6" fill="#1d4ed8" />
-      <text x="200" y="98" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#ffffff">
-        &quot;HELLO WORLD&quot;
-      </text>
-
-      {/* 3 Digital Packets */}
-      <g transform="translate(60, 125)">
-        <rect
-          x="0"
-          y="0"
-          width="75"
-          height="40"
-          rx="5"
-          fill="#ffffff"
-          stroke="#3b82f6"
-          strokeWidth="2"
-        />
-        <text x="37" y="18" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#1d4ed8">
-          {p1}
-        </text>
-        <text x="37" y="32" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#0f172a">
-          &quot;HEL&quot;
-        </text>
-      </g>
-
-      <g transform="translate(162, 125)">
-        <rect
-          x="0"
-          y="0"
-          width="75"
-          height="40"
-          rx="5"
-          fill="#ffffff"
-          stroke="#3b82f6"
-          strokeWidth="2"
-        />
-        <text x="37" y="18" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#1d4ed8">
-          {p2}
-        </text>
-        <text x="37" y="32" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#0f172a">
-          &quot;LO &quot;
-        </text>
-      </g>
-
-      <g transform="translate(265, 125)">
-        <rect
-          x="0"
-          y="0"
-          width="75"
-          height="40"
-          rx="5"
-          fill="#ffffff"
-          stroke="#3b82f6"
-          strokeWidth="2"
-        />
-        <text x="37" y="18" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#1d4ed8">
-          {p3}
-        </text>
-        <text x="37" y="32" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#0f172a">
-          &quot;WORLD&quot;
-        </text>
-      </g>
-
-      {step >= 2 && (
-        <text x="200" y="200" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e3a8a">
-          {sub}
-        </text>
-      )}
-    </svg>
+    <g transform={`translate(${x} ${y})`}>
+      <PicTile x={0} y={0} w={w} h={h} n={1} />
+      <PicTile x={w} y={0} w={w} h={h} n={2} />
+      <PicTile x={w * 2} y={0} w={w} h={h} n={3} />
+    </g>
   );
 }
 
-export function NetworkRoutersDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Routing wieloma ścieżkami"
-      : lang === "de"
-        ? "Routing über viele Wege"
-        : "Routing Across Many Paths";
-
-  const senderLabel = lang === "pl" ? "Nadawca" : lang === "de" ? "Sender" : "Sender";
-  const receiverLabel = lang === "pl" ? "Odbiorca" : lang === "de" ? "Empfänger" : "Receiver";
-  const northLabel = lang === "pl" ? "Północ" : lang === "de" ? "Nord" : "North";
-  const centralLabel = lang === "pl" ? "Środek" : lang === "de" ? "Zentral" : "Central";
-  const southLabel = lang === "pl" ? "Południe" : lang === "de" ? "Süd" : "South";
-
-  const sub =
-    lang === "pl"
-      ? "Zablokowane? Pakiety omijają"
-      : lang === "de"
-        ? "Blockiert? Pakete weichen aus"
-        : "Blocked? Packets reroute";
-
+/** A packet: one tile with its number on a round badge. */
+export function Packet({
+  x = 0,
+  y = 0,
+  n,
+  w = 44,
+  h = 60,
+  numbered = true,
+}: {
+  x?: number;
+  y?: number;
+  n: 1 | 2 | 3;
+  w?: number;
+  h?: number;
+  numbered?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Routers and Distributed Network">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#bbf7d0"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-
-      {/* Sender node */}
-      <circle cx="80" cy="120" r="22" fill="#22c55e" />
-      <text x="80" y="124" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#ffffff">
-        {senderLabel}
-      </text>
-
-      {/* Routers North, Central, South */}
-      <rect x="180" y="70" width="55" height="25" rx="4" fill="#3b82f6" />
-      <text x="207" y="86" textAnchor="middle" fontSize="9" fill="#ffffff">
-        {northLabel}
-      </text>
-
-      <rect x="180" y="110" width="55" height="25" rx="4" fill="#3b82f6" />
-      <text x="207" y="126" textAnchor="middle" fontSize="9" fill="#ffffff">
-        {centralLabel}
-      </text>
-
-      <rect x="180" y="150" width="55" height="25" rx="4" fill="#3b82f6" />
-      <text x="207" y="166" textAnchor="middle" fontSize="9" fill="#ffffff">
-        {southLabel}
-      </text>
-
-      {/* Connecting lines */}
-      <line x1="102" y1="120" x2="180" y2="82" stroke="#86efac" strokeWidth="2" />
-      <line x1="102" y1="120" x2="180" y2="122" stroke="#86efac" strokeWidth="2" />
-      <line x1="102" y1="120" x2="180" y2="162" stroke="#86efac" strokeWidth="2" />
-
-      {/* Receiver node */}
-      <circle cx="320" cy="120" r="22" fill="#15803d" />
-      <text x="320" y="124" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#ffffff">
-        {receiverLabel}
-      </text>
-
-      <line x1="235" y1="82" x2="298" y2="120" stroke="#86efac" strokeWidth="2" />
-      <line x1="235" y1="122" x2="298" y2="120" stroke="#86efac" strokeWidth="2" />
-      <line x1="235" y1="162" x2="298" y2="120" stroke="#86efac" strokeWidth="2" />
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#14532d">
-          {sub}
-        </text>
+    <g transform={`translate(${x} ${y})`}>
+      <PicTile w={w} h={h} n={n} />
+      {numbered && (
+        <g>
+          <circle cx={4} cy={4} r={11} fill="var(--color-accent)" stroke={INK} strokeWidth={2} />
+          <text className="internet-num" x={4} y={9.5} textAnchor="middle">
+            {n}
+          </text>
+        </g>
       )}
-    </svg>
+    </g>
   );
 }
 
-export function TimBernersLeeWebDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Tim Berners-Lee, CERN 1989"
-      : lang === "de"
-        ? "Tim Berners-Lee, CERN 1989"
-        : "Tim Berners-Lee, CERN 1989";
-
-  const projTitle =
-    lang === "pl"
-      ? "Projekt World Wide Web"
-      : lang === "de"
-        ? "Das World Wide Web"
-        : "The World Wide Web";
-
-  const link1 =
-    lang === "pl"
-      ? "Kliknij tutaj po informacje"
-      : lang === "de"
-        ? "Hier klicken für Informationen"
-        : "Click here for Information";
-
-  const link2 =
-    lang === "pl"
-      ? "Przeglądaj wspólne strony naukowe"
-      : lang === "de"
-        ? "Gemeinsame Forschungsberichte öffnen"
-        : "Browse shared research pages";
-
-  const sub =
-    lang === "pl"
-      ? "Hiperłącza łączą wiedzę świata"
-      : lang === "de"
-        ? "Hyperlinks verbinden das Wissen"
-        : "Hyperlinks connect world knowledge";
-
+/** A small address tag with a house on it. */
+function AddressTag({ x, y, w = 44 }: { x: number; y: number; w?: number }) {
   return (
-    <svg
-      viewBox="0 0 400 240"
-      className="diagram-svg"
-      aria-label="World Wide Web Browser and Links"
-    >
+    <g transform={`translate(${x} ${y})`}>
       <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#faf5ff"
-        stroke="#e9d5ff"
-        strokeWidth="2"
+        width={w}
+        height={20}
+        rx={6}
+        fill="var(--color-sun-tint)"
+        stroke={INK}
+        strokeWidth={1.5}
       />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#6b21a8">
-        {title}
-      </text>
-
-      {/* Browser window */}
-      <rect
-        x="80"
-        y="75"
-        width="240"
-        height="95"
-        rx="6"
-        fill="#ffffff"
-        stroke="#c084fc"
-        strokeWidth="2"
-      />
-      <rect x="80" y="75" width="240" height="22" fill="#f3e8ff" />
-      <circle cx="92" cy="86" r="3.5" fill="#ef4444" />
-      <circle cx="102" cy="86" r="3.5" fill="#eab308" />
-      <circle cx="112" cy="86" r="3.5" fill="#22c55e" />
-      <rect x="125" y="79" width="180" height="14" rx="3" fill="#ffffff" stroke="#e9d5ff" />
-      <text x="135" y="90" fontSize="8" fontFamily="monospace" fill="#7e22ce">
-        https://info.cern.ch
-      </text>
-
-      {/* Web content with hyperlinks */}
-      <text x="95" y="115" fontSize="11" fontWeight="bold" fill="#0f172a">
-        {projTitle}
-      </text>
-      <text x="95" y="135" fontSize="9" fill="#2563eb" textDecoration="underline">
-        {link1}
-      </text>
-      <text x="95" y="152" fontSize="9" fill="#2563eb" textDecoration="underline">
-        {link2}
-      </text>
-
-      {step >= 2 && (
-        <text x="200" y="198" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#581c87">
-          {sub}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function UnderseaFiberCablesDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Światło na dnie oceanów"
-      : lang === "de"
-        ? "Lichtblitze auf dem Meeresgrund"
-        : "Light Under the Ocean";
-
-  const americaLabel = lang === "pl" ? "Ameryka" : lang === "de" ? "Amerika" : "America";
-  const europeLabel = lang === "pl" ? "Europa" : lang === "de" ? "Europa" : "Europe";
-
-  const sub =
-    lang === "pl"
-      ? "Błyski lasera przez oceany"
-      : lang === "de"
-        ? "Laserpulse queren die Ozeane"
-        : "Laser flashes cross oceans";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label="Undersea Fiber Optic Cables">
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#0f172a"
-        stroke="#334155"
-        strokeWidth="2"
-      />
-      <text x="200" y="55" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#38bdf8">
-        {title}
-      </text>
-
-      {/* Continents outlines */}
-      <path d="M60 90 Q85 75 110 95 Q100 130 80 145 Z" fill="#1e293b" stroke="#475569" />
-      <text x="85" y="115" fontSize="9" fill="#94a3b8">
-        {americaLabel}
-      </text>
-
-      <path d="M280 85 Q325 70 335 105 Q310 145 285 130 Z" fill="#1e293b" stroke="#475569" />
-      <text x="305" y="110" fontSize="9" fill="#94a3b8">
-        {europeLabel}
-      </text>
-
-      {/* Glowing fiber cable across ocean */}
-      <path d="M105 115 Q200 160 285 110" stroke="#06b6d4" strokeWidth="4" fill="none" />
       <path
-        d="M105 115 Q200 160 285 110"
-        stroke="#a5f3fc"
-        strokeWidth="1.5"
-        fill="none"
-        strokeDasharray="6 4"
+        d={`M${w / 2 - 7} 11 L${w / 2} 4 L${w / 2 + 7} 11 V16 H${w / 2 - 7} Z`}
+        fill="var(--color-accent)"
+        stroke={INK}
+        strokeWidth={1.2}
+        strokeLinejoin="round"
       />
+    </g>
+  );
+}
 
-      {step >= 2 && (
-        <text x="200" y="195" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#bae6fd">
-          {sub}
-        </text>
+/** A desktop computer. Draw the screen picture as children, in the screen's own coordinates. */
+export function Computer({
+  x = 0,
+  y = 0,
+  w = 96,
+  children,
+}: {
+  x?: number;
+  y?: number;
+  w?: number;
+  children?: ReactNode;
+}) {
+  const h = w * 0.72;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x={w * 0.43} y={h} width={w * 0.14} height={10} fill="var(--color-ink-muted)" />
+      <rect x={w * 0.27} y={h + 8} width={w * 0.46} height={8} rx={4} fill={INK} />
+      <rect width={w} height={h} rx={10} fill={INK} />
+      <rect x={6} y={6} width={w - 12} height={h - 12} rx={5} fill="var(--color-surface)" />
+      {children}
+    </g>
+  );
+}
+
+function Router({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M14 0 L8 -14 M42 0 L48 -14" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <rect width={56} height={34} rx={10} fill="var(--color-teal)" stroke={INK} strokeWidth={3} />
+      <circle cx={16} cy={17} r={4} fill="var(--color-sun)" />
+      <circle cx={28} cy={17} r={4} fill="var(--color-sun)" />
+      <circle cx={40} cy={17} r={4} fill="var(--color-sun)" />
+    </g>
+  );
+}
+
+function Room({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        width={w}
+        height={h}
+        rx={18}
+        fill="var(--color-surface)"
+        stroke="var(--color-choice-border)"
+        strokeWidth={4}
+      />
+      <rect
+        x={0}
+        y={h - 40}
+        width={w}
+        height={40}
+        rx={18}
+        fill="var(--color-surface-sunken)"
+        stroke="none"
+      />
+    </g>
+  );
+}
+
+function Reel({ x, y, size = 60 }: { x: number; y: number; size?: number }) {
+  const r = size / 2;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        x={-size * 0.62}
+        y={-size * 0.62}
+        width={size * 1.24}
+        height={size * 1.24}
+        rx={10}
+        fill="var(--color-accent-tint)"
+        stroke={INK}
+        strokeWidth={3}
+      />
+      <circle r={r} fill={INK} />
+      <circle r={r * 0.62} fill="var(--color-ground)" />
+      <circle r={r * 0.2} fill={INK} />
+      <path
+        d={`M0 ${-r * 0.62} V${r * 0.62} M${-r * 0.62} 0 H${r * 0.62}`}
+        stroke={INK}
+        strokeWidth={3}
+      />
+    </g>
+  );
+}
+
+function Clock({ x, y, r = 24 }: { x: number; y: number; r?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={r} fill="var(--color-surface)" stroke={INK} strokeWidth={4} />
+      <path
+        d={`M0 ${-r * 0.6} V0 L${r * 0.45} ${r * 0.25}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+function PageIcon({ x, y, w = 38, h = 48 }: { x: number; y: number; w?: number; h?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={w} height={h} rx={6} fill="var(--color-surface)" stroke={INK} strokeWidth={3} />
+      <path
+        d={`M8 12 H${w - 8} M8 22 H${w - 8} M8 32 H${w - 16}`}
+        stroke="var(--color-ink-subtle)"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function Cross({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={15} fill="var(--color-surface)" stroke="var(--color-accent)" strokeWidth={4} />
+      <path
+        d="M-6 -6 L6 6 M6 -6 L-6 6"
+        stroke="var(--color-accent)"
+        strokeWidth={5}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/** Beat 1: two computers in separate rooms, a tape reel in the post, days passing. */
+export function SeparateRoomsDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="A child, a picture, two computers and a tape reel">
+      <Scene tint="var(--color-sun-tint)" />
+      {step === 1 && (
+        <>
+          <Villager who="Mira" x={72} y={76} size={126} name={copy.anjali[lang]} />
+          <Computer x={232} y={94} w={160}>
+            <FullPicture x={12} y={14} w={45} h={72} />
+          </Computer>
+        </>
       )}
-    </svg>
+      {step >= 2 && (
+        <>
+          <Room x={24} y={48} w={240} h={196} />
+          <Room x={376} y={48} w={240} h={196} />
+          <Computer x={89} y={110} w={110}>
+            <FullPicture x={8} y={10} w={30} h={48} />
+          </Computer>
+          <Computer x={441} y={110} w={110} />
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Pop x={320} y={168}>
+            <Reel x={0} y={0} size={50} />
+          </Pop>
+          <Arrow from={[272, 222]} to={[368, 222]} color="var(--color-teal)" width={6} head={14} />
+          <Pop x={320} y={78}>
+            <Clock x={0} y={0} r={22} />
+          </Pop>
+          <Label x={320} y={122}>
+            {copy.days[lang]}
+          </Label>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+/** Beat 2: Anjali's drawing is cut into numbered packets with an address. */
+export function PacketsDiagram({ lang, step }: DiagramProps) {
+  const xs = [292, 366, 440];
+  const tiles = [1, 2, 3] as const;
+  return (
+    <DiagramCanvas label="A drawing is cut into three numbered packets">
+      <Scene />
+      <Villager who="Mira" x={10} y={70} size={120} name={copy.anjali[lang]} />
+      <Computer x={128} y={96} w={110}>
+        <FullPicture x={9} y={11} w={30.7} h={48} />
+      </Computer>
+      {step >= 2 && (
+        <>
+          <Arrow from={[244, 128]} to={[282, 128]} color="var(--color-teal)" width={5} head={13} />
+          {tiles.map((n, i) => (
+            <Pop key={n} x={xs[i]} y={92}>
+              <Packet n={n} numbered={step >= 3} />
+            </Pop>
+          ))}
+        </>
+      )}
+      {step >= 3 &&
+        tiles.map((n, i) => (
+          <Pop key={n} x={xs[i]} y={162}>
+            <AddressTag x={0} y={0} />
+          </Pop>
+        ))}
+      {step >= 2 && step < 4 && (
+        <TermChip x={250} y={206} w={190}>
+          {copy.packet[lang]}
+        </TermChip>
+      )}
+      {step >= 4 && (
+        <TermChip x={246} y={206} w={300}>
+          {copy.packetSwitching[lang]}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+const ROUTER_Y = [70, 134, 198] as const;
+const SENDER: [number, number] = [112, 152];
+const RECEIVER: [number, number] = [528, 152];
+
+/** A point `t` (0 to 1) along cable `i` from the sender to its router. */
+function onCable(i: number, t: number): [number, number] {
+  const ry = ROUTER_Y[i] + 17;
+  return [SENDER[0] + (296 - SENDER[0]) * t, SENDER[1] + (ry - SENDER[1]) * t];
+}
+
+/** Beat 3: routers pass the packets on, a broken cable is avoided, the pieces join up. */
+export function RoutersDiagram({ lang, step }: DiagramProps) {
+  const tiles = [0, 1, 2] as const;
+  const rerouted = step >= 3 && step < 4;
+  const place = (i: number): [number, number] => {
+    if (!rerouted) return onCable(i, 0.5);
+    if (i === 1) return onCable(2, 0.25);
+    if (i === 2) return onCable(2, 0.75);
+    return onCable(0, 0.5);
+  };
+  return (
+    <DiagramCanvas label="Packets travel over three cables through routers to a computer">
+      <Scene />
+      {tiles.map((i) => {
+        const ry = ROUTER_Y[i] + 17;
+        const broken = step >= 3 && i === 1;
+        return (
+          <g key={i}>
+            <path
+              d={`M${SENDER[0]} ${SENDER[1]} L296 ${ry} M360 ${ry} L${RECEIVER[0]} ${RECEIVER[1]}`}
+              stroke={broken ? "var(--color-stone-locked-shadow)" : "var(--color-ink-muted)"}
+              strokeWidth={5}
+              strokeLinecap="round"
+              strokeDasharray={broken ? "2 11" : undefined}
+              fill="none"
+            />
+          </g>
+        );
+      })}
+      <Computer x={20} y={122} w={92}>
+        <FullPicture x={7} y={9} w={26} h={40} />
+      </Computer>
+      <Computer x={528} y={122} w={92}>
+        {step >= 4 ? (
+          <FullPicture x={7} y={9} w={26} h={40} />
+        ) : (
+          <g fill="none" stroke="var(--color-stone-locked-shadow)" strokeWidth={2.5}>
+            <rect x={7} y={9} width={26} height={40} rx={3} strokeDasharray="4 4" />
+            <rect x={33} y={9} width={26} height={40} rx={3} strokeDasharray="4 4" />
+            <rect x={59} y={9} width={26} height={40} rx={3} strokeDasharray="4 4" />
+          </g>
+        )}
+      </Computer>
+      {tiles.map((i) => (
+        <Router key={i} x={296} y={ROUTER_Y[i]} />
+      ))}
+      {step >= 3 && <Cross x={onCable(1, 0.5)[0]} y={onCable(1, 0.5)[1]} />}
+      {step >= 2 &&
+        step < 4 &&
+        tiles.map((i) => {
+          const [px, py] = place(i);
+          return (
+            <Pop key={`${i}-${rerouted}`} x={px - 15} y={py - 21}>
+              <Packet n={(i + 1) as 1 | 2 | 3} w={30} h={42} />
+            </Pop>
+          );
+        })}
+      {step >= 2 && (
+        <TermChip x={235} y={8} w={170}>
+          {copy.router[lang]}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+/** Beat 4: CERN, the first web of pages, a browser, and the web on top of the internet. */
+export function WebDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label="A science lab, linked web pages and a browser window">
+      <Scene tint="var(--color-sun-tint)" />
+      <g>
+        <rect
+          x={26}
+          y={92}
+          width={96}
+          height={100}
+          rx={10}
+          fill="var(--color-surface)"
+          stroke={INK}
+          strokeWidth={4}
+        />
+        <path d="M18 94 L74 56 L130 94 Z" fill="var(--color-teal)" stroke={INK} strokeWidth={4} />
+        <rect x={62} y={146} width={24} height={46} rx={4} fill="var(--color-accent)" />
+        <rect x={38} y={110} width={20} height={20} rx={3} fill="var(--color-river-light)" />
+        <rect x={90} y={110} width={20} height={20} rx={3} fill="var(--color-river-light)" />
+      </g>
+      <Label x={74} y={226}>
+        CERN
+      </Label>
+      {step >= 1 && (
+        <Pop x={74} y={26}>
+          <rect
+            x={-44}
+            y={-2}
+            width={88}
+            height={36}
+            rx={18}
+            fill="var(--color-sun)"
+            stroke={INK}
+            strokeWidth={3}
+          />
+          <text className="diagram-name" x={0} y={24} textAnchor="middle">
+            1989
+          </text>
+        </Pop>
+      )}
+      {step >= 2 && (
+        <>
+          <Pop x={150} y={74}>
+            <path
+              d="M45 28 L110 70 M110 70 L45 112 M110 70 L170 30 M170 30 L170 108 M110 70 L170 108"
+              stroke="var(--color-teal)"
+              strokeWidth={4}
+              strokeLinecap="round"
+              fill="none"
+            />
+            <PageIcon x={10} y={4} />
+            <PageIcon x={10} y={88} />
+            <PageIcon x={92} y={46} />
+            <PageIcon x={152} y={4} />
+            <PageIcon x={152} y={88} />
+          </Pop>
+          <TermChip x={120} y={8} w={250}>
+            {copy.web[lang]}
+          </TermChip>
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Pop x={404} y={66}>
+            <rect
+              width={206}
+              height={122}
+              rx={14}
+              fill="var(--color-surface)"
+              stroke={INK}
+              strokeWidth={4}
+            />
+            <path
+              d="M0 30 V16 Q0 0 16 0 H190 Q206 0 206 16 V30 Z"
+              fill="var(--color-teal-tint)"
+              stroke={INK}
+              strokeWidth={4}
+              strokeLinejoin="round"
+            />
+            <circle cx={18} cy={15} r={4.5} fill="var(--color-accent)" />
+            <circle cx={34} cy={15} r={4.5} fill="var(--color-sun)" />
+            <circle cx={50} cy={15} r={4.5} fill="var(--color-teal)" />
+            <rect
+              x={64}
+              y={6}
+              width={128}
+              height={18}
+              rx={9}
+              fill="var(--color-surface)"
+              stroke={INK}
+              strokeWidth={2}
+            />
+            <PageIcon x={22} y={50} w={44} h={56} />
+            <path
+              d="M82 62 H178 M82 78 H150"
+              stroke="var(--color-ink-subtle)"
+              strokeWidth={5}
+              strokeLinecap="round"
+            />
+            <path
+              d="M82 96 H160"
+              stroke="var(--color-teal)"
+              strokeWidth={5}
+              strokeLinecap="round"
+              strokeDasharray="1 0"
+            />
+            <path d="M82 102 H160" stroke="var(--color-teal)" strokeWidth={2} />
+          </Pop>
+          <TermChip x={404} y={8} w={206}>
+            {copy.browser[lang]}
+          </TermChip>
+        </>
+      )}
+      {step >= 4 && (
+        <>
+          <Pop x={0} y={0}>
+            <path
+              d="M150 212 H610"
+              stroke="var(--color-ink-muted)"
+              strokeWidth={6}
+              strokeLinecap="round"
+            />
+            {[190, 300, 410, 520].map((cx) => (
+              <circle
+                key={cx}
+                cx={cx}
+                cy={212}
+                r={10}
+                fill="var(--color-teal)"
+                stroke={INK}
+                strokeWidth={3}
+              />
+            ))}
+          </Pop>
+          <Label x={300} y={256}>
+            {copy.internetLabel[lang]}
+          </Label>
+          <Label x={250} y={198}>
+            {copy.webLabel[lang]}
+          </Label>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+/** Beat 5: a cable on the ocean floor, glass inside it, light flashes, two friends. */
+export function CablesDiagram({ lang, step }: DiagramProps) {
+  const cable = "M150 196 C250 250 390 250 490 196";
+  return (
+    <DiagramCanvas label="A fiber optic cable on the ocean floor joins two friends">
+      <Scene />
+      <rect y={118} width={640} height={162} fill="var(--color-river-light)" />
+      <path d="M0 238 C160 228 480 228 640 238 V280 H0 Z" fill="var(--color-ground)" />
+      <path
+        d="M0 120 H152 C170 150 176 190 196 280 H0 Z M640 120 H488 C470 150 464 190 444 280 H640 Z"
+        fill="var(--color-meadow)"
+      />
+      <Computer x={96} y={74} w={62}>
+        <FullPicture x={5} y={5} w={17} h={34} />
+      </Computer>
+      <Computer x={482} y={74} w={62}>
+        {step >= 4 && <FullPicture x={5} y={5} w={17} h={34} />}
+      </Computer>
+      <CastPerson who="Mira" x={14} y={22} size={96} mood="happy" />
+      <CastPerson who="Luca" x={532} y={22} size={96} mood={step >= 4 ? "happy" : "think"} />
+      <Label x={62} y={152}>
+        {copy.anjali[lang]}
+      </Label>
+      <Label x={580} y={152}>
+        {copy.friend[lang]}
+      </Label>
+      <path d={cable} fill="none" stroke={INK} strokeWidth={12} strokeLinecap="round" />
+      <path
+        d={cable}
+        fill="none"
+        stroke="var(--color-teal)"
+        strokeWidth={6}
+        strokeLinecap="round"
+      />
+      {step >= 2 && (
+        <>
+          <Pop x={320} y={104}>
+            <circle r={44} fill="var(--color-surface)" stroke={INK} strokeWidth={4} />
+            <circle r={31} fill="var(--color-teal)" stroke={INK} strokeWidth={3} />
+            {[
+              [-12, -10],
+              [12, -10],
+              [0, 8],
+              [-14, 12],
+              [14, 12],
+            ].map(([cx, cy]) => (
+              <circle key={`${cx}${cy}`} cx={cx} cy={cy} r={5.5} fill="var(--color-sun-tint)" />
+            ))}
+          </Pop>
+          <path
+            d="M320 148 V228"
+            stroke={INK}
+            strokeWidth={3}
+            strokeDasharray="3 8"
+            strokeLinecap="round"
+          />
+          <TermChip x={205} y={6} w={230}>
+            {copy.fiber[lang]}
+          </TermChip>
+        </>
+      )}
+      {step >= 3 && (
+        <path
+          className="internet-flash"
+          d={cable}
+          fill="none"
+          stroke="var(--color-sun)"
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeDasharray="10 52"
+        />
+      )}
+    </DiagramCanvas>
   );
 }
