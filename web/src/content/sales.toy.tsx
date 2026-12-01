@@ -1,35 +1,33 @@
 import { useEffect, useRef, useState } from "react";
-import { CAST } from "../components/cast";
+import { CAST, CastPerson } from "../components/cast";
 import { DiagramCanvas, Pop, clientToDiagram } from "../components/diagram";
-import { Fish, Person } from "../components/icons";
 import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
 import { sfx } from "../sound";
-import { DockStand } from "./sales.diagrams";
-
-export interface SalesSim {
-  customersServed: number;
-  totalSales: number;
-}
+import { Obj } from "./money.kit";
+import { CoinBox, Crate, DOCK_Y, Harbor } from "./sales.diagrams";
+import "./sales.css";
 
 export function calcSales(customers: number, pricePerFish = 3) {
   return customers * pricePerFish;
 }
 
-interface CustomerQueue {
-  id: string;
-  name: string;
-  castKey: keyof typeof CAST;
-  wanted: string;
-  price: number;
-}
+const PRICE = 3;
+const GOAL = 4;
 
-const CUSTOMERS: CustomerQueue[] = [
-  { id: "c1", name: "Pip", castKey: "Pip", wanted: "Trout", price: 3 },
-  { id: "c2", name: "Sam", castKey: "Sam", wanted: "Trout", price: 3 },
-  { id: "c3", name: "Bea", castKey: "Bea", wanted: "Trout", price: 3 },
-  { id: "c4", name: "Pim", castKey: "Pim", wanted: "Trout", price: 3 },
+const CUSTOMERS: { name: keyof typeof CAST }[] = [
+  { name: "Pip" },
+  { name: "Sam" },
+  { name: "Bea" },
+  { name: "Pim" },
 ];
+
+/** Where a fish counts as given to the customer: the whole right side of the picture. */
+const DROP = { x1: 400, x2: 650, y1: 0, y2: 270 };
+
+function txt(en: string, de: string, pl: string, lang: Lang): string {
+  return lang === "pl" ? pl : lang === "de" ? de : en;
+}
 
 export function SalesHarbor({
   lang,
@@ -44,17 +42,18 @@ export function SalesHarbor({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [custIndex, setCustIndex] = useState(0);
-  const [totalSales, setTotalSales] = useState(0);
   const [servedCount, setServedCount] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   const [fishDelivered, setFishDelivered] = useState(false);
 
-  const currentCust = CUSTOMERS[custIndex % CUSTOMERS.length];
+  const totalSales = calcSales(servedCount, PRICE);
+  const cust = CUSTOMERS[custIndex % CUSTOMERS.length];
+  const done = servedCount >= GOAL;
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (fishDelivered) return;
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
     setDragPos({ x: e.clientX, y: e.clientY });
   };
@@ -64,26 +63,21 @@ export function SalesHarbor({
     setDragPos({ x: e.clientX, y: e.clientY });
   };
 
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!dragging) return;
+  const stopDrag = () => {
     setDragging(false);
     setDragPos(null);
+  };
 
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (!dragging) return;
+    stopDrag();
     if (!containerRef.current) return;
     const at = clientToDiagram(containerRef.current, e.clientX, e.clientY);
     if (!at) return;
-    const relX = at.x;
-    const relY = at.y;
-
-    // Hit test for customer area (x: 420 to 630, y: 20 to 240)
-    if (relX >= 420 && relX <= 630 && relY >= 20 && relY <= 240) {
+    if (at.x >= DROP.x1 && at.x <= DROP.x2 && at.y >= DROP.y1 && at.y <= DROP.y2) {
       sfx.tap();
       setFishDelivered(true);
-      const earned = currentCust.price;
-      const nextSales = totalSales + earned;
-      const nextCount = servedCount + 1;
-      setTotalSales(nextSales);
-      setServedCount(nextCount);
+      setServedCount((n) => n + 1);
     }
   };
 
@@ -94,77 +88,44 @@ export function SalesHarbor({
   };
 
   useEffect(() => {
-    if (!isWidget && servedCount >= 4 && totalSales >= 12) {
-      onDone?.();
-    }
-  }, [servedCount, totalSales, onDone, isWidget]);
+    if (!isWidget && done) onDone?.();
+  }, [done, onDone, isWidget]);
 
-  const stageLabel =
-    lang === "pl"
-      ? "Stoisko rybne Finna"
-      : lang === "de"
-        ? "Finns Fischstand"
-        : "Finn's fish stand";
-
-  const canvasLabel =
-    lang === "pl"
-      ? "Finn sprzedaje ryby klientom"
-      : lang === "de"
-        ? "Finn verkauft Fisch an Kundschaft"
-        : "Finn makes sales to customers";
-
-  const fishCrate =
-    lang === "pl" ? "Skrzynka z rybami" : lang === "de" ? "Fischkiste" : "Fish crate";
-  const dragFish =
-    lang === "pl" ? "Przeciągnij rybę" : lang === "de" ? "Fisch ziehen" : "Drag fish";
-  const deliveredText =
-    lang === "pl" ? "Dostarczono!" : lang === "de" ? "Übergeben!" : "Delivered!";
-
-  const wantsText =
-    lang === "pl"
-      ? `Chce rybę (${currentCust.price} monety)`
-      : lang === "de"
-        ? `Will Fisch (${currentCust.price} Münzen)`
-        : `Wants fish (${currentCust.price} coins)`;
-
-  const paidText =
-    lang === "pl" ? "Zapłacono 3 monety!" : lang === "de" ? "3 Münzen bezahlt!" : "Paid 3 coins!";
-
-  const dropHereText =
-    lang === "pl" ? "Upuść rybę tutaj" : lang === "de" ? "Hier ablegen" : "Drop fish here";
-
-  const custServedLabel =
-    lang === "pl"
-      ? "Obsłużeni klienci"
-      : lang === "de"
-        ? "Bediente Kundschaft"
-        : "Customers served";
-
-  const totalSalesLabel =
-    lang === "pl" ? "Łączny przychód" : lang === "de" ? "Gesamtumsatz" : "Total sales";
-
-  const coinsUnit = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "coins";
+  const stageLabel = txt("Finn's fish stand", "Finns Fischstand", "Stoisko rybne Finna", lang);
+  const canvasLabel = txt(
+    "Finn sells fish to customers",
+    "Finn verkauft Fisch an Kundschaft",
+    "Finn sprzedaje ryby klientom",
+    lang,
+  );
+  const dragFish = txt("Drag fish", "Fisch ziehen", "Przeciągnij rybę", lang);
+  const paidText = txt("Paid 3 coins!", "3 Münzen bezahlt!", "Zapłacono 3 monety!", lang);
+  const dropHereText = txt("Drop fish here", "Hier ablegen", "Upuść rybę tutaj", lang);
+  const custServedLabel = txt("Customers served", "Bediente Kundschaft", "Obsłużeni klienci", lang);
+  const totalSalesLabel = txt("Total sales", "Gesamtumsatz", "Łączny przychód", lang);
+  const coinsUnit = txt("coins", "Münzen", "monet", lang);
+  const nextCustButton = txt("Next customer", "Nächste Kundschaft", "Następny klient", lang);
 
   const promptText = !fishDelivered
-    ? lang === "pl"
-      ? `Przeciągnij rybę ze skrzynki Finna do klienta ${currentCust.name}, aby dokonać sprzedaży!`
-      : lang === "de"
-        ? `Ziehe den Fisch aus Finns Kiste zu ${currentCust.name}, um einen Verkauf zu machen!`
-        : `Drag the fish from Finn's crate to ${currentCust.name} to make a sale!`
-    : servedCount < 4
-      ? lang === "pl"
-        ? "Sprzedaż udana! Dotknij poniżej, aby przywitać kolejnego klienta."
-        : lang === "de"
-          ? "Verkauf geglückt! Tippe unten für die nächste Kundschaft."
-          : "Sale made! Tap below to welcome the next customer."
-      : lang === "pl"
-        ? "Wspaniale! Obsłużyłeś 4 klientów i uzyskałeś 12 monet przychodu ze sprzedaży!"
-        : lang === "de"
-          ? "Großartig! Du hast 4 Kundinnen und Kunden bedient und 12 Münzen Umsatz erzielt!"
-          : "Excellent! You served 4 customers and reached 12 coins in sales!";
-
-  const nextCustButton =
-    lang === "pl" ? "Następny klient" : lang === "de" ? "Nächste Kundschaft" : "Next customer";
+    ? txt(
+        `Drag the fish from Finn's crate to ${cust.name} to make a sale!`,
+        `Ziehe den Fisch aus Finns Kiste zu ${cust.name}, um einen Verkauf zu machen!`,
+        `Przeciągnij rybę ze skrzynki Finna do ${cust.name}, aby dokonać sprzedaży!`,
+        lang,
+      )
+    : !done
+      ? txt(
+          "Sale made! Tap below to welcome the next customer.",
+          "Verkauf geglückt! Tippe unten für die nächste Kundschaft.",
+          "Sprzedaż udana! Dotknij poniżej, aby przywitać kolejnego klienta.",
+          lang,
+        )
+      : txt(
+          "Excellent! You served 4 customers and reached 12 coins in sales!",
+          "Großartig! Du hast 4 Kundinnen und Kunden bedient und 12 Münzen Umsatz erzielt!",
+          "Wspaniale! Obsłużono 4 klientów i jest 12 monet przychodu ze sprzedaży!",
+          lang,
+        );
 
   return (
     <div
@@ -172,118 +133,73 @@ export function SalesHarbor({
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={stopDrag}
     >
       <Stage label={stageLabel}>
         <DiagramCanvas label={canvasLabel}>
-          {/* Finn at harbor stand */}
-          <Pop x={40} y={40}>
-            <DockStand x={0} y={40} />
-            <Person {...CAST.Finn} mood="happy" x={20} y={10} size={110} />
-            <text className="diagram-name" x={75} y={135} textAnchor="middle">
+          <Harbor />
+          <Pop x={0} y={46}>
+            <CastPerson who="Finn" size={160} />
+            <text className="diagram-name" x={80} y={188} textAnchor="middle">
               Finn
             </text>
           </Pop>
 
-          {/* Central draggable fish tray */}
-          <Pop x={230} y={70}>
-            <rect
-              x="0"
-              y="0"
-              width="160"
-              height="130"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <text x="80" y="26" textAnchor="middle" fill="#23383f" fontSize={13} fontWeight="bold">
-              {fishCrate}
-            </text>
-            {!fishDelivered ? (
-              <g
-                onPointerDown={handlePointerDown}
-                style={{ cursor: "grab", touchAction: "none" }}
-                transform="translate(35, 30)"
-              >
-                <rect
-                  x="-8"
-                  y="-6"
-                  width="105"
-                  height="65"
-                  rx="8"
-                  fill="#e0f2fe"
-                  stroke="#38bdf8"
-                  strokeDasharray="4 4"
-                />
-                <Fish x={10} y={0} size={70} />
-                <text
-                  x="45"
-                  y="70"
-                  textAnchor="middle"
-                  fill="#0369a1"
-                  fontSize={11}
-                  fontWeight="bold"
-                >
-                  {dragFish}
-                </text>
-              </g>
-            ) : (
-              <text x="80" y="75" textAnchor="middle" fill="#94a3b8" fontSize={13}>
-                {deliveredText}
-              </text>
-            )}
-          </Pop>
+          <CoinBox x={150} coins={totalSales} total={totalSales} />
+          <Crate x={285} fish={0} />
 
-          {/* Customer & Basket drop zone */}
-          <Pop x={440} y={40}>
-            <rect
-              x="0"
-              y="0"
-              width="170"
-              height="180"
-              rx="14"
-              fill={dragging ? "#fef3c7" : "#ffffff"}
-              stroke={dragging ? "#f59e0b" : "#cbd5e1"}
-              strokeWidth={dragging ? 3 : 2}
-            />
-            <Person {...CAST[currentCust.castKey]} mood="happy" x={35} y={10} size={95} />
-            <text className="diagram-name" x={85} y={120} textAnchor="middle">
-              {currentCust.name}
-            </text>
+          {/* Customer and the forgiving drop area */}
+          <rect
+            x={430}
+            y={10}
+            width={200}
+            height={242}
+            rx={18}
+            className={dragging ? "sales-drop sales-drop-hot" : "sales-drop"}
+          />
+          <CastPerson who={cust.name} size={160} x={450} y={46} />
+          <text className="diagram-name" x={448} y={44}>
+            {cust.name}
+          </text>
+          <Obj name="coin" x={540} y={20} w={26} />
+          <Obj name="coin" x={570} y={20} w={26} />
+          <Obj name="coin" x={600} y={20} w={26} />
+          {fishDelivered && <Obj name="fish" x={438} y={166} w={64} />}
+          <text className="sales-drop-text" x={530} y={242} textAnchor="middle">
+            {fishDelivered ? paidText : dropHereText}
+          </text>
 
-            {/* Request bubble */}
-            <g transform="translate(15, 130)">
-              <rect x="0" y="0" width="140" height="40" rx="8" fill="#e0f2fe" />
+          {/* The fish to drag, resting on Finn's crate */}
+          {!fishDelivered && (
+            <g
+              onPointerDown={handlePointerDown}
+              style={{ cursor: "grab", touchAction: "none" }}
+              transform={`translate(285 ${DOCK_Y - 132})`}
+            >
+              <rect x="-10" y="-14" width="144" height="76" rx="14" className="sales-fish-handle" />
+              <Obj name="fish" x={8} y={0} w={92} />
               <text
-                x="70"
-                y="18"
+                className="sales-fish-label"
+                x={67}
+                y={64}
                 textAnchor="middle"
-                fill="#0369a1"
-                fontSize={11}
-                fontWeight="bold"
+                aria-hidden="true"
               >
-                {wantsText}
-              </text>
-              <text x="70" y="32" textAnchor="middle" fill="#0284c7" fontSize={10}>
-                {fishDelivered ? paidText : dropHereText}
+                {dragFish}
               </text>
             </g>
-          </Pop>
+          )}
         </DiagramCanvas>
 
-        {/* Floating preview while dragging */}
         {dragging && dragPos && (
           <div
             className="sales-drag-preview"
-            style={{
-              position: "fixed",
-              left: dragPos.x - 28,
-              top: dragPos.y - 28,
-              pointerEvents: "none",
-              zIndex: 100,
-            }}
+            style={{ left: dragPos.x - 42, top: dragPos.y - 22 }}
+            aria-hidden="true"
           >
-            <Fish size={56} />
+            <svg viewBox="0 0 84 44" width="84" height="44">
+              <Obj name="fish" w={84} />
+            </svg>
           </div>
         )}
       </Stage>
@@ -305,9 +221,8 @@ export function SalesHarbor({
         {!isWidget && (
           <>
             <ActionPrompt lang={lang}>{promptText}</ActionPrompt>
-
             <div className="row nav">
-              {fishDelivered && servedCount < 4 && (
+              {fishDelivered && !done && (
                 <ToyButton onClick={handleNextCustomer}>{nextCustButton}</ToyButton>
               )}
             </div>

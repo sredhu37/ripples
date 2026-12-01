@@ -81,7 +81,11 @@ export function ActionPrompt({ lang, children }: ActionPromptProps) {
   return (
     <div className="action-prompt" role="status">
       <span className="action-prompt-label">
-        {lang === "en" ? "What to do now" : "Was du jetzt tun kannst"}
+        {lang === "en"
+          ? "What to do now"
+          : lang === "pl"
+            ? "Co teraz zrobić"
+            : "Was du jetzt tun kannst"}
       </span>
       <span className="action-prompt-text">{children}</span>
     </div>
