@@ -1,346 +1,205 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
 
-export function HarborWallDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Projekt falochronu w porcie"
-      : lang === "de"
-        ? "Hafenmauer-Projekt"
-        : "Harbor Wall Project";
-  const wallLabel =
-    lang === "pl"
-      ? "Kamienny falochron portowy"
-      : lang === "de"
-        ? "Steinere Hafenmauer"
-        : "Stone Harbor Wall";
-  const mayorLabel = lang === "pl" ? "Burmistrz" : lang === "de" ? "Bürgermeister" : "Mayor";
-  const costSub =
-    lang === "pl"
-      ? "100 monet przeciw falom"
-      : lang === "de"
-        ? "100 Münzen gegen Wellen"
-        : "100 coins stop waves";
+const OBJECTS = import.meta.glob<string>("../kit/objects/*.svg", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const objectUrl = (name: "bank" | "coin" | "coins") => OBJECTS[`../kit/objects/${name}.svg`];
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
 
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      {/* Ocean */}
-      <rect x="0" y="140" width="400" height="100" fill="#0284c7" />
-      {/* Stone Harbor Wall */}
-      <rect
-        x="80"
-        y="90"
-        width="240"
-        height="60"
-        rx="4"
-        fill="#64748b"
-        stroke="#334155"
-        strokeWidth="2"
-      />
-      <line
-        x1="80"
-        y1="120"
-        x2="320"
-        y2="120"
-        stroke="#475569"
-        strokeWidth="2"
-        strokeDasharray="8 4"
-      />
-      <text x="200" y="115" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#f8fafc">
-        {wallLabel}
-      </text>
-      {/* Mayor Moss */}
-      <circle cx="50" cy="120" r="14" fill="#fbbf24" />
-      <text x="50" y="150" textAnchor="middle" fontSize="10" fill="#0f172a">
-        {mayorLabel}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="190" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#f8fafc">
-          {costSub}
-        </text>
-      )}
-    </svg>
-  );
+function Coins({ x, y }: { x: number; y: number }) {
+  return <image href={objectUrl("coins")} x={x} y={y} width="76" height="76" />;
 }
-
-export function BondScrollDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Obligacja z kuponami odsetkowymi"
-      : lang === "de"
-        ? "Anleihe mit Kupons"
-        : "The Loan Scroll with Coupons";
-  const title =
-    lang === "pl"
-      ? "Obligacja ratusza: 100 monet"
-      : lang === "de"
-        ? "Rathaus-Anleihe: 100 Münzen Nennwert"
-        : "Town Bond: 100 Coins";
-  const couponLabel = lang === "pl" ? "Kupon" : lang === "de" ? "Kupon" : "Coupon";
-  const coinsLabel = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "Coins";
-  const subtext =
-    lang === "pl"
-      ? "Co rok: jeden kupon"
-      : lang === "de"
-        ? "Jedes Jahr: ein Kupon"
-        : "Each year: one coupon";
-
+function Paper({ x, y }: { x: number; y: number }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
+    <Pop x={x} y={y}>
       <rect
-        x="40"
-        y="30"
-        width="320"
-        height="170"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fde68a"
-        strokeWidth="2"
+        width="178"
+        height="100"
+        rx="14"
+        fill="var(--color-sun-tint)"
+        stroke="var(--color-ink)"
+        strokeWidth="4"
       />
-      <text x="200" y="65" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#92400e">
-        {title}
-      </text>
-      {/* 3 Coupons */}
-      <g transform="translate(65, 90)">
-        <rect
-          x="0"
-          y="0"
-          width="80"
-          height="55"
-          rx="4"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-        />
-        <text x="40" y="25" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">
-          {couponLabel} 1
-        </text>
-        <text x="40" y="42" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#92400e">
-          5 {coinsLabel}
-        </text>
-
-        <rect
-          x="95"
-          y="0"
-          width="80"
-          height="55"
-          rx="4"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-        />
-        <text x="135" y="25" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">
-          {couponLabel} 2
-        </text>
-        <text x="135" y="42" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#92400e">
-          5 {coinsLabel}
-        </text>
-
-        <rect
-          x="190"
-          y="0"
-          width="80"
-          height="55"
-          rx="4"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-        />
-        <text x="230" y="25" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b45309">
-          {couponLabel} 3
-        </text>
-        <text x="230" y="42" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#92400e">
-          5 {coinsLabel}
-        </text>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="180" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#78350f">
-          {subtext}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function CouponPayoutDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Wypłata odsetek z kuponu"
-      : lang === "de"
-        ? "Kupon-Auszahlung"
-        : "Tearing Off Coupon";
-  const title =
-    lang === "pl"
-      ? "Kupon w Święto Plonów"
-      : lang === "de"
-        ? "Kupon-Auszahlung am Erntetag"
-        : "Harvest Day Coupon Payout";
-  const payoutMsg =
-    lang === "pl"
-      ? "5 monet stałych odsetek"
-      : lang === "de"
-        ? "5 Münzen feste Zinsen"
-        : "5 coins fixed interest";
-  const maturityMsg =
-    lang === "pl"
-      ? "Wykup: zwrot 100 monet"
-      : lang === "de"
-        ? "Laufzeitende: 100 Münzen zurück"
-        : "Maturity: 100 coins back";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-      <circle cx="200" cy="115" r="26" fill="#22c55e" />
-      <text x="200" y="122" textAnchor="middle" fontSize="20" fill="#ffffff">
-        🎟️
-      </text>
-      <text x="200" y="160" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#15803d">
-        {payoutMsg}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fill="#166534">
-          {maturityMsg}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function ZinsWippeDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Huśtawka stóp i cen obligacji"
-      : lang === "de"
-        ? "Die Zins-Wippe"
-        : "The Interest Seesaw";
-  const title =
-    lang === "pl"
-      ? "Huśtawka cenowa obligacji (Zins-Wippe)"
-      : lang === "de"
-        ? "Zins-Wippe: Zins und Kurs"
-        : "Rates vs Price Seesaw";
-  const rateLabel = lang === "pl" ? "Stopy: 8%" : lang === "de" ? "Zins: 8%" : "Rates: 8%";
-  const priceLabel = lang === "pl" ? "Cena: 85m" : lang === "de" ? "Kurs: 85M" : "Price: 85c";
-  const ruleMsg =
-    lang === "pl"
-      ? "Stopy rosną, ceny spadają"
-      : lang === "de"
-        ? "Zins hoch, Kurs runter"
-        : "Rates up, price down";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="170"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#bfdbfe"
-        strokeWidth="2"
-      />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e3a8a">
-        {title}
-      </text>
-      {/* Seesaw Plank tilted down on left */}
-      <polygon points="190,160 210,160 200,120" fill="#475569" />
-      <line
-        x1="80"
-        y1="145"
-        x2="320"
-        y2="95"
-        stroke="#1e3a8a"
-        strokeWidth="8"
+      <path
+        d="M24 30 H154 M24 54 H140 M24 78 H116"
+        stroke="var(--color-ink-muted)"
+        strokeWidth="7"
         strokeLinecap="round"
       />
-      {/* Left weight: High Bank Rates */}
-      <rect x="60" y="150" width="80" height="35" rx="4" fill="#fee2e2" stroke="#ef4444" />
-      <text x="100" y="172" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#b91c1c">
-        {rateLabel}
-      </text>
-      {/* Right weight: Sinking Bond Price */}
-      <rect x="260" y="55" width="80" height="35" rx="4" fill="#dbeafe" stroke="#3b82f6" />
-      <text x="300" y="77" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1d4ed8">
-        {priceLabel}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="192" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#1e40af">
-          {ruleMsg}
-        </text>
-      )}
-    </svg>
+    </Pop>
   );
 }
 
-export function SovereignBondDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Obligacje skarbowe państwa"
-      : lang === "de"
-        ? "Staatsanleihen"
-        : "Sovereign Government Bonds";
-  const title =
-    lang === "pl"
-      ? "Obligacje Skarbowe Rzeczypospolitej Polskiej"
-      : lang === "de"
-        ? "Deutsche Bundesanleihen"
-        : "Government of India Bonds";
-  const subtitle =
-    lang === "pl"
-      ? "Finansują koleje, szpitale, szkoły"
-      : lang === "de"
-        ? "Finanzieren Schienen und Schulen"
-        : "Funds railways and schools";
-  const guarantee =
-    lang === "pl"
-      ? "Gwarantowane przez Skarb Państwa"
-      : lang === "de"
-        ? "Garantiert durch deutsches Steueraufkommen"
-        : "Backed by tax money";
-
+export function HarborWallDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e293b">
-        {title}
-      </text>
-      <text x="200" y="90" textAnchor="middle" fontSize="12" fill="#475569">
-        {subtitle}
-      </text>
-      <circle cx="200" cy="130" r="24" fill="#0f172a" />
-      <text x="200" y="136" textAnchor="middle" fontSize="16" fill="#facc15" fontWeight="bold">
-        🦅
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#334155">
-          {guarantee}
-        </text>
+    <DiagramCanvas
+      label={text(lang, "A wall needs coins", "Eine Mauer braucht Münzen", "Mur potrzebuje monet")}
+    >
+      {step >= 1 && <CastPerson who="Moss" mood="think" x={54} y={105} size={118} />}
+      {step >= 1 && <path d="M218 165 H580 V240 H218 Z" fill="var(--color-river)" />}
+      {step >= 2 && <Coins x={118} y={48} />}
+      {step >= 2 && <Arrow from={[190, 86]} to={[285, 150]} />}
+      {step >= 3 && <path d="M270 150 H550 V220 H270 Z" fill="var(--color-stone-locked)" />}
+      {step >= 4 && (
+        <TermChip x={217} y={220} w={205}>
+          {text(lang, "town project", "Stadtprojekt", "projekt miasta")}
+        </TermChip>
       )}
-    </svg>
+    </DiagramCanvas>
+  );
+}
+
+export function LoanDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "A town loan", "Ein Stadtkredit", "Pożyczka dla miasta")}>
+      {step >= 1 && <CastPerson who="Sam" mood="happy" x={48} y={112} size={112} />}
+      {step >= 1 && <Coins x={165} y={145} />}
+      {step >= 2 && <Arrow from={[235, 180]} to={[350, 180]} />}
+      {step >= 2 && <CastPerson who="Moss" mood="happy" x={430} y={112} size={112} />}
+      {step >= 3 && <Paper x={230} y={45} />}
+      {step >= 4 && (
+        <TermChip x={245} y={220} w={150}>
+          {text(lang, "bond", "Anleihe", "obligacja")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function CouponDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Interest arrives each year",
+        "Zinsen kommen jedes Jahr",
+        "Odsetki co roku",
+      )}
+    >
+      {step >= 1 && <Paper x={235} y={30} />}
+      {step >= 2 && (
+        <Pop x={276} y={145}>
+          <rect
+            width="90"
+            height="45"
+            rx="9"
+            fill="var(--color-accent-tint)"
+            stroke="var(--color-ink)"
+            strokeWidth="3"
+          />
+          <text className="chip-text" x="45" y="30" textAnchor="middle">
+            {text(lang, "5 coins", "5 Münzen", "5 monet")}
+          </text>
+        </Pop>
+      )}
+      {step >= 3 && <Arrow from={[275, 190]} to={[171, 210]} />}
+      {step >= 3 && <CastPerson who="Sam" mood="happy" x={62} y={130} size={108} />}
+      {step >= 4 && (
+        <TermChip x={225} y={220} w={190}>
+          {text(lang, "interest payment", "Zinszahlung", "wypłata odsetek")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function MaturityDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "Coins come back", "Münzen kommen zurück", "Monety wracają")}>
+      {step >= 1 && <CastPerson who="Sam" mood="think" x={57} y={116} size={112} />}
+      {step >= 1 && (
+        <Bubble x={230} y={40} w={165} h={70} tail="bottom-left">
+          <text className="bubble-text" x="83" y="43" textAnchor="middle">
+            {text(lang, "Three years", "Drei Jahre", "Trzy lata")}
+          </text>
+        </Bubble>
+      )}
+      {step >= 2 && <CastPerson who="Moss" mood="happy" x={472} y={116} size={112} />}
+      {step >= 2 && <Arrow from={[470, 180]} to={[186, 180]} />}
+      {step >= 3 && <Coins x={285} y={154} />}
+      {step >= 4 && (
+        <TermChip x={220} y={220} w={205}>
+          {text(lang, "maturity", "Laufzeitende", "termin wykupu")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function PriceDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Rates and bond prices",
+        "Zinsen und Anleihepreise",
+        "Stopy i ceny obligacji",
+      )}
+    >
+      {step >= 1 && <image href={objectUrl("bank")} x={46} y={82} width="135" height="135" />}
+      {step >= 2 && (
+        <Pop x={236} y={50}>
+          <circle
+            cx="85"
+            cy="85"
+            r="75"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="5"
+          />
+          <path
+            d="M85 85 L130 40"
+            stroke="var(--color-accent)"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <text className="chip-text" x="85" y="154" textAnchor="middle">
+            {text(lang, "rate up", "Zins steigt", "stopa rośnie")}
+          </text>
+        </Pop>
+      )}
+      {step >= 3 && <Arrow from={[408, 126]} to={[520, 168]} />}
+      {step >= 3 && <image href={objectUrl("coin")} x="520" y="145" width="65" height="65" />}
+      {step >= 4 && (
+        <TermChip x={217} y={220} w={210}>
+          {text(lang, "price goes down", "Preis sinkt", "cena spada")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function RiskDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(lang, "A promise has risk", "Ein Versprechen hat Risiko", "Obietnica ma ryzyko")}
+    >
+      {step >= 1 && <CastPerson who="Sam" mood="think" x={62} y={124} size={108} />}
+      {step >= 1 && <Paper x={230} y={45} />}
+      {step >= 2 && <CastPerson who="Moss" mood="think" x={473} y={124} size={108} />}
+      {step >= 2 && <Arrow from={[405, 151]} to={[470, 167]} />}
+      {step >= 3 && (
+        <Bubble x={220} y={177} w={205} h={42} tail="bottom-left">
+          <text className="bubble-text" x="102" y="28" textAnchor="middle">
+            {text(
+              lang,
+              "Promises can break",
+              "Versprechen können brechen",
+              "Obietnice mogą pęknąć",
+            )}
+          </text>
+        </Bubble>
+      )}
+      {step >= 4 && (
+        <TermChip x={220} y={220} w={205}>
+          {text(lang, "risk", "Risiko", "ryzyko")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
