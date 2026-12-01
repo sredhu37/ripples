@@ -11,7 +11,7 @@ import {
   SamDiagram,
   TwoCoinsDiagram,
 } from "./inflation.diagrams";
-import { POCKET, START, TimeMachine, scoopsFor } from "./inflation.toy";
+import { POCKET, START, ZERO, TimeMachine, scoopsFor } from "./inflation.toy";
 import type { Setting } from "./inflation.toy";
 
 export { priceTenths, scoopsFor } from "./inflation.toy";
@@ -34,7 +34,7 @@ function Toy({ lang, onDone }: ToyProps) {
 
 /** The child must set the machine so that 10 coins buy half as many scoops as at the start (5). */
 function HalfScoopsWidget({ lang, onAnswer }: WidgetProps) {
-  const [s, setS] = useState<Setting>(START);
+  const [s, setS] = useState<Setting>(ZERO);
   return (
     <>
       <TimeMachine lang={lang} value={s} onChange={setS} />
@@ -50,6 +50,11 @@ function HalfScoopsWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "inflation",
+  takeaway: T(
+    "When most prices go up over time, that is inflation. The same coin then buys less than before.",
+    "Wenn die meisten Preise mit der Zeit steigen, heißt das Inflation. Dieselbe Münze kauft dann weniger als früher.",
+    "Kiedy większość cen z czasem rośnie, nazywa się to inflacją. Ta sama moneta kupuje wtedy mniej niż wcześniej.",
+  ),
   story: [
     animatedBeat(
       [
@@ -96,9 +101,14 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Why did the price go up? Here is the first reason. Everybody in town wants ice cream.",
-          "Warum ist der Preis gestiegen? Hier ist der erste Grund. Alle in der Stadt wollen Eis.",
-          "Dlaczego cena wzrosła? Oto pierwszy powód. Wszyscy w miasteczku chcą lodów.",
+          "Why did the price go up? Here is the first reason.",
+          "Warum ist der Preis gestiegen? Hier ist der erste Grund.",
+          "Dlaczego cena wzrosła? Oto pierwszy powód.",
+        ),
+        T(
+          "Everybody in town wants ice cream.",
+          "Alle in der Stadt wollen Eis.",
+          "Wszyscy w miasteczku chcą lodów.",
         ),
         T(
           "But the seller can only make so much ice cream.",
@@ -106,9 +116,9 @@ export const lesson: Lesson = {
           "Ale sprzedawca może przygotować tylko ograniczoną ilość lodów.",
         ),
         T(
-          "Lots of people want something, but there is only so much of it. So the seller can ask for more coins.",
-          "Viele Leute wollen etwas, aber es gibt nur so viel davon. Dann kann der Verkäufer mehr Münzen verlangen.",
-          "Kiedy wielu ludzi czegoś pragnie, a towaru jest mało, sprzedawca może poprosić o więcej monet.",
+          "Lots of people want it, but there is only so much. So the seller asks for more coins.",
+          "Viele wollen es, aber es gibt nur so viel. Dann verlangt der Verkäufer mehr Münzen.",
+          "Wielu ludzi tego chce, a lodów jest mało. Sprzedawca prosi więc o więcej monet.",
         ),
       ],
       ManyWantDiagram,

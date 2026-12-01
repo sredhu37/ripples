@@ -1,12 +1,47 @@
-.profit-wrap {
+.profit-toy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
 }
 
 .profit-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+.profit-toy .stage {
+  overflow: hidden;
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  background: var(--color-teal-tint);
+  box-shadow: var(--shadow-sm);
+}
+
+.profit-toy .profit-result rect {
+  fill: var(--canvas);
+  stroke: var(--color-choice-border);
+  stroke-width: 3;
+}
+
+.profit-toy .profit-result text {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profit-toy .profit-result .profit-positive {
+  fill: var(--color-teal);
+}
+
+.profit-toy .profit-result .profit-negative {
+  fill: var(--color-coral-shadow);
+}
+
+@media (max-width: 520px) {
+  .profit-toy .stage {
+    min-height: 210px;
+  }
 }
