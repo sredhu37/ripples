@@ -1,0 +1,41 @@
+.pt-zone {
+  transition: fill 0.4s ease;
+}
+
+.pt-toy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.pt-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: center;
+}
+
+.pt-sliders .slider {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.pt-status {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-sun-tint);
+  border-radius: var(--radius-tag);
+}
+
+.pt-status.is-balanced {
+  background: var(--color-meadow);
+}
+
+/* Keep the sliders and the Check button on screen next to the picture. */
+.pt-toy svg.diagram {
+  max-height: 270px;
+}

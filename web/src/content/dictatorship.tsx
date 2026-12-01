@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  ContrastDiagram,
+  FloodDiagram,
+  FreeTownDiagram,
+  LeakDiagram,
   SafeguardsDiagram,
-  SilencedFeedbackDiagram,
-  TakeoverDiagram,
-  VigilanceDiagram,
+  SilencedDiagram,
+  TownRulerDiagram,
 } from "./dictatorship.diagrams";
 import { DictatorshipToy } from "./dictatorship.toy";
 
@@ -16,216 +17,261 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <DictatorshipToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <DictatorshipToy lang={lang} mode="quiz" onDone={(correct) => onAnswer(!!correct)} />;
 }
 
 export const lesson: Lesson = {
   id: "dictatorship",
+  takeaway: T(
+    "In a dictatorship one ruler has all the power, and people cannot speak up about problems. In a free town they can, so problems get fixed.",
+    "In einer Diktatur hat ein Herrscher alle Macht, und die Leute dürfen Probleme nicht ansprechen. In einer freien Stadt dürfen sie das, und Probleme werden behoben.",
+    "W dyktaturze jeden władca ma całą władzę, a ludzie nie mogą mówić o problemach. W wolnym mieście mogą, więc problemy się naprawia.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In Far Harbor, a new ruler named Barnaby took total control by force.",
-          "Im Fernen Hafen übernahm ein neuer Machthaber namens Barnaby mit Gewalt die Kontrolle.",
-          "W Odległej Przystani nowy przywódca o imieniu Barnaby siłą przejął pełnię kontroli.",
+          "Far Harbor is a small town by the sea.",
+          "Fernhafen ist ein kleines Städtchen am Meer.",
+          "Odległa Przystań to małe miasteczko nad morzem.",
         ),
         T(
-          "A *dictatorship* is a system where one leader or small group rules with unchecked power.",
-          "Eine *Diktatur* ist ein System mit unkontrollierter Macht. Ein Anführer oder eine kleine Gruppe herrscht allein.",
-          "*Dyktatura* to ustrój, w którym jeden przywódca lub wąska grupa rządzi bez żadnej kontroli.",
+          "A ruler lives there who decides everything alone.",
+          "Dort wohnt ein Herrscher, der alles allein entscheidet.",
+          "Mieszka tam władca, który o wszystkim decyduje sam.",
         ),
         T(
-          "At first, Barnaby promised: 'No more slow debates or meetings, I make decisions fast!'",
-          "Zuerst versprach Barnaby: 'Keine langsamen Debatten oder Treffen mehr, ich entscheide schnell!'",
-          "Początkowo Barnaby obiecywał: 'Koniec z powolnymi naradami i debatami, ja podejmuję decyzje natychmiast!'",
+          "When one ruler holds all the power, it is called a *dictatorship*.",
+          "Wenn ein Herrscher alle Macht hat, nennt man das eine *Diktatur*.",
+          "Gdy jeden władca ma całą władzę, nazywamy to *dyktaturą*.",
         ),
         T(
-          "But soon, Barnaby banned public gatherings and shut down the town newspaper.",
-          "Doch bald verbot Barnaby Versammlungen und schloss die Dorfzeitung.",
-          "Szybko jednak Barnaby zakazał zgromadzeń mieszkańców i zamknął lokalną gazetę.",
+          "Nobody checks what the ruler does.",
+          "Niemand kontrolliert, was der Herrscher tut.",
+          "Nikt nie sprawdza, co robi władca.",
         ),
       ],
-      TakeoverDiagram,
+      TownRulerDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Barnaby took people's fishing boats and told workers where they were forced to work.",
-          "Barnaby nahm den Menschen die Fischerboote weg und zwang Arbeiter an bestimmte Plätze.",
-          "Barnaby odebrał ludziom łodzie rybackie i rozkazywał robotnikom, gdzie muszą pracować.",
+          "In Far Harbor, people used to meet and read the town paper.",
+          "In Fernhafen trafen sich die Leute und lasen die Stadtzeitung.",
+          "W Odległej Przystani ludzie spotykali się i czytali gazetę miejską.",
         ),
         T(
-          "One cold night, a major fresh water pipe cracked right under Main Street.",
-          "In einer kalten Nacht platzte ein großes Trinkwasserrohr direkt unter der Hauptstraße.",
-          "Pewnej mroźnej nocy pękła główna rura wodociągowa pod ulicą Główną.",
+          "Now the ruler has stopped the meetings and closed the paper.",
+          "Jetzt hat der Herrscher die Treffen verboten und die Zeitung geschlossen.",
+          "Teraz władca zakazał spotkań i zamknął gazetę.",
         ),
         T(
-          "Workers saw water leaking, but they were terrified to report the bad news to Barnaby.",
-          "Arbeiter sahen das Wasser austreten, hatten aber schreckliche Angst, Barnaby die schlechte Nachricht zu bringen.",
-          "Robotnicy widzieli wyciekającą wodę, lecz panicznie bali się przekazać złe wieści Barnaby'emu.",
-        ),
-        T(
-          "In a dictatorship, anyone who speaks about problems or mistakes is often punished.",
-          "In einer Diktatur wird oft jeder bestraft, der über Probleme oder Fehler berichtet.",
-          "W dyktaturze każdy, kto mówi o problemach lub błędach władzy, jest surowo karany.",
+          "People cannot vote for a new ruler, either.",
+          "Auch einen neuen Herrscher können die Leute nicht wählen.",
+          "Ludzie nie mogą też wybrać nowego władcy.",
         ),
       ],
-      SilencedFeedbackDiagram,
+      SilencedDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Nobody was allowed to speak the truth. So the small leak flooded the cellars for weeks.",
-          "Weil niemand die Wahrheit sagen durfte, überschwemmte das Leck wochenlang die Keller.",
-          "Ponieważ nikomu nie wolno było mówić prawdy, mały wyciek tygodniami zalewał piwnice.",
+          "One night, Sam sees water bubbling up on Main Street.",
+          "In einer Nacht sieht Sam Wasser auf der Hauptstraße sprudeln.",
+          "Pewnej nocy Sam widzi wodę wypływającą na ulicy Głównej.",
         ),
         T(
-          "Otto explains: 'Freedom of speech is not just an idea. It is a practical tool to fix mistakes.'",
-          "Otto erklärt: 'Meinungsfreiheit ist nicht nur eine Idee, sondern ein Werkzeug um Fehler zu beheben.'",
-          "Otto wyjaśnia: 'Wolność słowa to nie tylko wzniosła idea, to praktyczne narzędzie do naprawiania błędów.'",
+          "A water pipe under the road has a crack.",
+          "Ein Wasserrohr unter der Straße hat einen Riss.",
+          "Rura z wodą pod ulicą ma pęknięcie.",
         ),
         T(
-          "Without free elections, citizens have no peaceful way to replace harmful leaders.",
-          "Ohne freie Wahlen haben die Bürger keinen friedlichen Weg, schädliche Anführer abzulösen.",
-          "Bez wolnych wyborów obywatele nie mają pokojowej możliwości zmiany szkodliwych przywódców.",
+          "Sam knows the ruler does not like bad news.",
+          "Sam weiß, dass der Herrscher schlechte Nachrichten nicht mag.",
+          "Sam wie, że władca nie lubi złych wiadomości.",
         ),
         T(
-          "When power is unchecked, fear replaces trust and common problems stay broken.",
-          "Wenn Macht unkontrolliert ist, ersetzt Angst das Vertrauen und gemeinsame Probleme bleiben ungelöst.",
-          "Gdy władza jest poza kontrolą, strach wypiera zaufanie, a wspólne problemy pozostają nienaprawione.",
+          "So Sam and Finn stay quiet, and nobody fixes the pipe.",
+          "Also bleiben Sam und Finn still, und niemand repariert das Rohr.",
+          "Dlatego Sam i Finn milczą i nikt nie naprawia rury.",
         ),
       ],
-      ContrastDiagram,
+      LeakDiagram,
     ),
     animatedBeat(
       [
         T(
-          "To protect against dictatorship, societies build permanent safeguards into their laws.",
-          "Um sich vor Diktaturen zu schützen, bauen Gesellschaften dauerhafte Schutzregeln in Gesetze ein.",
-          "Aby uchronić się przed dyktaturą, społeczeństwa wprowadzają do praw trwałe bezpieczniki.",
+          "Days go by, and the crack gets bigger.",
+          "Tage vergehen, und der Riss wird größer.",
+          "Mijają dni, a pęknięcie robi się większe.",
         ),
         T(
-          "These include independent courts, a free press, and constitutional rights that cannot be cancelled.",
-          "Dazu gehören unabhängige Gerichte, eine freie Presse und unveräußerliche Grundrechte.",
-          "Należą do nich niezawisłe sądy, wolna prasa oraz prawa konstytucyjne, których nikt nie może odebrać.",
+          "Soon water fills the cellars on Main Street.",
+          "Bald läuft Wasser in die Keller der Hauptstraße.",
+          "Wkrótce woda zalewa piwnice przy ulicy Głównej.",
         ),
         T(
-          "Every person's dignity and freedom are protected. So power serves the people, not the other way around.",
-          "Der Schutz von Würde und Freiheit sichert, dass Macht dem Volk dient und nicht umgekehrt.",
-          "Ochrona godności i wolności każdego człowieka gwarantuje, że władza służy ludziom, a nie ludzie władzy.",
+          "Bea's flour gets wet, and she cannot bake bread.",
+          "Beas Mehl wird nass, und sie kann kein Brot backen.",
+          "Mąka Bei robi się mokra i nie może piec chleba.",
+        ),
+        T(
+          "The ruler never heard about it, so nothing gets fixed.",
+          "Der Herrscher hat nie davon gehört, also wird nichts repariert.",
+          "Władca nigdy o tym nie usłyszał, więc nic się nie naprawia.",
+        ),
+      ],
+      FloodDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Now picture a free town with the same crack in the pipe.",
+          "Stell dir nun eine freie Stadt mit demselben Riss im Rohr vor.",
+          "Wyobraź sobie teraz wolne miasto z takim samym pęknięciem w rurze.",
+        ),
+        T(
+          "Sam speaks up, because everybody may say what is wrong.",
+          "Sam meldet sich, denn jeder darf sagen, was nicht stimmt.",
+          "Sam się odzywa, bo każdy może powiedzieć, co jest nie tak.",
+        ),
+        T(
+          "Being allowed to say it is called *freedom of speech*.",
+          "Dass man es sagen darf, nennt man *Meinungsfreiheit*.",
+          "To, że wolno o tym mówić, nazywamy *wolnością słowa*.",
+        ),
+        T(
+          "The paper tells the town, and a repair crew comes quickly.",
+          "Die Zeitung berichtet, und ein Reparaturteam kommt schnell.",
+          "Gazeta informuje miasto i ekipa naprawcza szybko przyjeżdża.",
+        ),
+        T(
+          "The pipe is fixed, and the cellars stay dry.",
+          "Das Rohr wird repariert, und die Keller bleiben trocken.",
+          "Rura zostaje naprawiona, a piwnice pozostają suche.",
+        ),
+      ],
+      FreeTownDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Free towns keep power in check with strong rules called *safeguards*.",
+          "Freie Städte halten Macht mit starken Regeln in Schach, den *Schutzregeln*.",
+          "Wolne miasta pilnują władzy mocnymi zasadami, zwanymi *zabezpieczeniami*.",
+        ),
+        T(
+          "Independent judges make sure that everybody follows the rules, even leaders.",
+          "Unabhängige Richter sorgen dafür, dass sich alle an die Regeln halten, auch die Anführer.",
+          "Niezależni sędziowie pilnują, by wszyscy przestrzegali zasad, także rządzący.",
+        ),
+        T(
+          "A free newspaper tells everyone what is going on.",
+          "Eine freie Zeitung erzählt allen, was los ist.",
+          "Wolna gazeta mówi wszystkim, co się dzieje.",
+        ),
+        T(
+          "In elections, people choose a new leader peacefully.",
+          "Bei Wahlen wählen die Leute friedlich eine neue Führung.",
+          "W wyborach ludzie spokojnie wybierają nowych przywódców.",
         ),
       ],
       SafeguardsDiagram,
     ),
-    animatedBeat(
-      [
-        T(
-          "Citizens must stay attentive and care for their democratic community.",
-          "Bürger müssen aufmerksam bleiben und sich um ihre demokratische Gemeinschaft kümmern.",
-          "Obywatele muszą zachować czujność i troszczyć się o swoją demokratyczną wspólnotę.",
-        ),
-        T(
-          "Every generation has the responsibility to defend freedom, dignity, and fair laws.",
-          "Jede Generation hat die Verantwortung, Freiheit, Würde und faire Gesetze zu verteidigen.",
-          "Każde pokolenie ponosi odpowiedzialność za obronę wolności, godności i sprawiedliwych praw.",
-        ),
-      ],
-      VigilanceDiagram,
-    ),
   ],
   toyIntro: T(
-    "Experience the difference between silenced communication in a dictatorship and open problem-solving.",
-    "Erlebe den Unterschied zwischen unterdrückter Rückmeldung in einer Diktatur und offener Problemlösung.",
-    "Doświadcz różnicy między uciszaniem ludzi w dyktaturze a otwartym rozwiązywaniem problemów.",
+    "Slide the days forward. Try it when Sam stays quiet and when Sam speaks up.",
+    "Schiebe die Tage vor. Probiere es aus, wenn Sam schweigt und wenn Sam sich meldet.",
+    "Przesuń dni do przodu. Sprawdź, co się dzieje, gdy Sam milczy i gdy Sam się odzywa.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why is a dictatorship dangerous for a community?",
-        "Warum ist eine Diktatur gefährlich für eine Gemeinschaft?",
-        "Dlaczego dyktatura jest niebezpieczna dla społeczeństwa?",
+        "Who makes the decisions in a dictatorship?",
+        "Wer trifft in einer Diktatur die Entscheidungen?",
+        "Kto podejmuje decyzje w dyktaturze?",
       ),
       options: [
         {
           text: T(
-            "Power is unchecked, people fear speaking up, and bad leaders cannot be voted out",
-            "Macht ist unkontrolliert, Menschen dürfen Fehler nicht ansprechen und schlechte Anführer nicht abwählen",
-            "Władza jest bez kontroli, ludzie boją się mówić, a złych przywódców nie można odwołać",
+            "All the people of the town, in one big vote",
+            "Alle Leute der Stadt bei einer großen Wahl",
+            "Wszyscy mieszkańcy miasta w jednym wielkim głosowaniu",
+          ),
+        },
+        {
+          text: T(
+            "One ruler, and nobody can check the ruler",
+            "Ein Herrscher, und niemand kann ihn kontrollieren",
+            "Jeden władca, którego nikt nie może sprawdzać",
           ),
           correct: true,
         },
         {
           text: T(
-            "It gives everyone too many free holidays and ice cream",
-            "Sie gibt jedem zu viele freie Urlaubstage und Eis",
-            "Daje każdemu zbyt wiele darmowych wakacji i lodów",
-          ),
-        },
-        {
-          text: T(
-            "There are too many elections happening every single day",
-            "Es finden jeden Tag viel zu viele Wahlen statt",
-            "Każdego dnia odbywa się zbyt wiele głosowań",
+            "The shopkeepers, who take turns each week",
+            "Die Ladenbesitzer, die sich jede Woche abwechseln",
+            "Sklepikarze, którzy co tydzień zmieniają się po kolei",
           ),
         },
       ],
       hint: T(
-        "Without checks and balances, leaders cannot be held accountable and citizens live in fear.",
-        "Ohne Kontrollen können Anführer nicht zur Rechenschaft gezogen werden und Bürger leben in Angst.",
-        "Bez wzajemnej kontroli władz rządzący stają się bezkarni, a obywatele żyją w ciągłym strachu.",
+        "In a dictatorship one ruler holds all the power. People cannot vote the ruler out or check what the ruler does.",
+        "In einer Diktatur hat ein Herrscher alle Macht. Die Leute können ihn nicht abwählen und nicht kontrollieren.",
+        "W dyktaturze jeden władca ma całą władzę. Ludzie nie mogą go odwołać ani sprawdzać, co robi.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why is freedom of speech essential for solving community problems?",
-        "Warum ist freie Meinungsäußerung unverzichtbar, um Probleme in der Gemeinschaft zu lösen?",
-        "Dlaczego wolność słowa jest niezbędna do rozwiązywania problemów we wspólnocie?",
+        "Why did the cracked pipe in Far Harbor get so much worse?",
+        "Warum wurde der Rohrbruch in Fernhafen so viel schlimmer?",
+        "Dlaczego pęknięta rura w Odległej Przystani zrobiła się o wiele gorsza?",
       ),
       options: [
         {
           text: T(
-            "It lets citizens and the press point out broken pipes and errors without fear",
-            "Sie erlaubt Bürgern und der Presse, auf kaputte Rohre und Fehler ohne Angst hinzuweisen",
-            "Pozwala obywatelom i prasie bez lęku wskazywać awarie, błędy i niegospodarność",
+            "The pipe was made of the wrong stone",
+            "Das Rohr war aus dem falschen Stein gemacht",
+            "Rura była zrobiona z niewłaściwego kamienia",
+          ),
+        },
+        {
+          text: T(
+            "It rained for many weeks in a row",
+            "Es regnete viele Wochen hintereinander",
+            "Przez wiele tygodni z rzędu padał deszcz",
+          ),
+        },
+        {
+          text: T(
+            "People could not tell the ruler about the problem",
+            "Die Leute konnten dem Herrscher das Problem nicht sagen",
+            "Ludzie nie mogli powiedzieć władcy o problemie",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "It makes megaphones cheaper to buy in town shops",
-            "Sie macht Megafone in Dorfläden billiger zu kaufen",
-            "Sprawia, że tuby nagłaśniające w sklepach stają się tańsze",
-          ),
-        },
-        {
-          text: T(
-            "It forces everyone to sing songs together every morning",
-            "Sie zwingt jeden, jeden Morgen zusammen Lieder zu singen",
-            "Zmusza wszystkich do wspólnego śpiewania każdego ranka",
-          ),
-        },
       ],
       hint: T(
-        "Free speech allows people to report bad news early so problems can be patched quickly.",
-        "Freie Rede ermöglicht es, schlechte Nachrichten früh zu melden, damit Probleme rasch behoben werden.",
-        "Wolność słowa pozwala wcześnie zgłaszać problemy, dzięki czemu usterki można szybko naprawić.",
+        "In Far Harbor nobody could speak up, so the ruler never heard about the crack and nobody fixed it.",
+        "In Fernhafen durfte niemand etwas sagen. Der Herrscher hörte nie vom Riss, und niemand reparierte ihn.",
+        "W Odległej Przystani nikt nie mógł się odezwać. Władca nie usłyszał o pęknięciu i nikt go nie naprawił.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Why does an open society fix problems faster than a dictatorship where people are silenced?",
-        "Warum löst eine offene Gesellschaft Probleme schneller als eine Diktatur, in der Menschen schweigen müssen?",
-        "Dlaczego otwarte społeczeństwo rozwiązuje problemy szybciej niż dyktatura, w której ucisza się ludzi?",
+        "Make the cellars almost dry after six days. Choose what Sam does, then press Check.",
+        "Mach die Keller nach sechs Tagen fast trocken. Wähle, was Sam tut, und drücke auf Prüfen.",
+        "Zrób tak, by po sześciu dniach piwnice były prawie suche. Wybierz, co robi Sam, i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Think about what happens when citizens can openly speak the truth and report leaks.",
-        "Überlege, was passiert, wenn Bürger offen die Wahrheit sagen und Schäden melden können.",
-        "Zastanów się, co się dzieje, gdy obywatele mogą otwarcie mówić prawdę i zgłaszać awarie.",
+        "When Sam speaks up, the town hears about the crack on day one and the pipe is mended. Set six days and try that.",
+        "Wenn Sam sich meldet, erfährt die Stadt gleich am ersten Tag vom Riss, und das Rohr wird repariert. Stelle sechs Tage ein und probiere es.",
+        "Gdy Sam się odzywa, miasto już pierwszego dnia dowiaduje się o pęknięciu i rura zostaje naprawiona. Ustaw sześć dni i spróbuj.",
       ),
     },
   ],
@@ -301,9 +347,14 @@ export const lesson: Lesson = {
         pl: "Ukazujemy dyktaturę jako ustrój, w którym strach niszczy współpracę, zaufanie i odpowiedzialność.",
       },
       {
-        en: "We explain constitutional guardrails and eternity clauses as permanent safety locks that protect human rights.",
-        de: "Wir erklären Verfassungsregeln als unumstößliche Schutzschlösser, die Menschenrechte für immer sichern.",
-        pl: "Tłumaczymy konstytucyjne bezpieczniki jako trwałe zamki ochronne, które na zawsze zabezpieczają podstawowe prawa człowieka.",
+        en: "We tell the story in a made-up town. Real dictatorships differ, but all of them have unchecked power.",
+        de: "Wir erzählen die Geschichte in einer ausgedachten Stadt. Echte Diktaturen unterscheiden sich, aber alle haben unkontrollierte Macht.",
+        pl: "Opowiadamy tę historię w zmyślonym mieście. Prawdziwe dyktatury różnią się od siebie, ale każda ma władzę bez kontroli.",
+      },
+      {
+        en: "We call independent courts, a free press and elections safeguards: rules that keep power in check.",
+        de: "Wir nennen unabhängige Gerichte, freie Presse und Wahlen Schutzregeln: Regeln, die Macht in Schach halten.",
+        pl: "Niezależne sądy, wolną prasę i wybory nazywamy zabezpieczeniami: zasadami, które pilnują władzy.",
       },
     ],
   },

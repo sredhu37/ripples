@@ -1,0 +1,64 @@
+.monarchy-toy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.monarchy-toy .stage {
+  overflow: hidden;
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  background: var(--color-teal-tint);
+  box-shadow: var(--shadow-sm);
+}
+
+.monarchy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.monarchy-controls .btn-toy[aria-pressed="true"] {
+  background: var(--color-sun);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-sun-shadow);
+  outline: 3px solid var(--color-ink);
+}
+
+.monarchy-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monarchy-pill {
+  padding: 6px 14px;
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.monarchy-pill.good {
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal-shadow);
+}
+
+.monarchy-pill.bad {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent-shadow);
+}
+
+.monarchy-prompt {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .monarchy-toy .stage {
+    min-height: 210px;
+  }
+}

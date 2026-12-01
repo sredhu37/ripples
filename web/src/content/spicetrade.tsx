@@ -1,11 +1,11 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  PepperCornDiagram,
-  SilkRoadCaravanDiagram,
-  MonsoonWindDiagram,
-  CaravelShipDiagram,
-  SpeicherstadtWarehouseDiagram,
+  KitchenDiagram,
+  MonopolyDiagram,
+  MonsoonDiagram,
+  RouteDiagram,
+  WarehouseDiagram,
 } from "./spicetrade.diagrams";
 import { SpiceTradeToy } from "./spicetrade.toy";
 
@@ -16,238 +16,221 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <SpiceTradeToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <SpiceTradeToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "spicetrade",
+  takeaway: T(
+    "Trade moves things and ideas between places. A monopoly can give one company too much control.",
+    "Handel bewegt Dinge und Ideen zwischen Orten. Ein Monopol kann einer Firma zu viel Kontrolle geben.",
+    "Handel przenosi rzeczy i pomysły między miejscami. Monopol może dać jednej firmie zbyt dużą kontrolę.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Long ago, European cooks had no refrigerators, and food was often plain and bland.",
-          "Vor langer Zeit gab es in Europa keine Kühlschränke, und das Essen war oft fade.",
-          "Dawno temu w europejskich kuchniach nie było lodówek. Jedzenie bywało mdłe i szybko się psuło.",
+          "Meet Anjali. She likes warm lentil soup.",
+          "Das ist Mia. Sie mag warme Linsensuppe.",
+          "To Maja. Lubi ciepłą zupę z soczewicy.",
         ),
         T(
-          "Dried black peppercorns, cloves, and nutmeg preserved meats and added wonderful flavors.",
-          "Getrocknete Pfefferkörner, Nelken und Muskat machten Fleisch haltbar und gaben tollen Geschmack.",
-          "Suszone ziarna czarnego pieprzu, goździki i gałka muszkatołowa konserwowały mięso i nadawały wspaniały aromat.",
+          "She adds pepper for a strong smell.",
+          "Sie gibt Pfeffer dazu. Er riecht kräftig.",
+          "Dodaje pieprz. Ma mocny zapach.",
         ),
         T(
-          "Because spices only grew in distant tropical climates, they were precious luxuries.",
-          "Weil Gewürze nur in fernen tropischen Ländern wuchsen, waren sie kostbare Raritäten.",
-          "Ponieważ przyprawy rosły tylko w odległych, tropikalnych krainach, były rzadkim i kosztownym luksusem.",
-        ),
-        T(
-          "A small pouch of black pepper could be traded for fine wool or silver coins.",
-          "Ein kleiner Beutel schwarzer Pfeffer konnte gegen feine Wolle oder Silbermünzen getauscht werden.",
-          "Niewielki mieszek czarnego pieprzu można było wymienić na bele wełny lub monety z czystego srebra.",
+          "Long ago, pepper grew far from her town.",
+          "Früher wuchs Pfeffer weit weg von ihrer Stadt.",
+          "Dawniej pieprz rósł daleko od jej miasta.",
         ),
       ],
-      PepperCornDiagram,
+      KitchenDiagram,
     ),
     animatedBeat(
       [
         T(
-          "For centuries, spices had to travel the Silk Road overland on camels.",
-          "Jahrhundertelang mussten Gewürze auf Kamelrücken über die Seidenstraße reisen.",
-          "Przez stulecia przyprawy wędrowały lądem wzdłuż Jedwabnego Szlaku na grzbietach wielbłądów.",
+          "People packed pepper into small sacks.",
+          "Menschen packten Pfeffer in kleine Säcke.",
+          "Ludzie pakowali pieprz do małych worków.",
         ),
         T(
-          "The journey took over a full year across harsh mountain passes and dry deserts.",
-          "Die Reise dauerte über ein ganzes Jahr durch eisige Gebirgspässe und Wüsten.",
-          "Podróż trwała ponad rok i wiodła przez mroźne przełęcze górskie oraz bezkresne pustynie.",
+          "Merchants carried those sacks along long routes.",
+          "Händler brachten diese Säcke über lange Wege.",
+          "Kupcy wieźli te worki długimi szlakami.",
         ),
         T(
-          "At every city and bridge, rulers demanded road tolls and protection fees.",
-          "In jeder Stadt und an jeder Brücke verlangten Herrscher Wegzölle und Schutzgebühren.",
-          "W każdym napotkanym mieście i na każdym moście lokalni władcy żądali wysokich ceł i opłat.",
-        ),
-        T(
-          "A sack of pepper finally reached Venice or Hamburg. By then, its price had multiplied twenty times.",
-          "Bis ein Sack Pfeffer Venedig oder Hamburg erreichte, hatte sich sein Preis vervielfacht.",
-          "Zanim wór pieprzu dotarł do Wenecji, Hamburga czy Gdańska, jego cena rosła dwudziestokrotnie.",
+          "Moving goods between places is called *trade*.",
+          "Waren zwischen Orten zu bewegen heißt *Handel*.",
+          "Przewożenie rzeczy między miejscami to *handel*.",
         ),
       ],
-      SilkRoadCaravanDiagram,
+      RouteDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Navigators studied the sea and discovered the predictable rhythm of the seasonal *monsoon*.",
-          "Seefahrer erforschten das Meer und entdeckten den verlässlichen Rhythmus des *Monsuns*.",
-          "Żeglarze zbadali oceany i odkryli przewidywalny rytm sezonowych wiatrów zwanych *monsunami*.",
+          "Some merchants used ships on the Indian Ocean.",
+          "Manche Händler nutzten Schiffe auf dem Indischen Ozean.",
+          "Niektórzy kupcy używali statków na Oceanie Indyjskim.",
         ),
         T(
-          "In summer, warm ocean winds blow steadily from the south-west across the Arabian Sea.",
-          "Im Sommer weht der warme Seewind beständig von Südwesten über das Arabische Meer.",
-          "Latem ciepłe wiatry oceaniczne wieją jednostajnie z południowego zachodu przez Morze Arabskie.",
+          "Seasonal winds are called a *monsoon*.",
+          "Saisonale Winde heißen *Monsun*.",
+          "Sezonowe wiatry to *monsun*.",
         ),
         T(
-          "In winter, the wind turns around and blows cool air back from the north-east.",
-          "Im Winter dreht der Wind und trägt kühle Luft aus dem Nordosten zurück.",
-          "Zimą kierunek wiatru odwraca się, niosąc chłodniejsze powietrze z północnego wschodu.",
+          "Those winds change direction during the year.",
+          "Diese Winde ändern im Jahr ihre Richtung.",
+          "Te wiatry zmieniają kierunek w ciągu roku.",
         ),
         T(
-          "By catching these wind patterns, ocean caravels could travel between continents in a few months.",
-          "Wer diesen Wind nutzte, konnte mit Segelschiffen Ozeane in wenigen Monaten überqueren.",
-          "Łapiąc te wiatry w żagle, karawele mogły przebyć tę samą trasę w kilka miesięcy.",
+          "Sailors used them to plan journeys.",
+          "Seeleute nutzten sie für ihre Reiseplanung.",
+          "Żeglarze używali ich do planowania podróży.",
         ),
       ],
-      MonsoonWindDiagram,
+      MonsoonDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Sailing across open oceans required large crews, sturdy wooden ships, and expensive cannons.",
-          "Fahrten über Weltmeere brauchten große Besatzungen, Schiffe und teure Ausrüstung.",
-          "Oceaniczne rejsy wymagały licznej załogi, mocnych drewnianych kadłubów i kosztownego wyposażenia.",
+          "Trade can connect people in many places.",
+          "Handel kann Menschen an vielen Orten verbinden.",
+          "Handel może łączyć ludzi w wielu miejscach.",
         ),
         T(
-          "To fund these ventures, European merchants formed the first joint-stock corporations.",
-          "Um dies zu finanzieren, gründeten Kaufleute die ersten Aktiengesellschaften.",
-          "Aby zebrać fundusze na te wyprawy, kupcy założyli pierwsze w historii spółki akcyjne.",
+          "Some rulers gave one company special trading rights.",
+          "Manche Herrscher gaben einer Firma besondere Handelsrechte.",
+          "Niektórzy władcy dawali jednej firmie specjalne prawa handlowe.",
         ),
         T(
-          "Monarchs granted these companies a royal *monopoly*, meaning no other merchant could trade in spices.",
-          "Herrscher gaben diesen Gesellschaften ein königliches *Monopol*, das den Handel allein ihnen vorbehielt.",
-          "Władcy dali tym kompaniom królewski *monopol*. Nikt inny nie mógł handlować przyprawami.",
+          "A *monopoly* gives one company special control.",
+          "Ein *Monopol* gibt einer Firma besondere Kontrolle.",
+          "*Monopol* daje jednej firmie szczególną kontrolę.",
         ),
         T(
-          "Armed company fleets built stone fortresses along the coasts to control the shipping lanes.",
-          "Bewaffnete Flotten der Handelskompanien bauten Küstenfestungen, um die Seewege zu beherrschen.",
-          "Uzbrojone floty wznosiły kamienne twierdze wzdłuż wybrzeży, by zbrojnie kontrolować szlaki morskie.",
+          "Other traders then had fewer choices.",
+          "Andere Händler hatten dann weniger Möglichkeiten.",
+          "Inni kupcy mieli wtedy mniej możliwości.",
         ),
       ],
-      CaravelShipDiagram,
+      MonopolyDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The global *spice trade* connected continents, cultures, and cooking pots as never before.",
-          "Der weltweite *Gewürzhandel* verband Kontinente, Kulturen und Kochtöpfe wie nie zuvor.",
-          "Globalny *handel przyprawami* połączył kontynenty, kultury i kuchnie całego świata.",
+          "Ships still bring goods into busy ports.",
+          "Schiffe bringen noch immer Waren in geschäftige Häfen.",
+          "Statki nadal przywożą towary do ruchliwych portów.",
         ),
         T(
-          "In Hamburg, the grand *Speicherstadt* was constructed with red brick warehouses along canals.",
-          "In Hamburg entstand die *Speicherstadt* mit Backsteinhäusern direkt an den Fleeten.",
-          "W wielkich portach, takich jak Gdańsk czy Hamburg, wznoszono nad kanałami potężne spichlerze.",
+          "Warehouses keep the goods dry and safe.",
+          "Lagerhäuser halten die Waren trocken und sicher.",
+          "Magazyny trzymają towary w suchości i bezpieczeństwie.",
         ),
         T(
-          "Millions of sacks of pepper, tea, and coffee were unloaded directly from sailing ships.",
-          "Millionen Säcke Pfeffer, Tee und Kaffee wurden direkt von Segelschiffen entladen.",
-          "Miliony worków pieprzu, herbaty i kawy wyładowywano ze statków wprost do nadrzecznych magazynów.",
+          "Trade can bring new tastes to kitchens.",
+          "Handel kann neue Geschmäcker in Küchen bringen.",
+          "Handel może przynosić nowe smaki do kuchni.",
         ),
         T(
-          "Global trade enriched diets, but also taught humanity the danger of unchecked trade monopolies.",
-          "Der Welthandel bereicherte die Welt, lehrte aber auch die Gefahren rücksichtsloser Monopole.",
-          "Światowy handel wzbogacił życie codzienne, lecz ukazał także wielkie zagrożenia zbrojnych monopoli.",
+          "It can also give one group too much power.",
+          "Er kann einer Gruppe auch zu viel Macht geben.",
+          "Może też dać jednej grupie zbyt dużą władzę.",
         ),
       ],
-      SpeicherstadtWarehouseDiagram,
+      WarehouseDiagram,
     ),
   ],
   toyIntro: T(
-    "Choose between the overland caravan and the maritime caravel with summer monsoon winds.",
-    "Wähle zwischen der Landkarawane und dem Segelschiff mit Sommermonsun.",
-    "Wybierz między lądową karawaną a oceaniczną karawelą korzystającą z letnich wiatrów monsunowych.",
+    "Choose a route. Then catch the summer wind.",
+    "Wähle einen Weg. Dann nutze den Sommerwind.",
+    "Wybierz szlak. Potem złap letni wiatr.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why were spices like black pepper so valuable in historical Europe?",
-        "Warum waren Gewürze wie schwarzer Pfeffer im alten Europa so wertvoll?",
-        "Dlaczego przyprawy, takie jak czarny pieprz, były dawniej tak cenne w Europie?",
+        "Why did pepper cost more far from where it grew?",
+        "Warum kostete Pfeffer weit weg vom Anbauort mehr?",
+        "Dlaczego pieprz kosztował więcej daleko od miejsca uprawy?",
       ),
       options: [
         {
           text: T(
-            "They preserved meat before refrigerators existed and grew only in distant tropical lands",
-            "Sie machten Fleisch vor Erfindung des Kühlschranks haltbar und wuchsen nur in fernen Tropen",
-            "Konserwowały żywność przed wynalezieniem lodówek i rosły wyłącznie w odległych krainach tropikalnych",
+            "It travelled through many hands and places",
+            "Er reiste durch viele Hände und Orte",
+            "Przechodził przez wiele rąk i miejsc",
           ),
           correct: true,
         },
         {
           text: T(
-            "They could be used to paint castles bright neon pink",
-            "Man konnte damit Schlösser leuchtend neon-pink anstreichen",
-            "Służyły do malowania zamków na jaskrawy, różowy kolor",
+            "It changed every sack into gold",
+            "Er verwandelte jeden Sack in Gold",
+            "Zamieniał każdy worek w złoto",
           ),
         },
         {
           text: T(
-            "Eating pepper allowed sailors to fly through the clouds like birds",
-            "Wenn man Pfeffer ass, konnte man wie ein Vogel durch die Wolken fliegen",
-            "Zjedzenie pieprzu pozwalało marynarzom latać w chmurach jak ptaki",
+            "It made ships fly above clouds",
+            "Er ließ Schiffe über Wolken fliegen",
+            "Sprawiał, że statki latały nad chmurami",
           ),
         },
       ],
       hint: T(
-        "Spices were essential food preservatives before modern electrical cooling.",
-        "Gewürze halfen, Lebensmittel haltbar zu machen, bevor es Kühlschränke gab.",
-        "Przyprawy były kluczowym środkiem konserwującym zanim wynaleziono chłodziarki.",
+        "Think about the long route and every helper on it.",
+        "Denk an den langen Weg und alle Helfer darauf.",
+        "Pomyśl o długim szlaku i wszystkich pomocnikach.",
       ),
     },
     {
       kind: "choice",
-      prompt: T(
-        "How did seasonal monsoon winds assist ancient and early modern sea merchants?",
-        "Wie halfen die saisonalen Monsunwinde den Seefahrern damals?",
-        "W jaki sposób sezonowe wiatry monsunowe pomagały dawnym żeglarzom?",
-      ),
+      prompt: T("What is a monsoon?", "Was ist ein Monsun?", "Czym jest monsun?"),
       options: [
         {
           text: T(
-            "They blew steadily in predictable directions, carrying sailing caravels across the ocean",
-            "Sie wehten verlässlich in feste Richtungen und trugen Segelschiffe über das Meer",
-            "Wiały niezawodnie w stałych kierunkach zależnie od pory roku, niosąc żaglowce przez ocean",
+            "A seasonal wind that changes direction",
+            "Ein saisonaler Wind mit Richtungswechsel",
+            "Sezonowy wiatr zmieniający kierunek",
           ),
           correct: true,
         },
         {
-          text: T(
-            "They dropped bags of fresh gold coins directly onto the ship decks",
-            "Sie ließen Säcke voller Goldmünzen direkt auf das Schiffsdeck regnen",
-            "Zrzucały worki ze złotymi monetami prosto na pokład statku",
-          ),
+          text: T("A bag for holding pepper", "Ein Sack für Pfeffer", "Worek do trzymania pieprzu"),
         },
         {
-          text: T(
-            "They turned the ocean water into warm strawberry lemonade",
-            "Sie verwandelten das Meerwasser in warme Erdbeer-Limonade",
-            "Zmieniały słoną wodę morską w ciepłą truskawkową lemoniadę",
-          ),
+          text: T("A warehouse beside a port", "Ein Lagerhaus am Hafen", "Magazyn obok portu"),
         },
       ],
       hint: T(
-        "Monsoon winds blow southwest in summer and northeast in winter.",
-        "Der Monsun weht im Sommer nach Südwesten und im Winter nach Nordosten.",
-        "Monsun letni wieje z południowego zachodu, a zimowy z północnego wschodu.",
+        "Remember the wind that changed direction during the year.",
+        "Denk an den Wind, der im Jahr die Richtung änderte.",
+        "Pamiętaj o wietrze, który zmieniał kierunek w roku.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Select the Maritime Ocean Route and set the Monsoon Wind to Summer South-West to deliver the cargo.",
-        "Wähle den Seeweg und stelle den Monsun auf Sommer-Südwest, um die Ladung abzuliefern.",
-        "Wybierz morski szlak oceaniczny i ustaw wiatr monsunowy na letni południowo-zachodni.",
+        "Send the ship with the summer wind.",
+        "Schicke das Schiff mit dem Sommerwind los.",
+        "Wyślij statek z letnim wiatrem.",
       ),
       Widget,
       hint: T(
-        "Click Maritime Ocean Route, then click Summer South-West, then tap check.",
-        "Klicke auf Seeweg, dann auf Sommer-Südwest, und tippe auf prüfen.",
-        "Wybierz szlak oceaniczny, kliknij letni monsun z wiatrem i naciśnij sprawdź.",
+        "Choose the sea route, then choose the summer wind.",
+        "Wähle den Seeweg und dann den Sommerwind.",
+        "Wybierz szlak morski, a potem letni wiatr.",
       ),
     },
   ],
   askDad: T(
-    "Papa, what spices in our kitchen today traveled thousands of miles across the ocean to get here?",
-    "Papa, welche Gewürze in unserer Küche sind tausende Kilometer über den Ozean zu uns gereist?",
-    "Tato, jakie przyprawy w naszej kuchni przebyły tysiące kilometrów przez oceany, zanim trafiły na nasz stół?",
+    "Papa, which spices in our kitchen travelled far before reaching us?",
+    "Papa, welche Gewürze in unserer Küche sind weit gereist?",
+    "Tato, które przyprawy w naszej kuchni przebyły daleką drogę?",
   ),
   realLife: {
     title: {
