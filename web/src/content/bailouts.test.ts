@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { DOMINO_COUNT, fallenCount, shopsAreSafe } from "./bailouts.logic";
+import {
+  DOMINO_COUNT,
+  SHOP_DOMINOES,
+  bailoutUsed,
+  fallenCount,
+  fallenWith,
+  outcome,
+  shopsAreSafe,
+  shopsStanding,
+} from "./bailouts.logic";
 
 describe("bailouts domino logic", () => {
   it("topples the whole row with no buffer", () => {
@@ -19,5 +28,28 @@ describe("bailouts domino logic", () => {
     expect(shopsAreSafe(2)).toBe(false);
     expect(shopsAreSafe(3)).toBe(true);
     expect(shopsAreSafe(4)).toBe(true);
+  });
+
+  it("a bailout stops the fall only when the buffer is too small", () => {
+    expect(bailoutUsed(0, true)).toBe(true);
+    expect(bailoutUsed(3, true)).toBe(false);
+    expect(bailoutUsed(0, false)).toBe(false);
+    expect(fallenWith(0, true)).toBe(0);
+    expect(fallenWith(0, false)).toBe(DOMINO_COUNT);
+    expect(fallenWith(3, true)).toBe(fallenCount(3));
+  });
+
+  it("counts the shops left standing", () => {
+    expect(shopsStanding(0, false)).toBe(0);
+    expect(shopsStanding(2, false)).toBe(SHOP_DOMINOES - 1);
+    expect(shopsStanding(3, false)).toBe(SHOP_DOMINOES);
+    expect(shopsStanding(0, true)).toBe(SHOP_DOMINOES);
+  });
+
+  it("names who saved the shops", () => {
+    expect(outcome(4, false)).toBe("buffer");
+    expect(outcome(4, true)).toBe("buffer");
+    expect(outcome(1, true)).toBe("bailout");
+    expect(outcome(1, false)).toBe("fall");
   });
 });
