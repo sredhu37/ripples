@@ -1,222 +1,188 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton, ToyButton } from "../lesson/toolkit";
+import { BookGlyph, ParkGlyph, RingGlyph, TreeGlyph } from "./philanthropy.diagrams";
 import "./philanthropy.css";
+
+type Project = "library" | "swim" | "park";
+const STEP = 10;
+const YEARLY = 40;
 
 interface PhilanthropyToyProps {
   lang: Lang;
   mode?: "toy" | "quiz";
-  onDone?: () => void;
+  onDone?: (correct?: boolean) => void;
 }
 
 export function calcEndowmentDistribution(library: number, swim: number, park: number) {
   const totalAllocated = library + swim + park;
-  const isSustainable = totalAllocated <= 40;
+  const isSustainable = totalAllocated <= YEARLY;
   return { totalAllocated, isSustainable };
 }
 
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "The foundation tree",
+    endowment: "Endowment: 1,000 coins, protected",
+    left: "Coins to give",
+    nextYear: "Next year: 40 new coins",
+    nextYearNone: "Next year: no coins",
+    stump: "The tree is cut. No apples will grow.",
+    library: "Library",
+    swim: "Swim Dock",
+    park: "Nature Park",
+    coins: "coins",
+    give: "Give 10 coins",
+    reset: "Start again",
+    cut: "Spend the whole tree",
+    replant: "Plant the tree again",
+    promptToy: "Give all the apples to the projects. Then try spending the whole tree.",
+    promptQuiz: "Give ten coins with each tap. Library and Swim Dock need twenty each.",
+    yes: "Yes. The tree is safe and both projects get twenty coins.",
+    no: "Not yet. Aim for twenty coins at the Library and twenty at the Swim Dock.",
+    done: "All forty coins are given. The tree stays and grows new apples.",
+  },
+  de: {
+    stage: "Der Stiftungsbaum",
+    endowment: "Stiftungsvermögen: 1.000 Münzen, geschützt",
+    left: "Münzen zu verteilen",
+    nextYear: "Nächstes Jahr: 40 neue Münzen",
+    nextYearNone: "Nächstes Jahr: keine Münzen",
+    stump: "Der Baum ist gefällt. Es wachsen keine Äpfel mehr.",
+    library: "Bücherei",
+    swim: "Schwimmsteg",
+    park: "Naturpark",
+    coins: "Münzen",
+    give: "10 Münzen geben",
+    reset: "Neu anfangen",
+    cut: "Den ganzen Baum ausgeben",
+    replant: "Den Baum neu pflanzen",
+    promptToy: "Gib alle Äpfel an die Projekte. Probiere dann, den ganzen Baum auszugeben.",
+    promptQuiz: "Jeder Tipp gibt zehn Münzen. Bücherei und Schwimmsteg brauchen je zwanzig.",
+    yes: "Ja. Der Baum ist sicher und beide Projekte bekommen zwanzig Münzen.",
+    no: "Noch nicht. Zwanzig Münzen für die Bücherei und zwanzig für den Schwimmsteg.",
+    done: "Alle vierzig Münzen sind verteilt. Der Baum bleibt und trägt neue Äpfel.",
+  },
+  pl: {
+    stage: "Drzewo fundacji",
+    endowment: "Kapitał żelazny: 1000 monet, chroniony",
+    left: "Monety do rozdania",
+    nextYear: "Za rok: 40 nowych monet",
+    nextYearNone: "Za rok: brak monet",
+    stump: "Drzewo ścięte. Jabłka już nie wyrosną.",
+    library: "Biblioteka",
+    swim: "Pływalnia",
+    park: "Park przyrody",
+    coins: "monet",
+    give: "Daj 10 monet",
+    reset: "Zacznij od nowa",
+    cut: "Wydaj całe drzewo",
+    replant: "Posadź drzewo na nowo",
+    promptToy: "Rozdaj wszystkie jabłka projektom. Potem spróbuj wydać całe drzewo.",
+    promptQuiz:
+      "Każde dotknięcie daje dziesięć monet. Biblioteka i pływalnia potrzebują po dwadzieścia.",
+    yes: "Tak. Drzewo jest bezpieczne, a oba projekty dostają po dwadzieścia monet.",
+    no: "Jeszcze nie. Dwadzieścia monet dla biblioteki i dwadzieścia dla pływalni.",
+    done: "Wszystkie czterdzieści monet rozdane. Drzewo stoi i rodzi nowe jabłka.",
+  },
+};
+
+const GLYPH = {
+  library: BookGlyph,
+  swim: RingGlyph,
+  park: ParkGlyph,
+} as const;
+
 export function PhilanthropyToy({ lang, mode = "toy", onDone }: PhilanthropyToyProps) {
-  const [libraryCoins, setLibraryCoins] = useState(0);
-  const [swimCoins, setSwimCoins] = useState(0);
-  const [parkCoins, setParkCoins] = useState(0);
-  const [treeCutDown, setTreeCutDown] = useState(false);
-  const [hasAllocatedAll, setHasAllocatedAll] = useState(false);
-  const [showFeedback, setShowFeedback] = useState(false);
+  const [given, setGiven] = useState<Record<Project, number>>({
+    library: 0,
+    swim: 0,
+    park: 0,
+  });
+  const [cut, setCut] = useState(false);
+  const [feedback, setFeedback] = useState<"yes" | "no" | "done" | null>(null);
+  const words = copy[lang];
+  const { totalAllocated } = calcEndowmentDistribution(given.library, given.swim, given.park);
+  const left = YEARLY - totalAllocated;
 
-  const totalAllocated = libraryCoins + swimCoins + parkCoins;
-  const remainingYield = 40 - totalAllocated;
-
-  useEffect(() => {
-    if (mode === "toy") {
-      if (totalAllocated >= 40) {
-        setHasAllocatedAll(true);
-      }
-      if (hasAllocatedAll && onDone) {
-        onDone();
-      }
-    }
-  }, [totalAllocated, hasAllocatedAll, mode, onDone]);
-
-  const handleAllocate = (project: "library" | "swim" | "park") => {
-    if (remainingYield >= 10) {
-      if (project === "library") setLibraryCoins((prev) => prev + 10);
-      if (project === "swim") setSwimCoins((prev) => prev + 10);
-      if (project === "park") setParkCoins((prev) => prev + 10);
+  const give = (project: Project) => {
+    if (left < STEP || cut) return;
+    const next = { ...given, [project]: given[project] + STEP };
+    setGiven(next);
+    setFeedback(null);
+    if (mode === "toy" && left - STEP === 0) {
+      setFeedback("done");
+      onDone?.(true);
     }
   };
-
-  const handleResetYield = () => {
-    setLibraryCoins(0);
-    setSwimCoins(0);
-    setParkCoins(0);
+  const reset = () => {
+    setGiven({ library: 0, swim: 0, park: 0 });
+    setFeedback(null);
+  };
+  const check = () => {
+    const correct = given.library === 20 && given.swim === 20;
+    setFeedback(correct ? "yes" : "no");
+    onDone?.(correct);
   };
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (libraryCoins === 20 && swimCoins === 20 && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
+  const names: Record<Project, string> = {
+    library: words.library,
+    swim: words.swim,
+    park: words.park,
   };
-
-  const harvestLabel =
-    lang === "pl" ? "Roczny plon zysków:" : lang === "de" ? "Jahresertrag:" : "Annual Harvest:";
-  const availableLabel =
-    lang === "pl" ? "monet do podziału" : lang === "de" ? "Münzen verfügbar" : "Coins Available";
-  const capitalLabel =
-    lang === "pl"
-      ? "Kapitał żelazny: 1 000 monet (Nienaruszalny)"
-      : lang === "de"
-        ? "Stiftungsvermögen: 1.000 Münzen (Geschützt)"
-        : "Endowment Capital: 1,000 Coins (Protected)";
-
-  const stumpWarning =
-    lang === "pl"
-      ? "Drzewo zostało ścięte! 1 000 monet wydane dzisiaj = 0 jabłek na zawsze."
-      : lang === "de"
-        ? "Der Baum wurde gefällt! 1.000 Münzen heute weg = 0 Äpfel für immer."
-        : "The tree was chopped down! 1,000 coins spent today = 0 apples forever.";
-
-  const replantText =
-    lang === "pl"
-      ? "🌱 Posadź żywe drzewo na nowo"
-      : lang === "de"
-        ? "🌱 Baum wieder pflanzen"
-        : "🌱 Replant Living Tree";
-  const cutTreeText =
-    lang === "pl"
-      ? "🪓 Test: 'Niecierpliwy burmistrz' rozdaje wszystko"
-      : lang === "de"
-        ? "🪓 'Ungeduldiger Bürgermeister' testen"
-        : "🪓 Try 'Impatient Mayor' Handout";
-
-  const libraryTitle =
-    lang === "pl" ? "Książki do biblioteki" : lang === "de" ? "Dorfbücherei" : "Library Books";
-  const swimTitle =
-    lang === "pl" ? "Przystań pływacka" : lang === "de" ? "Schwimmsteg" : "Swimming Dock";
-  const parkTitle = lang === "pl" ? "Park przyrody" : lang === "de" ? "Naturpark" : "Nature Park";
-  const coinsText = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "Coins";
-  const addTenText = `+10 ${coinsText}`;
-  const resetText = lang === "pl" ? "Zresetuj" : lang === "de" ? "Zurücksetzen" : "Reset";
-
-  const quizSuccessMsg =
-    lang === "pl"
-      ? "Wspaniale! Sfinansowałeś książki i lekcje pływania, zachowując nienaruszony kapitał 1 000 monet!"
-      : lang === "de"
-        ? "Wunderbar! Du hast Bücher und Schwimmsteg gefördert und das Stiftungsvermögen geschützt!"
-        : "Wonderful! You funded library books and swimming lessons while keeping the 1,000-coin endowment intact!";
-
-  const quizPromptMsg =
-    lang === "pl"
-      ? "Przydziel dokładnie 20 monet Bibliotece i 20 monet Przystani Pływackiej."
-      : lang === "de"
-        ? "Teile genau 20 Münzen der Bücherei und 20 Münzen dem Schwimmsteg zu."
-        : "Allocate exactly 20 coins to the Library and 20 coins to the Swimming Dock.";
-
-  const toySuccessMsg =
-    lang === "pl"
-      ? "Świetna robota! Ochrona kapitału żelaznego pozwala finansować projekty społeczności przez stulecia."
-      : lang === "de"
-        ? "Toll gemacht! Das geschützte Kapital fördert Projekte für immer."
-        : "Great job! Protecting the capital lets you fund community projects forever.";
 
   return (
-    <div className="philanthropy-wrap">
-      {/* Endowment Tree */}
-      <div className="tree-container">
-        {!treeCutDown ? (
-          <div className="endowment-tree">
-            <div className="tree-apples">
-              🍎 {harvestLabel}{" "}
-              <strong>
-                {remainingYield} {availableLabel}
-              </strong>
-            </div>
-            <div className="tree-trunk">🛡️ {capitalLabel}</div>
+    <Stage label={words.stage}>
+      <div className="ph-toy">
+        <div className="ph-tree">
+          <svg viewBox="0 0 100 102" className="ph-tree-svg" role="img" aria-label={words.stage}>
+            <TreeGlyph x={0} y={0} apples={cut ? 0 : left / STEP} stump={cut} />
+          </svg>
+          <div className="ph-tree-text">
+            <strong>{cut ? words.stump : words.endowment}</strong>
+            <span className="ph-left">
+              {words.left}: <strong>{cut ? 0 : left}</strong>
+            </span>
+            <span>{cut ? words.nextYearNone : words.nextYear}</span>
           </div>
-        ) : (
-          <div className="tree-stump">
-            <div className="stump-warning">🪓 {stumpWarning}</div>
-          </div>
-        )}
-
-        {mode !== "quiz" && (
-          <div className="tree-toggle-bar">
-            <button
-              type="button"
-              className="toggle-stump-btn"
-              onClick={() => setTreeCutDown((prev) => !prev)}
-            >
-              {treeCutDown ? replantText : cutTreeText}
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Community Baskets */}
-      <div className="projects-grid">
-        <div className="project-card">
-          <div className="p-title">📚 {libraryTitle}</div>
-          <div className="p-coins">
-            {libraryCoins} {coinsText}
-          </div>
-          <ToyButton
-            onClick={() => handleAllocate("library")}
-            disabled={treeCutDown || remainingYield < 10}
-          >
-            {addTenText}
-          </ToyButton>
         </div>
-
-        <div className="project-card">
-          <div className="p-title">🏊 {swimTitle}</div>
-          <div className="p-coins">
-            {swimCoins} {coinsText}
-          </div>
-          <ToyButton
-            onClick={() => handleAllocate("swim")}
-            disabled={treeCutDown || remainingYield < 10}
-          >
-            {addTenText}
-          </ToyButton>
-        </div>
-
-        <div className="project-card">
-          <div className="p-title">🌲 {parkTitle}</div>
-          <div className="p-coins">
-            {parkCoins} {coinsText}
-          </div>
-          <ToyButton
-            onClick={() => handleAllocate("park")}
-            disabled={treeCutDown || remainingYield < 10}
-          >
-            {addTenText}
-          </ToyButton>
+        <div className="ph-projects">
+          {(["library", "swim", "park"] as const).map((p) => {
+            const Glyph = GLYPH[p];
+            return (
+              <div className="ph-project" key={p}>
+                <svg viewBox="0 0 100 100" className="ph-glyph" aria-hidden="true">
+                  <Glyph x={0} y={0} />
+                </svg>
+                <strong>{names[p]}</strong>
+                <span className="ph-coins">
+                  {given[p]} {words.coins}
+                </span>
+                <ToyButton onClick={() => give(p)} disabled={cut || left < STEP}>
+                  {words.give}
+                </ToyButton>
+              </div>
+            );
+          })}
         </div>
       </div>
-
-      <div className="philanthropy-actions">
-        <div className="action-row">
-          <ToyButton onClick={handleResetYield} disabled={totalAllocated === 0}>
-            {resetText}
+      <ActionPrompt lang={lang}>{mode === "toy" ? words.promptToy : words.promptQuiz}</ActionPrompt>
+      <div className="ph-actions">
+        <ToyButton onClick={reset} disabled={totalAllocated === 0}>
+          {words.reset}
+        </ToyButton>
+        {mode === "toy" && (
+          <ToyButton onClick={() => setCut((c) => !c)} pressed={cut}>
+            {cut ? words.replant : words.cut}
           </ToyButton>
-          <CheckButton lang={lang} onClick={handleCheck} />
-        </div>
-        {showFeedback && (
-          <div
-            className={`feedback-msg ${mode === "quiz" ? (libraryCoins === 20 && swimCoins === 20 ? "success" : "warning") : "success"}`}
-          >
-            {mode === "quiz"
-              ? libraryCoins === 20 && swimCoins === 20
-                ? quizSuccessMsg
-                : quizPromptMsg
-              : toySuccessMsg}
-          </div>
         )}
+        {mode === "quiz" && <CheckButton lang={lang} onClick={check} />}
       </div>
-    </div>
+      {feedback && (
+        <p className={`ph-feedback ph-${feedback}`} role="status">
+          {words[feedback]}
+        </p>
+      )}
+    </Stage>
   );
 }
