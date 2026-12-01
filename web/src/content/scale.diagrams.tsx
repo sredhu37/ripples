@@ -1,536 +1,440 @@
-import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Person } from "../components/icons";
+import { Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
-import { BootsIcon } from "./marketing.diagrams";
+import coinUrl from "../kit/objects/coin.svg";
+import shoeUrl from "../kit/objects/shoe.svg";
+
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-surface)";
+const TEAL = "var(--color-teal)";
+const SEA = "var(--color-sea)";
+const ACCENT = "var(--color-accent)";
+const SUN = "var(--color-sun)";
+const LEATHER = "var(--color-amber)";
+const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
+const LABEL_STYLE = {
+  fill: INK,
+  fontFamily: "var(--font-heading)",
+  fontSize: 20,
+  fontWeight: 700,
+} as const;
+
+const NUMBER_STYLE = {
+  fill: INK,
+  fontFamily: "var(--font-heading)",
+  fontSize: 30,
+  fontWeight: 700,
+} as const;
+
+export function Coin({ x, y, size = 44 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={coinUrl} aria-hidden="true" />;
+}
+
+/** The kit shoe. `w` is the width, the height follows. */
+export function Boot({ x, y, w = 70 }: { x: number; y: number; w?: number }) {
+  return <image x={x} y={y} width={w} height={(w * 52) / 80} href={shoeUrl} aria-hidden="true" />;
+}
+
+/** A sheet of leather: a flat brown piece with a stitched edge. */
+export function Sheet({ x, y, w = 40 }: { x: number; y: number; w?: number }) {
+  const h = w * 0.7;
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={w * 0.1}
+        fill={LEATHER}
+        stroke={INK}
+        strokeWidth={2.5}
+      />
+      <rect
+        x={x + w * 0.12}
+        y={y + h * 0.16}
+        width={w * 0.76}
+        height={h * 0.68}
+        rx={w * 0.06}
+        fill="none"
+        stroke={INK}
+        strokeWidth={1.5}
+        strokeDasharray="4 3"
+        opacity={0.55}
+      />
+    </g>
+  );
+}
+
+/** A small label pill. */
+export function Tag({
+  x,
+  y,
+  w,
+  tone = "paper",
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  tone?: "paper" | "sun" | "teal" | "accent";
+  children: string;
+}) {
+  const fill = tone === "sun" ? SUN : tone === "teal" ? TEAL : tone === "accent" ? ACCENT : PAPER;
+  const text = tone === "teal" || tone === "accent" ? "#fff" : INK;
+  return (
+    <Pop x={x} y={y}>
+      <rect width={w} height={38} rx={19} fill={fill} stroke={INK} strokeWidth={2.5} />
+      <text
+        x={w / 2}
+        y={26}
+        textAnchor="middle"
+        style={{ ...LABEL_STYLE, fill: text, fontSize: 19 }}
+      >
+        {children}
+      </text>
+    </Pop>
+  );
+}
+
+/** The factory: a flat building with a chimney, a sawtooth roof and a door. */
+export function Factory({ x, y, size = 190 }: { x: number; y: number; size?: number }) {
+  const s = size / 190;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
+      <rect x={128} y={6} width={22} height={52} fill={SEA} stroke={INK} strokeWidth={4} />
+      <rect
+        x={8}
+        y={68}
+        width={172}
+        height={92}
+        rx={6}
+        fill={SUN}
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 70 L8 52 L52 74 L52 52 L96 74 L96 52 L140 74 L140 68 Z"
+        fill={SEA}
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <rect x={22} y={92} width={28} height={24} rx={4} fill={PAPER} stroke={INK} strokeWidth={3} />
+      <rect x={62} y={92} width={28} height={24} rx={4} fill={PAPER} stroke={INK} strokeWidth={3} />
+      <rect
+        x={118}
+        y={106}
+        width={44}
+        height={54}
+        rx={4}
+        fill={ACCENT}
+        stroke={INK}
+        strokeWidth={3}
+      />
+    </g>
+  );
+}
+
+/** A belt with identical boots on it. */
+function BootRow({ x, y, count, w = 54 }: { x: number; y: number; count: number; w?: number }) {
+  return (
+    <g>
+      <rect x={x - 6} y={y + w * 0.62} width={count * (w + 8) + 4} height={12} rx={6} fill={INK} />
+      {Array.from({ length: count }, (_, i) => (
+        <Boot key={i} x={x + i * (w + 8)} y={y} w={w} />
+      ))}
+    </g>
+  );
+}
+
+function BigNumber({ x, y, children }: { x: number; y: number; children: string }) {
+  return (
+    <text x={x} y={y} textAnchor="middle" style={NUMBER_STYLE}>
+      {children}
+    </text>
+  );
+}
 
 export function SamWorkshopDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Warsztat rzemieślniczy Sama"
-      : lang === "de"
-        ? "Sams Handwerkswerkstatt"
-        : "Sam's artisan workshop";
-  const artisanTitle =
-    lang === "pl"
-      ? "Warsztat rzemieślniczy"
-      : lang === "de"
-        ? "Handwerksbetrieb"
-        : "Artisan Workshop";
-  const customMade =
-    lang === "pl"
-      ? "Szyte para po parze"
-      : lang === "de"
-        ? "Maßgefertigt, Paar für Paar"
-        : "Custom-made, pair by pair";
-  const highFlex =
-    lang === "pl" ? "Duża elastyczność" : lang === "de" ? "Hohe Flexibilität" : "High flexibility";
-  const personalFit =
-    lang === "pl"
-      ? "Indywidualne dopasowanie"
-      : lang === "de"
-        ? "Persönliche Passform"
-        : "Personal fit";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={60}>
-        <Person {...CAST.Sam} size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Sam
-        </text>
-      </Pop>
-      <Pop x={200} y={60}>
-        <rect
-          x="0"
-          y="0"
-          width="220"
-          height="120"
-          rx="12"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-        />
-        <text x="110" y="35" textAnchor="middle" fill="#b45309" fontSize={14} fontWeight="bold">
-          {artisanTitle}
-        </text>
-        <BootsIcon x={85} y={45} size={50} />
-        <text x="110" y="105" textAnchor="middle" fill="#78350f" fontSize={12}>
-          {customMade}
-        </text>
-      </Pop>
+    <DiagramCanvas
+      label={alt(
+        "Sam makes boots by hand.",
+        "Sam macht Stiefel von Hand.",
+        "Sam szyje buty ręcznie.",
+        lang,
+      )}
+    >
+      <Villager who="Sam" x={40} y={90} />
       {step >= 2 && (
-        <Pop x={450} y={70}>
+        <Pop>
           <rect
-            x="0"
-            y="0"
-            width="160"
-            height="90"
-            rx="10"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
+            x={230}
+            y={122}
+            width={170}
+            height={20}
+            rx={6}
+            fill={SUN}
+            stroke={INK}
+            strokeWidth={3}
           />
-          <text x="80" y="35" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {highFlex}
-          </text>
-          <text x="80" y="65" textAnchor="middle" fill="#166534" fontSize={12}>
-            {personalFit}
-          </text>
+          {[250, 280, 310, 340, 370].map((tx) => (
+            <line key={tx} x1={tx} y1={122} x2={tx} y2={134} stroke={INK} strokeWidth={3} />
+          ))}
+          <Boot x={266} y={80} w={96} />
         </Pop>
+      )}
+      {step >= 3 && (
+        <>
+          <Arrow from={[420, 130]} to={[470, 130]} color={INK} />
+          <BigNumber x={540} y={118}>
+            1
+          </BigNumber>
+          <Tag x={470} y={134} w={150}>
+            {alt("a week", "pro Woche", "tygodniowo", lang)}
+          </Tag>
+        </>
       )}
     </DiagramCanvas>
   );
 }
 
 export function GrandHarborFactoryDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Fabryka butów w Grand Harbor"
-      : lang === "de"
-        ? "Die Schuhfabrik im Großen Hafen"
-        : "Grand Harbor Shoe Factory";
-  const factoryTitle =
-    lang === "pl"
-      ? "Fabryka w Grand Harbor"
-      : lang === "de"
-        ? "Große Schuhfabrik"
-        : "Grand Harbor Factory";
-  const mechanicalCutters =
-    lang === "pl"
-      ? "Mechaniczne maszyny wykrawające"
-      : lang === "de"
-        ? "Mechanische Stanzmaschinen"
-        : "Mechanical Cutting Machines";
-  const outputDaily =
-    lang === "pl"
-      ? "100 par każdego dnia!"
-      : lang === "de"
-        ? "100 Stiefel jeden Tag!"
-        : "100 boots every day!";
-  const massProduction =
-    lang === "pl" ? "Produkcja masowa" : lang === "de" ? "Massenproduktion" : "Mass Production";
-  const identicalBoots =
-    lang === "pl"
-      ? "Identyczne buty robocze"
-      : lang === "de"
-        ? "Gleiche Arbeitsstiefel"
-        : "Identical work boots";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="240"
-          height="150"
-          rx="14"
-          fill="#f1f5f9"
-          stroke="#64748b"
-          strokeWidth="3"
-        />
-        <text x="120" y="35" textAnchor="middle" fill="#1e293b" fontSize={14} fontWeight="bold">
-          {factoryTitle}
-        </text>
-        <rect x="30" y="55" width="180" height="40" rx="8" fill="#e2e8f0" />
-        <text x="120" y="80" textAnchor="middle" fill="#475569" fontSize={12} fontWeight="bold">
-          {mechanicalCutters}
-        </text>
-        <text x="120" y="125" textAnchor="middle" fill="#0284c7" fontSize={13} fontWeight="bold">
-          {outputDaily}
-        </text>
-      </Pop>
-      <Pop x={330} y={60}>
-        <Person {...CAST.Maya} size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Maya
-        </text>
+    <DiagramCanvas
+      label={alt(
+        "A boot factory opens across the bay.",
+        "Eine Stiefelfabrik eröffnet in der Bucht.",
+        "Fabryka butów otwiera się w zatoce.",
+        lang,
+      )}
+    >
+      <Pop>
+        <Factory x={40} y={40} size={210} />
       </Pop>
       {step >= 2 && (
-        <Pop x={460} y={70}>
-          <rect
-            x="0"
-            y="0"
-            width="150"
-            height="90"
-            rx="10"
-            fill="#dbeafe"
-            stroke="#3b82f6"
-            strokeWidth="2"
-          />
-          <text x="75" y="35" textAnchor="middle" fill="#1d4ed8" fontSize={13} fontWeight="bold">
-            {massProduction}
-          </text>
-          <text x="75" y="65" textAnchor="middle" fill="#2563eb" fontSize={12}>
-            {identicalBoots}
-          </text>
-        </Pop>
+        <>
+          <BootRow x={290} y={92} count={4} w={72} />
+          <BigNumber x={440} y={72}>
+            100
+          </BigNumber>
+          <Tag x={380} y={218} w={190}>
+            {alt("every day", "jeden Tag", "każdego dnia", lang)}
+          </Tag>
+        </>
+      )}
+      {step >= 3 && (
+        <Tag x={330} y={170} w={260} tone="sun">
+          {alt("all the same", "alle gleich", "wszystkie takie same", lang)}
+        </Tag>
       )}
     </DiagramCanvas>
   );
 }
 
-export function ScaleDiscountDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Zakupy hurtowe obniżają koszty"
-      : lang === "de"
-        ? "Großeinkauf spart Kosten"
-        : "Wholesale bulk discounts";
-  const smallShopTitle =
-    lang === "pl"
-      ? "Mały warsztat: 1 płat"
-      : lang === "de"
-        ? "Kleiner Laden: 1 Leder"
-        : "Small Shop: 1 Sheet";
-  const smallShopPrice =
-    lang === "pl" ? "2 monety za płat" : lang === "de" ? "2 Münzen pro Stück" : "2 coins per sheet";
-  const smallBatchNote =
-    lang === "pl"
-      ? "Kupowane w małych ilościach"
-      : lang === "de"
-        ? "In kleinen Mengen gekauft"
-        : "Bought in small batches";
-  const factoryTitle =
-    lang === "pl"
-      ? "Fabryka: 100 płatów skóry"
-      : lang === "de"
-        ? "Fabrik: 100 Leder"
-        : "Factory: 100 Sheets";
-  const factoryPrice =
-    lang === "pl"
-      ? "1 moneta za płat!"
-      : lang === "de"
-        ? "1 Münze pro Stück!"
-        : "1 coin per sheet!";
-  const boatloadDiscount =
-    lang === "pl"
-      ? "Rabat za cały ładunek"
-      : lang === "de"
-        ? "Schiffsladung mit Mengenrabatt"
-        : "Wholesale boatload discount";
-  const scaleAdvantage =
-    lang === "pl"
-      ? "To jest efekt skali!"
-      : lang === "de"
-        ? "Das ist der Größenvorteil!"
-        : "This advantage is scale!";
-
+export function LeatherDiagram({ lang, step }: DiagramProps) {
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="240"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="120" y="35" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-          {smallShopTitle}
-        </text>
-        <text x="120" y="80" textAnchor="middle" fill="#991b1b" fontSize={16} fontWeight="bold">
-          {smallShopPrice}
-        </text>
-        <text x="120" y="120" textAnchor="middle" fill="#64748b" fontSize={12}>
-          {smallBatchNote}
-        </text>
-      </Pop>
-      <Pop x={330} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="260"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="130" y="35" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-          {factoryTitle}
-        </text>
-        <text x="130" y="80" textAnchor="middle" fill="#15803d" fontSize={16} fontWeight="bold">
-          {factoryPrice}
-        </text>
-        <text x="130" y="120" textAnchor="middle" fill="#166534" fontSize={12}>
-          {boatloadDiscount}
-        </text>
+    <DiagramCanvas
+      label={alt(
+        "Leather costs less in a big order.",
+        "Leder ist in großen Mengen günstiger.",
+        "Skóra jest tańsza w dużym zamówieniu.",
+        lang,
+      )}
+    >
+      <Pop>
+        <Sheet x={250} y={200} w={56} />
+        <Sheet x={256} y={190} w={56} />
+        <Sheet x={250} y={180} w={56} />
       </Pop>
       {step >= 2 && (
-        <Pop x={220} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="200"
-            height="40"
-            rx="8"
-            fill="#e0f2fe"
-            stroke="#0284c7"
-            strokeWidth="2"
-          />
-          <text x="100" y="25" textAnchor="middle" fill="#0369a1" fontSize={13} fontWeight="bold">
-            {scaleAdvantage}
-          </text>
+        <>
+          <Villager who="Sam" x={24} y={50} size={120} />
+          <Sheet x={160} y={130} w={46} />
+          <Coin x={150} y={170} size={36} />
+          <Coin x={190} y={170} size={36} />
+        </>
+      )}
+      {step >= 3 && (
+        <Pop>
+          <Factory x={340} y={60} size={120} />
+          {Array.from({ length: 12 }, (_, i) => (
+            <Sheet key={i} x={494 + (i % 4) * 34} y={110 + Math.floor(i / 4) * 24} w={30} />
+          ))}
+          <BigNumber x={560} y={82}>
+            100
+          </BigNumber>
         </Pop>
+      )}
+      {step >= 4 && (
+        <>
+          <Coin x={440} y={222} size={36} />
+          <Tag x={486} y={222} w={140} tone="teal">
+            {alt("1 coin each", "je 1 Münze", "po 1 monecie", lang)}
+          </Tag>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function ScaleTermDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={alt(
+        "More boots, cheaper each.",
+        "Mehr Stiefel, je günstiger.",
+        "Więcej butów, taniej za parę.",
+        lang,
+      )}
+    >
+      <Pop>
+        <Boot x={50} y={140} w={80} />
+        <Coin x={60} y={74} size={64} />
+      </Pop>
+      {step >= 2 && (
+        <>
+          <Arrow from={[170, 150]} to={[270, 150]} color={INK} />
+          <BootRow x={300} y={150} count={4} w={60} />
+          <Coin x={380} y={74} size={34} />
+          <Coin x={420} y={74} size={34} />
+        </>
+      )}
+      {step >= 3 && (
+        <TermChip x={180} y={214} w={300}>
+          {alt("economies of scale", "Skaleneffekt", "korzyści skali", lang)}
+        </TermChip>
       )}
     </DiagramCanvas>
   );
 }
 
 export function MayaBulkOrderDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Maya zamawia buty hurtowo dla sadowników"
-      : lang === "de"
-        ? "Maya bestellt viele Stiefel für die Plantage"
-        : "Maya orders bulk boots for the orchard";
-  const bulkOrderTitle =
-    lang === "pl"
-      ? "Zamówienie hurtowe: 40 par"
-      : lang === "de"
-        ? "Großbestellung: 40 Stiefel"
-        : "Bulk Order: 40 Boots";
-  const forWorkers =
-    lang === "pl"
-      ? "Dla wszystkich pracowników sadu"
-      : lang === "de"
-        ? "Für alle Plantagenhelfer"
-        : "For all orchard workers";
-  const fastDelivery =
-    lang === "pl"
-      ? "Fabryka: szybko i tanio"
-      : lang === "de"
-        ? "Fabrik liefert günstig"
-        : "Factory delivers quickly";
-  const lowUnitCost =
-    lang === "pl"
-      ? "Niski koszt jednostkowy"
-      : lang === "de"
-        ? "Geringe Stückkosten"
-        : "Low unit cost";
-  const bootPrice =
-    lang === "pl"
-      ? "3 monety za parę"
-      : lang === "de"
-        ? "3 Münzen pro Stiefel"
-        : "3 coins per boot";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={60}>
-        <Person {...CAST.Maya} mood="happy" size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Maya
-        </text>
-      </Pop>
-      <Pop x={200} y={60}>
-        <rect
-          x="0"
-          y="0"
-          width="220"
-          height="120"
-          rx="12"
-          fill="#dbeafe"
-          stroke="#3b82f6"
-          strokeWidth="2"
-        />
-        <text x="110" y="35" textAnchor="middle" fill="#1d4ed8" fontSize={14} fontWeight="bold">
-          {bulkOrderTitle}
-        </text>
-        <text x="110" y="65" textAnchor="middle" fill="#2563eb" fontSize={12}>
-          {forWorkers}
-        </text>
-        <text x="110" y="95" textAnchor="middle" fill="#1e40af" fontSize={13} fontWeight="bold">
-          {fastDelivery}
-        </text>
+    <DiagramCanvas
+      label={alt(
+        "Maya orders 40 pairs of boots.",
+        "Maya bestellt 40 Paar Stiefel.",
+        "Maya zamawia 40 par butów.",
+        lang,
+      )}
+    >
+      <Villager who="Maya" x={24} y={90} />
+      <Pop>
+        <Boot x={170} y={118} w={64} />
+        <BigNumber x={202} y={104}>
+          40
+        </BigNumber>
       </Pop>
       {step >= 2 && (
-        <Pop x={450} y={70}>
-          <rect
-            x="0"
-            y="0"
-            width="160"
-            height="90"
-            rx="10"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="80" y="35" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {lowUnitCost}
-          </text>
-          <text x="80" y="65" textAnchor="middle" fill="#166534" fontSize={12}>
-            {bootPrice}
-          </text>
-        </Pop>
+        <>
+          <Villager who="Sam" x={290} y={90} size={110} mood="think" />
+          <Tag x={266} y={34} w={170} tone="accent">
+            {alt("40 weeks", "40 Wochen", "40 tygodni", lang)}
+          </Tag>
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Factory x={456} y={96} size={150} />
+          <Tag x={456} y={34} w={150} tone="teal">
+            {alt("1 day", "1 Tag", "1 dzień", lang)}
+          </Tag>
+        </>
+      )}
+      {step >= 4 && (
+        <>
+          <Coin x={480} y={236} size={36} />
+          <BigNumber x={550} y={266}>
+            3
+          </BigNumber>
+        </>
       )}
     </DiagramCanvas>
   );
 }
 
 export function MossCustomOrderDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Burmistrz Moss zamawia buty na miarę"
-      : lang === "de"
-        ? "Bürgermeister Moss bestellt Maßstiefel"
-        : "Mayor Moss orders custom boots";
-  const customOrderTitle =
-    lang === "pl"
-      ? "Zamówienie na miarę"
-      : lang === "de"
-        ? "Maßanfertigung: Feine Passform"
-        : "Custom Order: Special Fit";
-  const carvedInitials =
-    lang === "pl"
-      ? "Inicjały i miękka skóra"
-      : lang === "de"
-        ? "Gravierte Initialen, weiches Leder"
-        : "Carved initials, soft leather";
-  const handCrafted =
-    lang === "pl"
-      ? "Sam tworzy je ręcznie"
-      : lang === "de"
-        ? "Von Sam handgefertigt"
-        : "Handmade by Sam";
-  const uniqueCraft =
-    lang === "pl" ? "Unikatowe rękodzieło" : lang === "de" ? "Unikat-Handwerk" : "Unique Craft";
-  const artisanCare =
-    lang === "pl"
-      ? "Rzemieślnicza staranność"
-      : lang === "de"
-        ? "Persönliche Sorgfalt"
-        : "Artisan care";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={60}>
-        <Person {...CAST.Moss} mood="happy" size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Mayor Moss
-        </text>
-      </Pop>
-      <Pop x={200} y={60}>
-        <rect
-          x="0"
-          y="0"
-          width="220"
-          height="120"
-          rx="12"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-        />
-        <text x="110" y="35" textAnchor="middle" fill="#b45309" fontSize={14} fontWeight="bold">
-          {customOrderTitle}
-        </text>
-        <text x="110" y="65" textAnchor="middle" fill="#d97706" fontSize={12}>
-          {carvedInitials}
-        </text>
-        <text x="110" y="95" textAnchor="middle" fill="#78350f" fontSize={13} fontWeight="bold">
-          {handCrafted}
-        </text>
-      </Pop>
+    <DiagramCanvas
+      label={alt(
+        "Moss orders special boots.",
+        "Moss bestellt besondere Stiefel.",
+        "Moss zamawia wyjątkowe buty.",
+        lang,
+      )}
+    >
+      <Villager who="Moss" x={24} y={90} />
       {step >= 2 && (
-        <Pop x={450} y={70}>
+        <Pop>
+          <Boot x={190} y={106} w={110} />
           <rect
-            x="0"
-            y="0"
-            width="160"
-            height="90"
-            rx="10"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
+            x={248}
+            y={104}
+            width={20}
+            height={16}
+            rx={3}
+            fill={SUN}
+            stroke={INK}
+            strokeWidth={3}
           />
-          <text x="80" y="35" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {uniqueCraft}
-          </text>
-          <text x="80" y="65" textAnchor="middle" fill="#166534" fontSize={12}>
-            {artisanCare}
-          </text>
         </Pop>
+      )}
+      {step >= 3 && (
+        <>
+          <Tag x={150} y={190} w={240} tone="sun">
+            {alt("one of a kind", "ein Unikat", "jedyne w swoim rodzaju", lang)}
+          </Tag>
+          <Villager who="Sam" x={430} y={90} />
+        </>
+      )}
+      {step >= 4 && (
+        <>
+          <Coin x={436} y={34} size={44} />
+          <BigNumber x={510} y={68}>
+            12
+          </BigNumber>
+        </>
       )}
     </DiagramCanvas>
   );
 }
 
 export function BothThriveDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Oba rodzaje firm pełnią niezastąpione role"
-      : lang === "de"
-        ? "Beide Betriebsarten haben ihren Platz"
-        : "Both businesses serve essential roles";
-  const bothTitle =
-    lang === "pl"
-      ? "Rzemiosło i fabryka"
-      : lang === "de"
-        ? "Kleinbetrieb und Großfabrik"
-        : "Small shop, big factory";
-  const smallPerks =
-    lang === "pl"
-      ? "Opieka, naprawy, unikaty"
-      : lang === "de"
-        ? "Service, Reparatur, Maßarbeit"
-        : "Care, repairs, custom fit";
-  const factoryPerks =
-    lang === "pl"
-      ? "Duże ilości, niskie ceny"
-      : lang === "de"
-        ? "Großmengen, günstige Preise"
-        : "Bulk goods, low prices";
-  const prosperityBadge =
-    lang === "pl"
-      ? "Razem budują dobrobyt!"
-      : lang === "de"
-        ? "Gemeinsam schaffen sie Wohlstand!"
-        : "Together they build prosperity!";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={80} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="480"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="240" y="40" textAnchor="middle" fill="#23383f" fontSize={16} fontWeight="bold">
-          {bothTitle}
-        </text>
-        <text x="240" y="80" textAnchor="middle" fill="#475569" fontSize={14}>
-          {smallPerks}
-        </text>
-        <text x="240" y="120" textAnchor="middle" fill="#475569" fontSize={14}>
-          {factoryPerks}
-        </text>
+    <DiagramCanvas
+      label={alt(
+        "The town needs both.",
+        "Der Ort braucht beide.",
+        "Miasteczko potrzebuje obu.",
+        lang,
+      )}
+    >
+      <Pop>
+        <Factory x={40} y={50} size={190} />
       </Pop>
       {step >= 2 && (
-        <Pop x={200} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="240"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="120" y="25" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {prosperityBadge}
-          </text>
-        </Pop>
+        <Tag x={30} y={226} w={210} tone="teal">
+          {alt("many, low price", "viele, günstig", "dużo, tanio", lang)}
+        </Tag>
+      )}
+      {step >= 3 && (
+        <>
+          <Villager who="Sam" x={380} y={44} size={120} />
+          <Boot x={510} y={100} w={80} />
+          <Tag x={370} y={226} w={240} tone="accent">
+            {alt("special, made to fit", "besonders, auf Maß", "wyjątkowe, na miarę", lang)}
+          </Tag>
+        </>
+      )}
+      {step >= 4 && (
+        <Tag x={252} y={14} w={136} tone="sun">
+          {alt("both help", "beide helfen", "oba pomagają", lang)}
+        </Tag>
       )}
     </DiagramCanvas>
   );

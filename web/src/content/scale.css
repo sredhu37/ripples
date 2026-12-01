@@ -3,17 +3,51 @@
   flex-direction: column;
   gap: 12px;
   width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
-.scale-controls {
+.scale-number {
+  fill: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 52px;
+}
+
+.scale-label {
+  fill: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.scale-orders,
+.scale-makers {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 10px;
+  justify-content: center;
 }
 
-.scale-widget-controls {
+.scale-makers .choice-btn {
+  flex: 1 1 160px;
+}
+
+.scale-verdict {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-top: 10px;
+  padding: 8px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: 14px;
+  background: var(--color-teal-tint);
+  font-weight: 700;
+}
+
+.scale-hint {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-ink-muted);
 }
