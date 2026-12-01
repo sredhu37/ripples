@@ -1,240 +1,199 @@
 import { useState } from "react";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { ActionPrompt, CheckButton } from "../lesson/toolkit";
+import { illustrationUrl } from "../components/illustrations";
+import type { CastName } from "../components/cast";
+import { PavilionArt, PierArt } from "./elections.diagrams";
+import "./elections.css";
 
-interface ElectionsToyProps {
+export type Choice = "pier" | "pavilion";
+export type Votes = Record<string, Choice>;
+
+export const VOTERS: CastName[] = ["Finn", "Bea", "Sam", "Luca", "Maya"];
+
+export const START_VOTES: Votes = {
+  Finn: "pier",
+  Bea: "pavilion",
+  Sam: "pavilion",
+  Luca: "pier",
+  Maya: "pier",
+};
+
+export function tally(votes: Votes): Record<Choice, number> {
+  const values = Object.values(votes);
+  return {
+    pier: values.filter((v) => v === "pier").length,
+    pavilion: values.filter((v) => v === "pavilion").length,
+  };
+}
+
+export function winner(votes: Votes): Choice | "tie" {
+  const { pier, pavilion } = tally(votes);
+  if (pier === pavilion) return "tie";
+  return pier > pavilion ? "pier" : "pavilion";
+}
+
+export function flipVote(votes: Votes, who: string): Votes {
+  return { ...votes, [who]: votes[who] === "pier" ? "pavilion" : "pier" };
+}
+
+const words: Record<Lang, Record<string, string>> = {
+  en: {
+    toyPrompt: "Tap a villager to change their vote. Watch the count.",
+    quizPrompt: "Tap villagers to change their votes. Then press Check.",
+    pier: "Harbor pier",
+    pavilion: "Market pavilion",
+    votes: "votes",
+    vote: "vote",
+    lead: "Most votes",
+    pierWins: "The harbor pier has the most votes.",
+    pavilionWins: "The market pavilion has the most votes.",
+    tie: "Same number of votes. Nobody wins yet.",
+    retry: "The pier still has more votes. Change a vote and check again.",
+    right: "The pavilion has more votes, so it wins.",
+    tapToChange: "Tap to change",
+  },
+  de: {
+    toyPrompt: "Tippe auf eine Person, um ihre Stimme zu ändern. Schau auf die Zahlen.",
+    quizPrompt: "Tippe auf Leute, um Stimmen zu ändern. Dann drücke Prüfen.",
+    pier: "Hafenanleger",
+    pavilion: "Marktpavillon",
+    votes: "Stimmen",
+    vote: "Stimme",
+    lead: "Meiste Stimmen",
+    pierWins: "Der Hafenanleger hat die meisten Stimmen.",
+    pavilionWins: "Der Marktpavillon hat die meisten Stimmen.",
+    tie: "Gleich viele Stimmen. Noch gewinnt niemand.",
+    retry: "Der Anleger hat noch mehr Stimmen. Ändere eine Stimme und prüfe noch einmal.",
+    right: "Der Pavillon hat mehr Stimmen, also gewinnt er.",
+    tapToChange: "Tippen zum Ändern",
+  },
+  pl: {
+    toyPrompt: "Dotknij mieszkańca, żeby zmienić jego głos. Patrz na liczby.",
+    quizPrompt: "Dotykaj mieszkańców, by zmieniać głosy. Potem naciśnij Sprawdź.",
+    pier: "Pomost rybacki",
+    pavilion: "Pawilon targowy",
+    votes: "głosów",
+    vote: "głos",
+    lead: "Najwięcej głosów",
+    pierWins: "Pomost rybacki ma najwięcej głosów.",
+    pavilionWins: "Pawilon targowy ma najwięcej głosów.",
+    tie: "Tyle samo głosów. Nikt jeszcze nie wygrywa.",
+    retry: "Pomost nadal ma więcej głosów. Zmień jeden głos i sprawdź jeszcze raz.",
+    right: "Pawilon ma więcej głosów, więc wygrywa.",
+    tapToChange: "Dotknij, aby zmienić",
+  },
+};
+
+function Icon({ kind }: { kind: Choice }) {
+  return (
+    <svg viewBox="-4 0 108 92" className="elections-icon" aria-hidden="true">
+      {kind === "pier" ? <PierArt /> : <PavilionArt />}
+    </svg>
+  );
+}
+
+export function ElectionsToy({
+  lang,
+  mode = "toy",
+  onDone,
+  onAnswer,
+}: {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
-}
+  onAnswer?: (correct: boolean) => void;
+}) {
+  const [votes, setVotes] = useState<Votes>(START_VOTES);
+  const [taps, setTaps] = useState(0);
+  const [solved, setSolved] = useState(false);
+  const [triedWrong, setTriedWrong] = useState(false);
+  const w = words[lang];
+  const counts = tally(votes);
+  const leader = winner(votes);
 
-export function ElectionsToy({ lang, mode = "toy", onDone }: ElectionsToyProps) {
-  const [votes] = useState<Record<string, "pier" | "pavilion">>({
-    Finn: "pier",
-    Bea: "pavilion",
-    Luca: "pier",
-    Maya: "pier",
-    Sam: "pavilion",
-  });
-  const [castVotes, setCastVotes] = useState<string[]>([]);
-  const [counted, setCounted] = useState(false);
-  const [selectedWinner, setSelectedWinner] = useState<string | null>(null);
-  const [showQuizResult, setShowQuizResult] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(false);
+  const change = (who: string) => {
+    if (solved) return;
+    setVotes((v) => flipVote(v, who));
+    setTriedWrong(false);
+    const next = taps + 1;
+    setTaps(next);
+    if (mode === "toy" && next === 2) onDone?.();
+  };
 
-  const villagers = ["Finn", "Bea", "Luca", "Maya", "Sam"];
-
-  const handleCastVote = (villager: string) => {
-    if (!castVotes.includes(villager)) {
-      const nextCast = [...castVotes, villager];
-      setCastVotes(nextCast);
-      if (nextCast.length === villagers.length) {
-        setCounted(true);
-        if (mode === "toy" && onDone) {
-          setTimeout(onDone, 1200);
-        }
-      }
+  const check = () => {
+    if (leader === "pavilion") {
+      setSolved(true);
+      setTriedWrong(false);
+      onAnswer?.(true);
+    } else {
+      setTriedWrong(true);
+      onAnswer?.(false);
     }
   };
 
-  const pierCount = Object.values(votes).filter((v) => v === "pier").length;
-  const pavilionCount = Object.values(votes).filter((v) => v === "pavilion").length;
-
-  const handleCheck = () => {
-    if (mode === "quiz") {
-      const isCorrect = selectedWinner === "pier";
-      setQuizCorrect(isCorrect);
-      setShowQuizResult(true);
-      if (isCorrect && onDone) {
-        onDone();
-      }
-    }
-  };
-
-  const titleText =
-    lang === "pl"
-      ? "Lokal wyborczy w Ripple Town"
-      : lang === "de"
-        ? "Wahllokal Ripple Town"
-        : "Ripple Town Voting Hall";
-  const subtitleText =
-    lang === "pl"
-      ? "Wrzuć karty do tajnej urny i policz głosy mieszkańców"
-      : lang === "de"
-        ? "Wirf die Stimmzettel in die geheime Wahlurne und zähle die Stimmen"
-        : "Cast ballots into the secret box and count results";
-
-  const pierTitle =
-    lang === "pl"
-      ? "Pomost rybacki (Moss)"
-      : lang === "de"
-        ? "Hafenanleger (Moss)"
-        : "Harbor Pier (Moss)";
-  const pavilionTitle =
-    lang === "pl"
-      ? "Pawilon targowy (Pip)"
-      : lang === "de"
-        ? "Marktpavillon (Pip)"
-        : "Market Pavilion (Pip)";
-
-  const votesUnit = lang === "pl" ? "głosy" : lang === "de" ? "Stimmen" : "votes";
-
-  const lineTitle =
-    lang === "pl"
-      ? "Mieszkańcy w kolejce (Kliknij, aby zagłosować):"
-      : lang === "de"
-        ? "Wartende Bürger (Tippe zum Wählen):"
-        : "Villagers in Line (Tap to vote):";
-
-  const quizInstruction =
-    lang === "pl"
-      ? "Wybierz zwycięski projekt na tablicę ogłoszeń:"
-      : lang === "de"
-        ? "Wähle das Gewinnerprojekt für die Dorftafel:"
-        : "Select the winning project to put on the town board:";
-
-  const pierOptionText =
-    lang === "pl"
-      ? "Pomost rybacki (3 głosy)"
-      : lang === "de"
-        ? "Hafenanleger (3 Stimmen)"
-        : "Harbor Pier (3 votes)";
-
-  const pavilionOptionText =
-    lang === "pl"
-      ? "Pawilon targowy (2 głosy)"
-      : lang === "de"
-        ? "Marktpavillon (2 Stimmen)"
-        : "Market Pavilion (2 votes)";
-
-  const ballotsStatus =
-    castVotes.length < 5
-      ? lang === "pl"
-        ? `${castVotes.length}/5 kart wrzuconych do urny`
-        : lang === "de"
-          ? `${castVotes.length}/5 Stimmzettel in der Wahlurne`
-          : `${castVotes.length}/5 ballots cast into secret box`
-      : lang === "pl"
-        ? "Wybory zakończone: Pomost wygrywa 3 do 2!"
-        : lang === "de"
-          ? "Wahl beendet: Anleger gewinnt 3 zu 2!"
-          : "Election Complete: Pier wins 3 to 2!";
-
-  const quizSuccess =
-    lang === "pl"
-      ? "✓ Brawo! Pomost zdobył większość głosów."
-      : lang === "de"
-        ? "✓ Richtig! Der Hafenanleger hat die Mehrheit."
-        : "✓ Correct! The Pier won the majority.";
-
-  const quizRetry =
-    lang === "pl"
-      ? "Sprawdź wynik: 3 osoby głosowały na Pomost, 2 na Pawilon."
-      : lang === "de"
-        ? "Prüfe die Stimmen: 3 für den Anleger, 2 für den Pavillon."
-        : "Review the vote counts: 3 voted for Pier, 2 for Pavilion.";
+  const projects: Choice[] = ["pier", "pavilion"];
+  const result = leader === "tie" ? w.tie : leader === "pier" ? w.pierWins : w.pavilionWins;
 
   return (
-    <div className="elections-toy p-4 bg-slate-50 rounded-xl max-w-md mx-auto">
-      <div className="text-center mb-4">
-        <h4 className="font-bold text-slate-800">{titleText}</h4>
-        <p className="text-xs text-slate-500">{subtitleText}</p>
+    <div className="elections-toy">
+      <ActionPrompt lang={lang}>{mode === "quiz" ? w.quizPrompt : w.toyPrompt}</ActionPrompt>
+      <div className="elections-projects">
+        {projects.map((p) => (
+          <section
+            key={p}
+            className={`elections-project elections-${p}${leader === p ? " is-leading" : ""}`}
+          >
+            <Icon kind={p} />
+            <strong className="elections-project-name">{w[p]}</strong>
+            <span className="elections-count" data-testid={`count-${p}`}>
+              {counts[p]} {counts[p] === 1 ? w.vote : w.votes}
+            </span>
+            <span className="elections-blocks" aria-hidden="true">
+              {Array.from({ length: counts[p] }, (_, i) => (
+                <i key={i} />
+              ))}
+            </span>
+            <span
+              className="elections-lead"
+              style={{ visibility: leader === p ? "visible" : "hidden" }}
+            >
+              {w.lead}
+            </span>
+          </section>
+        ))}
       </div>
-
-      <div className="grid grid-cols-2 gap-3 mb-4">
-        <div className="border border-blue-200 bg-blue-50 p-2 rounded-lg text-center">
-          <div className="text-2xl mb-1">⚓</div>
-          <div className="font-semibold text-xs text-blue-900">{pierTitle}</div>
-          {counted && (
-            <div className="text-lg font-bold text-blue-700 mt-1">
-              {pierCount} {votesUnit}
-            </div>
-          )}
-        </div>
-        <div className="border border-orange-200 bg-orange-50 p-2 rounded-lg text-center">
-          <div className="text-2xl mb-1">🎪</div>
-          <div className="font-semibold text-xs text-orange-900">{pavilionTitle}</div>
-          {counted && (
-            <div className="text-lg font-bold text-orange-700 mt-1">
-              {pavilionCount} {votesUnit}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {mode === "toy" && (
-        <div className="mb-4">
-          <div className="text-xs font-semibold text-slate-700 mb-2">{lineTitle}</div>
-          <div className="flex flex-wrap gap-2">
-            {villagers.map((v) => {
-              const isCast = castVotes.includes(v);
-              return (
-                <button
-                  key={v}
-                  type="button"
-                  disabled={isCast}
-                  onClick={() => handleCastVote(v)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    isCast
-                      ? "bg-slate-200 text-slate-400 border-slate-300"
-                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 shadow-sm"
-                  }`}
-                >
-                  {isCast ? "✓ " : "👤 "}
-                  {v}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {mode === "quiz" && (
-        <div className="mb-4">
-          <div className="text-xs font-semibold text-slate-700 mb-2">{quizInstruction}</div>
-          <div className="flex gap-2">
+      <div className="elections-voters" role="group">
+        {VOTERS.map((who) => {
+          const choice = votes[who];
+          return (
             <button
+              key={who}
               type="button"
-              onClick={() => setSelectedWinner("pier")}
-              className={`flex-1 p-2 rounded border text-xs font-bold ${
-                selectedWinner === "pier"
-                  ? "bg-blue-600 text-white border-blue-700"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
+              className={`elections-voter elections-${choice}`}
+              disabled={solved}
+              onClick={() => change(who)}
+              aria-label={`${who}: ${w[choice]}. ${w.tapToChange}`}
             >
-              ⚓ {pierOptionText}
+              <img src={illustrationUrl(who, "happy")} alt="" />
+              <strong>{who}</strong>
+              <span className="elections-voter-choice">
+                <Icon kind={choice} />
+                <span>{w[choice]}</span>
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => setSelectedWinner("pavilion")}
-              className={`flex-1 p-2 rounded border text-xs font-bold ${
-                selectedWinner === "pavilion"
-                  ? "bg-orange-600 text-white border-orange-700"
-                  : "bg-white text-slate-700 border-slate-300"
-              }`}
-            >
-              🎪 {pavilionOptionText}
-            </button>
-          </div>
-        </div>
-      )}
-
-      <div className="bg-white p-3 rounded border border-slate-200 text-center mb-3">
-        <div className="text-xs text-slate-600">{ballotsStatus}</div>
+          );
+        })}
       </div>
-
-      {mode === "quiz" && (
-        <div className="flex flex-col items-center">
-          <CheckButton lang={lang} onClick={handleCheck} />
-          {showQuizResult && (
-            <div
-              className={`mt-2 text-xs font-bold ${quizCorrect ? "text-green-600" : "text-amber-600"}`}
-            >
-              {quizCorrect ? quizSuccess : quizRetry}
-            </div>
-          )}
+      <p className="elections-result" role="status">
+        {solved ? w.right : result}
+      </p>
+      {mode === "quiz" && !solved && (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={check} />
         </div>
       )}
+      {mode === "quiz" && triedWrong && <p className="elections-feedback">{w.retry}</p>}
     </div>
   );
 }

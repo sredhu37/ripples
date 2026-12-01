@@ -1,361 +1,578 @@
+import type { ReactNode } from "react";
+import { CastPerson, Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import type { Lang } from "../progress";
+import { Obj } from "./money.kit";
 
-export function SpringWorriesDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Wiosenne obawy rolniczki i piekarza"
-      : lang === "de"
-        ? "Frühlingssorgen von Bauer und Bäcker"
-        : "Spring Planning Worries";
-  const title =
-    lang === "pl"
-      ? "Wiosna: dwa wielkie zmartwienia"
-      : lang === "de"
-        ? "Frühjahrsaussaat: Zwei große Sorgen"
-        : "Spring: Two Big Worries";
+/** Animated diagrams for the Contracts and risk hedging lesson, one per story beat. `step` is how many taps so far. */
 
-  const mayaTitle =
-    lang === "pl" ? "Rolniczka Maya" : lang === "de" ? "Bäuerin Maya" : "Farmer Maya";
-  const mayaCost =
-    lang === "pl"
-      ? "Koszt: 3 monety/worek"
-      : lang === "de"
-        ? "Kosten: 3c/Sack"
-        : "Cost: 3c per sack";
-  const mayaFear =
-    lang === "pl"
-      ? "Boi się powodzi (1m)"
-      : lang === "de"
-        ? "Fürchtet Flut (Preis = 1c)"
-        : "Fears Flood (Price = 1c)";
+const INK = "var(--color-ink)";
+const MUTED = "var(--color-ink-muted)";
+const WOOD = "#A86F3C";
+export const GROUND_Y = 232;
 
-  const beaTitle = lang === "pl" ? "Piekarka Bea" : lang === "de" ? "Bäckerin Bea" : "Baker Bea";
-  const beaNeeds =
-    lang === "pl" ? "Potrzebuje 50 worków" : lang === "de" ? "Braucht 50 Säcke" : "Needs 50 sacks";
-  const beaFear =
-    lang === "pl"
-      ? "Boi się suszy (8m)"
-      : lang === "de"
-        ? "Fürchtet Dürre (Preis = 8c)"
-        : "Fears Drought (Price = 8c)";
+export function txt(en: string, de: string, pl: string, lang: Lang): string {
+  return lang === "pl" ? pl : lang === "de" ? de : en;
+}
 
-  const subtext =
-    lang === "pl"
-      ? "Oboje chcą pewności"
-      : lang === "de"
-        ? "Beide wollen Sicherheit"
-        : "Both want certainty";
-
+/** Meadow strip that people and sacks stand on. Static, so it is there from the first tap. */
+export function Meadow() {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
+    <g>
+      <rect x="0" y={GROUND_Y} width="640" height="48" fill="var(--color-meadow)" />
       <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
+        x="0"
+        y={GROUND_Y}
+        width="640"
+        height="5"
+        fill="var(--color-sun-shadow)"
+        opacity="0.35"
       />
-      <text x="200" y="65" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f172a">
-        {title}
-      </text>
-      {/* Farmer Maya */}
-      <rect
-        x="60"
-        y="85"
-        width="125"
-        height="80"
-        rx="6"
-        fill="#fffbeb"
-        stroke="#f59e0b"
-        strokeWidth="2"
-      />
-      <text x="122" y="110" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#b45309">
-        {mayaTitle}
-      </text>
-      <text x="122" y="130" textAnchor="middle" fontSize="10" fill="#78350f">
-        {mayaCost}
-      </text>
-      <text x="122" y="148" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#b91c1c">
-        {mayaFear}
-      </text>
-      {/* Baker Bea */}
-      <rect
-        x="215"
-        y="85"
-        width="125"
-        height="80"
-        rx="6"
-        fill="#fff7ed"
-        stroke="#ea580c"
-        strokeWidth="2"
-      />
-      <text x="277" y="110" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#c2410c">
-        {beaTitle}
-      </text>
-      <text x="277" y="130" textAnchor="middle" fontSize="10" fill="#9a3412">
-        {beaNeeds}
-      </text>
-      <text x="277" y="148" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#b91c1c">
-        {beaFear}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fill="#475569">
-          {subtext}
-        </text>
-      )}
-    </svg>
+    </g>
   );
 }
 
-export function HandshakeContractDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Kontrakt terminowy forward"
-      : lang === "de"
-        ? "Der Terminvertrag"
-        : "The Forward Contract";
-  const title =
-    lang === "pl"
-      ? "Umowa blokująca cenę (Derywatyw)"
-      : lang === "de"
-        ? "Die Preisabsicherung (Derivat)"
-        : "Price Lock Agreement (Derivative)";
-  const header =
-    lang === "pl"
-      ? "KONTRAKT NA DOSTAWĘ PSZENICY"
-      : lang === "de"
-        ? "LIEFERVERTRAG FÜR HERBSTWEIZEN"
-        : "AUTUMN WHEAT DELIVERY CONTRACT";
-  const terms =
-    lang === "pl" ? "4 monety za worek" : lang === "de" ? "4 Münzen pro Sack" : "4 Coins per sack";
-  const signed =
-    lang === "pl"
-      ? "Podpisali Maya i Bea"
-      : lang === "de"
-        ? "Unterzeichnet von Maya & Bea"
-        : "Signed by Maya & Bea";
-  const subtext =
-    lang === "pl"
-      ? "Wartość wynika z pszenicy"
-      : lang === "de"
-        ? "Wert stammt vom Weizen"
-        : "Value derived from wheat";
-
+/** A flat sack of wheat. `w` is the width. Drawn here because only this lesson needs it. */
+export function Sack({ x = 0, y = 0, w = 64 }: { x?: number; y?: number; w?: number }) {
+  const s = w / 64;
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="30"
-        width="320"
-        height="175"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path
+        d="M10 22 C2 34 0 52 6 64 C20 70 44 70 58 64 C64 52 62 34 54 22 Z"
+        fill="var(--color-sun-tint)"
+        stroke={INK}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
       />
-      <text x="200" y="60" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-      <rect
-        x="70"
-        y="75"
-        width="260"
-        height="80"
-        rx="6"
-        fill="#ffffff"
-        stroke="#15803d"
-        strokeWidth="2"
+      <path
+        d="M14 22 L18 8 C26 12 38 12 46 8 L50 22 Z"
+        fill="var(--color-sun-tint)"
+        stroke={INK}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
       />
-      <text x="200" y="100" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#15803d">
-        {header}
-      </text>
-      <text x="200" y="122" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a">
-        {terms}
-      </text>
-      <text x="200" y="142" textAnchor="middle" fontSize="10" fill="#166534">
-        {signed}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#15803d">
-          {subtext}
-        </text>
-      )}
-    </svg>
+      <rect x="14" y="19" width="36" height="6" rx="3" fill="var(--color-accent)" />
+      <path
+        d="M32 62 V38 M32 46 l-8 -6 M32 46 l8 -6 M32 54 l-8 -6 M32 54 l8 -6"
+        stroke="var(--color-sun-shadow)"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </g>
   );
 }
 
-export function DroughtWithContractDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Susza pod ochroną kontraktu"
-      : lang === "de"
-        ? "Dürre mit Schutz"
-        : "Drought With Protection";
-  const title =
-    lang === "pl"
-      ? "Susza: pszenica 8 monet!"
-      : lang === "de"
-        ? "Dürre: Weizen 8 Münzen!"
-        : "Drought: Wheat 8 Coins!";
-  const shieldLabel =
-    lang === "pl"
-      ? "Kontrakt gwarantuje 4 monety"
-      : lang === "de"
-        ? "Vertrag sichert 4 Münzen"
-        : "Contract Honors 4 Coins";
-  const subtext =
-    lang === "pl"
-      ? "Bea nadal piecze chleb!"
-      : lang === "de"
-        ? "Bea backt weiter Brot!"
-        : "Bea still bakes bread!";
-
+/** Wheat stalks growing in a field patch. `n` stalks. */
+export function Wheat({ x = 0, y = GROUND_Y, n = 6 }: { x?: number; y?: number; n?: number }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#bfdbfe"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#1e3a8a">
-        {title}
-      </text>
-      {/* Protected Shield */}
-      <circle cx="200" cy="115" r="30" fill="#3b82f6" />
-      <text x="200" y="122" textAnchor="middle" fontSize="22" fill="#ffffff">
-        🛡️
-      </text>
-      <text x="200" y="160" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#1d4ed8">
-        {shieldLabel}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fill="#1e40af">
-          {subtext}
-        </text>
-      )}
-    </svg>
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} transform={`translate(${i * 16} ${(i % 2) * 4})`}>
+          <path
+            d="M0 0 V-44"
+            stroke="var(--color-sun-shadow)"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <ellipse
+            cx="0"
+            cy="-52"
+            rx="6"
+            ry="12"
+            fill="var(--color-sun)"
+            stroke={INK}
+            strokeWidth="2.5"
+          />
+          <path
+            d="M0 -22 q-9 -4 -12 -12 M0 -22 q9 -4 12 -12"
+            stroke="var(--color-sun-shadow)"
+            strokeWidth="3"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+    </g>
   );
 }
 
-export function FloodWithContractDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Powódź pod ochroną kontraktu"
-      : lang === "de"
-        ? "Flut mit Schutz"
-        : "Flood With Protection";
-  const title =
-    lang === "pl"
-      ? "Powódź: pszenica 1 moneta!"
-      : lang === "de"
-        ? "Flut: Weizen 1 Münze!"
-        : "Flood: Wheat 1 Coin!";
-  const guaranteeLabel =
-    lang === "pl"
-      ? "Kontrakt gwarantuje 4 monety"
-      : lang === "de"
-        ? "Vertrag garantiert 4 Münzen"
-        : "Contract Guarantees 4 Coins";
-  const subtext =
-    lang === "pl"
-      ? "Zysk Mayi: 1 moneta"
-      : lang === "de"
-        ? "Mayas Gewinn: 1 Münze"
-        : "Maya's profit: 1 coin";
-
+/** A price tag: a coin and a number. `tone` colours the border. `label` sits above it. */
+export function PriceTag({
+  x = 0,
+  y = 0,
+  price,
+  tone = "plain",
+  label,
+}: {
+  x?: number;
+  y?: number;
+  price: number;
+  tone?: "plain" | "good" | "bad";
+  label?: string;
+}) {
+  const stroke =
+    tone === "bad" ? "var(--color-accent)" : tone === "good" ? "var(--color-teal)" : INK;
+  const fill =
+    tone === "bad"
+      ? "var(--color-accent-tint)"
+      : tone === "good"
+        ? "var(--color-teal-tint)"
+        : "var(--color-surface)";
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#166534">
-        {title}
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="116" height="70" rx="16" fill={fill} stroke={stroke} strokeWidth="4" />
+      <Obj name="coin" x={10} y={10} w={34} />
+      <text
+        x="80"
+        y="48"
+        textAnchor="middle"
+        className="diagram-name"
+        style={{ fontSize: 36 }}
+        fill={INK}
+      >
+        {price}
       </text>
-      {/* Maya safe */}
-      <circle cx="200" cy="115" r="30" fill="#22c55e" />
-      <text x="200" y="122" textAnchor="middle" fontSize="22" fill="#ffffff">
-        🌾
-      </text>
-      <text x="200" y="160" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#15803d">
-        {guaranteeLabel}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="11" fill="#166534">
-          {subtext}
+      {label && (
+        <text className="diagram-name" x="58" y="-10" textAnchor="middle">
+          {label}
         </text>
       )}
-    </svg>
+    </g>
   );
 }
 
-export function EurexExchangeDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Giełda instrumentów pochodnych"
-      : lang === "de"
-        ? "Terminbörsen"
-        : "Global Derivatives Exchange";
-  const title =
-    lang === "pl"
-      ? "Giełdy pochodnych (GPW & TGE)"
-      : lang === "de"
-        ? "Regulierte Terminbörsen (Eurex & EEX)"
-        : "Derivatives Exchanges (NSE & MCX)";
-  const subtitle =
-    lang === "pl"
-      ? "Blokują paliwo, zboże, prąd"
-      : lang === "de"
-        ? "Sichern Kerosin, Getreide, Energie"
-        : "Lock fuel, grain, energy";
-  const subtext =
-    lang === "pl"
-      ? "Zabezpieczanie łagodzi szoki cenowe"
-      : lang === "de"
-        ? "Absicherung dämpft Preisschocks"
-        : "Hedging calms price shocks";
-
+/** Round arrow badge. Up is a warning colour, down is calm. */
+export function Trend({ x = 0, y = 0, dir }: { x?: number; y?: number; dir: "up" | "down" }) {
+  const color = dir === "up" ? "var(--color-accent)" : "var(--color-teal)";
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
+    <g transform={`translate(${x} ${y})`}>
+      <circle
+        r="22"
+        fill={dir === "up" ? "var(--color-accent-tint)" : "var(--color-teal-tint)"}
+        stroke={color}
+        strokeWidth="4"
       />
-      <text x="200" y="65" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e293b">
-        {title}
+      <path
+        d={dir === "up" ? "M0 11 V-11 M-9 -2 l9 -10 9 10" : "M0 -11 V11 M-9 2 l9 10 9 -10"}
+        stroke={color}
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+/** A bright sun with rays. */
+export function Sun({ x = 0, y = 0, r = 26 }: { x?: number; y?: number; r?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: 8 }, (_, i) => (
+        <line
+          key={i}
+          x1="0"
+          y1={-r - 8}
+          x2="0"
+          y2={-r - 18}
+          stroke="var(--color-sun-shadow)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          transform={`rotate(${i * 45})`}
+        />
+      ))}
+      <circle r={r} fill="var(--color-sun)" stroke={INK} strokeWidth="4" />
+    </g>
+  );
+}
+
+/** A rain cloud with drops. */
+export function RainCloud({ x = 0, y = 0 }: { x?: number; y?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d="M14 44 C-6 44 -8 18 12 14 C14 -6 44 -10 52 8 C70 0 90 16 82 32 C92 38 88 44 76 44 Z"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      {[22, 44, 66].map((dx, i) => (
+        <path
+          key={dx}
+          d={`M${dx} ${56 + (i % 2) * 6} l-5 14`}
+          stroke="var(--color-river)"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  );
+}
+
+/** The signed paper, with a coin price written on it. */
+export function Contract({ x = 0, y = 0, price = 4 }: { x?: number; y?: number; price?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        width="96"
+        height="120"
+        rx="10"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="4"
+      />
+      {[22, 38, 54].map((ly) => (
+        <line
+          key={ly}
+          x1="16"
+          y1={ly}
+          x2="80"
+          y2={ly}
+          stroke="var(--color-choice-shadow)"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      ))}
+      <Obj name="coin" x={14} y={66} w={34} />
+      <text
+        x="72"
+        y="92"
+        textAnchor="middle"
+        className="diagram-name"
+        style={{ fontSize: 30 }}
+        fill={INK}
+      >
+        {price}
       </text>
-      <text x="200" y="90" textAnchor="middle" fontSize="11" fill="#475569">
-        {subtitle}
-      </text>
-      <circle cx="200" cy="130" r="26" fill="#0284c7" />
-      <text x="200" y="137" textAnchor="middle" fontSize="18" fill="#ffffff">
-        ✈️
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#334155">
-          {subtext}
-        </text>
+      <path
+        d="M16 110 q10 -14 20 0 t20 0"
+        stroke="var(--color-accent)"
+        strokeWidth="3.5"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/** A shield with a check mark, the sign for a price that is safe. */
+export function SafeShield({ x = 0, y = 0 }: { x?: number; y?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d="M0 -26 L24 -18 V4 C24 18 12 26 0 32 C-12 26 -24 18 -24 4 V-18 Z"
+        fill="var(--color-teal-tint)"
+        stroke="var(--color-teal)"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M-10 2 l8 8 l14 -16"
+        stroke="var(--color-teal)"
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+/** A small plane, for the airline example. */
+export function Plane({ x = 0, y = 0 }: { x?: number; y?: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={INK} strokeWidth="3.5" strokeLinejoin="round">
+      <path d="M0 22 L-14 6 L-4 6 L8 18 Z" fill="var(--color-teal-tint)" />
+      <ellipse cx="34" cy="26" rx="40" ry="11" fill="var(--color-surface)" />
+      <path d="M26 26 L44 -2 L56 -2 L48 26 Z" fill="var(--color-teal)" />
+      <path d="M26 26 L44 54 L56 54 L48 26 Z" fill="var(--color-teal)" />
+      <circle cx="58" cy="24" r="3" fill={INK} stroke="none" />
+    </g>
+  );
+}
+
+function Frame({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <DiagramCanvas label={label}>
+      <Meadow />
+      {children}
+    </DiagramCanvas>
+  );
+}
+
+/** Beat 1: Maya plants wheat, a sack costs three coins, autumn might bring a cheap price. */
+export function MayaWorryDiagram({ lang, step }: DiagramProps) {
+  const label = txt("Maya grows wheat", "Maya baut Weizen an", "Maya uprawia pszenicę", lang);
+  return (
+    <Frame label={label}>
+      <Villager who="Maya" x={30} y={38} size={190} mood={step >= 3 ? "sad" : "happy"} />
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <Wheat x={230} n={7} />
+        </Pop>
       )}
-    </svg>
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Sack x={372} y={GROUND_Y - 68} w={64} />
+          <Arrow from={[448, 190]} to={[486, 190]} color={MUTED} width={5} head={12} />
+          <PriceTag x={500} y={156} price={3} label={txt("Cost", "Kosten", "Koszt", lang)} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <PriceTag
+            x={500}
+            y={40}
+            price={1}
+            tone="bad"
+            label={txt("Autumn?", "Herbst?", "Jesień?", lang)}
+          />
+          <Trend x={480} y={110} dir="down" />
+        </Pop>
+      )}
+    </Frame>
+  );
+}
+
+/** Beat 2: Bea needs wheat for flour, a high price could stop her baking. */
+export function BeaWorryDiagram({ lang, step }: DiagramProps) {
+  const label = txt("Bea bakes bread", "Bea backt Brot", "Bea piecze chleb", lang);
+  return (
+    <Frame label={label}>
+      <Villager who="Bea" x={30} y={38} size={190} mood={step >= 3 ? "sad" : "happy"} />
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <Obj name="bread" x={210} y={GROUND_Y - 62} w={80} />
+          <Obj name="bread" x={296} y={GROUND_Y - 62} w={80} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Sack x={400} y={GROUND_Y - 68} w={64} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <PriceTag
+            x={500}
+            y={40}
+            price={8}
+            tone="bad"
+            label={txt("Autumn?", "Herbst?", "Jesień?", lang)}
+          />
+          <Trend x={480} y={110} dir="up" />
+        </Pop>
+      )}
+    </Frame>
+  );
+}
+
+/** Beat 3: the promise. Maya and Bea at one table, sacks, four coins each, the new word. */
+export function PromiseDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Maya and Bea make a promise",
+    "Maya und Bea geben sich ein Versprechen",
+    "Maya i Bea składają obietnicę",
+    lang,
+  );
+  return (
+    <Frame label={label}>
+      <Villager who="Maya" x={0} y={58} size={170} />
+      <Villager who="Bea" x={470} y={58} size={170} />
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <rect
+            x="170"
+            y="168"
+            width="300"
+            height="14"
+            rx="7"
+            fill={WOOD}
+            stroke={INK}
+            strokeWidth="3"
+          />
+          <rect x="190" y="182" width="10" height="50" fill={WOOD} stroke={INK} strokeWidth="3" />
+          <rect x="440" y="182" width="10" height="50" fill={WOOD} stroke={INK} strokeWidth="3" />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <Sack x={178} y={110} w={52} />
+          <Sack x={214} y={118} w={44} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <Contract x={272} y={34} price={4} />
+        </Pop>
+      )}
+      {step >= 4 && (
+        <TermChip x={170} y={224} w={300}>
+          {txt("Derivative", "Derivat", "Instrument pochodny", lang)}
+        </TermChip>
+      )}
+      {step >= 5 && (
+        <Pop x={0} y={0}>
+          <Sack x={398} y={100} w={52} />
+        </Pop>
+      )}
+    </Frame>
+  );
+}
+
+/** Beat 4: drought. The market price shoots up, other bakers stop, Bea pays four. */
+export function DroughtDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Drought: wheat gets expensive",
+    "Dürre: Weizen wird teuer",
+    "Susza: pszenica drożeje",
+    lang,
+  );
+  return (
+    <Frame label={label}>
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <Sun x={90} y={70} />
+          <Wheat x={40} n={5} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <PriceTag
+            x={200}
+            y={50}
+            price={8}
+            tone="bad"
+            label={txt("Market", "Markt", "Rynek", lang)}
+          />
+          <Trend x={178} y={90} dir="up" />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <g opacity="0.6">
+            <CastPerson who="Luca" x={310} y={78} size={150} mood="sad" />
+          </g>
+          <g transform="translate(436 150)">
+            <circle
+              r="20"
+              fill="var(--color-accent-tint)"
+              stroke="var(--color-accent)"
+              strokeWidth="4"
+            />
+            <path
+              d="M-8 -8 L8 8 M8 -8 L-8 8"
+              stroke="var(--color-accent)"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </g>
+        </Pop>
+      )}
+      {step >= 4 && (
+        <Pop x={0} y={0}>
+          <Villager who="Bea" x={470} y={46} size={180} />
+          <Contract x={380} y={16} price={4} />
+          <SafeShield x={470} y={36} />
+        </Pop>
+      )}
+    </Frame>
+  );
+}
+
+/** Beat 5: big harvest. Market price falls to one, Maya still gets four. */
+export function FloodDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Big harvest: wheat gets cheap",
+    "Große Ernte: Weizen wird billig",
+    "Wielkie zbiory: pszenica tanieje",
+    lang,
+  );
+  return (
+    <Frame label={label}>
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <RainCloud x={50} y={10} />
+          <Sack x={20} y={GROUND_Y - 68} w={58} />
+          <Sack x={66} y={GROUND_Y - 68} w={58} />
+          <Sack x={112} y={GROUND_Y - 68} w={58} />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <PriceTag
+            x={210}
+            y={40}
+            price={1}
+            tone="bad"
+            label={txt("Market", "Markt", "Rynek", lang)}
+          />
+          <Trend x={188} y={80} dir="down" />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop x={0} y={0}>
+          <PriceTag x={210} y={150} price={3} label={txt("Cost", "Kosten", "Koszt", lang)} />
+        </Pop>
+      )}
+      {step >= 4 && (
+        <Pop x={0} y={0}>
+          <Villager who="Maya" x={470} y={46} size={180} />
+          <Contract x={380} y={16} price={4} />
+          <SafeShield x={470} y={36} />
+        </Pop>
+      )}
+    </Frame>
+  );
+}
+
+/** Beat 6: hedging. Both knew their price in spring; airlines do it too. */
+export function HedgingDiagram({ lang, step }: DiagramProps) {
+  const label = txt(
+    "Hedging makes prices safe",
+    "Absichern macht Preise sicher",
+    "Zabezpieczenie daje stałą cenę",
+    lang,
+  );
+  return (
+    <Frame label={label}>
+      <Villager who="Maya" x={10} y={68} size={160} />
+      <Villager who="Bea" x={470} y={68} size={160} />
+      {step >= 1 && (
+        <Pop x={0} y={0}>
+          <PriceTag x={190} y={40} price={8} label={txt("Drought", "Dürre", "Susza", lang)} />
+          <PriceTag
+            x={334}
+            y={40}
+            price={1}
+            label={txt("Big harvest", "Große Ernte", "Wielkie zbiory", lang)}
+          />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop x={0} y={0}>
+          <PriceTag
+            x={262}
+            y={136}
+            price={4}
+            tone="good"
+            label={txt("Spring promise", "Frühlingsversprechen", "Wiosenna obietnica", lang)}
+          />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <TermChip x={170} y={224} w={300}>
+          {txt("Hedging", "Hedging", "Hedging", lang)}
+        </TermChip>
+      )}
+      {step >= 4 && (
+        <Pop x={0} y={0}>
+          <Plane x={540} y={10} />
+        </Pop>
+      )}
+    </Frame>
   );
 }

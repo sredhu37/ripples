@@ -1,265 +1,204 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { CastPerson } from "../components/cast";
+import { DiagramCanvas } from "../components/diagram";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { CheckButton, Slider, ToyButton } from "../lesson/toolkit";
+import { illustrationUrl } from "../components/illustrations";
+import coin from "../kit/objects/coin.svg";
+import { Boat, Harbor } from "./stocksvsbonds.diagrams";
 import "./stocksvsbonds.css";
 
-export type VoyageOutcome = "treasure" | "modest" | "shipwreck";
+/** What Bea was promised back (she lent ten coins). */
+export const BEA_PROMISE = 12;
+export const MAX_COINS = 30;
 
-export function calcVoyagePayouts(outcome: VoyageOutcome) {
-  switch (outcome) {
-    case "treasure":
-      return { totalRevenue: 100, bondPayout: 5, stockPayout: 95 };
-    case "shipwreck":
-      return { totalRevenue: 4, bondPayout: 4, stockPayout: 0 };
-    case "modest":
-    default:
-      return { totalRevenue: 15, bondPayout: 5, stockPayout: 10 };
+/** Bea is paid first, up to her promise. Finn gets what is left. */
+export function splitVoyage(total: number, promise = BEA_PROMISE) {
+  const bea = Math.min(total, promise);
+  return { bea, finn: total - bea };
+}
+
+const words: Record<
+  Lang,
+  {
+    slider: string;
+    none: string;
+    low: string;
+    exact: string;
+    high: string;
+    promise: string;
+    left: string;
+    giveBea: string;
+    giveFinn: string;
+    again: string;
+    coins: string;
   }
+> = {
+  en: {
+    slider: "Coins from the trip",
+    none: "The boat came home with nothing. Nobody gets paid.",
+    low: "Bea is paid first, so she takes every coin. Finn gets none.",
+    exact: "Exactly enough for Bea's promise. Finn gets none.",
+    high: "Bea gets her twelve first. Finn gets all the coins that are left.",
+    promise: "Bea is promised 12",
+    left: "Coins left",
+    giveBea: "Give a coin to Bea",
+    giveFinn: "Give a coin to Finn",
+    again: "Start again",
+    coins: "coins",
+  },
+  de: {
+    slider: "Münzen von der Fahrt",
+    none: "Das Boot kam mit nichts heim. Niemand wird bezahlt.",
+    low: "Bea wird zuerst bezahlt, also nimmt sie jede Münze. Finn bekommt keine.",
+    exact: "Genau genug für Beas Versprechen. Finn bekommt keine.",
+    high: "Bea bekommt zuerst ihre zwölf. Finn bekommt alle übrigen Münzen.",
+    promise: "Bea sind 12 versprochen",
+    left: "Übrige Münzen",
+    giveBea: "Gib Bea eine Münze",
+    giveFinn: "Gib Finn eine Münze",
+    again: "Nochmal",
+    coins: "Münzen",
+  },
+  pl: {
+    slider: "Monety z rejsu",
+    none: "Łódź wróciła z niczym. Nikt nie dostaje pieniędzy.",
+    low: "Bea dostaje pieniądze pierwsza, więc bierze każdą monetę. Finn nie dostaje nic.",
+    exact: "Dokładnie tyle, ile obiecano Bei. Finn nie dostaje nic.",
+    high: "Bea najpierw dostaje swoje dwanaście. Finn dostaje wszystkie pozostałe monety.",
+    promise: "Bei obiecano 12",
+    left: "Pozostałe monety",
+    giveBea: "Daj Bei monetę",
+    giveFinn: "Daj Finnowi monetę",
+    again: "Od nowa",
+    coins: "monet",
+  },
+};
+
+/** Coins laid out in rows of three, so the heap grows upward. */
+function CoinGrid({ x, n, label }: { x: number; n: number; label: string }) {
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => (
+        <image
+          key={i}
+          href={coin}
+          x={x + (i % 3) * 24}
+          y={170 - Math.floor(i / 3) * 20}
+          width="24"
+          height="24"
+        />
+      ))}
+      <text className="diagram-name" x={x + 36} y={216} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
 }
 
-interface StocksVsBondsToyProps {
-  lang: Lang;
-  mode?: "toy" | "quiz";
-  onDone?: () => void;
-}
+export function VoyageToy({ lang, onDone }: { lang: Lang; onDone?: () => void }) {
+  const [total, setTotal] = useState(BEA_PROMISE);
+  const [seenLow, setSeenLow] = useState(false);
+  const [seenHigh, setSeenHigh] = useState(false);
+  const w = words[lang];
+  const { bea, finn } = splitVoyage(total);
 
-export function StocksVsBondsToy({ lang, mode = "toy", onDone }: StocksVsBondsToyProps) {
-  const [outcome, setOutcome] = useState<VoyageOutcome>("modest");
-  const [hasSeenTreasure, setHasSeenTreasure] = useState(false);
-  const [hasSeenShipwreck, setHasSeenShipwreck] = useState(false);
-  const [allocatedToBond, setAllocatedToBond] = useState(0);
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const { totalRevenue, bondPayout, stockPayout } = calcVoyagePayouts(outcome);
-
-  useEffect(() => {
-    if (mode === "toy") {
-      if (outcome === "treasure") setHasSeenTreasure(true);
-      if (outcome === "shipwreck") setHasSeenShipwreck(true);
-      if (hasSeenTreasure && hasSeenShipwreck && onDone) {
-        onDone();
-      }
-    }
-  }, [outcome, hasSeenTreasure, hasSeenShipwreck, mode, onDone]);
-
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (allocatedToBond === 5 && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
+  const change = (v: number) => {
+    setTotal(v);
+    const low = seenLow || v < BEA_PROMISE;
+    const high = seenHigh || v > BEA_PROMISE;
+    setSeenLow(low);
+    setSeenHigh(high);
+    if (low && high) onDone?.();
   };
 
-  const outcomeTitle =
-    lang === "pl"
-      ? "Wynik ekspedycji"
-      : lang === "de"
-        ? "Expeditionsergebnis"
-        : "Expedition Result";
-  const treasureBtn =
-    lang === "pl"
-      ? "Wielki skarb (100 monet)"
-      : lang === "de"
-        ? "Großer Schatz (100c)"
-        : "Grand Treasure (100c)";
-  const modestBtn =
-    lang === "pl"
-      ? "Zwykły rejs (15 monet)"
-      : lang === "de"
-        ? "Mäßige Fahrt (15c)"
-        : "Modest Voyage (15c)";
-  const shipwreckBtn =
-    lang === "pl"
-      ? "Katastrofa (4 monety uratowane)"
-      : lang === "de"
-        ? "Schiffbruch (4c gerettet)"
-        : "Shipwreck (4c Salvaged)";
-
-  const earningsLabel =
-    lang === "pl" ? "Przychód z wyprawy:" : lang === "de" ? "Fahrterlös:" : "Voyage Earnings:";
-
-  const finnTitle =
-    lang === "pl"
-      ? "Finn (Akcjonariusz)"
-      : lang === "de"
-        ? "Finn (Aktionär)"
-        : "Finn (Stockholder)";
-  const finnRole =
-    lang === "pl"
-      ? "Współwłaściciel (Kapitał własny)"
-      : lang === "de"
-        ? "Miteigentümer (Eigenkapital)"
-        : "Co-Owner (Equity)";
-
-  const finnDesc =
-    outcome === "treasure"
-      ? lang === "pl"
-        ? "Olbrzymi zysk!"
-        : lang === "de"
-          ? "Riesiger Gewinn!"
-          : "Huge profit windfall!"
-      : outcome === "shipwreck"
-        ? lang === "pl"
-          ? "Brak monet dla właściciela"
-          : lang === "de"
-            ? "Nichts übrig für Eigentümer"
-            : "No coins left for owners"
-        : lang === "pl"
-          ? "Otrzymuje resztę zysku"
-          : lang === "de"
-            ? "Erhält den Restgewinn"
-            : "Earns leftover profit";
-
-  const beaTitle =
-    lang === "pl"
-      ? "Bea (Obligatariuszka)"
-      : lang === "de"
-        ? "Bea (Anleihehalterin)"
-        : "Bea (Bondholder)";
-  const beaRole =
-    lang === "pl"
-      ? "Pożyczkodawczyni (Dług)"
-      : lang === "de"
-        ? "Geldgeberin (Fremdkapital)"
-        : "Lender (Debt)";
-
-  const beaDesc =
-    outcome === "shipwreck"
-      ? lang === "pl"
-        ? "Pierwszeństwo spłaty: dostaje wszystko!"
-        : lang === "de"
-          ? "Vorrang: Zuerst bedient!"
-          : "Legal priority: paid first!"
-      : lang === "pl"
-        ? "Stały kupon: 5 monet"
-        : lang === "de"
-          ? "Fester 5-Münzen-Kupon"
-          : "Steady 5-coin coupon";
-
-  const quizTitle =
-    lang === "pl"
-      ? "Statek przywiózł tylko 6 monet. Przydziel najpierw 5 monet Bei (Pierwszeństwo wierzyciela)!"
-      : lang === "de"
-        ? "Das Schiff brachte nur 6 Münzen. Gib Bea zuerst 5 Münzen (Gläubiger-Vorrang)!"
-        : "The ship brought back only 6 coins. Allocate 5 coins to Bea first (Creditor Priority)!";
-
-  const payBeaBtn =
-    lang === "pl"
-      ? "Wypłać 1 monetę Bei"
-      : lang === "de"
-        ? "1 Münze an Bea zahlen"
-        : "Pay 1 Coin to Bea";
-
-  const paidToBeaLabel =
-    lang === "pl" ? "Wypłacono Bei:" : lang === "de" ? "An Bea gezahlt:" : "Paid to Bea:";
-  const coinsUnit = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "Coins";
-
-  const quizSuccess =
-    lang === "pl"
-      ? "Prawidłowo! W prawie upadłościowym posiadacze obligacji muszą zostać spłaceni, zanim akcjonariusze otrzymają choć grosz."
-      : lang === "de"
-        ? "Richtig! Gläubiger werden immer vor den Miteigentümern bedient."
-        : "Correct! Under insolvency law, bondholders must be paid before stockholders receive anything.";
-
-  const quizWarning =
-    lang === "pl"
-      ? "Przydziel najpierw pełen 5-monetowy kupon Bei."
-      : lang === "de"
-        ? "Zahle den vollen 5-Münzen-Kupon zuerst an Bea."
-        : "Allocate the full 5-coin coupon to Bea first.";
-
-  const toySuccess =
-    lang === "pl"
-      ? "Świetnie! Rozumiesz już różnicę między akcjami a obligacjami."
-      : lang === "de"
-        ? "Toll erkundet! Du verstehst Aktien und Anleihen."
-        : "Great exploration! You understand stocks vs bonds.";
+  const status =
+    total === 0 ? w.none : total < BEA_PROMISE ? w.low : total === BEA_PROMISE ? w.exact : w.high;
 
   return (
-    <div className="stocksvsbonds-wrap">
-      {mode === "toy" ? (
-        <div className="stocksvsbonds-grid">
-          {/* Outcome Selector */}
-          <div className="svb-panel selector-panel">
-            <div className="panel-title">{outcomeTitle}</div>
-            <div className="outcome-buttons">
-              <button
-                type="button"
-                className={`outcome-btn ${outcome === "treasure" ? "active" : ""}`}
-                onClick={() => setOutcome("treasure")}
-              >
-                💎 {treasureBtn}
-              </button>
-              <button
-                type="button"
-                className={`outcome-btn ${outcome === "modest" ? "active" : ""}`}
-                onClick={() => setOutcome("modest")}
-              >
-                ⛵ {modestBtn}
-              </button>
-              <button
-                type="button"
-                className={`outcome-btn ${outcome === "shipwreck" ? "active" : ""}`}
-                onClick={() => setOutcome("shipwreck")}
-              >
-                🌊 {shipwreckBtn}
-              </button>
-            </div>
-            <div className="revenue-badge">
-              {earningsLabel} <strong>{totalRevenue}c</strong>
-            </div>
-          </div>
+    <div className="svb-toy">
+      <div className="svb-scene">
+        <DiagramCanvas label={w.slider}>
+          <Harbor>
+            <Boat pop={false} />
+            <g transform="translate(25 50)">
+              <CastPerson who="Finn" size={150} mood={finn > 0 ? "happy" : "sad"} />
+            </g>
+            <g transform="translate(465 50)">
+              <CastPerson who="Bea" size={150} mood={bea === BEA_PROMISE ? "happy" : "think"} />
+            </g>
+            <CoinGrid x={135} n={finn} label={`Finn ${finn}`} />
+            <CoinGrid x={425} n={bea} label={`Bea ${bea}`} />
+            <text className="diagram-name" x="320" y="62" textAnchor="middle">
+              {w.promise}
+            </text>
+          </Harbor>
+        </DiagramCanvas>
+      </div>
+      <Slider
+        label={w.slider}
+        value={total}
+        min={0}
+        max={MAX_COINS}
+        onChange={change}
+        left="0"
+        right={String(MAX_COINS)}
+      />
+      <p className="svb-status" role="status">
+        {status}
+      </p>
+    </div>
+  );
+}
 
-          {/* Stockholder Finn */}
-          <div className="svb-panel stock-panel">
-            <div className="panel-title">{finnTitle}</div>
-            <div className="role-tag equity">{finnRole}</div>
-            <div className="payout-num stock">{stockPayout}c</div>
-            <div className="payout-desc">{finnDesc}</div>
-          </div>
+/** Question widget: hand out 8 coins one by one. Bea is promised 12, so she must get all 8. */
+export const WIDGET_COINS = 8;
 
-          {/* Bondholder Bea */}
-          <div className="svb-panel bond-panel">
-            <div className="panel-title">{beaTitle}</div>
-            <div className="role-tag debt">{beaRole}</div>
-            <div className="payout-num bond">{bondPayout}c</div>
-            <div className="payout-desc">{beaDesc}</div>
-          </div>
+export function PayoutWidget({ lang, onAnswer }: { lang: Lang; onAnswer: (ok: boolean) => void }) {
+  const [bea, setBea] = useState(0);
+  const [finn, setFinn] = useState(0);
+  const w = words[lang];
+  const left = WIDGET_COINS - bea - finn;
+
+  return (
+    <div className="svb-toy">
+      <div className="svb-pay">
+        <div className="svb-card">
+          <img src={illustrationUrl("Finn", finn > 0 ? "happy" : "think")} alt="" />
+          <strong>Finn</strong>
+          <span className="svb-count">
+            <img src={coin} alt="" /> {finn}
+          </span>
+          <ToyButton onClick={() => setFinn(finn + 1)} disabled={left === 0}>
+            {w.giveFinn}
+          </ToyButton>
         </div>
-      ) : (
-        /* Quiz Mode */
-        <div className="quiz-priority-box">
-          <div className="quiz-title">{quizTitle}</div>
-          <div className="quiz-allocator">
-            <button
-              type="button"
-              className="alloc-btn"
-              onClick={() => setAllocatedToBond((prev) => Math.min(5, prev + 1))}
-            >
-              + {payBeaBtn}
-            </button>
-            <div className="alloc-count">
-              {paidToBeaLabel}{" "}
-              <strong>
-                {allocatedToBond} / 5 {coinsUnit}
-              </strong>
-            </div>
-          </div>
+        <div className="svb-card svb-boat-card">
+          <img src={coin} alt="" />
+          <strong>{left}</strong>
+          <span>{w.left}</span>
         </div>
-      )}
-
-      <div className="stocksvsbonds-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div
-            className={`feedback-msg ${mode === "quiz" ? (allocatedToBond === 5 ? "success" : "warning") : "success"}`}
-          >
-            {mode === "quiz" ? (allocatedToBond === 5 ? quizSuccess : quizWarning) : toySuccess}
-          </div>
-        )}
+        <div className="svb-card">
+          <img src={illustrationUrl("Bea", bea > 0 ? "happy" : "think")} alt="" />
+          <strong>Bea</strong>
+          <span className="svb-count">
+            <img src={coin} alt="" /> {bea}
+          </span>
+          <ToyButton onClick={() => setBea(bea + 1)} disabled={left === 0}>
+            {w.giveBea}
+          </ToyButton>
+        </div>
+      </div>
+      <div className="svb-actions">
+        <ToyButton
+          onClick={() => {
+            setBea(0);
+            setFinn(0);
+          }}
+        >
+          {w.again}
+        </ToyButton>
+        <CheckButton lang={lang} onClick={() => onAnswer(bea === WIDGET_COINS && finn === 0)} />
       </div>
     </div>
   );
