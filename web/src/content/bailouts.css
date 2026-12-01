@@ -1,70 +1,106 @@
 .bo {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
 }
 
-.bo-row {
+.bo .stage {
+  overflow: hidden;
+  padding: 8px;
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  background: var(--color-meadow);
+  box-shadow: var(--shadow-raised);
+}
+
+.bo .diagram {
+  max-height: 38vh;
+}
+
+.bo-say {
+  margin: 0;
+  padding: 8px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.bo-say-good {
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal);
+}
+
+.bo-say-bad {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent);
+}
+
+.bo-controls {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
-  min-height: 130px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.bo-controls .slider {
+  width: 240px;
+  gap: 2px;
+}
+
+.bo-controls .slider-label {
+  font-size: 0.95rem;
+}
+
+.bo-controls .slider input[type="range"] {
+  height: 24px;
+}
+
+.bo-controls .btn {
+  min-height: 50px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.bo-controls .btn-toy[aria-pressed="true"] {
+  background: var(--color-sun);
+  box-shadow: 0 4px 0 var(--color-sun-shadow);
+  color: var(--color-ink);
+}
+
+.bo-count {
+  fill: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .bo-domino {
-  width: 28px;
-  height: 80px;
-  border-radius: 6px;
-  border: 3px solid var(--ink);
-  background: #fff;
-  transform-origin: bottom right;
+  will-change: transform;
+}
+
+.bo-tower {
   transition: transform 0.35s ease;
 }
 
-.bo-domino-bank {
-  background: #e3a91a;
-}
+@media (max-width: 640px) {
+  .bo-controls .slider {
+    width: 100%;
+  }
 
-.bo-domino-shop {
-  background: #7fb8d6;
-}
-
-.bo-fallen {
-  transform: rotate(80deg) translateX(10px);
-}
-
-.bo-wall {
-  width: 12px;
-  height: 120px;
-  border-radius: 4px;
-  background: #4a7a8c;
-  border: 3px solid var(--ink);
-}
-
-.bo-legend {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.bo-status {
-  margin: 0;
-  text-align: center;
-  font-weight: 800;
-}
-
-.bo-actions {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
+  .bo-controls .btn {
+    flex: 1 1 140px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bo-domino {
-    transition: none;
+  .bo-domino,
+  .bo-tower {
+    transition: none !important;
   }
 }

@@ -1,6 +1,7 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
+  BailInDiagram,
   BailoutDiagram,
   BankFailsDiagram,
   BigBankDiagram,
@@ -22,6 +23,11 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "bailouts",
+  takeaway: T(
+    "A bailout saves a failing bank with tax coins. A buffer of the bank's own coins can stop the fall first.",
+    "Eine Bankenrettung hilft einer scheiternden Bank mit Steuer-Münzen. Ein Puffer aus eigenen Münzen kann den Sturz vorher stoppen.",
+    "Ratowanie banku pomaga upadającemu bankowi monetami z podatków. Bufor z własnych monet może wcześniej zatrzymać upadek.",
+  ),
   story: [
     animatedBeat(
       [
@@ -31,9 +37,9 @@ export const lesson: Lesson = {
           "Otto ustawia kostki domina w długim rzędzie.",
         ),
         T(
-          "He pushes the first one. It hits the next one.",
-          "Er schubst den ersten. Der stößt den nächsten an.",
-          "Pcha pierwszą. Ona uderza w następną.",
+          "Otto pushes the first one. It hits the next one.",
+          "Otto schubst den ersten an. Er stößt den nächsten an.",
+          "Otto pcha pierwszą. Ona uderza w następną.",
         ),
         T(
           "Soon every domino lies flat. One push made them all fall.",
@@ -46,24 +52,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Ripple Town has one very big bank. Many people keep coins there.",
-          "Ripple Town hat eine sehr große Bank. Viele Leute bewahren dort Münzen auf.",
-          "W Ripple Town jest jeden bardzo duży bank. Wiele osób trzyma tam monety.",
+          "Ripple Town has one big bank and two small ones.",
+          "Ripple Town hat eine große Bank und zwei kleine.",
+          "W Ripple Town jest jeden duży bank i dwa małe.",
         ),
         T(
-          "Bea the baker puts her coins in the bank.",
-          "Bea, die Bäckerin, bringt ihre Münzen zur Bank.",
-          "Bea, piekarka, niesie swoje monety do banku.",
+          "Bea the baker keeps her coins in the big bank.",
+          "Bea, die Bäckerin, bringt ihre Münzen zur großen Bank.",
+          "Bea, piekarka, trzyma swoje monety w dużym banku.",
         ),
         T(
-          "The bank lends coins to shops. The shops pay their workers with them.",
-          "Die Bank leiht Läden Münzen. Damit bezahlen die Läden ihre Arbeiter.",
-          "Bank pożycza monety sklepom. Sklepy płacą nimi swoim pracownikom.",
+          "The banks lend coins to shops. The shops pay their workers with them.",
+          "Die Banken leihen Läden Münzen. Damit bezahlen die Läden ihre Arbeiter.",
+          "Banki pożyczają monety sklepom. Sklepy płacą nimi swoim pracownikom.",
         ),
         T(
-          "So the bank and the shops stand close together, like dominoes.",
-          "So stehen Bank und Läden dicht beieinander, wie Dominosteine.",
-          "Bank i sklepy stoją więc blisko siebie, jak kostki domina.",
+          "So banks and shops stand close together, like dominoes.",
+          "So stehen Banken und Läden dicht beieinander, wie Dominosteine.",
+          "Banki i sklepy stoją więc blisko siebie, jak kostki domina.",
         ),
       ],
       BigBankDiagram,
@@ -71,19 +77,29 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "One day the bank lends too many coins to risky builders.",
-          "Eines Tages leiht die Bank zu viele Münzen an riskante Bauherren.",
-          "Pewnego dnia bank pożycza za dużo monet ryzykownym budowniczym.",
+          "Karan wants to build a huge tower.",
+          "Felix will einen riesigen Turm bauen.",
+          "Antoni chce zbudować ogromną wieżę.",
         ),
         T(
-          "The builders cannot pay the coins back. The bank runs out of coins.",
-          "Die Bauherren können die Münzen nicht zurückzahlen. Der Bank gehen die Münzen aus.",
-          "Budowniczowie nie oddają monet. Bankowi kończą się monety.",
+          "The bank lends him a big pile of coins.",
+          "Die Bank leiht ihm einen großen Haufen Münzen.",
+          "Bank pożycza mu duży stos monet.",
         ),
         T(
-          "The bank falls and hits other banks. Their coins run low too.",
-          "Die Bank fällt und stößt andere Banken an. Auch ihre Münzen werden knapp.",
-          "Bank upada i uderza w inne banki. Im też brakuje monet.",
+          "The tower does not work out. Karan cannot pay the coins back.",
+          "Der Turm gelingt nicht. Felix kann die Münzen nicht zurückzahlen.",
+          "Wieża się nie udaje. Antoni nie może oddać monet.",
+        ),
+        T(
+          "Now the bank has no coins left. Its domino tips over.",
+          "Jetzt hat die Bank keine Münzen mehr. Ihr Stein kippt um.",
+          "Teraz bankowi skończyły się monety. Jego kostka się przewraca.",
+        ),
+        T(
+          "It hits the other banks. Their coins run low too.",
+          "Er stößt die anderen Banken an. Auch ihre Münzen werden knapp.",
+          "Uderza w inne banki. Im też brakuje monet.",
         ),
         T(
           "Now the shops cannot pay their workers. The whole row falls.",
@@ -116,20 +132,25 @@ export const lesson: Lesson = {
           "Die Stadtkasse ist voll mit Steuer-Münzen. Also hat jeder in der Stadt mitbezahlt.",
           "Wspólna kasa jest pełna monet z podatków. Zapłacili więc wszyscy w miasteczku.",
         ),
+        T(
+          "Some people say it saved the shops. Others say it was not fair.",
+          "Manche sagen, das hat die Läden gerettet. Andere sagen, es war nicht fair.",
+          "Niektórzy mówią, że to uratowało sklepy. Inni mówią, że to było niesprawiedliwe.",
+        ),
       ],
       BailoutDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Now the bank thinks: if I lose coins, Moss will help me again.",
-          "Jetzt denkt die Bank: Wenn ich Münzen verliere, hilft mir Moss wieder.",
-          "Teraz bank myśli: jeśli stracę monety, Moss znów mi pomoże.",
+          "Now the bank might think: if I lose coins, Moss may help me again.",
+          "Jetzt denkt die Bank vielleicht: Wenn ich Münzen verliere, hilft mir Moss wieder.",
+          "Teraz bank może pomyśleć: jeśli stracę monety, Moss znów mi pomoże.",
         ),
         T(
-          "So the bank takes bigger risks. Someone else pays if it goes wrong.",
-          "Also geht die Bank größere Risiken ein. Wenn es schiefgeht, zahlt ein anderer.",
-          "Więc bank ryzykuje więcej. Jeśli się nie uda, zapłaci ktoś inny.",
+          "Then it could take bigger risks. If it goes wrong, someone else pays.",
+          "Dann könnte sie größere Risiken eingehen. Wenn es schiefgeht, zahlt ein anderer.",
+          "Wtedy mógłby ryzykować więcej. Jeśli się nie uda, zapłaci ktoś inny.",
         ),
         T(
           "Taking big risks when others pay has a name. It is called *moral hazard*.",
@@ -143,34 +164,50 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Moss makes a new rule. A bank must keep a pile of its own coins, a *buffer*.",
-          "Moss macht eine neue Regel. Eine Bank muss einen Haufen eigener Münzen behalten, einen *Puffer*.",
-          "Moss ustala nową zasadę. Bank musi mieć stos własnych monet, czyli *bufor*.",
+          "Moss makes a new rule. Every bank must keep a pile of its own coins.",
+          "Moss macht eine neue Regel. Jede Bank muss einen Haufen eigener Münzen behalten.",
+          "Moss ustala nową zasadę. Każdy bank musi mieć stos własnych monet.",
+        ),
+        T(
+          "This pile has a name. It is called a *buffer*.",
+          "Dieser Haufen hat einen Namen. Er heißt *Puffer*.",
+          "Ten stos ma swoją nazwę. To *bufor*.",
         ),
         T(
           "A buffer works like a wall in a domino row. The fall stops there.",
           "Ein Puffer wirkt wie eine Wand in der Dominoreihe. Dort hört das Umfallen auf.",
           "Bufor działa jak ściana w rzędzie domina. Tam upadek się kończy.",
         ),
-        T(
-          "If a bank still fails, its owners lose their coins first. This is a *bail-in*.",
-          "Scheitert eine Bank doch, verlieren zuerst ihre Besitzer ihre Münzen. Das ist ein *Bail-in*.",
-          "Jeśli bank mimo to upadnie, najpierw tracą monety jego właściciele. To *bail-in*.",
-        ),
-        T(
-          "Then the bank's owners pay for the mistake, not the whole town.",
-          "Dann zahlen die Besitzer der Bank für den Fehler, nicht die ganze Stadt.",
-          "Wtedy za błąd płacą właściciele banku, a nie całe miasteczko.",
-        ),
       ],
       BufferDiagram,
       "happy",
     ),
+    animatedBeat(
+      [
+        T(
+          "If a bank still fails, its owners lose their coins first.",
+          "Scheitert eine Bank doch, verlieren zuerst ihre Besitzer ihre Münzen.",
+          "Jeśli bank mimo to upadnie, najpierw tracą monety jego właściciele.",
+        ),
+        T(
+          "This has a name. It is called a *bail-in*.",
+          "Das hat einen Namen. Es heißt *Bail-in*.",
+          "To ma swoją nazwę. To *bail-in*.",
+        ),
+        T(
+          "So the owners pay for the mistake first.",
+          "So zahlen zuerst die Besitzer für den Fehler.",
+          "Za błąd płacą więc najpierw właściciele.",
+        ),
+      ],
+      BailInDiagram,
+      "happy",
+    ),
   ],
   toyIntro: T(
-    "Push the bank domino. Raise the buffer to build a wall that protects the shops.",
-    "Schubse den Bank-Stein. Erhöhe den Puffer, damit eine Wand die Läden schützt.",
-    "Pchnij kostkę banku. Zwiększ bufor, a ściana ochroni sklepy.",
+    "Push the bank domino. Raise the buffer to build a wall, or let Moss help with tax coins.",
+    "Schubse den Bank-Stein. Erhöhe den Puffer für eine Wand, oder lass Moss mit Steuer-Münzen helfen.",
+    "Pchnij kostkę banku. Zwiększ bufor, a powstanie ściana, albo niech Moss pomoże monetami z podatków.",
   ),
   Toy,
   questions: [
@@ -249,9 +286,9 @@ export const lesson: Lesson = {
       ),
       Widget,
       hint: T(
-        "A bigger buffer makes a wall sooner. Raise it until the blue shop dominoes stand.",
-        "Ein größerer Puffer baut die Wand früher. Erhöhe ihn, bis die blauen Laden-Steine stehen.",
-        "Większy bufor buduje ścianę wcześniej. Zwiększ go, aż niebieskie kostki sklepów staną.",
+        "A bigger buffer makes a wall sooner. Raise it until the shop dominoes stand.",
+        "Ein größerer Puffer baut die Wand früher. Erhöhe ihn, bis die Laden-Steine stehen.",
+        "Większy bufor buduje ścianę wcześniej. Zwiększ go, aż kostki sklepów staną.",
       ),
     },
   ],
@@ -326,9 +363,9 @@ export const lesson: Lesson = {
     ],
     simplified: [
       T(
-        "The story has one town bank and three banks in the toy. Real banking systems have many banks of many sizes. A row of dominoes shows the idea of one failure hitting the next.",
-        "Die Geschichte hat eine Stadtbank und im Spielzeug drei Banken. Echte Bankensysteme haben viele Banken in vielen Größen. Die Dominoreihe zeigt die Idee, dass ein Ausfall den nächsten trifft.",
-        "W historii jest jeden bank, a w zabawce trzy. Prawdziwe systemy mają wiele banków różnej wielkości. Rząd domina pokazuje, że jedna upadłość uderza w następną.",
+        "The story has one big bank and two small ones, and the toy has three bank dominoes. Real banking systems have many banks of many sizes. A row of dominoes shows the idea of one failure hitting the next.",
+        "Die Geschichte hat eine große und zwei kleine Banken, und das Spielzeug hat drei Bank-Steine. Echte Bankensysteme haben viele Banken in vielen Größen. Die Dominoreihe zeigt die Idee, dass ein Ausfall den nächsten trifft.",
+        "W historii jest jeden duży bank i dwa małe, a w zabawce trzy kostki banków. Prawdziwe systemy mają wiele banków różnej wielkości. Rząd domina pokazuje, że jedna upadłość uderza w następną.",
       ),
       T(
         "A bailout is shown as paid from the town box filled by taxes. In real life, rescues also use central bank loans and guarantees.",
