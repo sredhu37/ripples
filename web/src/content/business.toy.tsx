@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
 import { IceCreamCart, RainCloudIcon, SunIcon } from "./business.diagrams";
+import "./business.css";
 
 function txt(en: string, de: string, pl: string, lang: Lang): string {
   return lang === "pl" ? pl : lang === "de" ? de : en;
@@ -56,7 +57,14 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
             <RainCloudIcon x={25} y={15} size={65} />
           )}
           <IceCreamCart x={150} y={15} size={130} />
-          <text x={200} y={145} textAnchor="middle" fontSize="13" fontWeight="bold" fill="#334155">
+          <text
+            x={200}
+            y={148}
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="bold"
+            fill="var(--color-ink)"
+          >
             {weather === "sunny"
               ? `${actualScoops} ${txt("scoops sold", "Kugeln verkauft", "sprzedanych gałek", lang)}`
               : txt(
@@ -70,7 +78,14 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       </Stage>
 
       {/* Weather and Helper Controls */}
-      <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "12px",
+          justifyContent: "center",
+          flexWrap: "wrap",
+        }}
+      >
         <ToyButton
           pressed={weather === "sunny"}
           onClick={() => {
@@ -78,7 +93,7 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
             onDone?.();
           }}
         >
-          ☀️ {txt("Sunny", "Sonne", "Słońce", lang)}
+          {txt("Sunny", "Sonne", "Słońce", lang)}
         </ToyButton>
         <ToyButton
           pressed={weather === "rainy"}
@@ -87,7 +102,7 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
             onDone?.();
           }}
         >
-          🌧️ {txt("Rainy", "Regen", "Deszcz", lang)}
+          {txt("Rainy", "Regen", "Deszcz", lang)}
         </ToyButton>
         <ToyButton
           pressed={hasHelper}
@@ -96,7 +111,6 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
             onDone?.();
           }}
         >
-          👤{" "}
           {hasHelper
             ? txt("Helper Leo (4 coins)", "Helfer Leo (4 Münzen)", "Pomocnik Leo (4 monety)", lang)
             : txt("Solo (No helper)", "Allein (Kein Helfer)", "Sam (Bez pomocnika)", lang)}
@@ -126,32 +140,21 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
       )}
 
       {/* Financial statement card */}
-      <div
-        style={{
-          background: isProfit ? "#f0fdf4" : "#fff1f2",
-          border: `2px solid ${isProfit ? "#86efac" : "#fda4af"}`,
-          borderRadius: "12px",
-          padding: "14px 18px",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "8px",
-          fontSize: "14px",
-        }}
-      >
+      <div className={`business-statement ${isProfit ? "business-profit" : "business-loss"}`}>
         <div>
-          <span style={{ color: "#166534", fontWeight: "bold" }}>
+          <span className="business-income">
             {txt("Sales Revenue", "Einnahmen", "Przychód", lang)}:
           </span>{" "}
           +{revenue} {txt("coins", "Münzen", "monet", lang)}
         </div>
         <div>
-          <span style={{ color: "#991b1b", fontWeight: "bold" }}>
+          <span className="business-cost">
             {txt("Cream Cost", "Sahne-Kosten", "Koszt śmietanki", lang)}:
           </span>{" "}
           -{creamCost} {txt("coins", "Münzen", "monet", lang)}
         </div>
         <div>
-          <span style={{ color: "#991b1b", fontWeight: "bold" }}>
+          <span className="business-cost">
             {txt("Helper Wage", "Lohn Helfer", "Pensja pomocnika", lang)}:
           </span>{" "}
           -{helperWage} {txt("coins", "Münzen", "monet", lang)}
@@ -159,21 +162,30 @@ export function BusinessCartToy({ lang, onDone, isWidget, onWidgetAnswer }: Busi
         <div
           style={{
             gridColumn: "span 2",
-            borderTop: "1px dashed #cbd5e1",
+            borderTop: "1px dashed var(--color-ink)",
             paddingTop: "8px",
             marginTop: "4px",
           }}
         >
-          <strong style={{ fontSize: "16px", color: isProfit ? "#15803d" : "#b91c1c" }}>
+          <strong
+            className={isProfit ? "business-income" : "business-cost"}
+            style={{ fontSize: "19px" }}
+          >
             {isProfit
-              ? `★ ${txt("Owner's Profit", "Finns Gewinn", "Zysk właściciela", lang)}: +${netProfit} ${txt("coins", "Münzen", "monet", lang)}`
-              : `⚠ ${txt("Owner's Loss", "Finns Verlust", "Strata właściciela", lang)}: ${netProfit} ${txt("coins", "Münzen", "monet", lang)}`}
+              ? `${txt("Owner's Profit", "Finns Gewinn", "Zysk właściciela", lang)}: +${netProfit} ${txt("coins", "Münzen", "monet", lang)}`
+              : `${txt("Owner's Loss", "Finns Verlust", "Strata właściciela", lang)}: ${netProfit} ${txt("coins", "Münzen", "monet", lang)}`}
           </strong>
         </div>
       </div>
 
       {isWidget && (
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "6px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "6px",
+          }}
+        >
           <CheckButton lang={lang} onClick={handleCheck} />
         </div>
       )}

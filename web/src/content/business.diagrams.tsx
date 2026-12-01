@@ -1,8 +1,36 @@
+import type { ReactNode } from "react";
 import { CAST, Villager } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
+import { Pop } from "../components/diagram";
 import { Person } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import type { Lang } from "../progress";
+
+/**
+ * A story canvas cropped to the drawing, so it is centred and as large as the stage allows.
+ * `fit` is the box [left, top, right, bottom] of the finished drawing in the 640 x 280 grid.
+ */
+function Canvas({
+  label,
+  fit,
+  children,
+}: {
+  label: string;
+  fit: [number, number, number, number];
+  children: ReactNode;
+}) {
+  const pad = 20;
+  const [l, t, r, b] = fit;
+  return (
+    <svg
+      className="diagram"
+      viewBox={`${l - pad} ${t - pad} ${r - l + 2 * pad} ${b - t + 2 * pad}`}
+      role="img"
+      aria-label={label}
+    >
+      {children}
+    </svg>
+  );
+}
 
 function txt(en: string, de: string, pl: string, lang: Lang): string {
   return lang === "pl" ? pl : lang === "de" ? de : en;
@@ -188,7 +216,7 @@ export function RainCloudIcon({
 export function FinnSavingsDiagram({ lang, step }: DiagramProps) {
   const label = txt("Finn saves 10 coins", "Finn spart 10 Münzen", "Finn oszczędza 10 monet", lang);
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[80, 60, 360, 228]}>
       <Villager who="Finn" x={80} y={60} size={130} />
       {step >= 2 && (
         <Pop x={280} y={70}>
@@ -198,8 +226,8 @@ export function FinnSavingsDiagram({ lang, step }: DiagramProps) {
             width="80"
             height="95"
             rx="10"
-            fill="#f1f5f9"
-            stroke="#94a3b8"
+            fill="var(--color-surface-sunken)"
+            stroke="var(--color-stone-locked-shadow)"
             strokeWidth="3"
           />
           <rect
@@ -208,19 +236,26 @@ export function FinnSavingsDiagram({ lang, step }: DiagramProps) {
             width="50"
             height="12"
             rx="4"
-            fill="#cbd5e1"
-            stroke="#94a3b8"
+            fill="var(--color-stone-locked-shadow)"
+            stroke="var(--color-stone-locked-shadow)"
             strokeWidth="2"
           />
-          <text x="40" y="70" textAnchor="middle" fontSize="24" fontWeight="bold" fill="#eab308">
+          <text
+            x="40"
+            y="70"
+            textAnchor="middle"
+            fontSize="24"
+            fontWeight="bold"
+            fill="var(--color-amber)"
+          >
             10
           </text>
-          <text x="40" y="90" textAnchor="middle" fontSize="12" fill="#64748b">
+          <text x="40" y="90" textAnchor="middle" fontSize="15" fill="var(--color-ink-muted)">
             {txt("coins", "Münzen", "monet", lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -234,11 +269,11 @@ export function BuildCartDiagram({ lang, step }: DiagramProps) {
   );
   const ownerLabel = txt("Owner", "Inhaber", "Właściciel", lang);
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[60, 60, 395, 260]}>
       <Villager who="Finn" x={60} y={60} size={130} />
       <Pop x={60} y={230}>
-        <rect x="0" y="0" width="130" height="30" rx="15" fill="#0284c7" />
-        <text x="65" y="20" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="bold">
+        <rect x="0" y="0" width="130" height="30" rx="15" fill="var(--color-teal)" />
+        <text x="65" y="20" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="bold">
           ★ {ownerLabel}
         </text>
       </Pop>
@@ -247,7 +282,7 @@ export function BuildCartDiagram({ lang, step }: DiagramProps) {
           <IceCreamCart x={0} y={0} size={150} />
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -261,9 +296,15 @@ export function HireLeoDiagram({ lang, step }: DiagramProps) {
   );
   const empLabel = txt("Employee", "Angestellter", "Pracownik", lang);
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[32, 18, 530, 268]}>
       <SunIcon x={40} y={15} size={65} />
-      <Villager who="Finn" x={40} y={80} size={120} name="Finn (Owner)" />
+      <Villager
+        who="Finn"
+        x={40}
+        y={80}
+        size={120}
+        name={`Finn (${txt("Owner", "Inhaber", "Właściciel", lang)})`}
+      />
       {step >= 2 && (
         <Pop x={210} y={70}>
           <IceCreamCart x={0} y={0} size={130} />
@@ -275,13 +316,13 @@ export function HireLeoDiagram({ lang, step }: DiagramProps) {
           <text className="diagram-name" x={60} y={150} textAnchor="middle">
             Leo
           </text>
-          <rect x="-10" y="160" width="140" height="28" rx="14" fill="#10b981" />
-          <text x="60" y="179" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="bold">
+          <rect x="-10" y="160" width="140" height="28" rx="14" fill="var(--color-teal)" />
+          <text x="60" y="179" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="bold">
             ★ {empLabel}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -294,7 +335,7 @@ export function SunnySalesDiagram({ lang, step }: DiagramProps) {
     lang,
   );
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[30, 40, 510, 210]}>
       <Pop x={30} y={40}>
         <rect
           x="0"
@@ -302,17 +343,31 @@ export function SunnySalesDiagram({ lang, step }: DiagramProps) {
           width="140"
           height="170"
           rx="8"
-          fill="#ecfdf5"
-          stroke="#10b981"
+          fill="var(--color-teal-tint)"
+          stroke="var(--color-teal)"
           strokeWidth="2"
         />
-        <text x="70" y="30" textAnchor="middle" fontWeight="bold" fontSize="16" fill="#065f46">
+        <text
+          x="70"
+          y="30"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="16"
+          fill="var(--color-teal-shadow)"
+        >
           {txt("Sales", "Einnahmen", "Sprzedaż", lang)}
         </text>
-        <text x="70" y="70" textAnchor="middle" fontWeight="bold" fontSize="32" fill="#059669">
+        <text
+          x="70"
+          y="70"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="32"
+          fill="var(--color-teal)"
+        >
           +30
         </text>
-        <text x="70" y="100" textAnchor="middle" fontSize="13" fill="#047857">
+        <text x="70" y="100" textAnchor="middle" fontSize="15" fill="var(--color-teal)">
           {txt("30 scoops", "30 Kugeln", "30 gałek", lang)}
         </text>
       </Pop>
@@ -325,21 +380,35 @@ export function SunnySalesDiagram({ lang, step }: DiagramProps) {
             width="140"
             height="170"
             rx="8"
-            fill="#fef2f2"
-            stroke="#f43f5e"
+            fill="var(--color-accent-tint)"
+            stroke="var(--color-accent)"
             strokeWidth="2"
           />
-          <text x="70" y="26" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#9f1239">
+          <text
+            x="70"
+            y="26"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-accent-shadow)"
+          >
             {txt("Costs", "Kosten", "Koszty", lang)}
           </text>
-          <text x="70" y="60" textAnchor="middle" fontSize="13" fill="#be123c">
+          <text x="70" y="60" textAnchor="middle" fontSize="15" fill="var(--color-accent)">
             {txt("Cream: -6", "Sahne: -6", "Śmietanka: -6", lang)}
           </text>
-          <text x="70" y="90" textAnchor="middle" fontSize="13" fill="#be123c">
+          <text x="70" y="90" textAnchor="middle" fontSize="15" fill="var(--color-accent)">
             {txt("Leo wage: -4", "Leo Lohn: -4", "Płaca Leo: -4", lang)}
           </text>
-          <line x1="20" y1="110" x2="120" y2="110" stroke="#fda4af" strokeWidth="2" />
-          <text x="70" y="140" textAnchor="middle" fontWeight="bold" fontSize="22" fill="#e11d48">
+          <line x1="20" y1="110" x2="120" y2="110" stroke="var(--color-accent)" strokeWidth="2" />
+          <text
+            x="70"
+            y="140"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="22"
+            fill="var(--color-accent)"
+          >
             -10
           </text>
         </Pop>
@@ -353,22 +422,36 @@ export function SunnySalesDiagram({ lang, step }: DiagramProps) {
             width="160"
             height="170"
             rx="8"
-            fill="#eff6ff"
-            stroke="#3b82f6"
+            fill="var(--color-sun-tint)"
+            stroke="var(--color-sun-shadow)"
             strokeWidth="3"
           />
-          <text x="80" y="30" textAnchor="middle" fontWeight="bold" fontSize="16" fill="#1e40af">
+          <text
+            x="80"
+            y="30"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-hint-ink)"
+          >
             ★ {txt("PROFIT", "GEWINN", "ZYSK", lang)}
           </text>
-          <text x="80" y="80" textAnchor="middle" fontWeight="bold" fontSize="38" fill="#2563eb">
+          <text
+            x="80"
+            y="80"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="38"
+            fill="var(--color-hint-ink)"
+          >
             +20
           </text>
-          <text x="80" y="120" textAnchor="middle" fontSize="13" fill="#1d4ed8">
+          <text x="80" y="120" textAnchor="middle" fontSize="15" fill="var(--color-hint-ink)">
             {txt("Finn keeps profit!", "Finn behält Gewinn!", "Zysk dla Finna!", lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -381,7 +464,7 @@ export function ProfitScaleDiagram({ lang, step }: DiagramProps) {
     lang,
   );
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[40, 40, 500, 220]}>
       <Pop x={40} y={40}>
         <rect
           x="0"
@@ -389,18 +472,32 @@ export function ProfitScaleDiagram({ lang, step }: DiagramProps) {
           width="200"
           height="180"
           rx="8"
-          fill="#f8fafc"
-          stroke="#94a3b8"
+          fill="var(--color-surface-sunken)"
+          stroke="var(--color-stone-locked-shadow)"
           strokeWidth="2"
         />
-        <text x="100" y="30" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#334155">
+        <text
+          x="100"
+          y="30"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="16"
+          fill="var(--color-ink-muted)"
+        >
           {txt("Employee (Leo)", "Angestellter (Leo)", "Pracownik (Leo)", lang)}
         </text>
-        <line x1="30" y1="120" x2="170" y2="120" stroke="#10b981" strokeWidth="4" />
-        <text x="100" y="105" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#047857">
+        <line x1="30" y1="120" x2="170" y2="120" stroke="var(--color-teal)" strokeWidth="4" />
+        <text
+          x="100"
+          y="105"
+          textAnchor="middle"
+          fontSize="15"
+          fontWeight="bold"
+          fill="var(--color-teal)"
+        >
           {txt("Fixed 4 coins", "Feste 4 Münzen", "Stałe 4 monety", lang)}
         </text>
-        <text x="100" y="155" textAnchor="middle" fontSize="12" fill="#64748b">
+        <text x="100" y="155" textAnchor="middle" fontSize="15" fill="var(--color-ink-muted)">
           {txt("Capped by hours", "Begrenzt durch Zeit", "Ograniczone czasem", lang)}
         </text>
       </Pop>
@@ -413,24 +510,38 @@ export function ProfitScaleDiagram({ lang, step }: DiagramProps) {
             width="220"
             height="180"
             rx="8"
-            fill="#eff6ff"
-            stroke="#3b82f6"
+            fill="var(--color-sun-tint)"
+            stroke="var(--color-sun-shadow)"
             strokeWidth="2"
           />
-          <text x="110" y="30" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#1e40af">
+          <text
+            x="110"
+            y="30"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-hint-ink)"
+          >
             {txt("Owner (Finn)", "Inhaber (Finn)", "Właściciel (Finn)", lang)}
           </text>
-          <path d="M30 140 L190 60" stroke="#2563eb" strokeWidth="4" />
-          <polygon points="195,57 185,68 180,55" fill="#2563eb" />
-          <text x="110" y="85" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#1d4ed8">
+          <path d="M30 140 L190 60" stroke="var(--color-hint-ink)" strokeWidth="4" />
+          <polygon points="195,57 185,68 180,55" fill="var(--color-hint-ink)" />
+          <text
+            x="110"
+            y="85"
+            textAnchor="middle"
+            fontSize="15"
+            fontWeight="bold"
+            fill="var(--color-hint-ink)"
+          >
             {txt("Scales with scoops!", "Wächst mit Kugeln!", "Rośnie ze sprzedażą!", lang)}
           </text>
-          <text x="110" y="155" textAnchor="middle" fontSize="12" fill="#64748b">
+          <text x="110" y="155" textAnchor="middle" fontSize="15" fill="var(--color-ink-muted)">
             {txt("No hourly ceiling", "Keine Stundengrenze", "Brak limitu godzin", lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -443,18 +554,25 @@ export function RainStormDiagram({ lang, step }: DiagramProps) {
     lang,
   );
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[76, 40, 410, 240]}>
       <RainCloudIcon x={60} y={20} size={100} />
       <RainCloudIcon x={320} y={20} size={100} />
       <Pop x={200} y={90}>
         <IceCreamCart x={0} y={0} size={140} />
         {step >= 2 && (
-          <text x="75" y="145" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#64748b">
+          <text
+            x="75"
+            y="145"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="bold"
+            fill="var(--color-ink-muted)"
+          >
             {txt("0 scoops sold", "0 Kugeln verkauft", "0 sprzedanych gałek", lang)}
           </text>
         )}
       </Pop>
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -467,7 +585,7 @@ export function RainyLossDiagram({ lang, step }: DiagramProps) {
     lang,
   );
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[30, 40, 330, 210]}>
       <Pop x={30} y={40}>
         <rect
           x="0"
@@ -475,14 +593,28 @@ export function RainyLossDiagram({ lang, step }: DiagramProps) {
           width="140"
           height="170"
           rx="8"
-          fill="#f8fafc"
-          stroke="#94a3b8"
+          fill="var(--color-surface-sunken)"
+          stroke="var(--color-stone-locked-shadow)"
           strokeWidth="2"
         />
-        <text x="70" y="30" textAnchor="middle" fontWeight="bold" fontSize="15" fill="#475569">
+        <text
+          x="70"
+          y="30"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="15"
+          fill="var(--color-ink-muted)"
+        >
           {txt("Sales", "Einnahmen", "Sprzedaż", lang)}
         </text>
-        <text x="70" y="85" textAnchor="middle" fontWeight="bold" fontSize="38" fill="#64748b">
+        <text
+          x="70"
+          y="85"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="38"
+          fill="var(--color-ink-muted)"
+        >
           0
         </text>
       </Pop>
@@ -495,21 +627,42 @@ export function RainyLossDiagram({ lang, step }: DiagramProps) {
             width="140"
             height="170"
             rx="8"
-            fill="#fef2f2"
-            stroke="#f43f5e"
+            fill="var(--color-accent-tint)"
+            stroke="var(--color-accent)"
             strokeWidth="2"
           />
-          <text x="70" y="26" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#9f1239">
+          <text
+            x="70"
+            y="26"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-accent-shadow)"
+          >
             {txt("Costs Due", "Fällige Kosten", "Koszty", lang)}
           </text>
-          <text x="70" y="60" textAnchor="middle" fontSize="12" fill="#be123c">
+          <text x="70" y="60" textAnchor="middle" fontSize="15" fill="var(--color-accent)">
             {txt("Cream: -2", "Sahne: -2", "Śmietanka: -2", lang)}
           </text>
-          <text x="70" y="90" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#10b981">
+          <text
+            x="70"
+            y="90"
+            textAnchor="middle"
+            fontSize="15"
+            fontWeight="bold"
+            fill="var(--color-teal)"
+          >
             {txt("Leo wage: -4", "Leo Lohn: -4", "Płaca Leo: -4", lang)}
           </text>
-          <line x1="20" y1="110" x2="120" y2="110" stroke="#fda4af" strokeWidth="2" />
-          <text x="70" y="140" textAnchor="middle" fontWeight="bold" fontSize="24" fill="#e11d48">
+          <line x1="20" y1="110" x2="120" y2="110" stroke="var(--color-accent)" strokeWidth="2" />
+          <text
+            x="70"
+            y="140"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="24"
+            fill="var(--color-accent)"
+          >
             -6
           </text>
         </Pop>
@@ -523,22 +676,36 @@ export function RainyLossDiagram({ lang, step }: DiagramProps) {
             width="160"
             height="170"
             rx="8"
-            fill="#fff1f2"
-            stroke="#e11d48"
+            fill="var(--color-accent-tint)"
+            stroke="var(--color-accent)"
             strokeWidth="3"
           />
-          <text x="80" y="30" textAnchor="middle" fontWeight="bold" fontSize="16" fill="#9f1239">
+          <text
+            x="80"
+            y="30"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-accent-shadow)"
+          >
             ★ {txt("LOSS", "VERLUST", "STRATA", lang)}
           </text>
-          <text x="80" y="80" textAnchor="middle" fontWeight="bold" fontSize="38" fill="#e11d48">
+          <text
+            x="80"
+            y="80"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="38"
+            fill="var(--color-accent)"
+          >
             -6
           </text>
-          <text x="80" y="120" textAnchor="middle" fontSize="12" fill="#be123c">
+          <text x="80" y="120" textAnchor="middle" fontSize="15" fill="var(--color-accent)">
             {txt("From Finn's pocket!", "Aus Finns Tasche!", "Z kieszeni Finna!", lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
 
@@ -551,7 +718,7 @@ export function OwnerRiskSummaryDiagram({ lang, step }: DiagramProps) {
     lang,
   );
   return (
-    <DiagramCanvas label={label}>
+    <Canvas label={label} fit={[30, 30, 490, 230]}>
       <Pop x={30} y={30}>
         <rect
           x="0"
@@ -559,18 +726,25 @@ export function OwnerRiskSummaryDiagram({ lang, step }: DiagramProps) {
           width="220"
           height="200"
           rx="8"
-          fill="#ecfdf5"
-          stroke="#10b981"
+          fill="var(--color-teal-tint)"
+          stroke="var(--color-teal)"
           strokeWidth="2"
         />
         <Person {...CAST.Leo} x={65} y={15} size={90} />
-        <text x="110" y="125" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#065f46">
+        <text
+          x="110"
+          y="125"
+          textAnchor="middle"
+          fontWeight="bold"
+          fontSize="16"
+          fill="var(--color-teal-shadow)"
+        >
           {txt("Employee", "Angestellter", "Pracownik", lang)}
         </text>
-        <text x="110" y="150" textAnchor="middle" fontSize="12" fill="#047857">
+        <text x="110" y="150" textAnchor="middle" fontSize="15" fill="var(--color-teal)">
           ✓ {txt("Guaranteed wage", "Sicherer Lohn", "Pewna wypłata", lang)}
         </text>
-        <text x="110" y="175" textAnchor="middle" fontSize="12" fill="#047857">
+        <text x="110" y="175" textAnchor="middle" fontSize="15" fill="var(--color-teal)">
           ✓ {txt("No risk in rain", "Kein Risiko bei Regen", "Brak ryzyka w deszcz", lang)}
         </text>
       </Pop>
@@ -583,22 +757,29 @@ export function OwnerRiskSummaryDiagram({ lang, step }: DiagramProps) {
             width="220"
             height="200"
             rx="8"
-            fill="#eff6ff"
-            stroke="#3b82f6"
+            fill="var(--color-sun-tint)"
+            stroke="var(--color-sun-shadow)"
             strokeWidth="2"
           />
           <Person {...CAST.Finn} x={65} y={15} size={90} />
-          <text x="110" y="125" textAnchor="middle" fontWeight="bold" fontSize="14" fill="#1e40af">
+          <text
+            x="110"
+            y="125"
+            textAnchor="middle"
+            fontWeight="bold"
+            fontSize="16"
+            fill="var(--color-hint-ink)"
+          >
             {txt("Owner", "Inhaber", "Właściciel", lang)}
           </text>
-          <text x="110" y="150" textAnchor="middle" fontSize="12" fill="#1d4ed8">
+          <text x="110" y="150" textAnchor="middle" fontSize="15" fill="var(--color-hint-ink)">
             ★ {txt("Enjoys all profit", "Behält allen Gewinn", "Cieszy się całym zyskiem", lang)}
           </text>
-          <text x="110" y="175" textAnchor="middle" fontSize="12" fill="#b91c1c">
+          <text x="110" y="175" textAnchor="middle" fontSize="15" fill="var(--color-accent-shadow)">
             ⚠ {txt("Carries risk of loss", "Trägt Verlustrisiko", "Ponosi ryzyko straty", lang)}
           </text>
         </Pop>
       )}
-    </DiagramCanvas>
+    </Canvas>
   );
 }
