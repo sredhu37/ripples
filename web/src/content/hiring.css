@@ -1,19 +1,54 @@
-.hiring-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
+.hiring-toy {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto;
 }
-
-.hiring-controls {
+.hiring-toy-label {
+  fill: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+}
+.hiring-ledger {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 3px solid var(--color-ink);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+.hiring-line {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+}
+.hiring-result {
+  border-top: 2px solid var(--color-ink-muted);
+  padding-top: 8px;
+}
+.hiring-gain {
+  color: var(--color-teal-shadow);
+}
+.hiring-loss {
+  color: var(--color-accent-shadow);
+}
+.hiring-prompt {
+  padding: 10px 14px;
+  border: 2px solid var(--color-hint-border);
+  border-radius: 12px;
+  background: var(--color-sun-tint);
+  color: var(--color-hint-ink);
+  font-weight: 700;
+}
+.hiring-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-
-.hiring-widget-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 10px;
+@media (max-width: 420px) {
+  .hiring-buttons {
+    gap: 6px;
+  }
 }

@@ -1,70 +1,379 @@
-import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Bread, Person } from "../components/icons";
+import { Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import breadUrl from "../kit/objects/bread.svg";
+import coinUrl from "../kit/objects/coin.svg";
+import piggyUrl from "../kit/objects/piggy-bank.svg";
+
+const INK = "var(--color-ink)";
+const PAPER = "var(--color-surface)";
+const TEAL = "var(--color-teal)";
+const ACCENT = "var(--color-accent)";
+const SUN = "var(--color-sun)";
+const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
+const numberStyle = {
+  fill: INK,
+  fontFamily: "var(--font-heading)",
+  fontSize: 30,
+  fontWeight: 700,
+} as const;
+
+export function Loaf({
+  x,
+  y,
+  size = 56,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+}) {
+  return (
+    <image
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      href={breadUrl}
+      aria-hidden="true"
+    />
+  );
+}
+export function Coin({
+  x,
+  y,
+  size = 44,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+}) {
+  return (
+    <image
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      href={coinUrl}
+      aria-hidden="true"
+    />
+  );
+}
+export function Piggy({
+  x,
+  y,
+  size = 120,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+}) {
+  return (
+    <image
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      href={piggyUrl}
+      aria-hidden="true"
+    />
+  );
+}
+
+/** A flat sun, drawn for this lesson. */
+export function Sun({
+  x,
+  y,
+  size = 80,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+}) {
+  const s = size / 80;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
+      <g stroke={INK} strokeWidth="5" strokeLinecap="round">
+        <path d="M40 4 V14 M40 66 V76 M4 40 H14 M66 40 H76 M14 14 L21 21 M59 59 L66 66 M66 14 L59 21 M21 59 L14 66" />
+      </g>
+      <circle cx="40" cy="40" r="19" fill={SUN} stroke={INK} strokeWidth="5" />
+    </g>
+  );
+}
+
+/** A flat rain cloud, drawn for this lesson. */
+export function RainCloud({
+  x,
+  y,
+  size = 100,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+}) {
+  const s = size / 100;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
+      <path
+        d="M24 56 C8 56 6 34 22 30 C24 12 50 8 58 24 C72 14 90 26 84 42 C96 46 94 56 82 56 Z"
+        fill={PAPER}
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M30 68 L24 82 M52 68 L46 82 M74 68 L68 82"
+        stroke={TEAL}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/** Coins in rows of five, growing upwards from (x, y). */
+function CoinPile({ x, y, count }: { x: number; y: number; count: number }) {
+  return (
+    <g>
+      {Array.from({ length: count }, (_, i) => (
+        <Coin
+          key={i}
+          x={x + (i % 5) * 26}
+          y={y - Math.floor(i / 5) * 24}
+          size={32}
+        />
+      ))}
+    </g>
+  );
+}
 
 export function BeaAloneDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Bea pracuje sama w piekarni"
-      : lang === "de"
-        ? "Bea arbeitet allein in der Backstube"
-        : "Bea works alone in the bakery";
-  const loavesDay =
-    lang === "pl" ? "4 bochenki dziennie" : lang === "de" ? "4 Brote pro Tag" : "4 loaves per day";
-  const capacityTitle =
-    lang === "pl"
-      ? "Maksymalna wydajność"
-      : lang === "de"
-        ? "Volle Auslastung"
-        : "Working at Capacity";
-  const queueWaits =
-    lang === "pl"
-      ? "Zbyt wielu klientów czeka"
-      : lang === "de"
-        ? "Zu viele Kunden warten"
-        : "Too many customers wait";
-  const needsHelp =
-    lang === "pl"
-      ? "Bea potrzebuje pomocy!"
-      : lang === "de"
-        ? "Bea braucht Hilfe!"
-        : "Bea needs help!";
-
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={60}>
-        <Person {...CAST.Bea} size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Bea
-        </text>
+    <DiagramCanvas
+      label={alt(
+        "Bea bakes alone and a line of people waits.",
+        "Bea backt allein und eine Schlange wartet.",
+        "Bea piecze sama i kolejka czeka.",
+        lang,
+      )}
+    >
+      <Villager who="Bea" x={24} y={90} />
+      {step >= 2 && (
+        <>
+          <Pop x={190} y={104}>
+            <Loaf x={0} y={0} />
+            <Loaf x={62} y={0} />
+            <Loaf x={0} y={58} />
+            <Loaf x={62} y={58} />
+          </Pop>
+          <TermChip x={170} y={20} w={190}>
+            {alt(
+              "4 loaves a day",
+              "4 Brote am Tag",
+              "4 bochenki dziennie",
+              lang,
+            )}
+          </TermChip>
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Villager who="Sam" x={410} y={100} size={110} />
+          <Villager who="Pim" x={520} y={100} size={110} />
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function HireLeoDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={alt(
+        "Bea hires Leo and they bake eight loaves.",
+        "Bea stellt Leo ein und sie backen acht Brote.",
+        "Bea zatrudnia Leo i pieką osiem bochenków.",
+        lang,
+      )}
+    >
+      <Villager who="Bea" x={24} y={90} />
+      {step >= 2 && (
+        <TermChip x={24} y={20} w={150}>
+          {alt("hire", "einstellen", "zatrudnić", lang)}
+        </TermChip>
+      )}
+      {step >= 2 && <Villager who="Leo" x={170} y={90} />}
+      {step >= 3 && (
+        <Pop x={340} y={96}>
+          {[0, 1, 2, 3].map((i) => (
+            <Loaf key={`a${i}`} x={i * 56} y={0} size={52} />
+          ))}
+          {[0, 1, 2, 3].map((i) => (
+            <Loaf key={`b${i}`} x={i * 56} y={56} size={52} />
+          ))}
+        </Pop>
+      )}
+      {step >= 4 && (
+        <>
+          <TermChip x={400} y={20} w={220}>
+            {alt("wage: 5 coins", "Gehalt: 5 Münzen", "płaca: 5 monet", lang)}
+          </TermChip>
+          <Pop x={400} y={228}>
+            <CoinPile x={0} y={0} count={5} />
+          </Pop>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+/** One line of a day's sums: icon, sign and number. */
+function SumRow({
+  x,
+  y,
+  sign,
+  value,
+  color,
+  icon,
+}: {
+  x: number;
+  y: number;
+  sign: string;
+  value: number;
+  color: string;
+  icon: "coin" | "loaf";
+}) {
+  return (
+    <Pop x={x} y={y}>
+      {icon === "coin" ? (
+        <Coin x={0} y={-32} size={40} />
+      ) : (
+        <Loaf x={-4} y={-34} size={48} />
+      )}
+      <text x="64" y="0" style={{ ...numberStyle, fill: color }}>
+        {sign}
+        {value}
+      </text>
+    </Pop>
+  );
+}
+
+export function SunnyDayDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={alt(
+        "Sunny day: Bea sells eight loaves and keeps 11 coins.",
+        "Sonniger Tag: Bea verkauft acht Brote und behält 11 Münzen.",
+        "Słoneczny dzień: Bea sprzedaje osiem bochenków i zostaje jej 11 monet.",
+        lang,
+      )}
+    >
+      <Pop x={50} y={16}>
+        <Sun x={0} y={0} size={86} />
       </Pop>
-      <Pop x={220} y={65}>
-        <Bread x={0} y={0} size={70} />
-        <text x="35" y="85" textAnchor="middle" fill="#854d0e" fontSize="13" fontWeight="bold">
-          {loavesDay}
-        </text>
+      <Villager who="Bea" x={10} y={120} size={110} name="" />
+      <Villager who="Leo" x={120} y={120} size={110} name="" />
+      <Pop x={250} y={16}>
+        <rect
+          width="360"
+          height="248"
+          rx="22"
+          fill={PAPER}
+          stroke={INK}
+          strokeWidth="4"
+        />
       </Pop>
       {step >= 2 && (
-        <Pop x={380} y={60}>
+        <SumRow x={290} y={76} sign="+" value={32} color={TEAL} icon="coin" />
+      )}
+      {step >= 3 && (
+        <SumRow
+          x={290}
+          y={130}
+          sign="-"
+          value={16}
+          color={ACCENT}
+          icon="loaf"
+        />
+      )}
+      {step >= 3 && (
+        <SumRow x={290} y={180} sign="-" value={5} color={ACCENT} icon="coin" />
+      )}
+      {step >= 3 && (
+        <Pop x={290} y={238}>
+          <rect
+            x="-4"
+            y="-36"
+            width="290"
+            height="46"
+            rx="14"
+            fill="var(--color-sun-tint)"
+          />
+          <Coin x={4} y={-32} size={38} />
+          <text x="64" y="0" style={{ ...numberStyle, fill: TEAL }}>
+            = 11
+          </text>
+        </Pop>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function StormDayDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={alt(
+        "A storm keeps people home and Bea sells two loaves.",
+        "Ein Sturm hält alle zu Hause, Bea verkauft zwei Brote.",
+        "Burza trzyma wszystkich w domu, Bea sprzedaje dwa bochenki.",
+        lang,
+      )}
+    >
+      <Pop x={40} y={10}>
+        <RainCloud x={0} y={0} size={140} />
+      </Pop>
+      {step >= 2 && (
+        <Pop x={230} y={50}>
           <rect
             x="0"
-            y="0"
-            width="200"
+            y="44"
+            width="130"
             height="110"
             rx="12"
-            fill="#f8fafc"
-            stroke="#cbd5e1"
-            strokeWidth="2"
+            fill="var(--color-sun-tint)"
+            stroke={INK}
+            strokeWidth="4"
           />
-          <text x="100" y="35" textAnchor="middle" fill="#334155" fontSize={14} fontWeight="bold">
-            {capacityTitle}
-          </text>
-          <text x="100" y="65" textAnchor="middle" fill="#64748b" fontSize={12}>
-            {queueWaits}
-          </text>
-          <text x="100" y="90" textAnchor="middle" fill="#0284c7" fontSize={11} fontWeight="bold">
-            {needsHelp}
+          <path
+            d="M-8 48 L65 0 L138 48 Z"
+            fill={ACCENT}
+            stroke={INK}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="50"
+            y="90"
+            width="30"
+            height="64"
+            rx="4"
+            fill={TEAL}
+            stroke={INK}
+            strokeWidth="4"
+          />
+        </Pop>
+      )}
+      {step >= 3 && <Villager who="Bea" x={20} y={130} size={100} name="" />}
+      {step >= 3 && (
+        <Villager who="Leo" x={120} y={130} size={100} name="" mood="think" />
+      )}
+      {step >= 3 && (
+        <Pop x={430} y={100}>
+          <Loaf x={0} y={0} size={64} />
+          <Loaf x={76} y={0} size={64} />
+          <text x="0" y="110" style={numberStyle}>
+            {alt("2 loaves", "2 Brote", "2 bochenki", lang)}
           </text>
         </Pop>
       )}
@@ -72,512 +381,89 @@ export function BeaAloneDiagram({ lang, step }: DiagramProps) {
   );
 }
 
-export function BeaHiresLeoDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl" ? "Bea zatrudnia Leo" : lang === "de" ? "Bea stellt Leo ein" : "Bea hires Leo";
-  const hiresTitle =
-    lang === "pl"
-      ? "Bea postanawia zatrudnić"
-      : lang === "de"
-        ? "Bea stellt Leo ein"
-        : "Bea decides to hire";
-  const newCapacity =
-    lang === "pl"
-      ? "Wydajność: 8 bochenków dziennie"
-      : lang === "de"
-        ? "Kapazität: 8 Brote täglich"
-        : "Capacity: 8 loaves daily";
-  const guaranteedWage =
-    lang === "pl"
-      ? "Gwarantowana płaca: 5 monet"
-      : lang === "de"
-        ? "Festes Gehalt: 5 Münzen"
-        : "Guaranteed Wage: 5 coins";
-
+export function RiskDiagram({ lang, step }: DiagramProps) {
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={60}>
-        <Person {...CAST.Bea} mood="happy" size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Bea
-        </text>
-      </Pop>
-      <Pop x={450} y={60}>
-        <Person {...CAST.Leo} mood="happy" size={110} />
-        <text className="diagram-name" x={55} y={140} textAnchor="middle">
-          Leo
-        </text>
-      </Pop>
+    <DiagramCanvas
+      label={alt(
+        "The stormy day ends with 1 coin less.",
+        "Der Sturmtag endet mit 1 Münze weniger.",
+        "Burzowy dzień kończy się stratą 1 monety.",
+        lang,
+      )}
+    >
+      <Villager who="Leo" x={24} y={90} />
       {step >= 2 && (
-        <Pop x={200} y={55}>
+        <>
+          <Arrow from={[168, 150]} to={[290, 150]} color={INK} />
+          <Pop x={314} y={112}>
+            <CoinPile x={0} y={30} count={5} />
+            <text x="0" y="86" style={numberStyle}>
+              {alt("wage: 5", "Gehalt: 5", "płaca: 5", lang)}
+            </text>
+          </Pop>
+        </>
+      )}
+      {step >= 3 && (
+        <Pop x={480} y={74}>
           <rect
-            x="0"
-            y="0"
-            width="220"
-            height="130"
-            rx="12"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
+            width="136"
+            height="150"
+            rx="20"
+            fill="var(--color-accent-tint)"
+            stroke={INK}
+            strokeWidth="4"
           />
-          <text x="110" y="35" textAnchor="middle" fill="#15803d" fontSize={14} fontWeight="bold">
-            {hiresTitle}
+          <text
+            x="68"
+            y="78"
+            textAnchor="middle"
+            style={{ ...numberStyle, fill: ACCENT, fontSize: 52 }}
+          >
+            -1
           </text>
-          <text x="110" y="65" textAnchor="middle" fill="#166534" fontSize={12}>
-            {newCapacity}
-          </text>
-          <rect x="25" y="80" width="170" height="30" rx="6" fill="#ffffff" />
-          <text x="110" y="100" textAnchor="middle" fill="#15803d" fontSize={12} fontWeight="bold">
-            {guaranteedWage}
-          </text>
+          <Coin x={48} y={92} size={42} />
         </Pop>
+      )}
+      {step >= 4 && (
+        <TermChip x={470} y={12} w={150}>
+          {alt("risk", "Risiko", "ryzyko", lang)}
+        </TermChip>
       )}
     </DiagramCanvas>
   );
 }
 
-export function SunnyDayBusyDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Słoneczny dzień: duża sprzedaż i zysk"
-      : lang === "de"
-        ? "Sonniger Tag: Viele Verkäufe und Gewinn"
-        : "Sunny day: big sales and profit";
-  const sunnyMorning =
-    lang === "pl"
-      ? "Słoneczny poranek (8 bochenków)"
-      : lang === "de"
-        ? "Sonniger Morgen (8 Brote)"
-        : "Sunny Morning (8 Loaves)";
-  const allSold =
-    lang === "pl"
-      ? "Wszystkie 8 bochenków sprzedane!"
-      : lang === "de"
-        ? "Alle 8 Brote verkauft!"
-        : "All 8 loaves sold!";
-  const ledgerTitle =
-    lang === "pl"
-      ? "Księga w słoneczny dzień"
-      : lang === "de"
-        ? "Kasse am Sonnentag"
-        : "Sunny Day Ledger";
-  const coinsLabel = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "coins";
-  const salesLine =
-    lang === "pl"
-      ? `Sprzedaż: +32 ${coinsLabel}`
-      : lang === "de"
-        ? `Umsatz: +32 ${coinsLabel}`
-        : `Sales: +32 ${coinsLabel}`;
-  const costsLine =
-    lang === "pl"
-      ? `Mąka, drewno: -16 ${coinsLabel}`
-      : lang === "de"
-        ? `Mehl & Holz: -16 ${coinsLabel}`
-        : `Flour & wood: -16 ${coinsLabel}`;
-  const wageLine =
-    lang === "pl"
-      ? `Płaca Leo: -5 ${coinsLabel}`
-      : lang === "de"
-        ? `Leos Gehalt: -5 ${coinsLabel}`
-        : `Leo's wage: -5 ${coinsLabel}`;
-  const profitLine =
-    lang === "pl"
-      ? `Zysk netto: +11 ${coinsLabel}!`
-      : lang === "de"
-        ? `Reingewinn: +11 ${coinsLabel}!`
-        : `Net profit: +11 ${coinsLabel}!`;
-  const wagePaidEasy =
-    lang === "pl"
-      ? "Płaca Leo łatwo pokryta!"
-      : lang === "de"
-        ? "Leos Lohn locker gedeckt!"
-        : "Leo's wage easily paid!";
-
+export function ReserveDiagram({ lang, step }: DiagramProps) {
   return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="230"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="115" y="30" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-          {sunnyMorning}
-        </text>
-        <g transform="translate(25, 45)">
-          <Person {...CAST.Bea} size={70} x={10} y={0} />
-          <Person {...CAST.Leo} size={70} x={90} y={0} />
-        </g>
-        <text x="115" y="145" textAnchor="middle" fill="#15803d" fontSize={12} fontWeight="bold">
-          {allSold}
-        </text>
-      </Pop>
-      <Pop x={320} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="270"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="135" y="30" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-          {ledgerTitle}
-        </text>
-        <text x="30" y="65" fill="#1e40af" fontSize={12}>
-          {salesLine}
-        </text>
-        <text x="30" y="90" fill="#991b1b" fontSize={12}>
-          {costsLine}
-        </text>
-        <text x="30" y="115" fill="#991b1b" fontSize={12}>
-          {wageLine}
-        </text>
-        <text x="30" y="145" fill="#15803d" fontSize={13} fontWeight="bold">
-          {profitLine}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={230} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="180"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="90" y="25" textAnchor="middle" fill="#15803d" fontSize={12} fontWeight="bold">
-            {wagePaidEasy}
-          </text>
-        </Pop>
+    <DiagramCanvas
+      label={alt(
+        "Bea saves coins in a piggy bank to pay Leo later.",
+        "Bea spart Münzen im Sparschwein, um Leo später zu bezahlen.",
+        "Bea odkłada monety do skarbonki, żeby zapłacić Leo.",
+        lang,
       )}
-    </DiagramCanvas>
-  );
-}
-
-export function StormyDayQuietDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Burzowy dzień: deszcz i puste uliczki"
-      : lang === "de"
-        ? "Stürmischer Tag: Regen und leere Straßen"
-        : "Stormy day: rain and quiet square";
-  const rainTitle =
-    lang === "pl"
-      ? "Ulewny deszcz i wiatr"
-      : lang === "de"
-        ? "Starker Regen und Wind"
-        : "Heavy Rain & Wind";
-  const onlyTwoSold =
-    lang === "pl"
-      ? "Sprzedano tylko 2 bochenki"
-      : lang === "de"
-        ? "Nur 2 Brote verkauft"
-        : "Only 2 loaves sold";
-  const ledgerTitle =
-    lang === "pl"
-      ? "Księga w deszczowy dzień"
-      : lang === "de"
-        ? "Kasse am Regentag"
-        : "Stormy Day Ledger";
-  const coinsLabel = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "coins";
-  const salesLine =
-    lang === "pl"
-      ? `Sprzedaż: +8 ${coinsLabel}`
-      : lang === "de"
-        ? `Umsatz: +8 ${coinsLabel}`
-        : `Sales: +8 ${coinsLabel}`;
-  const costsLine =
-    lang === "pl"
-      ? `Mąka, drewno: -4 ${coinsLabel}`
-      : lang === "de"
-        ? `Mehl & Holz: -4 ${coinsLabel}`
-        : `Flour & wood: -4 ${coinsLabel}`;
-  const wageLine =
-    lang === "pl"
-      ? `Płaca Leo: -5 ${coinsLabel}`
-      : lang === "de"
-        ? `Leos Gehalt: -5 ${coinsLabel}`
-        : `Leo's wage: -5 ${coinsLabel}`;
-  const lossLine =
-    lang === "pl" ? `Strata: -1 moneta` : lang === "de" ? `Verlust: -1 Münze` : `Net loss: -1 coin`;
-  const wageNotCovered =
-    lang === "pl" ? "Płaca nie pokryta" : lang === "de" ? "Lohn nicht gedeckt" : "Wage not covered";
-
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={50} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="240"
-          height="160"
-          rx="14"
-          fill="#f8fafc"
-          stroke="#94a3b8"
-          strokeWidth="2"
-        />
-        <text x="120" y="30" textAnchor="middle" fill="#334155" fontSize={14} fontWeight="bold">
-          {rainTitle}
-        </text>
-        <g transform="translate(30, 45)">
-          <Person {...CAST.Bea} mood="think" size={70} x={10} y={0} />
-          <Person {...CAST.Leo} size={70} x={90} y={0} />
-        </g>
-        <text x="120" y="145" textAnchor="middle" fill="#dc2626" fontSize={12} fontWeight="bold">
-          {onlyTwoSold}
-        </text>
-      </Pop>
-      <Pop x={330} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="260"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="130" y="30" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-          {ledgerTitle}
-        </text>
-        <text x="25" y="65" fill="#1e40af" fontSize={12}>
-          {salesLine}
-        </text>
-        <text x="25" y="90" fill="#991b1b" fontSize={12}>
-          {costsLine}
-        </text>
-        <text x="25" y="115" fill="#991b1b" fontSize={12}>
-          {wageLine}
-        </text>
-        <text x="25" y="145" fill="#dc2626" fontSize={13} fontWeight="bold">
-          {lossLine}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={230} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="180"
-            height="40"
-            rx="8"
-            fill="#fee2e2"
-            stroke="#ef4444"
-            strokeWidth="2"
-          />
-          <text x="90" y="25" textAnchor="middle" fill="#b91c1c" fontSize={12} fontWeight="bold">
-            {wageNotCovered}
-          </text>
-        </Pop>
+    >
+      <Villager who="Bea" x={24} y={90} />
+      {step >= 1 && (
+        <>
+          <Pop x={180} y={70}>
+            <Sun x={0} y={0} size={60} />
+          </Pop>
+          <Arrow from={[196, 170]} to={[290, 170]} color={INK} />
+          <Coin x={226} y={186} size={36} />
+          <Piggy x={300} y={100} size={150} />
+        </>
       )}
-    </DiagramCanvas>
-  );
-}
-
-export function RiskAndWageDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Gwarantowana płaca to ryzyko przedsiębiorcy"
-      : lang === "de"
-        ? "Fester Lohn bedeutet unternehmerisches Risiko"
-        : "Guaranteed wage is business risk";
-  const workedFull =
-    lang === "pl"
-      ? "Leo przepracował całą zmianę"
-      : lang === "de"
-        ? "Leo hat voll gearbeitet"
-        : "Leo worked all day";
-  const mustPay =
-    lang === "pl"
-      ? "Płaca musi zostać wypłacona!"
-      : lang === "de"
-        ? "Gehalt muss gezahlt werden!"
-        : "Wage must be paid!";
-  const workerPaidTime =
-    lang === "pl"
-      ? "Płaca za czas pracy,"
-      : lang === "de"
-        ? "Lohn für die Zeit,"
-        : "Pay is for time,";
-  const notForTraffic =
-    lang === "pl"
-      ? "nie za ruch klientów."
-      : lang === "de"
-        ? "nicht nach Kundenandrang."
-        : "not for shop sales.";
-  const riskTitle =
-    lang === "pl"
-      ? "To jest ryzyko gospodarcze."
-      : lang === "de"
-        ? "Das ist das Geschäftsrisiko."
-        : "This is business risk.";
-  const relyOnWage =
-    lang === "pl"
-      ? "Pracownicy liczą na pensję"
-      : lang === "de"
-        ? "Arbeiter brauchen ihren Lohn"
-        : "Workers need their wage";
-
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={60} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="240"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <Person {...CAST.Leo} mood="happy" x={75} y={10} size={90} />
-        <text className="diagram-name" x={120} y={115} textAnchor="middle">
-          Leo
-        </text>
-        <rect x="25" y="125" width="190" height="25" rx="5" fill="#dcfce7" />
-        <text x="120" y="142" textAnchor="middle" fill="#15803d" fontSize={11} fontWeight="bold">
-          {workedFull}
-        </text>
-      </Pop>
-      <Pop x={340} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="240"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <rect
-          x="20"
-          y="20"
-          width="200"
-          height="40"
-          rx="8"
-          fill="#fef3c7"
-          stroke="#f59e0b"
-          strokeWidth="2"
-        />
-        <text x="120" y="45" textAnchor="middle" fill="#b45309" fontSize={13} fontWeight="bold">
-          {mustPay}
-        </text>
-        <text x="120" y="90" textAnchor="middle" fill="#475569" fontSize={12}>
-          {workerPaidTime}
-        </text>
-        <text x="120" y="115" textAnchor="middle" fill="#475569" fontSize={12}>
-          {notForTraffic}
-        </text>
-        <text x="120" y="145" textAnchor="middle" fill="#dc2626" fontSize={12} fontWeight="bold">
-          {riskTitle}
-        </text>
-      </Pop>
       {step >= 2 && (
-        <Pop x={230} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="180"
-            height="40"
-            rx="8"
-            fill="#e0f2fe"
-            stroke="#0284c7"
-            strokeWidth="2"
-          />
-          <text x="90" y="25" textAnchor="middle" fill="#0369a1" fontSize={12} fontWeight="bold">
-            {relyOnWage}
-          </text>
-        </Pop>
+        <TermChip x={290} y={16} w={170}>
+          {alt("reserve", "Rücklage", "rezerwa", lang)}
+        </TermChip>
       )}
-    </DiagramCanvas>
-  );
-}
-
-export function EmergencyReserveDiagram({ lang, step }: DiagramProps) {
-  const label =
-    lang === "pl"
-      ? "Bea trzyma słoik z rezerwą awaryjną"
-      : lang === "de"
-        ? "Bea hat ein Notfall-Münzglas"
-        : "Bea keeps an emergency reserve jar";
-  const jarTitle =
-    lang === "pl"
-      ? "Słoik z rezerwą awaryjną"
-      : lang === "de"
-        ? "Das Notfall-Sparschwein"
-        : "The Emergency Reserve Jar";
-  const sunnyRule =
-    lang === "pl"
-      ? "Słoneczny dzień: odkładaj monety"
-      : lang === "de"
-        ? "Sonniger Tag: Münzen sparen"
-        : "Sunny day: save coins";
-  const stormyRule =
-    lang === "pl"
-      ? "Burzowy dzień: użyj rezerwy"
-      : lang === "de"
-        ? "Regentag: Rücklage nutzen"
-        : "Stormy day: use reserve";
-  const badge =
-    lang === "pl"
-      ? "Rezerwy chronią firmę!"
-      : lang === "de"
-        ? "Rücklagen schützen das Geschäft!"
-        : "Reserves protect the business!";
-
-  return (
-    <DiagramCanvas label={label}>
-      <Pop x={80} y={50}>
-        <rect
-          x="0"
-          y="0"
-          width="480"
-          height="160"
-          rx="14"
-          fill="#ffffff"
-          stroke="#cbd5e1"
-          strokeWidth="3"
-        />
-        <text x="240" y="40" textAnchor="middle" fill="#23383f" fontSize={16} fontWeight="bold">
-          {jarTitle}
-        </text>
-        <text x="240" y="80" textAnchor="middle" fill="#475569" fontSize={14}>
-          {sunnyRule}
-        </text>
-        <text x="240" y="120" textAnchor="middle" fill="#475569" fontSize={14}>
-          {stormyRule}
-        </text>
-      </Pop>
-      {step >= 2 && (
-        <Pop x={200} y={180}>
-          <rect
-            x="0"
-            y="0"
-            width="240"
-            height="40"
-            rx="8"
-            fill="#dcfce7"
-            stroke="#16a34a"
-            strokeWidth="2"
-          />
-          <text x="120" y="25" textAnchor="middle" fill="#15803d" fontSize={13} fontWeight="bold">
-            {badge}
-          </text>
-        </Pop>
+      {step >= 3 && (
+        <>
+          <Arrow from={[456, 170]} to={[508, 170]} color={INK} />
+          <Villager who="Leo" x={510} y={90} size={110} />
+        </>
       )}
     </DiagramCanvas>
   );

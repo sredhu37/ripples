@@ -28,3 +28,11 @@ describe("hiring calculations", () => {
     expect(stormyHired.profit).toBe(-1); // 1 coin loss paid from reserves
   });
 });
+
+describe("hiring reserve", () => {
+  it("needs one coin from the piggy bank on a stormy day, none on a sunny day", async () => {
+    const { reserveNeeded } = await import("./hiring.toy");
+    expect(reserveNeeded("stormy")).toBe(1);
+    expect(reserveNeeded("sunny")).toBe(0);
+  });
+});
