@@ -1,0 +1,48 @@
+.cap-price {
+  font:
+    700 22px ui-rounded,
+    "SF Pro Rounded",
+    "Nunito",
+    system-ui,
+    sans-serif;
+  fill: var(--color-ink);
+}
+
+.cap-river {
+  transition: fill 0.5s ease;
+}
+
+.cap-toy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.cap-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cap-controls .slider {
+  flex: 1 1 240px;
+}
+
+.cap-status {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.cap-prompt {
+  margin: 0;
+  padding: 10px 14px;
+  text-align: center;
+  background: var(--color-sun-tint);
+  border-radius: var(--radius-tag);
+  color: var(--color-ink);
+}

@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  MughalPavilionDiagram,
-  AkbarThroneDiagram,
-  IbadatKhanaDiagram,
-  GrandTrunkRoadDiagram,
-  CulturalSynthesisDiagram,
+  AkbarDiagram,
+  FairRulerDiagram,
+  HouseOfWisdomDiagram,
+  MixDiagram,
+  RealmDiagram,
+  RoadDiagram,
 } from "./mughals.diagrams";
 import { MughalsToy } from "./mughals.toy";
 
@@ -16,231 +17,256 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <MughalsToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <MughalsToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "mughals",
+  takeaway: T(
+    "Akbar listened to wise people of many faiths. When people listen to each other, they can make new and beautiful things.",
+    "Akbar hörte Gelehrten vieler Glaubensrichtungen zu. Wenn Menschen einander zuhören, können sie Neues und Schönes schaffen.",
+    "Akbar słuchał mądrych ludzi różnych wyznań. Gdy ludzie słuchają się nawzajem, mogą tworzyć nowe i piękne rzeczy.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In the sixteenth century, the Mughal dynasty built a vast, flourishing realm in South Asia.",
-          "Im sechzehnten Jahrhundert errichtete die Mogul-Dynastie ein grosses, blühendes Reich in Südasien.",
-          "W szesnastym wieku dynastia Mogołów zbudowała rozległe i kwitnące państwo w Azji Południowej.",
+          "In the sixteenth century, the Mughal family built a big realm in South Asia.",
+          "Im sechzehnten Jahrhundert baute die Mogul-Familie ein großes Reich in Südasien.",
+          "W szesnastym wieku rodzina Mogołów zbudowała wielkie państwo w Azji Południowej.",
         ),
         T(
-          "It united mountains, fertile river valleys, and coastal ports into one grand *empire*.",
-          "Es vereinte Gebirge, fruchtbare Flusstäler und Küstenhäfen zu einem großen *Großreich*.",
-          "Połączyło góry, żyzne doliny rzeczne i porty morskie w jedno potężne *imperium*.",
+          "A realm with many lands and one ruler is called an *empire*.",
+          "Ein Reich mit vielen Ländern und einem Herrscher heißt *Großreich*.",
+          "Państwo z wieloma krajami i jednym władcą to *imperium*.",
         ),
         T(
-          "Artisans carved red sandstone palaces and wove the finest cotton textiles in the world.",
-          "Handwerker meißelten Paläste aus rotem Sandstein und woben die feinsten Baumwollstoffe der Welt.",
-          "Rzemieślnicy wznosili pałace z czerwonego piaskowca i tkali najdelikatniejsze tkaniny bawełniane na świecie.",
+          "It joined mountains, river valleys and ports by the sea.",
+          "Es verband Berge, Flusstäler und Häfen am Meer.",
+          "Łączyło góry, doliny rzek i porty nad morzem.",
         ),
         T(
-          "Yet the greatest challenge was bringing peace to a land of many diverse cultures.",
-          "Doch die größte Aufgabe bestand darin, vielen unterschiedlichen Kulturen Frieden zu schenken.",
-          "Jednak największym wyzwaniem było zapewnienie pokoju i jedności w kraju wielu różnorodnych kultur.",
+          "Craftspeople carved red sandstone palaces and wove very fine cotton cloth.",
+          "Handwerker meißelten Paläste aus rotem Sandstein und woben feinen Baumwollstoff.",
+          "Rzemieślnicy rzeźbili pałace z czerwonego piaskowca i tkali bardzo cienką bawełnę.",
         ),
       ],
-      MughalPavilionDiagram,
+      RealmDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Emperor Akbar realized that no realm could thrive through force or military conquest alone.",
-          "Kaiser Akbar erkannte, dass kein Reich allein durch militärische Gewalt blühen kann.",
-          "Cesarz Akbar zrozumiał, że żadne państwo nie może trwale rozkwitać wyłącznie dzięki sile oręża.",
+          "Emperor Akbar ruled this empire.",
+          "Kaiser Akbar herrschte über dieses Großreich.",
+          "Cesarz Akbar rządził tym imperium.",
         ),
         T(
-          "He understood that lasting stability required wise laws, fair taxation, and honest governance.",
-          "Er verstand: Dauerhafte Stabilität braucht gerechte Gesetze, faire Steuern und kluge Verwaltung.",
-          "Wiedział, że trwały spokój wymaga mądrych praw, sprawiedliwych podatków i uczciwej administracji.",
+          "He knew that force alone cannot keep a realm strong.",
+          "Er wusste: Gewalt allein hält ein Reich nicht stark.",
+          "Wiedział, że sama siła nie utrzyma państwa w mocy.",
         ),
         T(
-          "Akbar abolished special taxes on pilgrims and welcomed capable advisors from every background.",
-          "Akbar schaffte Sondersteuern für Pilger ab und begrüßte fähige Berater aller Herkünfte.",
-          "Akbar zniósł obciążające podatki od pielgrzymów i zaprosił do rady zdolnych doradców każdego pochodzenia.",
-        ),
-        T(
-          "He believed that truth is like a bright diamond with many shining facets.",
-          "Er glaubte daran, dass die Wahrheit wie ein funkelnder Diamant mit vielen Facetten ist.",
-          "Wierzył, że prawda jest jak lśniący diament posiadający wiele promiennych ścianek.",
+          "A strong realm needs fair laws, fair taxes and honest helpers.",
+          "Ein starkes Reich braucht gerechte Gesetze, faire Steuern und ehrliche Helfer.",
+          "Silne państwo potrzebuje sprawiedliwych praw, słusznych podatków i rzetelnych pomocników.",
         ),
       ],
-      AkbarThroneDiagram,
+      AkbarDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Akbar ended a special tax on pilgrims, people who travel to holy places.",
+          "Akbar schaffte eine Sondersteuer für Pilger ab, Menschen, die zu heiligen Orten reisen.",
+          "Akbar zniósł specjalny podatek dla pielgrzymów, czyli ludzi, którzy wędrują do świętych miejsc.",
+        ),
+        T(
+          "He welcomed clever advisors from every background.",
+          "Er begrüßte kluge Berater ganz verschiedener Herkunft.",
+          "Zaprosił do rady mądrych doradców z różnych środowisk.",
+        ),
+        T(
+          "He believed truth is like a diamond with many shining sides.",
+          "Er glaubte: Die Wahrheit ist wie ein Diamant mit vielen glänzenden Seiten.",
+          "Wierzył, że prawda jest jak diament o wielu lśniących ściankach.",
+        ),
+      ],
+      FairRulerDiagram,
     ),
     animatedBeat(
       [
         T(
           "In Fatehpur Sikri, Akbar built the *Ibadat Khana*, the House of Wisdom.",
-          "In der Residenzstadt Fatehpur Sikri baute Akbar das *Ibadat Khana*, das Haus der Weisheit.",
-          "W stolicy Fatehpur Sikri Akbar wzniósł *Ibadat Chana*, czyli Dom Mądrości.",
+          "In Fatehpur Sikri baute Akbar das *Ibadat Khana*, das Haus der Weisheit.",
+          "W Fatehpur Sikri Akbar wzniósł *Ibadat Chana*, czyli Dom Mądrości.",
         ),
         T(
-          "He invited scholars of Hinduism, Islam, Christianity, Jainism, and Zoroastrianism to meet.",
-          "Er lud Gelehrte des Hinduismus, Islam, Christentums, Jainismus und Zoroastrismus ein.",
-          "Zaprosił mędrców hinduizmu, islamu, chrześcijaństwa, dżinizmu i zaratusztrianizmu na wspólne spotkania.",
+          "He invited scholars of Hinduism, Islam, Christianity, Jainism and Zoroastrianism to meet.",
+          "Er lud Gelehrte des Hinduismus, des Islam, des Christentums, des Jainismus und des Zoroastrismus ein.",
+          "Zaprosił mędrców hinduizmu, islamu, chrześcijaństwa, dżinizmu i zaratusztrianizmu na spotkania.",
         ),
         T(
-          "Every Thursday night, they gathered around the council table to discuss justice and ethics.",
-          "Jeden Donnerstagabend versammelten sie sich am Beratungstisch, um über Gerechtigkeit und Ethik zu sprechen.",
-          "W każdy czwartkowy wieczór zasiadali przy okrągłym stole rady, by rozmawiać o sprawiedliwości i etyce.",
+          "Every Thursday evening, they talked about justice and what is right.",
+          "Jeden Donnerstagabend sprachen sie am Tisch über Gerechtigkeit und darüber, was richtig ist.",
+          "W każdy czwartkowy wieczór rozmawiali przy stole o sprawiedliwości i o tym, co jest dobre.",
         ),
         T(
-          "This practice of *tolerance* allowed people of differing faiths to live together in mutual respect.",
-          "Diese gelebte *Toleranz* ermöglichte es Menschen unterschiedlichen Glaubens, in gegenseitigem Respekt zu leben.",
-          "Ta praktyka *tolerancji* pozwalała ludziom różnych wyznań i tradycji żyć obok siebie w szacunku.",
+          "Respecting people who believe different things is called *tolerance*.",
+          "Menschen zu achten, die anders glauben, heißt *Toleranz*.",
+          "Szanowanie ludzi, którzy wierzą inaczej, to *tolerancja*.",
         ),
       ],
-      IbadatKhanaDiagram,
+      HouseOfWisdomDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Across the empire, builders paved the Grand Trunk Road, stretching thousands of kilometers.",
-          "Quer durch das Reich wurde die Grand Trunk Road ausgebaut, die tausende Kilometer umspannte.",
-          "W poprzek całego imperium rozbudowano trakt Grand Trunk Road, ciągnący się tysiące kilometrów.",
+          "Builders improved the Grand Trunk Road. It ran for thousands of kilometers.",
+          "Bauleute bauten die Grand Trunk Road aus. Sie war tausende Kilometer lang.",
+          "Budowniczowie rozbudowali trakt Grand Trunk Road. Miał tysiące kilometrów długości.",
         ),
         T(
-          "Shaded rest stops, freshwater wells, and horse messengers connected distant trading hubs.",
-          "Schattige Rasthäuser, Brunnen und berittene Boten verbanden weit entfernte Handelsplätze.",
-          "Zacienione karawanseraje, studnie ze słodką wodą i konni posłańcy połączyli odległe targowiska.",
+          "Along it stood shady rest houses and wells. Horse messengers rode between towns.",
+          "Entlang der Straße standen schattige Rasthäuser und Brunnen. Berittene Boten ritten zwischen den Städten.",
+          "Wzdłuż drogi stały zacienione zajazdy i studnie. Konni posłańcy jeździli między miastami.",
         ),
         T(
-          "Merchants carried spices, tea, indigo, and silk safely without fear of highway bandits.",
-          "Kaufleute transportierten Gewürze, Tee, Indigo und Seide sicher und ohne Furcht vor Räubern.",
-          "Kupcy przewozili przyprawy, herbatę, indygo i jedwab bez lęku przed rozbójnikami na traktach.",
+          "Merchants carried spices, tea, indigo and silk without fear of bandits.",
+          "Kaufleute transportierten Gewürze, Tee, Indigo und Seide ohne Angst vor Räubern.",
+          "Kupcy wozili przyprawy, herbatę, indygo i jedwab bez strachu przed rozbójnikami.",
         ),
         T(
-          "South Asia produced nearly a quarter of all goods manufactured on Earth.",
-          "Südasien stellte damals fast ein Viertel aller auf der Erde gefertigten Güter her.",
-          "Ówczesna Azja Południowa wytwarzała blisko jedną czwartą wszystkich dóbr produkowanych na Ziemi.",
+          "South Asia made nearly a quarter of all goods on Earth.",
+          "Südasien stellte damals fast ein Viertel aller Waren der Erde her.",
+          "Azja Południowa wytwarzała wtedy prawie jedną czwartą wszystkich towarów na Ziemi.",
         ),
       ],
-      GrandTrunkRoadDiagram,
+      RoadDiagram,
     ),
     animatedBeat(
       [
         T(
-          "This great era created a lasting cultural *synthesis* between Persian, Indian, and Central Asian ideas.",
-          "Diese Ära schuf eine dauerhafte kulturelle *Verschmelzung* persischer, indischer und asiatischer Ideen.",
-          "Ta epoka przyniosła trwałą kulturową *syntezę* tradycji perskich, indyjskich i środkowoazjatyckich.",
+          "Persian, Indian and Central Asian ideas mixed together in new ways.",
+          "Persische, indische und zentralasiatische Ideen vermischten sich auf neue Weise.",
+          "Perskie, indyjskie i środkowoazjatyckie pomysły mieszały się na nowe sposoby.",
         ),
         T(
-          "It blossomed in breathtaking wonders like the Taj Mahal and royal astronomical observatories.",
-          "Sie blühte in atemberaubenden Wunderwerken wie dem Taj Mahal und Sternwarten auf.",
-          "Zaowocowała cudami architektury, takimi jak Tadź Mahal czy królewskie obserwatoria astronomiczne.",
+          "Mixing ideas into something new is called *synthesis*.",
+          "Wenn aus gemischten Ideen etwas Neues wird, heißt das *Verschmelzung*.",
+          "Mieszanie pomysłów w coś nowego to *synteza*.",
         ),
         T(
-          "Poets, musicians, and painters exchanged styles, creating new musical ragas and miniature paintings.",
-          "Dichter, Musiker und Maler tauschten Stile aus und schufen neue Ragas und Miniaturgemälde.",
-          "Poeci, muzycy i malarze wymieniali się doświadczeniami, tworząc nowe melodie i subtelne miniatury.",
+          "You can see it in the Taj Mahal.",
+          "Du kannst es am Taj Mahal sehen.",
+          "Widać to w Tadż Mahal.",
         ),
         T(
-          "History shows that societies flourish when they open their doors and listen to each other.",
-          "Die Geschichte lehrt uns: Gesellschaften blühen auf, wenn sie ihre Türen öffnen und einander zuhören.",
-          "Historia uczy nas, że społeczeństwa rozkwitają, gdy otwierają drzwi i z uwagą słuchają się nawzajem.",
+          "Poets, musicians and painters shared styles. They made new songs and tiny paintings.",
+          "Dichter, Musiker und Maler tauschten Stile aus. Es entstanden neue Lieder und kleine Gemälde.",
+          "Poeci, muzycy i malarze wymieniali się stylami. Powstały nowe melodie i miniatury.",
+        ),
+        T(
+          "Societies flourish when they open their doors and listen to each other.",
+          "Gesellschaften blühen auf, wenn sie ihre Türen öffnen und einander zuhören.",
+          "Społeczeństwa rozkwitają, gdy otwierają drzwi i słuchają się nawzajem.",
         ),
       ],
-      CulturalSynthesisDiagram,
+      MixDiagram,
     ),
   ],
   toyIntro: T(
-    "Invite scholars of philosophy, astronomy, farming, and trade to the council table to build harmony.",
-    "Lade Gelehrte für Philosophie, Astronomie, Landbau und Handel an den Tisch ein, um Harmonie zu stiften.",
-    "Zaproś mędrców filozofii, astronomii, rolnictwa i handlu do stołu rady, by zbudować imperialną harmonię.",
+    "Invite four wise people to the council table. Then choose how Akbar leads.",
+    "Lade vier Gelehrte an den Beratungstisch ein. Wähle dann, wie Akbar führt.",
+    "Zaproś czworo mędrców do stołu rady. Potem wybierz, jak rządzi Akbar.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why did Emperor Akbar build the Ibadat Khana council table?",
-        "Warum baute Kaiser Akbar den Beratungstisch im Ibadat Khana?",
-        "Dlaczego cesarz Akbar zbudował stół obrad w Domu Mądrości (Ibadat Chana)?",
+        "Why did Akbar build the Ibadat Khana?",
+        "Warum baute Akbar das Ibadat Khana?",
+        "Dlaczego Akbar zbudował Ibadat Chana?",
       ),
       options: [
         {
           text: T(
-            "To invite scholars of diverse traditions to discuss ethics, justice, and shared wisdom",
-            "Um Gelehrte verschiedener Traditionen einzuladen und über Ethik, Recht und Weisheit zu sprechen",
-            "Aby zaprosić myślicieli różnych kultur do rozmowy o etyce, sprawiedliwości i wspólnej mądrości",
+            "To challenge neighboring kings to arm wrestling",
+            "Um Nachbarkönige zum Armdrücken herauszufordern",
+            "Żeby wyzywać sąsiednich królów na siłowanie na rękę",
+          ),
+        },
+        {
+          text: T(
+            "To invite wise people of many faiths to talk together",
+            "Um kluge Menschen vieler Glaubensrichtungen zum Gespräch einzuladen",
+            "Żeby zaprosić mądrych ludzi różnych wyznań do rozmowy",
           ),
           correct: true,
         },
         {
           text: T(
-            "To challenge neighboring kings to arm-wrestling contests",
-            "Um Nachbarkönige zum Armdrücken herauszufordern",
-            "Aby wyzywać sąsiednich władców na pojedynki w siłowaniu na rękę",
-          ),
-        },
-        {
-          text: T(
-            "To count how many gold coins could fit into a teapot",
+            "To count how many gold coins fit in a teapot",
             "Um zu zählen, wie viele Goldmünzen in eine Teekanne passen",
-            "Aby sprawdzić, ile złotych monet zmieści się w glinianym dzbanku do herbaty",
+            "Żeby policzyć, ile złotych monet zmieści się w dzbanku",
           ),
         },
       ],
       hint: T(
-        "Akbar sought truth and understanding across different philosophies and traditions.",
-        "Akbar suchte nach Wahrheit und Verständnis zwischen verschiedenen Traditionen.",
-        "Akbar poszukiwał prawdy i wzajemnego zrozumienia ponad granicami wyznań i kultur.",
+        "Akbar wanted to learn from people with different beliefs.",
+        "Akbar wollte von Menschen mit anderen Überzeugungen lernen.",
+        "Akbar chciał uczyć się od ludzi o innych przekonaniach.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What does the term 'cultural synthesis' mean?",
-        "Was bedeutet der Begriff 'kulturelle Verschmelzung'?",
-        "Co oznacza pojęcie 'synteza kulturowa'?",
+        "What does cultural synthesis mean?",
+        "Was bedeutet kulturelle Verschmelzung?",
+        "Co oznacza synteza kulturowa?",
       ),
       options: [
         {
           text: T(
-            "Blending ideas, architecture, and traditions from different cultures into something new and beautiful",
-            "Das Verbinden von Ideen, Bauwerken und Bräuche verschiedener Kulturen zu etwas Neuem und Schönem",
-            "Łączenie idei, architektury i tradycji z różnych kultur w nową i piękną całość",
+            "Everyone has to wear the same grey hat",
+            "Alle müssen denselben grauen Hut tragen",
+            "Wszyscy muszą nosić taką samą szarą czapkę",
+          ),
+        },
+        {
+          text: T(
+            "All books are locked in a chest under the sea",
+            "Alle Bücher werden in einer Truhe unter dem Meer eingeschlossen",
+            "Wszystkie książki zamyka się w skrzyni pod morzem",
+          ),
+        },
+        {
+          text: T(
+            "Ideas from different cultures mix into something new",
+            "Ideen verschiedener Kulturen vermischen sich zu etwas Neuem",
+            "Pomysły z różnych kultur mieszają się w coś nowego",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Forcing everyone to wear the exact same grey hat every day",
-            "Jeden Menschen zu zwingen, täglich den gleichen grauen Hut zu tragen",
-            "Zmuszanie wszystkich mieszkańców do noszenia identycznej szarej czapki",
-          ),
-        },
-        {
-          text: T(
-            "Locking all library books in an iron chest at the bottom of the ocean",
-            "Alle Bücher der Bibliothek in einer Eisenkiste auf dem Meeresgrund einzusperren",
-            "Zamykanie wszystkich książek w żelaznej skrzyni na dnie oceanu",
-          ),
-        },
       ],
       hint: T(
-        "Think of how Persian domes, Indian stone carving, and Central Asian music merged together.",
-        "Denke daran, wie persische Kuppeln, indische Steinmetzkunst und Musik verschmolzen.",
-        "Przypomnij sobie, jak perskie kopuły, indyjska rzeźba w piaskowcu i melodie stworzyły nową sztukę.",
+        "Think of Persian domes, Indian stone carving and new music joining together.",
+        "Denk an persische Kuppeln, indische Steinmetzkunst und Musik, die zusammenkommen.",
+        "Pomyśl o perskich kopułach, indyjskiej rzeźbie w kamieniu i muzyce, które się połączyły.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Assemble all four scholars at the council table and select 'Listen & Learn Together' to reach full harmony.",
-        "Versammle alle vier Gelehrten am Tisch und wähle 'Zuhören & Miteinander lernen' für volle Harmonie.",
-        "Zbierz wszystkich czterech mędrców przy stole i wybierz 'Słuchaj i ucz się wspólnie', aby osiągnąć pełną harmonię.",
+        "Seat all four wise people and pick how Akbar leads to build harmony.",
+        "Setze alle vier Gelehrten an den Tisch und wähle, wie Akbar führt, damit Eintracht entsteht.",
+        "Posadź czworo mędrców przy stole i wybierz, jak rządzi Akbar, by powstała zgoda.",
       ),
       Widget,
       hint: T(
-        "Click to invite all four scholars and ensure the listening mode is active, then tap check.",
-        "Klicke, um alle vier Gelehrten einzuladen, aktiviere den Zuhör-Modus und tippe auf prüfen.",
-        "Kliknij, aby zaprosić czterech mędrców, upewnij się, że tryb uważnego słuchania jest włączony i kliknij sprawdź.",
+        "Seat all four wise people, choose Listen and Learn Together, then press Check.",
+        "Setze alle vier Gelehrten an den Tisch, wähle Zuhören und gemeinsam lernen und tippe auf Prüfen.",
+        "Posadź wszystkich czworo mędrców, wybierz Słuchaj i ucz się wspólnie i naciśnij Sprawdź.",
       ),
     },
   ],
