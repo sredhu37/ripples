@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { CAST } from "../components/cast";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { Person } from "../components/icons";
-import { ActionPrompt, CheckButton, Slider, Stage } from "../lesson/toolkit";
+import { CheckButton, Slider, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
+import { Boot, Coin, Factory, Sheet } from "./scale.diagrams";
+
+export const DISCOUNT_FROM = 20;
 
 export function calcLeatherUnitCost(sheets: number) {
-  return sheets >= 20 ? 1 : 2;
+  return sheets >= DISCOUNT_FROM ? 1 : 2;
 }
 
 export function calcTotalMaterialCost(sheets: number) {
@@ -14,9 +14,20 @@ export function calcTotalMaterialCost(sheets: number) {
   return {
     unitCost,
     totalCost: sheets * unitCost,
-    discountActive: sheets >= 20,
+    discountActive: sheets >= DISCOUNT_FROM,
   };
 }
+
+export type Order = "plain" | "special";
+export type Maker = "sam" | "factory";
+
+/** Who should make an order: the factory for many plain boots, Sam for a special pair. */
+export function bestMaker(order: Order): Maker {
+  return order === "plain" ? "factory" : "sam";
+}
+
+const txt = (en: string, de: string, pl: string, lang: Lang) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
 
 export function ScaleToy({
   lang,
@@ -29,300 +40,197 @@ export function ScaleToy({
   isWidget?: boolean;
   onWidgetAnswer?: (correct: boolean) => void;
 }) {
-  const en = lang === "en";
-  const pl = lang === "pl";
-
   const [sheets, setSheets] = useState(1);
-  const [routedCustom, setRoutedCustom] = useState(false);
-  const [routedBulk, setRoutedBulk] = useState(false);
   const [testedDiscount, setTestedDiscount] = useState(false);
-  const [widgetSelected, setWidgetSelected] = useState<"sam" | "factory" | null>(null);
+  const [order, setOrder] = useState<Order | null>(null);
+  const [seen, setSeen] = useState<Order[]>([]);
+  const [maker, setMaker] = useState<Maker | null>(null);
 
   const material = calcTotalMaterialCost(sheets);
 
-  const handleSlider = (val: number) => {
-    setSheets(val);
-    if (!isWidget && val >= 20) {
-      setTestedDiscount(true);
-    }
+  const changeSheets = (value: number) => {
+    setSheets(value);
+    if (value >= DISCOUNT_FROM) setTestedDiscount(true);
+  };
+
+  const pickOrder = (next: Order) => {
+    setOrder(next);
+    setSeen((list) => (list.includes(next) ? list : [...list, next]));
   };
 
   useEffect(() => {
-    if (!isWidget && routedCustom && routedBulk && testedDiscount) {
-      onDone?.();
-    }
-  }, [routedCustom, routedBulk, testedDiscount, onDone, isWidget]);
+    if (!isWidget && testedDiscount && seen.length === 2) onDone?.();
+  }, [isWidget, testedDiscount, seen, onDone]);
 
-  const stageLabel = pl
-    ? "Symulator skali i rzemiosła"
-    : en
-      ? "Scale and craft simulator"
-      : "Größenvorteil und Handwerk";
+  if (isWidget) {
+    return (
+      <div className="scale-wrap">
+        <Stage
+          label={txt(
+            "Mayor Moss wants special boots",
+            "Bürgermeister Moss will besondere Stiefel",
+            "Burmistrz Moss chce wyjątkowych butów",
+            lang,
+          )}
+        >
+          <svg viewBox="0 0 560 120" width="100%" height="120" aria-hidden="true">
+            <Boot x={235} y={30} w={90} />
+            <rect x={289} y={29} width={18} height={14} rx={3} fill="var(--color-sun)" />
+          </svg>
+        </Stage>
+        <div className="scale-makers">
+          <MakerButton
+            lang={lang}
+            maker="sam"
+            selected={maker === "sam"}
+            onPick={() => setMaker("sam")}
+          />
+          <MakerButton
+            lang={lang}
+            maker="factory"
+            selected={maker === "factory"}
+            onPick={() => setMaker("factory")}
+          />
+        </div>
+        {maker !== null && (
+          <div className="row nav">
+            <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(maker === "sam")} />
+          </div>
+        )}
+      </div>
+    );
+  }
 
-  const canvasLabel = pl
-    ? "Porównanie rzemiosła i fabryki"
-    : en
-      ? "Artisan vs Factory comparison"
-      : "Handwerksbetrieb und Fabrik im Vergleich";
+  const hint = !testedDiscount
+    ? txt(
+        "Slide the order up to 20 sheets or more.",
+        "Schiebe die Bestellung auf 20 Stück oder mehr.",
+        "Przesuń zamówienie na 20 płatów lub więcej.",
+        lang,
+      )
+    : seen.length < 2
+      ? txt(
+          "Now try both boot orders.",
+          "Probiere jetzt beide Stiefelaufträge aus.",
+          "Teraz sprawdź oba zamówienia na buty.",
+          lang,
+        )
+      : txt(
+          "Big orders suit the factory. One of a kind suits Sam.",
+          "Große Mengen passen zur Fabrik. Ein Unikat passt zu Sam.",
+          "Duże zamówienia pasują do fabryki. Unikat pasuje do Sama.",
+          lang,
+        );
 
-  const artisanTitle = pl ? "Warsztat rzemieślniczy" : en ? "Artisan Workshop" : "Handwerksbetrieb";
-
-  const artisanSub = pl
-    ? "Szycie na miarę, unikat"
-    : en
-      ? "Custom, personal fit"
-      : "Maßarbeit, Einzelstücke";
-
-  const customOrderText = routedCustom
-    ? pl
-      ? "✓ Uszyto buty na miarę dla Mossa!"
-      : en
-        ? "✓ Moss Custom Order Crafted!"
-        : "✓ Moss Maßstiefel gefertigt!"
-    : pl
-      ? "Oczekiwanie na zamówienie na miarę"
-      : en
-        ? "Awaiting Custom Order"
-        : "Wartet auf Maßauftrag";
-
-  const factoryTitle = pl
-    ? "Fabryka butów w Grand Harbor"
-    : en
-      ? "Grand Harbor Shoe Factory"
-      : "Schuhfabrik Großer Hafen";
-
-  const factorySub = pl
-    ? "Wielkie maszyny, tanie partie hurtowe"
-    : en
-      ? "Big machines, identical bulk boots"
-      : "Große Maschinen, günstige Großmengen";
-
-  const bulkOrderText = routedBulk
-    ? pl
-      ? "✓ Dostarczono 40 butów dla Mayi!"
-      : en
-        ? "✓ Maya 40 Boots Delivered!"
-        : "✓ Mayas 40 Stiefel geliefert!"
-    : pl
-      ? "Oczekiwanie na zamówienie hurtowe"
-      : en
-        ? "Awaiting Bulk Order"
-        : "Wartet auf Großauftrag";
-
-  const discountNote = material.discountActive
-    ? pl
-      ? "(Rabat hurtowy!)"
-      : en
-        ? "(Wholesale discount!)"
-        : "(Großkundenrabatt!)"
-    : "";
-
-  const sliderLabel = pl
-    ? `Płaty skóry: ${sheets} | Cena sztuki: ${material.unitCost} monet ${discountNote}`
-    : en
-      ? `Leather sheets: ${sheets} | Unit price: ${material.unitCost} coins ${discountNote}`
-      : `Lederstücke: ${sheets} | Stückpreis: ${material.unitCost} Münzen ${discountNote}`;
-
-  const routeCustomLabel = pl
-    ? "Skieruj zamówienie Mossa na miarę -> Warsztat Sama"
-    : en
-      ? "Route Moss Custom Order -> Sam's Shop"
-      : "Moss Maßstiefel -> Sams Werkstatt";
-
-  const routeBulkLabel = pl
-    ? "Skieruj zamówienie hurtowe 40 butów Mayi -> Fabryka"
-    : en
-      ? "Route Maya 40 Bulk Boots -> Factory"
-      : "Mayas 40 Arbeitsstiefel -> Fabrik";
-
-  const samBtn = pl
-    ? "Warsztat rzemieślniczy Sama"
-    : en
-      ? "Sam's Artisan Workshop"
-      : "Sams Handwerkswerkstatt";
-  const factoryBtn = pl
-    ? "Fabryka butów w Grand Harbor"
-    : en
-      ? "Grand Harbor Factory"
-      : "Schuhfabrik Großer Hafen";
+  const shown = Math.min(sheets, 40);
 
   return (
     <div className="scale-wrap">
-      <Stage label={stageLabel}>
-        <DiagramCanvas label={canvasLabel}>
-          {/* Sam's Workshop */}
-          <Pop x={30} y={35}>
-            <rect
-              x="0"
-              y="0"
-              width="260"
-              height="185"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <Person {...CAST.Sam} x={20} y={15} size={80} />
-            <text className="diagram-name" x={60} y={105} textAnchor="middle">
-              Sam
-            </text>
-            <rect x="110" y="20" width="135" height="40" rx="8" fill="#fef3c7" />
-            <text x="177" y="45" textAnchor="middle" fill="#b45309" fontSize="12" fontWeight="bold">
-              {artisanTitle}
-            </text>
-            <text x="130" y="85" textAnchor="middle" fill="#64748b" fontSize="11">
-              {artisanSub}
-            </text>
-
-            <rect
-              x="20"
-              y="120"
-              width="220"
-              height="45"
-              rx="8"
-              fill={routedCustom ? "#dcfce7" : "#f1f5f9"}
-            />
-            <text
-              x="130"
-              y="148"
-              textAnchor="middle"
-              fill={routedCustom ? "#15803d" : "#64748b"}
-              fontSize="12"
-              fontWeight="bold"
-            >
-              {customOrderText}
-            </text>
-          </Pop>
-
-          {/* Grand Harbor Factory */}
-          <Pop x={320} y={35}>
-            <rect
-              x="0"
-              y="0"
-              width="290"
-              height="185"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <rect
-              x="15"
-              y="15"
-              width="260"
-              height="45"
-              rx="8"
-              fill="#f1f5f9"
-              stroke="#94a3b8"
-              strokeWidth="2"
-            />
-            <text x="145" y="42" textAnchor="middle" fill="#1e293b" fontSize="13" fontWeight="bold">
-              {factoryTitle}
-            </text>
-            <text x="145" y="85" textAnchor="middle" fill="#64748b" fontSize="11">
-              {factorySub}
-            </text>
-
-            <rect
-              x="20"
-              y="120"
-              width="250"
-              height="45"
-              rx="8"
-              fill={routedBulk ? "#dcfce7" : "#f1f5f9"}
-            />
-            <text
-              x="145"
-              y="148"
-              textAnchor="middle"
-              fill={routedBulk ? "#15803d" : "#64748b"}
-              fontSize="12"
-              fontWeight="bold"
-            >
-              {bulkOrderText}
-            </text>
-          </Pop>
-        </DiagramCanvas>
+      <Stage label={txt("Leather order", "Lederbestellung", "Zamówienie na skórę", lang)}>
+        <svg viewBox="0 0 560 132" width="100%" aria-hidden="true">
+          {Array.from({ length: shown }, (_, i) => (
+            <Sheet key={i} x={14 + (i % 10) * 31} y={8 + Math.floor(i / 10) * 26} w={27} />
+          ))}
+          <Coin x={352} y={6} size={material.discountActive ? 50 : 62} />
+          <text x={436} y={58} className="scale-number">
+            {material.unitCost}
+          </text>
+          <text x={352} y={90} className="scale-label">
+            {txt("coins per sheet", "Münzen pro Stück", "monet za płat", lang)}
+          </text>
+          <text x={352} y={122} className="scale-label">
+            {txt("Total", "Gesamt", "Razem", lang)}: {material.totalCost}{" "}
+            {txt("coins", "Münzen", "monet", lang)}
+          </text>
+        </svg>
       </Stage>
-
-      {!isWidget && (
-        <div className="scale-controls">
-          <Slider
-            label={sliderLabel}
-            min={1}
-            max={40}
-            step={1}
-            value={sheets}
-            onChange={handleSlider}
-          />
-
-          <div className="row">
-            <button
-              type="button"
-              className={`choice-btn ${routedCustom ? "selected" : ""}`}
-              onClick={() => setRoutedCustom(true)}
-            >
-              {routeCustomLabel}
-            </button>
-            <button
-              type="button"
-              className={`choice-btn ${routedBulk ? "selected" : ""}`}
-              onClick={() => setRoutedBulk(true)}
-            >
-              {routeBulkLabel}
-            </button>
-          </div>
-
-          <ActionPrompt lang={lang}>
-            {!testedDiscount
-              ? pl
-                ? "Przesuń suwak skóry na 20 lub więcej płatów, aby zobaczyć rabat hurtowy w akcji!"
-                : en
-                  ? "Move the leather slider to 20 or more sheets to see the bulk discount in action!"
-                  : "Schiebe den Schieber auf 20 oder mehr Lederstücke, um den Mengenrabatt zu sehen!"
-              : !routedCustom || !routedBulk
-                ? pl
-                  ? "Skieruj zarówno zamówienie na miarę, jak i zamówienie hurtowe do właściwego wytwórcy!"
-                  : en
-                    ? "Route both the custom order and the bulk order to the right business!"
-                    : "Leite sowohl den Maßauftrag als auch den Großauftrag an den passenden Betrieb weiter!"
-                : pl
-                  ? "Zobacz: małe warsztaty wygrywają dopasowaniem i kunsztem, a fabryki niską ceną dzięki skali!"
-                  : en
-                    ? "Notice how small shops excel at custom craft while factories win on scale!"
-                    : "Siehst du: Kleinbetriebe glänzen bei Maßarbeit, Fabriken beim Größenvorteil!"}
-          </ActionPrompt>
-        </div>
-      )}
-
-      {isWidget && (
-        <div className="scale-widget-controls">
-          <div className="row">
-            <button
-              type="button"
-              className={`choice-btn ${widgetSelected === "sam" ? "selected" : ""}`}
-              onClick={() => setWidgetSelected("sam")}
-            >
-              {samBtn}
-            </button>
-            <button
-              type="button"
-              className={`choice-btn ${widgetSelected === "factory" ? "selected" : ""}`}
-              onClick={() => setWidgetSelected("factory")}
-            >
-              {factoryBtn}
-            </button>
-          </div>
-          {onWidgetAnswer && (
-            <div className="row nav">
-              <CheckButton
-                lang={lang}
-                onClick={() => onWidgetAnswer(widgetSelected === "factory")}
-              />
-            </div>
+      <Slider
+        label={txt("Sheets of leather", "Lederstücke", "Płaty skóry", lang)}
+        min={1}
+        max={40}
+        value={sheets}
+        onChange={changeSheets}
+      />
+      <div className="scale-orders">
+        <ToyButton onClick={() => pickOrder("plain")} pressed={order === "plain"}>
+          {txt(
+            "Maya: 40 plain boots",
+            "Maya: 40 einfache Stiefel",
+            "Maya: 40 zwykłych butów",
+            lang,
           )}
+        </ToyButton>
+        <ToyButton onClick={() => pickOrder("special")} pressed={order === "special"}>
+          {txt(
+            "Moss: one special pair",
+            "Moss: ein besonderes Paar",
+            "Moss: jedna wyjątkowa para",
+            lang,
+          )}
+        </ToyButton>
+      </div>
+      {order !== null && (
+        <div className="scale-verdict" role="status">
+          <MakerPicture maker={bestMaker(order)} width={64} />
+          <span>
+            {order === "plain"
+              ? txt(
+                  "The factory is faster and cheaper.",
+                  "Die Fabrik ist schneller und günstiger.",
+                  "Fabryka jest szybsza i tańsza.",
+                  lang,
+                )
+              : txt(
+                  "Only Sam can make a one of a kind pair.",
+                  "Nur Sam kann ein Unikat machen.",
+                  "Tylko Sam zrobi unikatową parę.",
+                  lang,
+                )}
+          </span>
         </div>
       )}
+      <p className="scale-hint" role="status">
+        {hint}
+      </p>
     </div>
+  );
+}
+
+function MakerButton({
+  lang,
+  maker,
+  selected,
+  onPick,
+}: {
+  lang: Lang;
+  maker: Maker;
+  selected: boolean;
+  onPick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`choice-btn${selected ? " selected" : ""}`}
+      aria-pressed={selected}
+      onClick={onPick}
+    >
+      <MakerPicture maker={maker} width={72} />
+      {maker === "sam"
+        ? txt("Sam's workshop", "Sams Werkstatt", "Warsztat Sama", lang)
+        : txt("The factory", "Die Fabrik", "Fabryka", lang)}
+    </button>
+  );
+}
+
+/** Sam's boot or the factory, each in a box that fits it exactly. */
+function MakerPicture({ maker, width }: { maker: Maker; width: number }) {
+  return maker === "sam" ? (
+    <svg viewBox="0 0 80 52" width={width} aria-hidden="true">
+      <Boot x={0} y={0} w={80} />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 190 170" width={width} aria-hidden="true">
+      <Factory x={0} y={0} size={190} />
+    </svg>
   );
 }
