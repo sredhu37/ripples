@@ -23,23 +23,28 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "competition",
+  takeaway: T(
+    "When two bakers compete, each one tries to bake better bread at a fair price. The whole town wins.",
+    "Wenn zwei Bäcker wetteifern, will jeder besseres Brot zu einem fairen Preis backen. Der ganze Ort gewinnt.",
+    "Gdy dwoje piekarzy konkuruje, każde chce piec lepszy chleb w uczciwej cenie. Wygrywa całe miasteczko.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "For years, Bea was the only baker in Ripple Town.",
-          "Jahrelang war Bea die einzige Bäckerin in Ripple Town.",
-          "Przez lata Bea była jedyną piekarką w Ripple Town.",
+          "Bea is the only baker in Ripple Town.",
+          "Bea ist die einzige Bäckerin in Ripple Town.",
+          "Bea jest jedyną piekarką w Ripple Town.",
         ),
         T(
-          "Her bread was plain and often cold by morning.",
-          "Ihr Brot war einfach und morgens oft schon abgekühlt.",
-          "Jej chleb był zwyczajny i rano często już chłodny.",
+          "Her bread is plain, and by morning it is often cold.",
+          "Ihr Brot ist einfach und morgens oft schon kalt.",
+          "Jej chleb jest zwyczajny, a rano często już zimny.",
         ),
         T(
-          "Because villagers had nowhere else to buy bread, they bought Bea's loaves anyway.",
-          "Weil die Dorfbewohner nirgendwo anders Brot bekamen, kauften sie trotzdem bei Bea.",
-          "Ponieważ mieszkańcy nie mieli gdzie indziej kupić pieczywa, kupowali bochenki Bei bez wyboru.",
+          "Pip and Sam can buy bread nowhere else, so they go to Bea.",
+          "Pip und Sam können nirgends sonst Brot kaufen, also gehen sie zu Bea.",
+          "Pip i Sam nie mogą kupić chleba nigdzie indziej, więc idą do Bei.",
         ),
       ],
       SoleBakerDiagram,
@@ -48,18 +53,18 @@ export const lesson: Lesson = {
       [
         T(
           "One spring morning, Luca opens a second bakery across the street.",
-          "Eines Frühlingsmorgens eröffnet Luca eine zweite Bäckerei gegenüber.",
+          "Eines Frühlingsmorgens eröffnet Luca gegenüber eine zweite Bäckerei.",
           "Pewnego wiosennego poranka Luca otwiera drugą piekarnię po drugiej stronie ulicy.",
         ),
         T(
-          "Luca bakes warm sesame rolls with a crisp golden crust.",
-          "Luca backt ofenwarme Sesambrötchen mit goldener Kruste.",
-          "Luca piecze ciepłe bułki sezamowe ze złocistą, chrupiącą skórką.",
+          "Luca bakes warm sesame rolls with a crisp, golden crust.",
+          "Luca backt warme Sesambrötchen mit knuspriger, goldener Kruste.",
+          "Luca piecze ciepłe bułki sezamowe z chrupiącą, złocistą skórką.",
         ),
         T(
-          "Luca is Bea's *competitor*: another business offering similar goods to the same crowd.",
-          "Luca ist Beas *Konkurrent*: ein Betrieb, der ähnliche Waren für dieselben Kunden anbietet.",
-          "Luca to *konkurent* Bei: inny przedsiębiorca oferujący podobne towary tej samej grupie klientów.",
+          "Luca is Bea's *competitor*. He sells bread to the same people.",
+          "Luca ist Beas *Konkurrent*. Er verkauft Brot an dieselben Leute.",
+          "Luca to *konkurent* Bei. Sprzedaje pieczywo tym samym ludziom.",
         ),
       ],
       NewBakerArrivesDiagram,
@@ -67,19 +72,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Villagers smell Luca's warm sesame rolls and cross the street.",
-          "Die Leute riechen Lucas warme Sesambrötchen und laufen hinüber.",
-          "Mieszkańcy czują zapach ciepłych bułek sezamowych Luci i przechodzą na drugą stronę ulicy.",
+          "Pip and Sam smell the warm rolls and cross the street.",
+          "Pip und Sam riechen die warmen Brötchen und gehen über die Straße.",
+          "Pip i Sam czują zapach ciepłych bułek i przechodzą na drugą stronę ulicy.",
         ),
         T(
-          "Pip and Sam rush to buy from Luca instead of Bea.",
-          "Pip und Sam kaufen sofort bei Luca statt bei Bea.",
-          "Pip i Sam natychmiast kupują u Luci zamiast u Bei.",
+          "They buy from Luca instead of Bea.",
+          "Sie kaufen bei Luca statt bei Bea.",
+          "Kupują u Luci zamiast u Bei.",
         ),
         T(
-          "Bea's shop suddenly stands quiet with unsold loaves on her counter.",
-          "Beas Laden steht plötzlich still mit unverkaufte Broten auf der Theke.",
-          "W sklepie Bei robi się cicho, a niesprzedane bochenki leżą na ladzie.",
+          "Bea's counter is quiet, and her loaves stay unsold.",
+          "Beas Theke ist still und ihre Brote bleiben liegen.",
+          "Przy ladzie Bei jest cicho, a jej bochenki zostają niesprzedane.",
         ),
       ],
       CustomersSwitchDiagram,
@@ -87,24 +92,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Instead of giving up, Bea gets creative in her kitchen.",
-          "Statt aufzugeben, wird Bea in ihrer Backstube erfinderisch.",
-          "Zamiast się poddawać, Bea zaczyna eksperymentować w swojej piekarni.",
+          "Bea does not give up. She tries a new recipe.",
+          "Bea gibt nicht auf. Sie probiert ein neues Rezept aus.",
+          "Bea się nie poddaje. Próbuje nowego przepisu.",
         ),
         T(
-          "She mixes honey and sweet raisins into fresh warm dough.",
-          "Sie mischt Honig und süße Rosinen in frischen warmen Teig.",
-          "Dodaje miód i słodkie rodzynki do świeżego, ciepłego ciasta.",
+          "She kneads honey and sweet raisins into warm dough.",
+          "Sie knetet Honig und süße Rosinen in warmen Teig.",
+          "Wyrabia ciepłe ciasto z miodem i słodkimi rodzynkami.",
         ),
         T(
-          "She sets out warm sample slices on a wooden plate for everyone walking by.",
-          "Sie stellt Teller mit warmen Kostproben für alle Vorbeigehenden bereit.",
-          "Wystawia drewniany talerz z ciepłymi kromkami na bezpłatną degustację dla przechodniów.",
+          "She puts out free samples for everyone who walks by.",
+          "Sie stellt Kostproben für alle bereit, die vorbeigehen.",
+          "Wystawia darmowe kawałki do spróbowania dla wszystkich przechodniów.",
         ),
         T(
-          "This race between businesses to win customers is called *competition*.",
-          "Dieses Wetteifern um zufriedene Kundschaft nennt man *Wettbewerb*.",
-          "Ten wyścig między firmami o względy klientów to *konkurencja*.",
+          "Two bakers trying to win customers is called *competition*.",
+          "Wenn zwei Bäcker um Kunden werben, nennt man das *Wettbewerb*.",
+          "Gdy dwoje piekarzy zabiega o klientów, nazywa się to *konkurencją*.",
         ),
       ],
       BeaImprovesDiagram,
@@ -112,19 +117,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Soon, customers divide their morning visits between the two shops.",
-          "Bald teilen die Dorfbewohner ihre Besuche auf beide Läden auf.",
-          "Wkrótce mieszkańcy dzielą swoje poranne zakupy między oba sklepy.",
+          "Soon the villagers visit both bakeries.",
+          "Bald besuchen die Leute beide Bäckereien.",
+          "Wkrótce mieszkańcy odwiedzają obie piekarnie.",
         ),
         T(
-          "Some villagers love Bea's sweet honey bread; others love Luca's crusty sesame rolls.",
-          "Einige lieben Beas süßes Honigbrot, andere Lucas knusprige Sesambrötchen.",
-          "Jedni uwielbiają słodki chleb miodowy Bei, inni wolą chrupiące bułki sezamowe Luci.",
+          "Some love Bea's honey bread. Others love Luca's sesame rolls.",
+          "Manche lieben Beas Honigbrot, andere Lucas Sesambrötchen.",
+          "Jedni lubią chleb miodowy Bei, inni bułki sezamowe Luci.",
         ),
         T(
-          "Both bakeries are busy, and both bakers earn enough coins to thrive.",
-          "Beide Bäckereien haben gut zu tun und verdienen genug Münzen zum Leben.",
-          "Obie piekarnie mają pełne ręce roboty. Oboje piekarze zarabiają wystarczająco dużo, by rozwijać swój fach.",
+          "Both bakers sell plenty and earn coins.",
+          "Beide Bäcker verkaufen viel und verdienen Münzen.",
+          "Oboje piekarze dużo sprzedają i zarabiają monety.",
         ),
       ],
       BothBakeriesBusyDiagram,
@@ -132,117 +137,117 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Competition makes businesses try their best every single day.",
-          "Wettbewerb bringt Unternehmen dazu, jeden Tag ihr Bestes zu geben.",
-          "Konkurencja motywuje firmy do codziennego dawania z siebie wszystkiego.",
+          "Competition makes bakers try their best every day.",
+          "Wettbewerb spornt Bäcker an, jeden Tag ihr Bestes zu geben.",
+          "Konkurencja zachęca piekarzy, by codziennie dawali z siebie wszystko.",
         ),
         T(
-          "It leads to better quality, fair prices, and friendly service.",
-          "Er sorgt für bessere Qualität, faire Preise und freundlichen Service.",
-          "Prowadzi do wyższej jakości, uczciwszych cen i milszej obsługi.",
+          "Customers get better bread, fair prices and friendly service.",
+          "Kunden bekommen besseres Brot, faire Preise und freundlichen Service.",
+          "Klienci dostają lepszy chleb, uczciwe ceny i miłą obsługę.",
         ),
         T(
-          "When businesses compete fairly, the entire town wins!",
-          "Wenn Betriebe fair miteinander wetteifern, gewinnt der ganze Ort!",
-          "Gdy przedsiębiorstwa konkurują uczciwie, wygrywa cała społeczność!",
+          "When bakers compete fairly, the whole town wins.",
+          "Wenn Bäcker fair wetteifern, gewinnt der ganze Ort.",
+          "Gdy piekarze konkurują uczciwie, wygrywa całe miasteczko.",
         ),
       ],
       CompetitionBenefitsAllDiagram,
     ),
   ],
   toyIntro: T(
-    "Test how changing prices and upgrading recipes shifts customers between bakeries!",
-    "Teste, wie Preisänderungen und Rezept-Upgrades die Kundschaft zwischen den Bäckereien bewegen!",
-    "Sprawdź, jak zmiany cen i ulepszanie przepisów przemieszczają klientów między obiema piekarniami!",
+    "You run Bea's bakery. Change the recipe and the price, then watch where the buyers go.",
+    "Du führst Beas Bäckerei. Ändere Rezept und Preis und schau, wohin die Kunden gehen.",
+    "Prowadzisz piekarnię Bei. Zmień przepis i cenę i zobacz, dokąd idą klienci.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What happens when businesses compete fairly for customers?",
-        "Was geschieht, wenn Unternehmen fair um Kundschaft wetteifern?",
-        "Co się dzieje, gdy firmy uczciwie konkurują o klientów?",
+        "What happens when bakers compete fairly?",
+        "Was passiert, wenn Bäcker fair wetteifern?",
+        "Co się dzieje, gdy piekarze konkurują uczciwie?",
       ),
       options: [
         {
           text: T(
-            "Customers get better choices, higher quality, and fair prices",
-            "Kunden erhalten mehr Auswahl, bessere Qualität und faire Preise",
-            "Klienci zyskują większy wybór, wyższą jakość i uczciwe ceny",
+            "All the shops have to close",
+            "Alle Läden müssen schließen",
+            "Wszystkie sklepy muszą się zamknąć",
+          ),
+        },
+        {
+          text: T(
+            "Bread gets better and prices stay fair",
+            "Das Brot wird besser, die Preise bleiben fair",
+            "Chleb jest lepszy, a ceny uczciwe",
           ),
           correct: true,
         },
         {
           text: T(
-            "All shops must close down immediately",
-            "Alle Läden müssen sofort schließen",
-            "Wszystkie sklepy muszą natychmiast zakończyć działalność",
-          ),
-        },
-        {
-          text: T(
-            "Bread stops being baked entirely",
-            "Es wird überhaupt kein Brot mehr gebacken",
-            "W ogóle przestaje się piec chleb",
+            "Nobody bakes bread any more",
+            "Niemand backt mehr Brot",
+            "Nikt już nie piecze chleba",
           ),
         },
       ],
       hint: T(
-        "Competition pushes sellers to improve products and keep prices attractive.",
-        "Wettbewerb spornt Verkäufer an, Waren zu verbessern und Preise fair zu halten.",
-        "Konkurencja zmusza sprzedawców do ulepszania produktów i utrzymywania atrakcyjnych cen.",
+        "Each baker wants the buyers to come back, so each one bakes better bread and keeps prices fair.",
+        "Jeder Bäcker will, dass die Kunden wiederkommen. Darum backt jeder besseres Brot und hält die Preise fair.",
+        "Każdy piekarz chce, żeby klienci wracali. Dlatego piecze lepszy chleb i trzyma uczciwe ceny.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why did Bea improve her bread recipe after Luca opened his bakery?",
-        "Warum hat Bea ihr Brotrezept verbessert, nachdem Luca seine Bäckerei eröffnete?",
-        "Dlaczego Bea ulepszyła swój przepis na chleb, gdy Luca otworzył piekarnię?",
+        "Why did Bea add honey and raisins to her bread?",
+        "Warum hat Bea Honig und Rosinen in ihr Brot getan?",
+        "Dlaczego Bea dodała do chleba miód i rodzynki?",
       ),
       options: [
         {
           text: T(
-            "To win back customers who might choose her competitor",
-            "Um Kunden zurückzugewinnen, die sonst zum Konkurrenten gehen",
-            "Aby odzyskać klientów, którzy zaczęli wybierać jej konkurenta",
+            "The mayor told her to",
+            "Der Bürgermeister hat es ihr gesagt",
+            "Burmistrz jej kazał",
+          ),
+        },
+        {
+          text: T(
+            "She ran out of plain flour",
+            "Ihr war das normale Mehl ausgegangen",
+            "Skończyła jej się zwykła mąka",
+          ),
+        },
+        {
+          text: T(
+            "She wanted her buyers back from Luca",
+            "Sie wollte ihre Kunden von Luca zurückholen",
+            "Chciała odzyskać klientów od Luci",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Because the mayor ordered her to stop baking",
-            "Weil der Bürgermeister ihr das Backen verboten hatte",
-            "Ponieważ burmistrz zakazał jej pieczenia chleba",
-          ),
-        },
-        {
-          text: T(
-            "Because she ran out of flour",
-            "Weil ihr das Mehl ausgegangen war",
-            "Ponieważ skończyła jej się mąka",
-          ),
-        },
       ],
       hint: T(
-        "When a competitor offers something fresh, sellers must step up to retain buyers.",
-        "Wenn ein Konkurrent Frisches anbietet, muss man sich anstrengen, um Kunden zu halten.",
-        "Gdy konkurent oferuje coś nowego, sprzedawcy muszą się postarać, aby utrzymać kupujących.",
+        "Luca's rolls pulled buyers away. A better loaf was Bea's way to win them back.",
+        "Lucas Brötchen haben Kunden weggelockt. Ein besseres Brot war Beas Weg, sie zurückzugewinnen.",
+        "Bułki Luci odciągnęły klientów. Lepszy chleb był sposobem Bei, żeby ich odzyskać.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Luca charges 4 coins for dry bread. Bea charges 3 coins for warm honey bread. Which bakery will Pip choose?",
-        "Luca verlangt 4 Münzen für trockenes Brot. Bea verlangt 3 Münzen für warmes Honigbrot. Welche Bäckerei wählt Pip?",
-        "Luca żąda 4 monet za suchy chleb. Bea proponuje ciepły chleb miodowy za 3 monety. Którą piekarnię wybierze Pip?",
+        "Luca's dry rolls cost four coins. Bea's warm honey bread costs three. Which bakery does Pip choose?",
+        "Lucas trockene Brötchen kosten vier Münzen. Beas warmes Honigbrot kostet drei. Welche Bäckerei wählt Pip?",
+        "Suche bułki Luci kosztują cztery monety. Ciepły chleb miodowy Bei kosztuje trzy. Którą piekarnię wybierze Pip?",
       ),
       Widget,
       hint: T(
-        "Pip wants tasty warm bread at a fair price: choose Bea's bakery!",
-        "Pip möchte leckeres warmes Brot zu einem fairen Preis: wähle Beas Bäckerei!",
-        "Pip szuka smacznego, ciepłego pieczywa w dobrej cenie: wybierz piekarnię Bei!",
+        "Bea's bread is warmer and cheaper. Pip gets more for fewer coins, so Pip walks to Bea.",
+        "Beas Brot ist wärmer und billiger. Pip bekommt mehr für weniger Münzen, also geht Pip zu Bea.",
+        "Chleb Bei jest cieplejszy i tańszy. Pip dostaje więcej za mniej monet, więc idzie do Bei.",
       ),
     },
   ],
