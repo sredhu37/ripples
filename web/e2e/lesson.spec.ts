@@ -86,6 +86,26 @@ for (const width of [360, 390, 1366]) {
   });
 }
 
+test("rates toy: changing the key rate unlocks questions", async ({ page }) => {
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await fakeFamily(page, { kids: [{ lang: "en", badges: ["rates"], muted: true }] });
+  await openTrail(page);
+  await openLessonFromMap(page);
+
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  const toy = page.locator(".rates-toy");
+  for (let i = 0; i < MAX_STORY_STEPS && (await toy.count()) === 0; i += 1) await next.click();
+
+  await expect(toy).toBeVisible();
+  const quiz = page.locator(".lesson-body .row.nav .btn:not(.btn-toy)");
+  await expect(quiz).toBeDisabled();
+  const slider = toy.locator('input[type="range"]');
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(quiz).toBeEnabled();
+  await expect(toy.locator(".rates-meter-track")).toHaveCount(2);
+});
+
 for (const id of LESSON_IDS) {
   for (const lang of LANGS) {
     test(`lesson: ${id} story to toy in ${lang}`, async ({ page }) => {
