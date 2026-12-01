@@ -1,17 +1,48 @@
 import type { ReactNode } from "react";
-import { Counter, Villager } from "../components/cast";
+import { CastPerson, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import { Bread, Clock, Coin, Shoe, Tag } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
 import type { Lang } from "../progress";
-import { Door, IceCream, Jar, Milk, Seller, Sugar, Trend, FALL, RISE } from "./inflation.icons";
+import {
+  Clock,
+  Door,
+  FALL,
+  IceCream,
+  Jar,
+  Milk,
+  PriceTagShape,
+  Sugar,
+  Trend,
+} from "./inflation.icons";
+import { Coin, KitObj } from "./inflation.kit";
+import "./inflation.css";
 
 /** Animated diagrams for the Inflation lesson, one per story beat. `step` is how many taps so far. */
 
 const alt = (en: string, de: string, pl: string, lang: Lang) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
 
-/** A price tag with 1 or 2 coins on it, or an arrow (a price that rises or falls). */
+const INK = "var(--color-ink)";
+
+/** The ice cream seller: Mira next to the kit ice cream cart, popping in as one group. */
+function Seller({
+  x = 440,
+  y = 90,
+  mood = "happy",
+}: {
+  x?: number;
+  y?: number;
+  mood?: "happy" | "sad" | "think";
+}) {
+  return (
+    <Pop x={x} y={y}>
+      <CastPerson who="Mira" y={20} size={100} mood={mood} />
+      <KitObj name="ice-cream-cart" x={84} y={0} w={116} h={116} />
+    </Pop>
+  );
+}
+
+/** A price tag holding 1 or 2 coins, or an arrow (a price that rises or falls). */
 function PriceTag({
   x,
   y,
@@ -27,23 +58,25 @@ function PriceTag({
 }) {
   return (
     <Pop x={x} y={y}>
-      <Tag size={size}>
-        {coins === 1 && <Coin x={46} y={33} size={34} />}
+      <PriceTagShape size={size}>
+        {coins === 1 && <Coin x={46} y={30} size={38} />}
         {coins === 2 && (
           <>
-            <Coin x={33} y={37} size={27} />
-            <Coin x={62} y={37} size={27} />
+            <Coin x={32} y={34} size={29} />
+            <Coin x={60} y={34} size={29} />
           </>
         )}
         {trend}
-      </Tag>
+      </PriceTagShape>
     </Pop>
   );
 }
 
 const upInTag = <Trend x={44} y={30} size={40} />;
+const smallUp = <Trend x={42} y={26} size={48} />;
+const smallDown = <Trend down x={42} y={26} size={48} />;
 
-/** Beat 1: Finn, the ice cream seller, last summer's price. */
+/** Beat 1: Finn buys a scoop for 1 coin last summer. */
 export function LastSummerDiagram({ lang, step }: DiagramProps) {
   return (
     <DiagramCanvas
@@ -56,31 +89,21 @@ export function LastSummerDiagram({ lang, step }: DiagramProps) {
     >
       {step >= 1 && <Villager who="Finn" x={20} />}
       {step === 1 && (
-        <Bubble x={60} y={8} w={110} h={66} thought tail="bottom-left">
+        <Bubble x={150} y={30} w={110} h={66} thought tail="bottom-left">
           <IceCream x={26} y={4} size={58} />
         </Bubble>
       )}
-      {step >= 2 && (
-        <>
-          <Seller x={490} />
-          <Counter
-            x={440}
-            goods={[0, 1, 2].map((i) => (
-              <IceCream key={i} x={10 + i * 58} y={160} size={56} />
-            ))}
-          />
-        </>
-      )}
-      {step >= 3 && <PriceTag x={296} y={6} size={100} coins={1} />}
+      {step >= 2 && <Seller />}
+      {step >= 3 && <PriceTag x={270} y={0} size={110} coins={1} />}
       {step >= 4 && (
         <>
-          <Arrow from={[165, 156]} to={[420, 156]} />
+          <Arrow from={[165, 150]} to={[420, 150]} color={INK} />
           <Pop>
-            <Coin x={282} y={112} size={36} />
+            <Coin x={274} y={112} size={36} />
           </Pop>
-          <Arrow from={[420, 232]} to={[165, 232]} />
+          <Arrow from={[420, 226]} to={[165, 226]} color={INK} />
           <Pop>
-            <IceCream x={274} y={178} size={46} />
+            <IceCream x={270} y={180} size={46} />
           </Pop>
         </>
       )}
@@ -101,29 +124,23 @@ export function TwoCoinsDiagram({ lang, step }: DiagramProps) {
     >
       {step >= 1 && (
         <>
-          <Seller x={490} />
-          <Counter
-            x={440}
-            goods={[0, 1, 2].map((i) => (
-              <IceCream key={i} x={10 + i * 58} y={160} size={56} />
-            ))}
-          />
-          <PriceTag x={350} y={20} size={100} coins={2} />
+          <Seller />
+          <PriceTag x={310} y={0} size={110} coins={2} />
         </>
       )}
       {step >= 2 && (
         <>
           <Villager who="Finn" x={20} mood={step >= 3 ? "sad" : "think"} />
           <Pop>
-            <Coin x={150} y={100} size={46} />
+            <Coin x={160} y={110} size={46} />
           </Pop>
         </>
       )}
       {step >= 3 && (
         <>
-          <Arrow from={[205, 126]} to={[250, 126]} />
+          <Arrow from={[215, 134]} to={[262, 134]} color={INK} />
           <Pop>
-            <IceCream half x={258} y={84} size={84} />
+            <IceCream half x={272} y={92} size={84} />
           </Pop>
         </>
       )}
@@ -144,6 +161,28 @@ export function ManyWantDiagram({ lang, step }: DiagramProps) {
     >
       {step >= 1 && (
         <>
+          <PriceTag x={330} y={4} size={80} coins={1} />
+          {step === 1 ? (
+            <Pop x={426} y={14}>
+              <text
+                x="22"
+                y="46"
+                textAnchor="middle"
+                style={{ font: "800 54px var(--font-heading)", fill: "var(--color-accent)" }}
+              >
+                ?
+              </text>
+            </Pop>
+          ) : (
+            <Pop x={420} y={14}>
+              <Trend size={56} />
+            </Pop>
+          )}
+          <PriceTag x={500} y={4} size={80} coins={2} />
+        </>
+      )}
+      {step >= 2 && (
+        <>
           <Bubble x={20} y={8} w={250} h={68} thought tail="bottom-left">
             {[0, 1, 2].map((i) => (
               <IceCream key={i} x={28 + i * 72} y={6} size={56} />
@@ -154,22 +193,14 @@ export function ManyWantDiagram({ lang, step }: DiagramProps) {
           <Villager who="Sam" x={200} y={116} size={96} name="" />
         </>
       )}
-      {step >= 2 && (
-        <>
-          <Seller x={500} y={114} size={100} />
-          <Counter
-            x={420}
-            goods={[0, 1].map((i) => (
-              <IceCream key={i} x={10 + i * 58} y={160} size={56} />
-            ))}
-          />
-        </>
-      )}
       {step >= 3 && (
         <>
-          <PriceTag x={316} y={96} size={100} coins={2} />
+          <Seller x={400} y={110} />
           <Pop>
-            <Trend x={332} y={20} size={66} />
+            <IceCream x={352} y={150} size={56} />
+          </Pop>
+          <Pop>
+            <IceCream x={316} y={170} size={56} opacity={0.18} />
           </Pop>
         </>
       )}
@@ -196,7 +227,7 @@ export function CostsDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Sugar x={170} y={30} size={100} />
           </Pop>
-          <Arrow from={[290, 82]} to={[372, 82]} />
+          <Arrow from={[290, 82]} to={[372, 82]} color={INK} />
           <Pop>
             <IceCream x={390} y={14} size={120} />
           </Pop>
@@ -235,17 +266,17 @@ export function InflationDiagram({ lang, step }: DiagramProps) {
       {step >= 1 && (
         <>
           <Pop>
-            <IceCream x={100} y={26} size={96} />
+            <IceCream x={90} y={22} size={96} />
           </Pop>
           <Pop>
-            <Bread x={272} y={28} size={96} />
+            <KitObj name="bread" x={262} y={34} w={110} h={77} />
           </Pop>
           <Pop>
-            <Shoe x={444} y={28} size={96} />
+            <KitObj name="shoe" x={434} y={36} w={110} h={72} />
           </Pop>
-          <PriceTag x={160} y={72} size={64} trend={<Trend x={42} y={26} size={48} />} />
-          <PriceTag x={332} y={72} size={64} trend={<Trend x={42} y={26} size={48} />} />
-          <PriceTag x={504} y={72} size={64} trend={<Trend x={42} y={26} size={48} />} />
+          <PriceTag x={160} y={72} size={64} trend={smallUp} />
+          <PriceTag x={344} y={76} size={64} trend={smallUp} />
+          <PriceTag x={516} y={76} size={64} trend={smallUp} />
         </>
       )}
       {step >= 2 && (
@@ -258,7 +289,7 @@ export function InflationDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Coin x={186} y={204} size={60} />
           </Pop>
-          <Arrow from={[262, 234]} to={[330, 234]} />
+          <Arrow from={[262, 234]} to={[330, 234]} color={INK} />
           <Pop>
             <IceCream half x={346} y={194} size={76} />
           </Pop>
@@ -290,7 +321,7 @@ export function SamDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Sam" x={10} y={70} size={110} />
           <Pop>
-            <Shoe x={124} y={140} size={52} />
+            <KitObj name="shoe" x={116} y={150} w={64} h={42} />
           </Pop>
           {[0, 1].map((r) =>
             [0, 1, 2, 3, 4].map((c) => (
@@ -303,24 +334,16 @@ export function SamDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 2 && (
         <>
-          <Arrow from={[390, 106]} to={[436, 106]} />
+          <Arrow from={[390, 106]} to={[436, 106]} color={INK} />
           {step === 2 && fading([1, 1, 1, 0.5], 446, 80, 42, 46, "a")}
-          {step === 2 && (
-            <PriceTag x={496} y={150} size={72} trend={<Trend x={42} y={26} size={48} />} />
-          )}
+          {step === 2 && <PriceTag x={496} y={150} size={72} trend={smallUp} />}
         </>
       )}
       {step >= 3 && (
         <>
           {fading([1, 0.55, 0.28, 0.1], 446, 80, 42, 46, "b")}
           {[0, 1, 2].map((i) => (
-            <PriceTag
-              key={i}
-              x={452 + i * 62}
-              y={150}
-              size={62}
-              trend={<Trend x={42} y={26} size={48} />}
-            />
+            <PriceTag key={i} x={452 + i * 62} y={150} size={62} trend={smallUp} />
           ))}
         </>
       )}
@@ -357,7 +380,7 @@ export function JarDiagram({ lang, step }: DiagramProps) {
           <Pop>
             <Clock x={262} y={112} size={56} />
           </Pop>
-          <Arrow from={[250, 196]} to={[330, 196]} />
+          <Arrow from={[250, 196]} to={[330, 196]} color={INK} />
           {[0, 1].map((r) =>
             [0, 1, 2, 3, 4].map((c) => (
               <Pop key={`${r}${c}`}>
@@ -374,13 +397,13 @@ export function JarDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 3 && (
         <Bubble x={150} y={6} w={280} h={70} thought tail="bottom-left">
-          <Coin x={16} y={14} size={42} />
-          <Trend down={false} color={FALL} x={62} y={10} size={50} />
+          <Coin x={16} y={12} size={42} />
+          <Trend size={50} x={62} y={10} color={FALL} />
           <text x="140" y="46" textAnchor="middle" className="diagram-name">
             =
           </text>
-          <Tag x={168} y={6} size={56} />
-          <Trend x={222} y={10} size={50} color={RISE} />
+          <PriceTagShape x={168} y={6} size={56} />
+          <Trend x={222} y={10} size={50} />
         </Bubble>
       )}
     </DiagramCanvas>
@@ -405,29 +428,24 @@ export function DeflationDiagram({ lang, step }: DiagramProps) {
             {word}
           </TermChip>
           <Pop>
-            <IceCream x={110} y={70} size={66} />
+            <IceCream x={100} y={70} size={66} />
           </Pop>
           <Pop>
-            <Bread x={287} y={70} size={66} />
+            <KitObj name="bread" x={262} y={78} w={86} h={60} />
           </Pop>
           <Pop>
-            <Shoe x={464} y={70} size={66} />
+            <KitObj name="shoe" x={450} y={80} w={86} h={56} />
           </Pop>
-          <PriceTag x={160} y={100} size={52} trend={<Trend down x={42} y={26} size={48} />} />
-          <PriceTag x={337} y={100} size={52} trend={<Trend down x={42} y={26} size={48} />} />
-          <PriceTag x={514} y={100} size={52} trend={<Trend down x={42} y={26} size={48} />} />
+          <PriceTag x={150} y={100} size={52} trend={smallDown} />
+          <PriceTag x={324} y={104} size={52} trend={smallDown} />
+          <PriceTag x={512} y={104} size={52} trend={smallDown} />
         </>
       )}
-      {step >= 2 && (
-        <>
-          <Seller x={20} y={152} size={100} mood="sad" />
-          <Counter x={140} goods={<Coin x={20} y={168} size={44} />} />
-        </>
-      )}
+      {step >= 2 && <Seller x={20} y={150} mood="sad" />}
       {step >= 3 && (
         <>
           <Villager who="Pip" x={380} y={152} size={100} mood="sad" name="" />
-          <Arrow from={[490, 206]} to={[548, 206]} />
+          <Arrow from={[490, 206]} to={[548, 206]} color={INK} />
           <Pop>
             <Door x={556} y={150} size={90} />
           </Pop>
