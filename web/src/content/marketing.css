@@ -5,8 +5,108 @@
   width: 100%;
 }
 
+.marketing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.marketing-villager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 3px solid var(--color-ink-subtle);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.marketing-villager.knows {
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+}
+
+.marketing-q {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--color-ink-subtle);
+}
+
+.marketing-ledger {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 3px solid var(--color-ink);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.marketing-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.marketing-line.cost strong {
+  color: var(--color-accent-shadow);
+}
+
+.marketing-line.sales strong,
+.marketing-line.profit strong {
+  color: var(--color-teal-shadow);
+}
+
+.marketing-line.profit {
+  border-top: 2px solid var(--color-ink-subtle);
+  padding-top: 6px;
+}
+
+.marketing-coin {
+  position: absolute;
+  right: 8px;
+  top: -22px;
+  width: 36px;
+  height: 36px;
+}
+
 .marketing-controls {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.marketing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.marketing-buttons .btn-toy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  min-height: 56px;
+}
+
+.marketing-btn-detail {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.marketing-prompt {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--color-sun-tint);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: center;
 }
