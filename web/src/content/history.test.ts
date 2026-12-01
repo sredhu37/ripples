@@ -157,18 +157,18 @@ describe("Group 5 History Mechanics", () => {
       expect(empty.isFullyDecoded).toBe(false);
 
       const partial = calcHistoryInsights({
-        astrolabe: "dialogue",
-        yarn: "wrong",
+        diary: "feeling",
+        map: "wrong",
       });
       expect(partial.correctCount).toBe(1);
       expect(partial.insightsScore).toBe(25);
       expect(partial.isFullyDecoded).toBe(false);
 
       const complete = calcHistoryInsights({
-        astrolabe: "dialogue",
-        yarn: "selfreliance",
-        treaty: "diplomacy",
-        steel: "reconciliation",
+        diary: "feeling",
+        map: "route",
+        seal: "promise",
+        shoe: "wore",
       });
       expect(complete.correctCount).toBe(4);
       expect(complete.insightsScore).toBe(100);
