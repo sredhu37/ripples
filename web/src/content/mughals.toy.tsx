@@ -1,12 +1,17 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
-import { resolveText, type Text } from "../lesson/types";
+import { CheckButton, Stage } from "../lesson/toolkit";
+import { Figure, SUBJECT_ROBE, SubjectIcon, type Subject } from "./mughals.diagrams";
 import "./mughals.css";
 
 export function calcImperialHarmony(scholarCount: number, listensToAll: boolean) {
   if (!listensToAll) {
-    return { harmony: 20, prosperity: 30, arts: 30, status: "conflict" as const };
+    return {
+      harmony: 20,
+      prosperity: 30,
+      arts: 30,
+      status: "conflict" as const,
+    };
   }
   const harmony = Math.min(100, scholarCount * 25);
   const prosperity = 20 + scholarCount * 20;
@@ -15,299 +20,225 @@ export function calcImperialHarmony(scholarCount: number, listensToAll: boolean)
   return { harmony, prosperity, arts, status };
 }
 
+const txt = (en: string, de: string, pl: string, lang: Lang) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
+const SUBJECTS: { id: Subject; en: string; de: string; pl: string }[] = [
+  { id: "philosophy", en: "Philosophy", de: "Philosophie", pl: "Filozofia" },
+  { id: "astronomy", en: "Astronomy", de: "Astronomie", pl: "Astronomia" },
+  { id: "farming", en: "Farming", de: "Landbau", pl: "Rolnictwo" },
+  { id: "trade", en: "Trade", de: "Handel", pl: "Handel" },
+];
+
+/** Seat spots around the round table, left to right. */
+const SEATS = [
+  { x: 20, y: 24 },
+  { x: 112, y: 8 },
+  { x: 204, y: 8 },
+  { x: 296, y: 24 },
+];
+
+const METERS = [
+  {
+    key: "harmony",
+    en: "Harmony",
+    de: "Eintracht",
+    pl: "Zgoda",
+    color: "var(--color-teal)",
+  },
+  {
+    key: "prosperity",
+    en: "Wealth",
+    de: "Wohlstand",
+    pl: "Dobrobyt",
+    color: "var(--color-sun)",
+  },
+  {
+    key: "arts",
+    en: "Arts",
+    de: "Kunst",
+    pl: "Sztuka",
+    color: "var(--color-accent)",
+  },
+] as const;
+
 interface MughalsToyProps {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
+  onAnswer?: (correct: boolean) => void;
 }
 
-export function MughalsToy({ lang, mode = "toy", onDone }: MughalsToyProps) {
-  const [seatedScholars, setSeatedScholars] = useState<string[]>(
-    mode === "quiz" ? ["astronomy"] : [],
-  );
-  const [listensToAll, setListensToAll] = useState(mode !== "quiz");
-  const [showFeedback, setShowFeedback] = useState(false);
+export function MughalsToy({ lang, mode = "toy", onDone, onAnswer }: MughalsToyProps) {
+  const [seated, setSeated] = useState<Subject[]>(mode === "quiz" ? ["astronomy"] : []);
+  const [listens, setListens] = useState(mode !== "quiz");
 
-  const { harmony, prosperity, arts, status } = calcImperialHarmony(
-    seatedScholars.length,
-    listensToAll,
-  );
-
-  const allScholars = [
-    {
-      id: "philosophy",
-      name: {
-        en: "Philosophy and Ethics",
-        de: "Philosophie und Ethik",
-        pl: "Filozofia i etyka",
-      } as Text,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" />
-          <path d="M7 7h10M7 11h10M7 15h6" />
-        </svg>
-      ),
-    },
-    {
-      id: "astronomy",
-      name: {
-        en: "Astronomy and Math",
-        de: "Astronomie und Mathe",
-        pl: "Astronomia i matematyka",
-      } as Text,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      ),
-    },
-    {
-      id: "agriculture",
-      name: {
-        en: "Farming and Food",
-        de: "Landwirtschaft und Ernte",
-        pl: "Rolnictwo i żywność",
-      } as Text,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M12 22v-8M7 10c0 5 5 5 5 5s5 0 5-5c0-4-5-8-5-8s-5 4-5 8z" />
-        </svg>
-      ),
-    },
-    {
-      id: "trade",
-      name: { en: "Textiles and Trade", de: "Handel und Webkunst", pl: "Tkactwo i handel" } as Text,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M12 3v18M5 8l7-4 7 4M2 13l3-5 3 5a3 3 0 0 1-6 0zM16 13l3-5 3 5a3 3 0 0 1-6 0z" />
-        </svg>
-      ),
-    },
-  ];
-
-  const toggleScholar = (id: string) => {
-    if (seatedScholars.includes(id)) {
-      setSeatedScholars((prev) => prev.filter((s) => s !== id));
-    } else {
-      setSeatedScholars((prev) => [...prev, id]);
-    }
-  };
+  const result = calcImperialHarmony(seated.length, listens);
+  const isCorrect = seated.length === 4 && listens;
 
   useEffect(() => {
-    if (mode === "toy" && seatedScholars.length === 4 && listensToAll && onDone) {
-      onDone();
-    }
-  }, [seatedScholars, listensToAll, mode, onDone]);
+    if (mode === "toy" && isCorrect) onDone?.();
+  }, [mode, isCorrect, onDone]);
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (seatedScholars.length === 4 && listensToAll && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
+  const toggle = (id: Subject) => {
+    setSeated((list) => (list.includes(id) ? list.filter((s) => s !== id) : [...list, id]));
   };
 
-  const isCorrect = seatedScholars.length === 4 && listensToAll;
+  const message = !listens
+    ? txt(
+        "When a ruler only commands, the wise people stay silent and trade slows down.",
+        "Wenn ein Herrscher nur befiehlt, schweigen die Gelehrten und der Handel stockt.",
+        "Gdy władca tylko rozkazuje, mądrzy milczą, a handel zwalnia.",
+        lang,
+      )
+    : isCorrect
+      ? txt(
+          "Everyone shares what they know. Harmony grows.",
+          "Alle teilen, was sie wissen. Die Eintracht wächst.",
+          "Wszyscy dzielą się wiedzą. Zgoda rośnie.",
+          lang,
+        )
+      : txt(
+          `Invite all four wise people. ${seated.length} of 4 are at the table.`,
+          `Lade alle vier Gelehrten ein. ${seated.length} von 4 sind am Tisch.`,
+          `Zaproś wszystkich czworo mądrych. ${seated.length} z 4 jest przy stole.`,
+          lang,
+        );
 
   return (
     <div className="mughals-wrap">
-      {/* Listening Mode Selection */}
+      <Stage label={txt("The council table", "Der Beratungstisch", "Stół rady", lang)}>
+        <svg viewBox="0 0 400 170" width="100%" aria-hidden="true">
+          {SUBJECTS.map((s, i) => {
+            const spot = SEATS[i];
+            return seated.includes(s.id) ? (
+              <g key={s.id}>
+                <Figure
+                  x={spot.x}
+                  y={spot.y + 20}
+                  size={78}
+                  robe={SUBJECT_ROBE[s.id]}
+                  muted={!listens}
+                />
+                {listens && <SubjectIcon kind={s.id} x={spot.x + 24} y={spot.y - 6} size={30} />}
+              </g>
+            ) : (
+              <ellipse
+                key={s.id}
+                cx={spot.x + 39}
+                cy={spot.y + 96}
+                rx={30}
+                ry={10}
+                fill="none"
+                stroke="var(--color-ink-subtle)"
+                strokeWidth={3}
+                strokeDasharray="6 5"
+              />
+            );
+          })}
+          <ellipse
+            cx={200}
+            cy={136}
+            rx={185}
+            ry={28}
+            fill={
+              result.status === "conflict" ? "var(--color-accent-tint)" : "var(--color-sun-tint)"
+            }
+            stroke="var(--color-ink)"
+            strokeWidth={4}
+          />
+        </svg>
+        <div className="mughals-meters">
+          {METERS.map((m) => (
+            <div key={m.key} className="mughals-meter">
+              <span className="mughals-meter-label">{txt(m.en, m.de, m.pl, lang)}</span>
+              <div className="mughals-bar">
+                <div
+                  className="mughals-fill"
+                  style={{
+                    width: `${Math.max(6, result[m.key])}%`,
+                    background: m.color,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Stage>
+
       <div
-        className="mughals-mode-bar"
+        className="mughals-row"
         role="group"
-        aria-label={
-          lang === "en"
-            ? "Council Rule Style"
-            : lang === "de"
-              ? "Herrschaftsstil"
-              : "Styl rządzenia"
-        }
+        aria-label={txt(
+          "Who sits at the table",
+          "Wer am Tisch sitzt",
+          "Kto siedzi przy stole",
+          lang,
+        )}
+      >
+        {SUBJECTS.map((s) => {
+          const on = seated.includes(s.id);
+          return (
+            <button
+              key={s.id}
+              type="button"
+              className={`choice-btn${on ? " selected" : ""}`}
+              aria-pressed={on}
+              onClick={() => toggle(s.id)}
+            >
+              <svg viewBox="0 0 30 30" width={26} height={26} aria-hidden="true">
+                <SubjectIcon kind={s.id} x={0} y={0} size={30} />
+              </svg>
+              {txt(s.en, s.de, s.pl, lang)}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mughals-row"
+        role="group"
+        aria-label={txt("How Akbar leads", "Wie Akbar führt", "Jak Akbar rządzi", lang)}
       >
         <button
           type="button"
-          className={`mughals-toggle-btn ${listensToAll ? "active" : ""}`}
+          className={`choice-btn${listens ? " selected" : ""}`}
+          aria-pressed={listens}
           onClick={() => {
-            setListensToAll(true);
-            setShowFeedback(false);
+            setListens(true);
           }}
         >
-          {lang === "en"
-            ? "Listen and Learn Together"
-            : lang === "de"
-              ? "Zuhören und Miteinander lernen"
-              : "Słuchaj i ucz się wspólnie"}
+          {txt(
+            "Listen and Learn Together",
+            "Zuhören und gemeinsam lernen",
+            "Słuchaj i ucz się wspólnie",
+            lang,
+          )}
         </button>
         <button
           type="button"
-          className={`mughals-toggle-btn ${!listensToAll ? "active warning" : ""}`}
+          className={`choice-btn${!listens ? " selected" : ""}`}
+          aria-pressed={!listens}
           onClick={() => {
-            setListensToAll(false);
-            setShowFeedback(false);
+            setListens(false);
           }}
         >
-          {lang === "en"
-            ? "Rule by Command Only"
-            : lang === "de"
-              ? "Befehle ohne Zuhören"
-              : "Rządź tylko rozkazami"}
+          {txt("Rule by Command Only", "Nur Befehle geben", "Rządź samymi rozkazami", lang)}
         </button>
       </div>
 
-      {/* Council Chamber */}
-      <div className={`mughals-council-chamber ${status}`}>
-        <div className="mughals-chamber-title">
-          {lang === "en"
-            ? "The Ibadat Khana Council Table"
-            : lang === "de"
-              ? "Der Ratstisch des Ibadat Khana"
-              : "Okrągły stół Ibadat Chana"}
-        </div>
-        <div className="mughals-scholars-grid">
-          {allScholars.map((s) => {
-            const isSeated = seatedScholars.includes(s.id);
-            return (
-              <button
-                key={s.id}
-                type="button"
-                className={`mughals-seat-btn ${isSeated ? "seated" : "empty"}`}
-                onClick={() => toggleScholar(s.id)}
-              >
-                <span className="mughals-scholar-icon">{s.icon}</span>
-                <span className="mughals-scholar-name">{resolveText(s.name, lang)}</span>
-                <span className="mughals-seat-badge">
-                  {isSeated
-                    ? lang === "en"
-                      ? "At Table"
-                      : lang === "de"
-                        ? "Am Tisch"
-                        : "Przy stole"
-                    : lang === "en"
-                      ? "+ Invite"
-                      : lang === "de"
-                        ? "+ Einladen"
-                        : "+ Zaproś"}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Metrics Row */}
-      <div className="mughals-metrics-row">
-        <div className="mughals-metric-card">
-          <div className="mughals-metric-label">
-            {lang === "en" ? "Harmony" : lang === "de" ? "Eintracht" : "Harmonia"}
-          </div>
-          <div className="mughals-metric-bar">
-            <div className="mughals-metric-fill harmony" style={{ width: `${harmony}%` }} />
-          </div>
-          <div className="mughals-metric-val">{harmony}%</div>
-        </div>
-
-        <div className="mughals-metric-card">
-          <div className="mughals-metric-label">
-            {lang === "en" ? "Prosperity" : lang === "de" ? "Wohlstand" : "Dobrobyt"}
-          </div>
-          <div className="mughals-metric-bar">
-            <div className="mughals-metric-fill prosperity" style={{ width: `${prosperity}%` }} />
-          </div>
-          <div className="mughals-metric-val">{prosperity}%</div>
-        </div>
-
-        <div className="mughals-metric-card">
-          <div className="mughals-metric-label">
-            {lang === "en"
-              ? "Arts & Science"
-              : lang === "de"
-                ? "Kultur & Wissen"
-                : "Sztuka i nauka"}
-          </div>
-          <div className="mughals-metric-bar">
-            <div className="mughals-metric-fill arts" style={{ width: `${arts}%` }} />
-          </div>
-          <div className="mughals-metric-val">{arts}%</div>
-        </div>
-      </div>
-
-      {/* Explanatory Message */}
-      <div className="mughals-message-box">
-        {!listensToAll ? (
-          <p className="mughals-warning-text">
-            {lang === "en"
-              ? "When a ruler commands without listening, scholars fall silent, distrust spreads, and trade slows down."
-              : lang === "de"
-                ? "Wenn ein Herrscher befiehlt ohne zuzuhören, schweigen die Gelehrten, Misstrauen wächst und der Handel stockt."
-                : "Kiedy władca rozkazuje bez słuchania, uczeni milkną, nieufność rośnie, a handel zamiera."}
-          </p>
-        ) : seatedScholars.length === 4 ? (
-          <p className="mughals-success-text">
-            {lang === "en"
-              ? "All voices share wisdom at the table. Peaceful dialogue brings lasting harmony and great discoveries!"
-              : lang === "de"
-                ? "Alle Stimmen teilen Weisheit am Tisch. Friedlicher Dialog bringt dauerhafte Eintracht und große Entdeckungen!"
-                : "Wszystkie głosy dzielą się mądrością przy stole. Pokojowy dialog przynosi trwałą harmonię i wielkie odkrycia!"}
-          </p>
-        ) : (
-          <p className="mughals-hint-text">
-            {lang === "en"
-              ? `Invite all 4 scholars to sit together. (${seatedScholars.length}/4 seated)`
-              : lang === "de"
-                ? `Lade alle 4 Gelehrten ein, sich an den Tisch zu setzen. (${seatedScholars.length}/4 am Tisch)`
-                : `Zaproś wszystkich 4 uczonych do wspólnego stołu. (${seatedScholars.length}/4 przy stole)`}
-          </p>
-        )}
-      </div>
+      <p className="mughals-message" role="status">
+        {message}
+      </p>
 
       {mode === "quiz" && (
-        <div className="mughals-quiz-actions">
-          <CheckButton lang={lang} onClick={handleCheck} />
-          {showFeedback && (
-            <div className={`mughals-feedback ${isCorrect ? "correct" : "retry"}`}>
-              {isCorrect
-                ? lang === "en"
-                  ? "Perfect! All four scholars sit together in shared dialogue."
-                  : lang === "de"
-                    ? "Perfekt! Alle vier Gelehrten sitzen im gemeinsamen Dialog zusammen."
-                    : "Doskonale! Wszyscy czterej uczeni zasiadają razem do wspólnego dialogu."
-                : lang === "en"
-                  ? "Invite all 4 scholars and choose Listen and Learn Together."
-                  : lang === "de"
-                    ? "Lade alle 4 Gelehrten ein und wähle Zuhören und Miteinander lernen."
-                    : "Zaproś wszystkich 4 uczonych i wybierz Słuchaj i ucz się wspólnie."}
-            </div>
-          )}
+        <div className="row nav">
+          <CheckButton
+            lang={lang}
+            onClick={() => {
+              onAnswer?.(isCorrect);
+            }}
+          />
         </div>
       )}
     </div>
