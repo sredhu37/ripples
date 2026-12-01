@@ -1,12 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  BusyWorkshopDiagram,
-  CoralWearingBootsDiagram,
   EmptyShopDiagram,
-  HarborSignDiagram,
-  HiddenBootsDiagram,
-  TruthfulMarketingDiagram,
+  FinnWearsDiagram,
+  NewBootsDiagram,
+  QueueDiagram,
+  SignDiagram,
+  TruthDiagram,
 } from "./marketing.diagrams";
 import { MarketingToy } from "./marketing.toy";
 import "./marketing.css";
@@ -23,43 +23,48 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "marketing",
+  takeaway: T(
+    "Sam tells people the truth about his boots, so they find his shop and trust it.",
+    "Sam sagt den Leuten die Wahrheit über seine Stiefel. So finden sie seinen Laden und vertrauen ihm.",
+    "Sam mówi ludziom prawdę o swoich butach. Dzięki temu znajdują jego sklep i mu ufają.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Sam finishes stitching a wonderful new invention in his workshop.",
-          "Sam stellt in seiner Werkstatt eine tolle neue Erfindung fertig.",
-          "Sam kończy szycie wspaniałego nowego wynalazku w swoim warsztacie.",
+          "Sam is a shoemaker. That means his job is to make shoes and boots.",
+          "Sam ist Schuhmacher. Das heißt, sein Beruf ist es, Schuhe und Stiefel zu machen.",
+          "Sam jest szewcem. To znaczy, że jego praca to robienie butów.",
         ),
         T(
-          "These waterproof leather boots keep feet completely dry in rain puddles and sea waves.",
-          "Diese wasserfesten Lederstiefel halten Füße bei Regen und Wellen völlig trocken.",
-          "Te nieprzemakalne skórzane buty chronią stopy przed wilgocią w kałużach i falach morskich.",
+          "Today he finishes new boots. They keep feet dry in puddles.",
+          "Heute wird er mit neuen Stiefeln fertig. Sie halten die Füße in Pfützen trocken.",
+          "Dziś kończy nowe buty. W kałużach stopy zostają suche.",
         ),
         T(
-          "Sam feels proud of his sturdy, warm craft.",
-          "Sam ist stolz auf sein stabiles, warmes Handwerk.",
-          "Sam czuje dumę ze swojego solidnego, ciepłego rękodzieła.",
+          "Sam is proud. These are the best boots he has ever made.",
+          "Sam ist stolz. Das sind die besten Stiefel, die er je gemacht hat.",
+          "Sam jest dumny. To najlepsze buty, jakie kiedykolwiek zrobił.",
         ),
       ],
-      HiddenBootsDiagram,
+      NewBootsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Sam places the boots neatly on a high wooden shelf in the back.",
-          "Sam stellt die Stiefel ordentlich auf ein hohes Holzregal hinten im Laden.",
-          "Sam stawia buty starannie na wysokiej drewnianej półce w głębi warsztatu.",
+          "Sam puts the boots on a shelf at the back of his shop.",
+          "Sam stellt die Stiefel auf ein Regal hinten in seinem Laden.",
+          "Sam stawia buty na półce w głębi swojego sklepu.",
         ),
         T(
-          "Days pass by, but not a single customer walks through his door.",
-          "Tage vergehen, aber kein einziger Kunde betritt seinen Laden.",
-          "Mijają dni, ale żaden klient nie przekracza progu jego sklepu.",
+          "Days go by. Nobody comes in.",
+          "Die Tage vergehen. Niemand kommt herein.",
+          "Mijają dni. Nikt nie wchodzi do sklepu.",
         ),
         T(
-          "Even the best invention cannot help anyone if nobody knows it exists!",
-          "Selbst die beste Erfindung hilft niemandem, wenn niemand weiß, dass es sie gibt!",
-          "Nawet najlepszy wynalazek nikomu nie pomoże, jeśli nikt nie wie o jego istnieniu!",
+          "Nobody knows about the boots, so nobody buys them.",
+          "Niemand weiß von den Stiefeln, also kauft sie auch niemand.",
+          "Nikt nie wie o butach, więc nikt ich nie kupuje.",
         ),
       ],
       EmptyShopDiagram,
@@ -67,177 +72,177 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Sam takes wooden boards and paints a colorful sign at the harbor crossroads.",
-          "Sam nimmt Holzbretter und malt ein buntes Schild an der Hafenkreuzung.",
-          "Sam bierze drewniane deski i maluje barwny szyld na skrzyżowaniu w porcie.",
+          "Sam paints a big sign and hangs it at the harbor.",
+          "Sam malt ein großes Schild und hängt es am Hafen auf.",
+          "Sam maluje duży szyld i wiesza go w porcie.",
         ),
         T(
-          "The sign shows boots splashing happily through seawater while feet stay dry.",
-          "Das Schild zeigt Stiefel im Meerwasser, während die Füße trocken bleiben.",
-          "Szyld przedstawia buty wesoło brodzące w morskiej wodzie, podczas gdy stopy pozostają suche.",
+          "The sign shows a boot and a dry foot.",
+          "Auf dem Schild sind ein Stiefel und ein trockener Fuß zu sehen.",
+          "Na szyldzie widać but i suchą stopę.",
         ),
         T(
-          "Telling people truthfully what you built and how it helps them is called *marketing*.",
-          "Man sagt den Leuten ehrlich, was man gebaut hat und wie es hilft. Das nennt man *Marketing*.",
-          "Mówienie ludziom prawdy o tym, co stworzyłeś i jak może im to pomóc, nazywamy *marketingiem*.",
+          "Telling people the truth about what you made is called *marketing*.",
+          "Den Leuten die Wahrheit über das zu sagen, was man gemacht hat, heißt *Marketing*.",
+          "Mówienie ludziom prawdy o tym, co zrobiłeś, nazywa się *marketingiem*.",
         ),
       ],
-      HarborSignDiagram,
+      SignDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Next, Sam gives Captain Coral a test pair of boots to wear on deck.",
-          "Dann schenkt Sam Kapitän Coral ein Probepaar für das nasse Schiffsdeck.",
-          "Następnie Sam daje parę próbnych butów Kapitanowi Coralowi, by nosił je na mokrym pokładzie.",
+          "Then Sam lets Finn try a pair on the wet pier.",
+          "Dann lässt Sam Finn ein Paar auf dem nassen Steg ausprobieren.",
+          "Potem Sam pozwala Finnowi przymierzyć parę na mokrym molo.",
         ),
         T(
-          "All the sailors see Captain Coral walking through puddles with warm dry socks.",
-          "Alle Seeleute sehen, wie Kapitän Coral mit warmen, trockenen Socken durch Pfützen geht.",
-          "Wszyscy marynarze widzą, jak Kapitan Coral chodzi po kałużach w suchych i ciepłych skarpetkach.",
+          "Everyone sees Finn splash through puddles with dry feet.",
+          "Alle sehen, wie Finn mit trockenen Füßen durch Pfützen platscht.",
+          "Wszyscy widzą, jak Finn chlapie w kałużach z suchymi stopami.",
         ),
         T(
-          "Publicly showing your product in real action is called *advertising*.",
-          "Ein Produkt öffentlich im echten Einsatz zu zeigen, nennt man *Werbung*.",
-          "Publiczne pokazywanie produktu w prawdziwym działaniu nazywa się *reklamą*.",
+          "Showing your product at work, for everyone to see, is called *advertising*.",
+          "Ein Produkt im Einsatz für alle sichtbar zu zeigen, heißt *Werbung*.",
+          "Pokazywanie produktu w działaniu, na oczach wszystkich, nazywa się *reklamą*.",
         ),
       ],
-      CoralWearingBootsDiagram,
+      FinnWearsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Word travels quickly across the docks and streets.",
-          "Die Nachricht verbreitet sich rasch an den Docks und in den Gassen.",
-          "Wiadomość rozchodzi się błyskawicznie po dokach i uliczkach miasteczka.",
+          "The news travels fast around the harbor.",
+          "Die Neuigkeit spricht sich schnell am Hafen herum.",
+          "Wiadomość szybko rozchodzi się po porcie.",
         ),
         T(
-          "Sailors and dockworkers line up outside Sam's workshop to buy their own pairs.",
-          "Seeleute und Hafenarbeiter stehen vor Sams Werkstatt Schlange für eigene Paare.",
-          "Marynarze i pracownicy portu ustawiają się w kolejce przed warsztatem Sama, by kupić własne pary.",
+          "People line up at Sam's shop.",
+          "Die Leute stellen sich vor Sams Laden an.",
+          "Ludzie ustawiają się w kolejce przed sklepem Sama.",
         ),
         T(
-          "Sam's boots solve a real problem for the people who needed them.",
-          "Sams Stiefel lösen ein echtes Problem für die Menschen, die sie brauchen.",
-          "Buty Sama rozwiązują prawdziwy problem ludzi, którzy ich potrzebowali.",
+          "Each pays two coins for a pair. Now Sam can make more boots.",
+          "Jeder zahlt zwei Münzen für ein Paar. Jetzt kann Sam mehr Stiefel machen.",
+          "Każdy płaci dwie monety za parę. Teraz Sam może zrobić więcej butów.",
         ),
       ],
-      BusyWorkshopDiagram,
+      QueueDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Good marketing is always honest about what a product can and cannot do.",
-          "Gutes Marketing ist immer ehrlich darüber, was ein Produkt kann und was nicht.",
-          "Dobry marketing zawsze szczerze informuje, co produkt potrafi, a czego nie.",
+          "Sam's sign says only true things. His boots keep feet dry.",
+          "Auf Sams Schild stehen nur wahre Dinge. Seine Stiefel halten Füße trocken.",
+          "Na szyldzie Sama są tylko prawdziwe rzeczy. Jego buty chronią stopy przed wodą.",
         ),
         T(
-          "False promises fool people once, but break trust forever.",
-          "Falsche Versprechen täuschen einmal, zerstören aber für immer das Vertrauen.",
-          "Fałszywe obietnice mogą oszukać kogoś raz, lecz bezpowrotnie niszczą zaufanie.",
+          "A sign with a lie tricks people. They stop trusting the shop.",
+          "Ein Schild mit einer Lüge täuscht die Leute. Sie vertrauen dem Laden nicht mehr.",
+          "Szyld z kłamstwem oszukuje ludzi. Przestają ufać sklepowi.",
         ),
         T(
-          "Truthful advertising connects makers with happy, loyal customers.",
-          "Ehrliche Werbung verbindet Hersteller mit zufriedenen, treuen Kunden.",
-          "Rzetelna reklama łączy twórców ze szczęśliwymi, lojalnymi klientami.",
+          "True words keep customers coming back.",
+          "Wahre Worte bringen Kunden immer wieder zurück.",
+          "Prawdziwe słowa sprawiają, że klienci wracają.",
         ),
       ],
-      TruthfulMarketingDiagram,
+      TruthDiagram,
     ),
   ],
   toyIntro: T(
-    "Choose marketing channels to inform villagers about Sam's boots while keeping profits healthy!",
-    "Wähle Werbewege, um die Dorfbewohner über Sams Stiefel zu informieren und Gewinn zu machen!",
-    "Wybierz kanały marketingowe, aby powiadomić mieszkańców o butach Sama i osiągnąć zysk!",
+    "Pick ways to tell the villagers about Sam's boots. Reach eight people and still earn coins.",
+    "Wähle Wege, den Dorfbewohnern von Sams Stiefeln zu erzählen. Erreiche acht Leute und verdiene Münzen.",
+    "Wybierz sposoby, by opowiedzieć mieszkańcom o butach Sama. Dotrzyj do ośmiu osób i zarób monety.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is the main purpose of honest marketing?",
-        "Was ist der Hauptzweck von ehrlichem Marketing?",
-        "Jaki jest główny cel uczciwego marketingu?",
+        "Why did nobody come to Sam's shop at first?",
+        "Warum kam am Anfang niemand in Sams Laden?",
+        "Dlaczego na początku nikt nie przychodził do sklepu Sama?",
       ),
       options: [
         {
           text: T(
-            "To tell people truthfully what you made and how it can help them",
-            "Den Leuten ehrlich zu sagen, was man gebaut hat und wie es ihnen hilft",
-            "Poinformowanie ludzi zgodnie z prawdą, co stworzyłeś i jak może im to pomóc",
+            "The boots were too heavy",
+            "Die Stiefel waren zu schwer",
+            "Buty były za ciężkie",
+          ),
+        },
+        {
+          text: T(
+            "Nobody knew about the boots",
+            "Niemand wusste von den Stiefeln",
+            "Nikt nie wiedział o butach",
           ),
           correct: true,
         },
         {
           text: T(
-            "To trick people into buying things they cannot use",
-            "Leute dazu zu bringen, unbrauchbare Dinge zu kaufen",
-            "Zwabienie ludzi do zakupu rzeczy, których nie potrzebują",
-          ),
-        },
-        {
-          text: T(
-            "To hide your shop behind tall trees",
-            "Den eigenen Laden hinter hohen Bäumen zu verstecken",
-            "Ukrycie sklepu za wysokimi drzewami",
+            "The shop was closed all week",
+            "Der Laden war die ganze Woche zu",
+            "Sklep był zamknięty cały tydzień",
           ),
         },
       ],
       hint: T(
-        "Marketing helps potential customers discover useful products that solve their problems.",
-        "Marketing hilft Kunden dabei, nützliche Produkte zu entdecken, die ihre Probleme lösen.",
-        "Marketing pomaga potencjalnym klientom odkryć pożyteczne produkty rozwiązujące ich problemy.",
+        "The boots sat on a shelf at the back. People cannot want what they do not know about.",
+        "Die Stiefel standen hinten im Regal. Man kann nichts wollen, von dem man nichts weiß.",
+        "Buty stały na półce w głębi. Nie da się chcieć czegoś, o czym się nie wie.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why does the law forbid companies from making false claims in advertising?",
-        "Warum verbietet das Gesetz falsche Versprechen in der Werbung?",
-        "Dlaczego prawo zabrania firmom składania fałszywych obietnic w reklamach?",
+        "A sign promises dry feet, but the boots leak. What is wrong?",
+        "Ein Schild verspricht trockene Füße, aber die Stiefel sind undicht. Was ist falsch?",
+        "Szyld obiecuje suche stopy, ale buty przeciekają. Co jest nie tak?",
       ),
       options: [
         {
           text: T(
-            "To protect consumers from deception and preserve fair competition",
-            "Um Verbraucher vor Täuschung zu schützen und fairen Wettbewerb zu wahren",
-            "Aby chronić konsumentów przed wprowadzeniem w błąd i strzec uczciwej konkurencji",
+            "The sign is too colorful",
+            "Das Schild ist zu bunt",
+            "Szyld jest zbyt kolorowy",
+          ),
+        },
+        {
+          text: T(
+            "The boots are too cheap",
+            "Die Stiefel sind zu billig",
+            "Buty są zbyt tanie",
+          ),
+        },
+        {
+          text: T(
+            "The sign is not true, so people lose trust",
+            "Das Schild ist nicht wahr, also verlieren die Leute das Vertrauen",
+            "Szyld nie jest prawdziwy, więc ludzie tracą zaufanie",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Because colors on posters are expensive",
-            "Weil bunte Farben auf Plakaten zu teuer sind",
-            "Ponieważ kolorowe farby na plakatach są zbyt drogie",
-          ),
-        },
-        {
-          text: T(
-            "To stop people from reading signs",
-            "Damit die Leute keine Schilder mehr lesen",
-            "Aby powstrzymać ludzi przed czytaniem szyldów",
-          ),
-        },
       ],
       hint: T(
-        "Advertising laws ensure businesses compete on genuine merit, not misleading lies.",
-        "Werbegesetze stellen sicher, dass Firmen durch echte Leistung überzeugen, nicht durch Lügen.",
-        "Przepisy dotyczące reklamy dbają o to, by firmy konkurowały prawdziwą jakością, a nie kłamstwami.",
+        "A sign must say what is true. If it does not, people feel tricked and stop trusting the shop.",
+        "Ein Schild muss sagen, was stimmt. Sonst fühlen sich die Leute getäuscht und vertrauen dem Laden nicht mehr.",
+        "Szyld musi mówić prawdę. Inaczej ludzie czują się oszukani i przestają ufać sklepowi.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Sam has 2 coins. The Harbor Poster costs 2 coins and reaches 4 sailors. Activate it now!",
-        "Sam hat 2 Münzen. Das Hafenschild kostet 2 Münzen und informiert 4 Seeleute. Aktiviere es jetzt!",
-        "Sam ma 2 monety. Szyld w porcie kosztuje 2 monety i informuje 4 marynarzy. Aktywuj go teraz!",
+        "Sam has two coins. The harbor sign costs two coins and reaches four villagers. Switch it on!",
+        "Sam hat zwei Münzen. Das Hafenschild kostet zwei Münzen und erreicht vier Leute. Schalte es ein!",
+        "Sam ma dwie monety. Szyld w porcie kosztuje dwie monety i dociera do czterech osób. Włącz go!",
       ),
       Widget,
       hint: T(
-        "Tap the Harbor Poster button and then press Check.",
-        "Tippe auf das Hafenschild und drücke dann auf Prüfen.",
-        "Kliknij przycisk szyldu portowego, a następnie naciśnij Sprawdź.",
+        "Tap the harbor sign button so it lights up, then press Check.",
+        "Tippe auf den Knopf Hafenschild, bis er leuchtet, und drücke dann auf Prüfen.",
+        "Dotknij przycisku szyldu w porcie, aż się zaświeci, i naciśnij Sprawdź.",
       ),
     },
   ],
