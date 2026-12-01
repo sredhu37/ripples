@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Bread, Coin, InlineIcon, Person } from "../components/icons";
+import { InlineIcon, Person } from "../components/icons";
+import { Bread, Coin } from "./printing.objects";
 import { CAST } from "../components/cast";
 import { CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Text } from "../lesson/types";
@@ -95,7 +96,7 @@ function Picture({ lang, printed, loaves }: { lang: Lang; printed: number; loave
       </g>
       <path
         d="M322 8 V180"
-        stroke="#c9b98f"
+        stroke="var(--color-ink-muted)"
         strokeWidth="3"
         strokeDasharray="2 8"
         strokeLinecap="round"
