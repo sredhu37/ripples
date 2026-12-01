@@ -149,6 +149,10 @@ for (const id of LESSON_IDS) {
       // Toy screen: the quiz stays locked until the child plays.
       await expect(toy).toBeVisible();
       await expect(page.locator(".lesson-body .row.nav .btn:not(.btn-toy)")).toBeDisabled();
+      if (id === "bonds") {
+        await expect(toy.locator('input[type="range"]')).toBeVisible();
+        await expect(toy.getByRole("button").first()).toBeEnabled();
+      }
       expect(clicks).toBeGreaterThan(1);
     });
   }
