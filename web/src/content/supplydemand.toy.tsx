@@ -1,207 +1,153 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { CastPerson, Counter } from "../components/cast";
+import { DiagramCanvas } from "../components/diagram";
+import { CheckButton, Slider, Stage } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { Crowd, FishRow, PriceTag } from "./supplydemand.diagrams";
 import "./supplydemand.css";
 
-interface SupplyDemandToyProps {
+export type MarketStatus = "shortage" | "surplus" | "equilibrium";
+
+/** Buyers who want a fish at this price. The quiz market has 4 fish, the toy market 6. */
+export function demandAt(price: number, quiz: boolean): number {
+  return Math.max(1, Math.round(quiz ? 10 - 2 * price : 18 - 3 * price));
+}
+
+export function marketStatus(demand: number, supply: number): MarketStatus {
+  return demand > supply ? "shortage" : demand < supply ? "surplus" : "equilibrium";
+}
+
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Finn's fish stall",
+    price: "Price of one fish",
+    left: "1 coin",
+    right: "8 coins",
+    supply: "Fish",
+    demand: "Buyers",
+    shortage: "Not enough fish",
+    surplus: "Fish left over",
+    equilibrium: "Perfect match",
+    up: "Slide the price up. See what happens to the fish.",
+    find: "Find the price where every fish is sold.",
+    done: "Every fish is sold. That is the market price.",
+  },
+  de: {
+    stage: "Finns Fischstand",
+    price: "Preis für einen Fisch",
+    left: "1 Münze",
+    right: "8 Münzen",
+    supply: "Fische",
+    demand: "Käufer",
+    shortage: "Nicht genug Fisch",
+    surplus: "Fisch bleibt übrig",
+    equilibrium: "Genau passend",
+    up: "Schiebe den Preis nach oben. Schau, was mit den Fischen passiert.",
+    find: "Finde den Preis, bei dem jeder Fisch verkauft wird.",
+    done: "Jeder Fisch ist verkauft. Das ist der Marktpreis.",
+  },
+  pl: {
+    stage: "Stoisko Finna z rybami",
+    price: "Cena jednej ryby",
+    left: "1 moneta",
+    right: "8 monet",
+    supply: "Ryby",
+    demand: "Kupcy",
+    shortage: "Za mało ryb",
+    surplus: "Ryby zostały",
+    equilibrium: "Idealnie",
+    up: "Przesuń cenę w górę. Zobacz, co dzieje się z rybami.",
+    find: "Znajdź cenę, przy której każda ryba się sprzedaje.",
+    done: "Każda ryba sprzedana. To cena rynkowa.",
+  },
+};
+
+export function SupplyDemandToy({
+  lang,
+  mode = "toy",
+  onDone,
+  onWidgetAnswer,
+}: {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
-}
+  onWidgetAnswer?: (correct: boolean) => void;
+}) {
+  const quiz = mode === "quiz";
+  const supply = quiz ? 4 : 6;
+  const [price, setPrice] = useState(quiz ? 1 : 2);
+  const [seenSurplus, setSeenSurplus] = useState(false);
+  const [seenShortage, setSeenShortage] = useState(!quiz);
+  const text = copy[lang];
+  const demand = demandAt(price, quiz);
+  const status = marketStatus(demand, supply);
+  const sold = Math.min(demand, supply);
 
-export function calcSupplyDemand(price: number, supplyCount = 6) {
-  // Demand decreases as price increases
-  // At price 1: 15 buyers, price 4: 6 buyers, price 8: 1 buyer
-  const demandCount = Math.max(1, Math.round(18 - 3 * price));
-  const status =
-    demandCount > supplyCount ? "shortage" : demandCount < supplyCount ? "surplus" : "equilibrium";
-  return { demandCount, supplyCount, status };
-}
-
-export function SupplyDemandToy({ lang, mode = "toy", onDone }: SupplyDemandToyProps) {
-  const [price, setPrice] = useState(mode === "quiz" ? 1 : 2);
-  const [showFeedback, setShowFeedback] = useState(false);
-  const [hasExploredShortage, setHasExploredShortage] = useState(false);
-  const [hasExploredSurplus, setHasExploredSurplus] = useState(false);
-
-  const targetSupply = mode === "quiz" ? 4 : 6;
-  // In quiz mode: demand = 10 - 2 * price. At price 3, demand = 4 = supply!
-  const demandCount =
-    mode === "quiz"
-      ? Math.max(1, Math.round(10 - 2 * price))
-      : Math.max(1, Math.round(18 - 3 * price));
-
-  const status =
-    demandCount > targetSupply
-      ? "shortage"
-      : demandCount < targetSupply
-        ? "surplus"
-        : "equilibrium";
-
-  useEffect(() => {
-    if (mode === "toy") {
-      if (status === "shortage") setHasExploredShortage(true);
-      if (status === "surplus") setHasExploredSurplus(true);
-      if (status === "equilibrium" && hasExploredShortage && hasExploredSurplus && onDone) {
-        onDone();
-      }
-    }
-  }, [price, status, hasExploredShortage, hasExploredSurplus, mode, onDone]);
-
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (price === 3 && onDone) {
-        onDone();
-      }
-    } else {
-      if (status === "equilibrium" && onDone) {
-        onDone();
-      }
-    }
+  const change = (next: number) => {
+    setPrice(next);
+    const nextStatus = marketStatus(demandAt(next, quiz), supply);
+    const surplus = seenSurplus || nextStatus === "surplus";
+    const shortage = seenShortage || nextStatus === "shortage";
+    setSeenSurplus(surplus);
+    setSeenShortage(shortage);
+    if (!quiz && nextStatus === "equilibrium" && surplus && shortage) onDone?.();
   };
 
-  const supplyTitle =
-    lang === "pl"
-      ? "Złów w porcie (Podaż)"
-      : lang === "de"
-        ? "Fang am Hafen (Angebot)"
-        : "Harbor Catch (Supply)";
-
-  const fishWord = lang === "pl" ? "Ryb" : lang === "de" ? "Fische" : "Fish";
-  const fishSingle = lang === "pl" ? "Ryba" : lang === "de" ? "Fisch" : "Fish";
-
-  const marketPriceTitle =
-    lang === "pl" ? "Cena rynkowa" : lang === "de" ? "Marktpreis" : "Market Price";
-
-  const priceTag =
-    lang === "pl" ? `${price} monet` : lang === "de" ? `${price} Münzen` : `${price} Coins`;
-
-  const shortageBadge =
-    lang === "pl"
-      ? "Niedobór! Za mało ryb"
-      : lang === "de"
-        ? "Mangel! Nicht genug Fisch"
-        : "Shortage! Not enough fish";
-
-  const surplusBadge =
-    lang === "pl"
-      ? "Nadwyżka! Niesprzedane ryby"
-      : lang === "de"
-        ? "Überschuss! Fisch bleibt liegen"
-        : "Surplus! Fish unsold";
-
-  const equilibriumBadge =
-    lang === "pl"
-      ? "Równowaga! Idealny balans"
-      : lang === "de"
-        ? "Gleichgewicht! Perfekte Balance"
-        : "Equilibrium! Perfect balance";
-
-  const demandTitle =
-    lang === "pl"
-      ? "Głodni kupcy (Popyt)"
-      : lang === "de"
-        ? "Hungrige Käufer (Nachfrage)"
-        : "Hungry Buyers (Demand)";
-
-  const buyerWord = lang === "pl" ? "Kupców" : lang === "de" ? "Käufer" : "Buyers";
-  const buyerSingle = lang === "pl" ? "Kupiec" : lang === "de" ? "Käufer" : "Buyer";
-
-  const successFeedback =
-    lang === "pl"
-      ? "Każda ryba sprzedana po uczciwej cenie! Rynek jest zrównoważony."
-      : lang === "de"
-        ? "Jeder Fisch wird zu einem fairen Preis verkauft! Der Markt ist geräumt."
-        : "Every fish is sold at a fair price! Market is cleared.";
-
-  const adjustFeedback =
-    lang === "pl"
-      ? "Rynek nie jest jeszcze w równowadze. Dostosuj suwak ceny."
-      : lang === "de"
-        ? "Der Markt ist noch nicht im Gleichgewicht. Passe den Schieberegler an."
-        : "The market is not balanced yet. Adjust the price slider.";
+  const prompt = !seenSurplus ? text.up : status === "equilibrium" ? text.done : text.find;
 
   return (
-    <div className="supplydemand-wrap">
-      <div className="supplydemand-market">
-        <div className="supplydemand-box supply-box">
-          <div className="supplydemand-box-title">{supplyTitle}</div>
-          <div className="supplydemand-count-badge">
-            {targetSupply} {fishWord}
-          </div>
-          <div className="supplydemand-fish-icons">
-            {Array.from({ length: targetSupply }).map((_, i) => (
-              <span key={i} className="supplydemand-token" title={fishSingle}>
-                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                  <path
-                    d="M2 10 C5 5 14 5 17 8 L19 6 V14 L17 12 C14 15 5 15 2 10 Z"
-                    fill="#0284c7"
-                  />
-                </svg>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="supplydemand-scale">
-          <div className="supplydemand-scale-title">{marketPriceTitle}</div>
-          <div className="supplydemand-price-tag">{priceTag}</div>
-          <input
-            type="range"
-            min="1"
-            max="8"
-            value={price}
-            onChange={(e) => {
-              setPrice(Number(e.target.value));
-              setShowFeedback(false);
-            }}
-            className="supplydemand-price-slider"
+    <div className="supplydemand-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          <CastPerson
+            who="Finn"
+            x={6}
+            y={95}
+            size={130}
+            mood={status === "equilibrium" ? "happy" : "think"}
           />
-          <div className="supplydemand-status-label">
-            {status === "shortage" && (
-              <span className="supplydemand-status-badge shortage">{shortageBadge}</span>
-            )}
-            {status === "surplus" && (
-              <span className="supplydemand-status-badge surplus">{surplusBadge}</span>
-            )}
-            {status === "equilibrium" && (
-              <span className="supplydemand-status-badge balanced">{equilibriumBadge}</span>
-            )}
+          <Counter x={130} goods={<FishRow supply={supply} sold={sold} />} />
+          <PriceTag x={336} y={60} price={price} />
+          <Crowd x={430} y={20} count={Math.min(demand, 15)} served={sold} />
+          <text className="sd-count" x="225" y="262" textAnchor="middle">
+            {text.supply}: {supply}
+          </text>
+          <text className="sd-count" x="530" y="262" textAnchor="middle">
+            {text.demand}: {demand}
+          </text>
+        </DiagramCanvas>
+      </Stage>
+      <div className="supplydemand-controls">
+        <Slider
+          label={text.price}
+          value={price}
+          min={1}
+          max={8}
+          onChange={change}
+          left={text.left}
+          right={text.right}
+        />
+        {quiz ? (
+          <div className="row nav">
+            <CheckButton lang={lang} onClick={() => onWidgetAnswer?.(demand === supply)} />
           </div>
-        </div>
-
-        <div className="supplydemand-box demand-box">
-          <div className="supplydemand-box-title">{demandTitle}</div>
-          <div className="supplydemand-count-badge">
-            {demandCount} {buyerWord}
-          </div>
-          <div className="supplydemand-buyer-icons">
-            {Array.from({ length: Math.min(demandCount, 12) }).map((_, i) => (
-              <span key={i} className="supplydemand-token" title={buyerSingle}>
-                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                  <circle cx="10" cy="6" r="4" fill="#f59e0b" />
-                  <path d="M4 18 C4 14 7 12 10 12 C13 12 16 14 16 18 Z" fill="#3b82f6" />
-                </svg>
-              </span>
-            ))}
-            {demandCount > 12 && (
-              <span className="supplydemand-buyer-more">+{demandCount - 12}</span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="supplydemand-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div
-            className={`supplydemand-feedback-msg ${status === "equilibrium" ? "success" : "warning"}`}
-          >
-            {status === "equilibrium" ? successFeedback : adjustFeedback}
-          </div>
+        ) : (
+          <>
+            <div className="supplydemand-feedback">
+              <div className={`supplydemand-status ${status}`} role="status">
+                {text[status]}
+              </div>
+              <p className="supplydemand-prompt">{prompt}</p>
+            </div>
+          </>
         )}
       </div>
     </div>
   );
+}
+
+/** Kept for `markets.test.ts`: the toy market with a given supply (6 fish by default). */
+export function calcSupplyDemand(price: number, supplyCount = 6) {
+  const demandCount = demandAt(price, false);
+  return { demandCount, supplyCount, status: marketStatus(demandCount, supplyCount) };
 }
