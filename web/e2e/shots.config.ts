@@ -7,5 +7,11 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: "http://localhost:4781/", viewport: { width: 1194, height: 834 } },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-  webServer: { command: "npm run preview -- --port 4781 --strictPort", url: "http://localhost:4781/", reuseExistingServer: false, timeout: 60000, cwd: ".." },
+  webServer: {
+    command: "npm run preview -- --port 4781 --strictPort",
+    url: "http://localhost:4781/",
+    reuseExistingServer: false,
+    timeout: 60000,
+    cwd: "..",
+  },
 });
