@@ -1,11 +1,13 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  RadioPropagandaDiagram,
-  TotalDevastationRubbleDiagram,
-  WhiteRoseLeafletDiagram,
-  UnitedNationsGlobeDiagram,
-  GrundgesetzArticle1Diagram,
+  BasicLawDiagram,
+  OneVoiceDiagram,
+  RiseDiagram,
+  StolpersteinDiagram,
+  UnitedNationsDiagram,
+  WarDiagram,
+  WhiteRoseDiagram,
 } from "./ww2.diagrams";
 import { Ww2Toy } from "./ww2.toy";
 
@@ -16,231 +18,303 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <Ww2Toy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <Ww2Toy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "ww2",
+  takeaway: T(
+    "After a dictatorship and a terrible war, the world wrote down human rights. Every person's dignity must be protected, every day.",
+    "Nach einer Diktatur und einem schrecklichen Krieg schrieb die Welt die Menschenrechte auf. Die Würde jedes Menschen soll jeden Tag geschützt werden.",
+    "Po dyktaturze i strasznej wojnie świat spisał prawa człowieka. Godność każdego człowieka trzeba chronić każdego dnia.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In the nineteen thirties, economic distress and false promises led to dictatorship in Germany.",
-          "In den 1930er Jahren führten Not und falsche Heilsversprechen zur Diktatur in Deutschland.",
-          "W latach trzydziestych dwudziestego wieku kryzys gospodarczy i fałszywe obietnice doprowadziły do dyktatury w Niemczech.",
+          "On her way to school, Anjali sees a small brass square in the pavement.",
+          "Auf dem Weg zur Schule entdeckt Mia ein kleines Messingquadrat im Gehweg.",
+          "W drodze do szkoły Zofia widzi w chodniku mały mosiężny kwadrat.",
         ),
         T(
-          "Adolf Hitler and the Nazi regime dismantled the democratic republic and banned other parties.",
-          "Das NS-Regime schaffte die demokratische Republik ab und verbot andere Parteien.",
-          "Reżim nazistowski zlikwidował demokratyczną republikę i zdelegalizował wszystkie pozostałe partie.",
+          "It is called a *Stolperstein*, a stumbling stone.",
+          "Es ist ein *Stolperstein*. So nennt man diese Gedenksteine.",
+          "To *Stolperstein*, czyli kamień pamięci.",
         ),
         T(
-          "Independent newspapers were closed, and radio broadcasts repeated state *propaganda*.",
-          "Unabhängige Zeitungen wurden verboten und das Radio wiederholte staatliche *Propaganda*.",
-          "Niezależne gazety zamknięto, a odbiorniki radiowe bez przerwy nadawały państwową *propagandę*.",
+          "A name is engraved on it. The person once lived in this house.",
+          "Ein Name ist eingraviert. Dieser Mensch hat einmal in diesem Haus gewohnt.",
+          "Wygrawerowano na nim imię i nazwisko. Ta osoba mieszkała kiedyś w tym domu.",
         ),
         T(
-          "Dissenters and minorities were cruelly stripped of their citizenship and fundamental rights.",
-          "Andersdenkende und Minderheiten wurden entrechtet und grausam verfolgt.",
-          "Osoby o odmiennych poglądach i mniejszości zostały w okrutny sposób pozbawione praw obywatelskich.",
+          "Why does the stone remember this person? Let us find out.",
+          "Warum erinnert der Stein an diesen Menschen? Das finden wir heraus.",
+          "Dlaczego kamień przypomina tę osobę? Dowiedzmy się.",
         ),
       ],
-      RadioPropagandaDiagram,
+      StolpersteinDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "In September 1939, aggressive expansion ignited World War 2 across continents.",
-          "Im September 1939 löste der Angriff auf Polen den Zweiten Weltkrieg aus.",
-          "We wrześniu 1939 roku napaść na Polskę zapoczątkowała II wojnę światową na wielu kontynentach.",
+          "Long ago, life in Germany was hard, and many people felt afraid.",
+          "Vor langer Zeit war das Leben in Deutschland schwer, und viele Menschen hatten Angst.",
+          "Dawno temu życie w Niemczech było trudne i wielu ludzi się bało.",
         ),
         T(
-          "The conflict unleashed total industrial destruction on an unprecedented, tragic scale.",
-          "Der Krieg brachte Zerstörung in einem nie dagewesenen, tragischen Ausmaß.",
-          "Konflikt przyniósł uprzemysłowioną machinę zniszczenia na niespotykaną dotąd, tragiczną skalę.",
+          "Some leaders made big promises that were not true.",
+          "Manche Anführer machten große Versprechen, die nicht stimmten.",
+          "Niektórzy przywódcy składali wielkie obietnice, które nie były prawdziwe.",
         ),
         T(
-          "Homes, schools, libraries, and historic city centers across Europe were left in smoking ruins.",
-          "Häuser, Schulen und historische Innenstädte lagen quer durch Europa in Trümmern.",
-          "Domy, szkoły, biblioteki i zabytkowe centra miast w całej Europie legły w gruzach.",
+          "Then the Nazi government ended democracy and banned all other parties.",
+          "Dann beendete die NS-Regierung die Demokratie und verbot alle anderen Parteien.",
+          "Potem rząd nazistowski zakończył demokrację i zakazał wszystkich innych partii.",
         ),
         T(
-          "Millions of innocent human lives were lost to hatred, oppression, and totalitarian fanaticism.",
-          "Millionen unschuldiger Menschenleben fielen Hass, Verfolgung und Fanatismus zum Opfer.",
-          "Miliony niewinnych istnień ludzkich zginęły z rąk nienawiści, prześladowań i totalitarnego fanatyzmu.",
+          "Now one group made all the rules. That is a *dictatorship*.",
+          "Jetzt machte nur noch eine Gruppe alle Regeln. Das ist eine *Diktatur*.",
+          "Teraz tylko jedna grupa ustalała wszystkie zasady. To *dyktatura*.",
         ),
       ],
-      TotalDevastationRubbleDiagram,
+      RiseDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Even under terrifying danger, courageous individuals showed extraordinary *civil courage*.",
-          "Selbst unter Lebensgefahr zeigten mutige Menschen außergewöhnliche *Zivilcourage*.",
-          "Nawet w śmiertelnym niebezpieczeństwie odważni ludzie wykazywali się niezwykłą *odwagą cywilną*.",
+          "Independent newspapers were closed.",
+          "Unabhängige Zeitungen wurden verboten.",
+          "Niezależne gazety zamknięto.",
         ),
         T(
-          "In Munich, university students Hans and Sophie Scholl formed the White Rose resistance.",
-          "In München gründeten die Geschwister Hans und Sophie Scholl die Widerstandsgruppe Weiße Rose.",
-          "W Monachium studenci Hans i Sophie Scholl powołali ruch oporu Biała Róża (Die Weiße Rose).",
+          "The radio only said what the rulers wanted.",
+          "Das Radio sagte nur, was die Herrscher wollten.",
+          "Radio mówiło tylko to, czego chcieli władcy.",
         ),
         T(
-          "They secretly printed leaflets urging citizens to reject cruelty and stand up for human decency.",
-          "Sie druckten heimlich Flugblätter, die dazu aufriefen, für Menschlichkeit einzustehen.",
-          "W tajemnicy drukowali ulotki wzywające obywateli do odrzucenia okrucieństwa i obrony ludzkiej przyzwoitości.",
+          "Telling people only one side, so they agree, is called *propaganda*.",
+          "Wenn man Leuten nur eine Seite erzählt, damit sie zustimmen, nennt man das *Propaganda*.",
+          "Gdy mówi się ludziom tylko jedną stronę, żeby się zgodzili, nazywamy to *propagandą*.",
         ),
         T(
-          "Their brave words reminded the world that the human spirit cannot be crushed by tyranny.",
-          "Ihr Mut erinnerte daran, dass das Gewissen der Menschen nicht erdrückt werden kann.",
-          "Ich odwaga przypomniała światu, że ludzkie sumienie i godność nie mogą zostać złamane przez tyranię.",
+          "Rights were taken away from people who disagreed, and from whole groups. That was cruel and unfair.",
+          "Menschen, die anderer Meinung waren, und ganze Gruppen verloren ihre Rechte. Das war grausam und ungerecht.",
+          "Odebrano prawa ludziom, którzy się nie zgadzali, oraz całym grupom. To było okrutne i niesprawiedliwe.",
         ),
       ],
-      WhiteRoseLeafletDiagram,
+      OneVoiceDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In 1945, the dictatorship fell and the devastating war finally came to an end.",
-          "1945 brach das Unrechtsregime zusammen und der schreckliche Krieg fand sein Ende.",
-          "W 1945 roku totalitarny reżim upadł, a niszczycielska wojna dobiegła wreszcie końca.",
+          "In September 1939, Germany attacked Poland and World War 2 began.",
+          "Im September 1939 griff Deutschland Polen an. Der Zweite Weltkrieg begann.",
+          "We wrześniu 1939 roku Niemcy napadły na Polskę. Zaczęła się II wojna światowa.",
         ),
         T(
-          "Representatives of fifty nations met in San Francisco to form the United Nations.",
-          "In San Francisco gründeten Vertreter aus 50 Ländern die Vereinten Nationen.",
-          "Przedstawiciele pięćdziesięciu państw zebrali się w San Francisco, aby powołać Organizację Narodów Zjednoczonych.",
+          "Soon many countries all over the world were fighting.",
+          "Bald kämpften viele Länder auf der ganzen Welt.",
+          "Wkrótce walczyło wiele krajów na całym świecie.",
         ),
         T(
-          "They pledged to work together so international law would prevent such horrors from recurring.",
-          "Sie versprachen, durch Völkerrecht ein solches Leid für die Zukunft zu verhindern.",
-          "Złożyli uroczystą obietnicę współpracy, by prawo międzynarodowe zapobiegło powtórzeniu takich tragedii.",
+          "Homes, schools and old towns across Europe were left in ruins.",
+          "Häuser, Schulen und alte Städte lagen in ganz Europa in Trümmern.",
+          "Domy, szkoły i stare miasta w całej Europie legły w gruzach.",
         ),
         T(
-          "In 1948, the world adopted the Universal Declaration of Human Rights.",
-          "1948 verabschiedete die Welt die Allgemeine Erklärung der Menschenrechte.",
-          "W 1948 roku świat uchwalił Powszechną Deklarację Praw Człowieka.",
+          "Millions of people lost their lives. It was a very sad time.",
+          "Millionen Menschen verloren ihr Leben. Es war eine sehr traurige Zeit.",
+          "Miliony ludzi straciły życie. To był bardzo smutny czas.",
+        ),
+        T(
+          "In 1945, the Nazi dictatorship fell and the war ended.",
+          "1945 brach die NS-Diktatur zusammen, und der Krieg war zu Ende.",
+          "W 1945 roku nazistowska dyktatura upadła i wojna się skończyła.",
         ),
       ],
-      UnitedNationsGlobeDiagram,
+      WarDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In Germany, democratic leaders founded a new constitutional republic grounded in peace.",
-          "In Deutschland gründeten Demokraten eine neue Verfassungsordnung des Friedens.",
-          "W powojennej Europie odrodziła się demokracja konstytucyjna oparta na pokoju.",
+          "Hans and Sophie Scholl were a brother and sister. They studied in Munich.",
+          "Hans und Sophie Scholl waren Geschwister. Sie studierten in München.",
+          "Hans i Sophie Scholl byli rodzeństwem. Studiowali w Monachium.",
         ),
         T(
-          "They placed *human rights* at the absolute foundation of the German Basic Law.",
-          "Sie stellten die *Menschenrechte* an das absolute Fundament des Grundgesetzes.",
-          "Nienaruszalne *prawa człowieka* stały się fundamentem nowoczesnych konstytucji demokratycznych.",
+          "They did not agree with how the rulers treated people.",
+          "Sie fanden nicht gut, wie die Herrscher die Menschen behandelten.",
+          "Nie zgadzali się z tym, jak władcy traktowali ludzi.",
         ),
         T(
-          "Article 1 solemnly declares: 'Human dignity shall be inviolable.'",
-          "Artikel 1 erklärt feierlich: 'Die Würde des Menschen ist unantastbar.'",
-          "Konstytucja głosi uroczyście: 'Godność człowieka jest nienaruszalna'.",
+          "So they started a secret group called the White Rose.",
+          "Also gründeten sie eine geheime Gruppe, die Weiße Rose.",
+          "Dlatego założyli tajną grupę o nazwie Biała Róża.",
         ),
         T(
-          "Remembering history is a shared promise to defend human dignity every single day.",
-          "Erinnerung ist das Versprechen, diese Würde an jedem Tag unseres Lebens zu schützen.",
-          "Pamięć o historii to wspólne zobowiązanie do obrony ludzkiej godności każdego dnia.",
+          "They secretly printed leaflets that asked people to stand up for what is right.",
+          "Heimlich druckten sie Flugblätter. Darin baten sie die Menschen, für das Richtige einzustehen.",
+          "Potajemnie drukowali ulotki, w których prosili ludzi, by stanęli po stronie tego, co słuszne.",
+        ),
+        T(
+          "Standing up for others, even when it is scary, is called *civil courage*.",
+          "Für andere einzustehen, auch wenn es Angst macht, nennt man *Zivilcourage*.",
+          "Stawanie w obronie innych, nawet gdy jest strasznie, to *odwaga cywilna*.",
         ),
       ],
-      GrundgesetzArticle1Diagram,
+      WhiteRoseDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "After the war, people wanted to make sure it would never happen again.",
+          "Nach dem Krieg wollten die Menschen sicher sein, dass so etwas nie wieder passiert.",
+          "Po wojnie ludzie chcieli mieć pewność, że to się nigdy więcej nie powtórzy.",
+        ),
+        T(
+          "In 1945, countries from around the world met in San Francisco.",
+          "1945 trafen sich Länder aus aller Welt in San Francisco.",
+          "W 1945 roku kraje z całego świata spotkały się w San Francisco.",
+        ),
+        T(
+          "Together they started the *United Nations* to help keep the peace.",
+          "Gemeinsam gründeten sie die *Vereinten Nationen*, um den Frieden zu sichern.",
+          "Razem założyły *Organizację Narodów Zjednoczonych*, by pomagać chronić pokój.",
+        ),
+        T(
+          "In 1948, they agreed on the Universal Declaration of Human Rights.",
+          "1948 einigten sie sich auf die Allgemeine Erklärung der Menschenrechte.",
+          "W 1948 roku uzgodniły Powszechną Deklarację Praw Człowieka.",
+        ),
+        T(
+          "*Human rights* are rules that protect every person, everywhere.",
+          "*Menschenrechte* sind Regeln, die jeden Menschen überall schützen.",
+          "*Prawa człowieka* to zasady, które chronią każdego człowieka, wszędzie.",
+        ),
+      ],
+      UnitedNationsDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "In 1949, Germany wrote new rules for the whole country. They are called the *Basic Law*.",
+          "1949 schrieb Deutschland neue Regeln für das ganze Land auf. Sie heißen *Grundgesetz*.",
+          "W 1949 roku Niemcy spisały nowe zasady dla całego kraju. Nazywają się *Ustawa Zasadnicza*.",
+        ),
+        T(
+          "Article 1 says: 'Human dignity shall be inviolable.'",
+          "Artikel 1 sagt: 'Die Würde des Menschen ist unantastbar.'",
+          "Artykuł 1 mówi: 'Godność człowieka jest nienaruszalna'.",
+        ),
+        T(
+          "*Dignity* means that every person matters. Nobody may take that away.",
+          "*Würde* bedeutet: Jeder Mensch zählt. Niemand darf sie wegnehmen.",
+          "*Godność* znaczy, że każdy człowiek się liczy. Nikt nie może jej odebrać.",
+        ),
+        T(
+          "Now Anjali understands why a stone in the pavement remembers one person.",
+          "Jetzt versteht Mia, warum ein Stein im Gehweg an einen Menschen erinnert.",
+          "Teraz Zofia rozumie, dlaczego kamień w chodniku przypomina jedną osobę.",
+        ),
+        T(
+          "Remembering the past helps us protect everyone's dignity today.",
+          "Sich zu erinnern hilft uns, die Würde aller Menschen heute zu schützen.",
+          "Pamięć o przeszłości pomaga nam chronić godność wszystkich ludzi dzisiaj.",
+        ),
+      ],
+      BasicLawDiagram,
     ),
   ],
   toyIntro: T(
-    "Raise the pillars of free speech, equal rights, and civil courage to protect human dignity.",
-    "Errichte die Pfeiler für freie Presse, gleiche Rechte und Zivilcourage, um die Würde zu schützen.",
-    "Wznieś filary wolnej prasy, równych praw i odwagi cywilnej, aby chronić ludzką godność.",
+    "Three pillars hold up the roof that protects everyone. Tap each pillar and watch the roof.",
+    "Drei Säulen tragen das Dach, das alle schützt. Tippe auf jede Säule und schau auf das Dach.",
+    "Trzy filary podtrzymują dach, który chroni wszystkich. Dotykaj filarów i patrz na dach.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
-      prompt: T(
-        "What does the famous opening line of modern democratic constitutions state?",
-        "Wie lautet der berühmte erste Satz in Artikel 1 des deutschen Grundgesetzes?",
-        "Jak brzmi fundamentalna zasada współczesnych demokratycznych konstytucji?",
-      ),
+      prompt: T("What does 'dignity' mean?", "Was bedeutet 'Würde'?", "Co znaczy 'godność'?"),
       options: [
         {
           text: T(
-            "'Human dignity shall be inviolable' (Die Würde des Menschen ist unantastbar)",
-            "'Die Würde des Menschen ist unantastbar'",
-            "„Godność człowieka jest nienaruszalna” (Die Würde des Menschen ist unantastbar)",
+            "Only strong people deserve respect.",
+            "Nur starke Menschen verdienen Respekt.",
+            "Tylko silni ludzie zasługują na szacunek.",
+          ),
+        },
+        {
+          text: T(
+            "Every person matters and deserves respect.",
+            "Jeder Mensch zählt und verdient Respekt.",
+            "Każdy człowiek się liczy i zasługuje na szacunek.",
           ),
           correct: true,
         },
         {
           text: T(
-            "'Every Friday afternoon shall be dedicated to eating chocolate pudding'",
-            "'Jeder Freitagnachmittag ist dem Essen von Schokopudding gewidmet'",
-            "„Każde piątkowe popołudnie poświęcone jest jedzeniu budyniu czekoladowego”",
-          ),
-        },
-        {
-          text: T(
-            "'All school bags must be painted neon yellow with purple stripes'",
-            "'Alle Schulranzen müssen neon-gelb mit lila Streifen bemalt sein'",
-            "„Wszystkie plecaki szkolne muszą być pomalowane na jaskrawy żółty kolor”",
+            "People who agree with the rulers matter most.",
+            "Menschen, die den Herrschern zustimmen, zählen am meisten.",
+            "Najbardziej liczą się ludzie, którzy zgadzają się z władcami.",
           ),
         },
       ],
       hint: T(
-        "Human dignity is the supreme, inviolable constitutional principle.",
-        "Die Menschenwürde ist das oberste, unverletzliche Grundrecht in Deutschland.",
-        "Godność człowieka stanowi najwyższe, nienaruszalne źródło wszelkich praw obywatelskich.",
+        "Dignity belongs to every person, with no exceptions. Article 1 says nobody may take it away.",
+        "Würde gehört jedem Menschen, ohne Ausnahme. Artikel 1 sagt: Niemand darf sie wegnehmen.",
+        "Godność należy do każdego człowieka, bez wyjątków. Artykuł 1 mówi, że nikt nie może jej odebrać.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Who were Hans and Sophie Scholl, and what did the White Rose stand for?",
-        "Wer waren Hans und Sophie Scholl und wofür stand die Weiße Rose?",
-        "Kim byli Hans i Sophie Scholl i co symbolizowała grupa Biała Róża?",
+        "What did Hans and Sophie Scholl do?",
+        "Was taten Hans und Sophie Scholl?",
+        "Co zrobili Hans i Sophie Scholl?",
       ),
       options: [
         {
           text: T(
-            "Brave students who showed peaceful civil courage by printing leaflets against tyranny",
-            "Mutige Studenten, die mit Flugblättern friedliche Zivilcourage gegen die Tyrannei zeigten",
-            "Odważnymi studentami, którzy wykazali się pokojową odwagą cywilną, drukując ulotki przeciw tyranii",
+            "They ran the radio and told people only what the rulers wanted.",
+            "Sie leiteten das Radio und sagten den Leuten nur, was die Herrscher wollten.",
+            "Prowadzili radio i mówili ludziom tylko to, czego chcieli władcy.",
+          ),
+        },
+        {
+          text: T(
+            "They started the United Nations at a meeting in San Francisco.",
+            "Sie gründeten die Vereinten Nationen bei einem Treffen in San Francisco.",
+            "Założyli Organizację Narodów Zjednoczonych na spotkaniu w San Francisco.",
+          ),
+        },
+        {
+          text: T(
+            "They printed secret leaflets asking people to stand up for what is right.",
+            "Sie druckten geheime Flugblätter, die aufriefen, für das Richtige einzustehen.",
+            "Drukowali tajne ulotki, które wzywały do obrony tego, co słuszne.",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Botanists who invented a glowing rose that could talk to butterflies",
-            "Botaniker, die eine leuchtende Rose erfanden, die mit Schmetterlingen sprach",
-            "Ogrodnikami, którzy wyhodowali świecącą w ciemności różę rozmawiającą z motylami",
-          ),
-        },
-        {
-          text: T(
-            "Circus performers who walked across telephone cables on wooden stilts",
-            "Zirkusartisten, die auf Holzstelzen über Telefonkabel balancierten",
-            "Akrobatami cyrkowymi chodzącymi na szczudłach po liniach telefonicznych",
-          ),
-        },
       ],
       hint: T(
-        "They demonstrated heroic civil courage in Munich during dark times.",
-        "Sie zeigten heldenhafte Zivilcourage in München während der Diktatur.",
-        "Dali heroiczny przykład odwagi cywilnej w Monachium w mrocznych czasach dyktatury.",
+        "They were students in Munich. Their secret leaflets asked people to stand up for what is right.",
+        "Sie studierten in München. Ihre geheimen Flugblätter riefen dazu auf, für das Richtige einzustehen.",
+        "Studiowali w Monachium. Ich tajne ulotki wzywały ludzi, by stanęli po stronie tego, co słuszne.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Activate all three protective pillars (Free Speech, Equal Rights, and Civil Courage) to illuminate the monument.",
-        "Aktiviere alle drei Pfeiler (Freie Presse, Gleiche Rechte, Zivilcourage), um das Denkmal zu erleuchten.",
-        "Włącz wszystkie trzy filary ochronne (Wolna prasa, Równe prawa i Odwaga cywilna), aby rozświetlić pomnik godności.",
+        "The rulers closed the free newspapers. Raise the one pillar that brings back many voices, then press Check.",
+        "Die Herrscher schlossen die freien Zeitungen. Stelle die eine Säule auf, die viele Stimmen zurückbringt, und drücke auf Prüfen.",
+        "Władcy zamknęli wolne gazety. Podnieś ten jeden filar, który przywraca wiele głosów, i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click on each pillar so all three display checkmarks, then tap check.",
-        "Klicke auf jeden Pfeiler, sodass alle drei ein Häkchen haben, und tippe auf prüfen.",
-        "Kliknij każdy z trzech filarów, aby pojawiły się przy nich znaczniki, a następnie naciśnij sprawdź.",
+        "Free news lets people hear many sides. Raise only that pillar, then press Check.",
+        "Freie Presse lässt Menschen viele Seiten hören. Stelle nur diese Säule auf und drücke auf Prüfen.",
+        "Wolna prasa pozwala ludziom usłyszeć wiele stron. Podnieś tylko ten filar i naciśnij Sprawdź.",
       ),
     },
   ],
@@ -305,6 +379,16 @@ export const lesson: Lesson = {
       },
     ],
     simplified: [
+      {
+        en: "We name when the war began and ended, but we do not describe battles or what happened to people in detail.",
+        de: "Wir nennen Beginn und Ende des Krieges, beschreiben aber keine Kämpfe und nicht im Einzelnen, was Menschen geschah.",
+        pl: "Podajemy, kiedy wojna się zaczęła i skończyła, ale nie opisujemy bitew ani szczegółowo losu ludzi.",
+      },
+      {
+        en: "We show the White Rose as a brother and sister who printed leaflets, and we do not tell how their story ended.",
+        de: "Wir zeigen die Weiße Rose als Geschwister, die Flugblätter druckten, und erzählen nicht, wie ihre Geschichte endete.",
+        pl: "Pokazujemy Białą Różę jako rodzeństwo drukujące ulotki i nie opowiadamy, jak skończyła się ich historia.",
+      },
       {
         en: "We emphasize the defense of civil liberties and human dignity rather than graphic wartime trauma.",
         de: "Wir betonen den Schutz der Grundrechte und der Würde statt traumatischer Kriegsbilder.",
