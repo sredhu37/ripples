@@ -36,3 +36,17 @@ describe("hiring reserve", () => {
     expect(reserveNeeded("sunny")).toBe(0);
   });
 });
+
+describe("hiring coin words", () => {
+  it("uses the right plural in each language", async () => {
+    const { coinText } = await import("./hiring.toy");
+    expect(coinText(1, "en")).toBe("1 coin");
+    expect(coinText(-1, "de")).toBe("-1 Münze");
+    expect(coinText(5, "de")).toBe("5 Münzen");
+    expect(coinText(1, "pl")).toBe("1 moneta");
+    expect(coinText(4, "pl")).toBe("4 monety");
+    expect(coinText(5, "pl")).toBe("5 monet");
+    expect(coinText(12, "pl")).toBe("12 monet");
+    expect(coinText(32, "pl")).toBe("32 monety");
+  });
+});

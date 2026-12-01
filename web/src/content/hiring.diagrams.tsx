@@ -20,77 +20,42 @@ const numberStyle = {
   fontWeight: 700,
 } as const;
 
-export function Loaf({
-  x,
-  y,
-  size = 56,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-}) {
-  return (
-    <image
-      x={x}
-      y={y}
-      width={size}
-      height={size}
-      href={breadUrl}
-      aria-hidden="true"
-    />
-  );
+export function Loaf({ x, y, size = 56 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={breadUrl} aria-hidden="true" />;
 }
-export function Coin({
-  x,
-  y,
-  size = 44,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-}) {
-  return (
-    <image
-      x={x}
-      y={y}
-      width={size}
-      height={size}
-      href={coinUrl}
-      aria-hidden="true"
-    />
-  );
+export function Coin({ x, y, size = 44 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={coinUrl} aria-hidden="true" />;
 }
-export function Piggy({
-  x,
-  y,
-  size = 120,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-}) {
+export function Piggy({ x, y, size = 120 }: { x: number; y: number; size?: number }) {
+  return <image x={x} y={y} width={size} height={size} href={piggyUrl} aria-hidden="true" />;
+}
+
+/** A small flour sack, drawn for this lesson. */
+export function FlourSack({ x, y, size = 48 }: { x: number; y: number; size?: number }) {
+  const s = size / 48;
   return (
-    <image
-      x={x}
-      y={y}
-      width={size}
-      height={size}
-      href={piggyUrl}
-      aria-hidden="true"
-    />
+    <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
+      <path
+        d="M12 10 H36 L42 40 Q42 46 36 46 H12 Q6 46 6 40 Z"
+        fill={PAPER}
+        stroke={INK}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 10 L14 3 H34 L38 10"
+        fill="none"
+        stroke={INK}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="29" r="7" fill={SUN} />
+    </g>
   );
 }
 
 /** A flat sun, drawn for this lesson. */
-export function Sun({
-  x,
-  y,
-  size = 80,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-}) {
+export function Sun({ x, y, size = 80 }: { x: number; y: number; size?: number }) {
   const s = size / 80;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
@@ -103,15 +68,7 @@ export function Sun({
 }
 
 /** A flat rain cloud, drawn for this lesson. */
-export function RainCloud({
-  x,
-  y,
-  size = 100,
-}: {
-  x: number;
-  y: number;
-  size?: number;
-}) {
+export function RainCloud({ x, y, size = 100 }: { x: number; y: number; size?: number }) {
   const s = size / 100;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden="true">
@@ -137,12 +94,7 @@ function CoinPile({ x, y, count }: { x: number; y: number; count: number }) {
   return (
     <g>
       {Array.from({ length: count }, (_, i) => (
-        <Coin
-          key={i}
-          x={x + (i % 5) * 26}
-          y={y - Math.floor(i / 5) * 24}
-          size={32}
-        />
+        <Coin key={i} x={x + (i % 5) * 26} y={y - Math.floor(i / 5) * 24} size={32} />
       ))}
     </g>
   );
@@ -168,12 +120,7 @@ export function BeaAloneDiagram({ lang, step }: DiagramProps) {
             <Loaf x={62} y={58} />
           </Pop>
           <TermChip x={170} y={20} w={190}>
-            {alt(
-              "4 loaves a day",
-              "4 Brote am Tag",
-              "4 bochenki dziennie",
-              lang,
-            )}
+            {alt("4 loaves a day", "4 Brote am Tag", "4 bochenki dziennie", lang)}
           </TermChip>
         </>
       )}
@@ -242,15 +189,11 @@ function SumRow({
   sign: string;
   value: number;
   color: string;
-  icon: "coin" | "loaf";
+  icon: "coin" | "sack";
 }) {
   return (
     <Pop x={x} y={y}>
-      {icon === "coin" ? (
-        <Coin x={0} y={-32} size={40} />
-      ) : (
-        <Loaf x={-4} y={-34} size={48} />
-      )}
+      {icon === "coin" ? <Coin x={0} y={-32} size={40} /> : <FlourSack x={-2} y={-36} size={44} />}
       <text x="64" y="0" style={{ ...numberStyle, fill: color }}>
         {sign}
         {value}
@@ -275,41 +218,14 @@ export function SunnyDayDiagram({ lang, step }: DiagramProps) {
       <Villager who="Bea" x={10} y={120} size={110} name="" />
       <Villager who="Leo" x={120} y={120} size={110} name="" />
       <Pop x={250} y={16}>
-        <rect
-          width="360"
-          height="248"
-          rx="22"
-          fill={PAPER}
-          stroke={INK}
-          strokeWidth="4"
-        />
+        <rect width="360" height="248" rx="22" fill={PAPER} stroke={INK} strokeWidth="4" />
       </Pop>
-      {step >= 2 && (
-        <SumRow x={290} y={76} sign="+" value={32} color={TEAL} icon="coin" />
-      )}
-      {step >= 3 && (
-        <SumRow
-          x={290}
-          y={130}
-          sign="-"
-          value={16}
-          color={ACCENT}
-          icon="loaf"
-        />
-      )}
-      {step >= 3 && (
-        <SumRow x={290} y={180} sign="-" value={5} color={ACCENT} icon="coin" />
-      )}
+      {step >= 2 && <SumRow x={290} y={76} sign="+" value={32} color={TEAL} icon="coin" />}
+      {step >= 3 && <SumRow x={290} y={130} sign="-" value={16} color={ACCENT} icon="sack" />}
+      {step >= 3 && <SumRow x={290} y={180} sign="-" value={5} color={ACCENT} icon="coin" />}
       {step >= 3 && (
         <Pop x={290} y={238}>
-          <rect
-            x="-4"
-            y="-36"
-            width="290"
-            height="46"
-            rx="14"
-            fill="var(--color-sun-tint)"
-          />
+          <rect x="-4" y="-36" width="290" height="46" rx="14" fill="var(--color-sun-tint)" />
           <Coin x={4} y={-32} size={38} />
           <text x="64" y="0" style={{ ...numberStyle, fill: TEAL }}>
             = 11
@@ -365,9 +281,7 @@ export function StormDayDiagram({ lang, step }: DiagramProps) {
         </Pop>
       )}
       {step >= 3 && <Villager who="Bea" x={20} y={130} size={100} name="" />}
-      {step >= 3 && (
-        <Villager who="Leo" x={120} y={130} size={100} name="" mood="think" />
-      )}
+      {step >= 3 && <Villager who="Leo" x={120} y={130} size={100} name="" mood="think" />}
       {step >= 3 && (
         <Pop x={430} y={100}>
           <Loaf x={0} y={0} size={64} />

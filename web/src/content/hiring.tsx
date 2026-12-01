@@ -51,11 +51,7 @@ export const lesson: Lesson = {
     ),
     animatedBeat(
       [
-        T(
-          "Bea needs a helper.",
-          "Bea braucht Hilfe.",
-          "Bea potrzebuje pomocnika.",
-        ),
+        T("Bea needs a helper.", "Bea braucht Hilfe.", "Bea potrzebuje pomocnika."),
         T(
           "She wants to *hire* Leo. Then Leo works in her bakery.",
           "Sie will Leo *einstellen*. Dann arbeitet Leo in ihrer Bäckerei.",
@@ -189,11 +185,7 @@ export const lesson: Lesson = {
           correct: true,
         },
         {
-          text: T(
-            "A present for a birthday",
-            "Ein Geschenk zum Geburtstag",
-            "Prezent na urodziny",
-          ),
+          text: T("A present for a birthday", "Ein Geschenk zum Geburtstag", "Prezent na urodziny"),
         },
       ],
       hint: T(
@@ -279,8 +271,7 @@ export const lesson: Lesson = {
           de: "Das Bundesministerium für Arbeit und Soziales überwacht den gesetzlichen Mindestlohn zur Sicherung angemessener Mindestentgelte.",
           pl: "Ministerstwo Rodziny, Pracy i Polityki Społecznej ustala ustawowe wynagrodzenie minimalne, gwarantując minimalną stawkę za pracę.",
         },
-        source:
-          "https://www.gov.pl/web/rodzina/minimalne-wynagrodzenie-za-prace",
+        source: "https://www.gov.pl/web/rodzina/minimalne-wynagrodzenie-za-prace",
       },
       {
         text: {
@@ -288,8 +279,7 @@ export const lesson: Lesson = {
           de: "Das Bundesarbeitsgericht weist das Betriebs- und Wirtschaftsrisiko der Unternehmensführung rechtlich den Arbeitgebern zu.",
           pl: "Kodeks pracy (art. 81) i orzecznictwo Sądu Najwyższego obciążają pracodawcę ryzykiem gospodarczym, nakazując wypłatę pensji za czas przestoju.",
         },
-        source:
-          "https://sip.lex.pl/akty-prawne/dzu-dziennik-ustaw/kodeks-pracy-16785942/art-81",
+        source: "https://sip.lex.pl/akty-prawne/dzu-dziennik-ustaw/kodeks-pracy-16785942/art-81",
       },
       {
         text: {
