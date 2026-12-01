@@ -61,3 +61,19 @@
   padding-left: 14px;
   padding-right: 14px;
 }
+
+@media (max-width: 640px) {
+  .bk-controls {
+    flex-wrap: wrap;
+  }
+
+  .bk-controls .slider {
+    width: 100%;
+  }
+
+  .bk-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

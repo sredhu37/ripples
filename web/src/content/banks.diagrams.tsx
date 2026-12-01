@@ -208,13 +208,8 @@ export function DepositDiagram({ lang, step }: DiagramProps) {
       {step >= 4 && (
         <Pop x={230} y={34}>
           <rect width="130" height="80" rx="15" fill={PAPER} stroke={INK} strokeWidth="5" />
-          <path
-            d="M22 28h86m-86 20h86m-86 20h54"
-            stroke={TEAL}
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <text x="105" y="69" className="diagram-name">
+          <path d="M22 24h86m-86 20h86" stroke={TEAL} strokeWidth="6" strokeLinecap="round" />
+          <text x="22" y="70" className="diagram-name">
             Finn
           </text>
         </Pop>
@@ -375,21 +370,21 @@ export function CardDiagram({ lang, step }: DiagramProps) {
       )}
       {step >= 3 && (
         <>
-          <Pop x={130} y={212}>
-            <rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
+          <Pop x={150} y={212}>
+            <rect width="180" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
             <text x="20" y="36" className="diagram-name">
               Sam
             </text>
-            <text x="136" y="37" className="diagram-name">
+            <text x="162" y="37" textAnchor="end" className="diagram-name">
               10 → 8
             </text>
           </Pop>
-          <Pop x={340} y={212}>
-            <rect width="170" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
+          <Pop x={345} y={212}>
+            <rect width="180" height="55" rx="16" fill={PAPER} stroke={INK} strokeWidth="4" />
             <text x="20" y="36" className="diagram-name">
               Bea
             </text>
-            <text x="132" y="37" className="diagram-name">
+            <text x="162" y="37" textAnchor="end" className="diagram-name">
               5 → 7
             </text>
           </Pop>
