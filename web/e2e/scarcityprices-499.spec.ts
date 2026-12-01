@@ -4,11 +4,14 @@ import { fakeFamily, openLessonFromMap, openTrail } from "./evidence";
 test.use({ launchOptions: { slowMo: 0 }, video: "off" });
 
 async function setRange(page: Page, index: number, value: number) {
-  await page.locator("input[type=range]").nth(index).evaluate((el: HTMLInputElement, next) => {
-    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
-    set.call(el, String(next));
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  }, value);
+  await page
+    .locator("input[type=range]")
+    .nth(index)
+    .evaluate((el: HTMLInputElement, next) => {
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+      set.call(el, String(next));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
 }
 
 test("scarcity prices toy changes pay and lets the widget retry", async ({ page }) => {

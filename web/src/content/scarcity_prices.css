@@ -36,6 +36,14 @@
   justify-content: center;
 }
 
+.scp-picker .btn-toy:not([aria-pressed="true"]) {
+  background: var(--surface);
+  color: var(--teal-deep);
+  border: 2px solid var(--color-choice-border);
+  border-bottom: 5px solid var(--color-choice-shadow);
+  box-shadow: none;
+}
+
 .scp-controls {
   display: flex;
   flex-wrap: wrap;

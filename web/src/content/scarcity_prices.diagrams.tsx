@@ -347,8 +347,8 @@ export function BoxesDiagram({ lang, step }: DiagramProps) {
       </Pop>
       {step >= 2 && (
         <g>
-          <Clock x={196} y={56} />
-          <Pop x={230} y={42}>
+          <Clock x={196} y={112} />
+          <Pop x={230} y={98}>
             <text className="scp-note" y="20">
               {txt("10 minutes", "10 Minuten", "10 minut", lang)}
             </text>
@@ -591,7 +591,7 @@ export function OddPebbleDiagram({ lang, step }: DiagramProps) {
       {step >= 3 && <Price x={450} y={140} n={0} />}
       {step >= 4 && (
         <TermChip x={160} y={4} w={320}>
-          {txt("rare and wanted", "selten und gewollt", "rzadkie i chciane", lang)}
+          {txt("rare and wanted", "selten und gefragt", "rzadkie i pożądane", lang)}
         </TermChip>
       )}
     </DiagramCanvas>
@@ -636,7 +636,7 @@ export function YourSkillDiagram({ lang, step }: DiagramProps) {
             <Coin x={570} y={110} size={40} />
           </Pop>
           <TermChip x={380} y={4} w={250}>
-            {txt("rare and wanted", "selten und gewollt", "rzadkie i chciane", lang)}
+            {txt("rare and wanted", "selten und gefragt", "rzadkie i pożądane", lang)}
           </TermChip>
         </g>
       )}
