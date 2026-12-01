@@ -1,318 +1,152 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import coin from "../kit/objects/coin.svg";
+import coins from "../kit/objects/coins.svg";
+import bread from "../kit/objects/bread.svg";
 
-export function GoldVaultDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Skarbiec ze złotem w porcie"
-      : lang === "de"
-        ? "Hafen-Goldtresor"
-        : "Harbor Gold Vault";
-  const conclusion =
-    lang === "pl"
-      ? "Trwałe, rzadkie, nie rdzewieje"
-      : lang === "de"
-        ? "Langlebig, selten, rostet nie"
-        : "Durable, rare, never rusts";
-
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
+function Vault() {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <defs>
-        <linearGradient id="goldBarGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fef08a" />
-          <stop offset="50%" stopColor="#eab308" />
-          <stop offset="100%" stopColor="#a16207" />
-        </linearGradient>
-      </defs>
-      {/* Stone Vault */}
+    <>
       <rect
-        x="100"
-        y="40"
-        width="200"
-        height="150"
-        rx="8"
-        fill="#334155"
-        stroke="#1e293b"
+        x="420"
+        y="55"
+        width="160"
+        height="155"
+        rx="28"
+        fill="var(--color-stone-locked)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+      <circle
+        cx="500"
+        cy="130"
+        r="48"
+        fill="var(--color-surface)"
+        stroke="var(--color-ink)"
+        strokeWidth="5"
+      />
+    </>
+  );
+}
+function Bar({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <polygon
+        points={`${x},${y} ${x + 85},${y} ${x + 100},${y + 32} ${x - 12},${y + 32}`}
+        fill="var(--color-sun)"
+        stroke="var(--color-ink)"
         strokeWidth="4"
       />
-      <circle cx="200" cy="115" r="40" fill="#475569" stroke="#64748b" strokeWidth="3" />
-      {/* Golden bar inside */}
-      <polygon points="175,100 225,100 235,120 165,120" fill="url(#goldBarGrad)" stroke="#78350f" />
-      <polygon points="165,120 235,120 230,135 170,135" fill="#ca8a04" stroke="#78350f" />
-      <text x="200" y="116" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#78350f">
-        999.9 PURE
-      </text>
-      {step >= 2 && (
-        <text x="200" y="215" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0f172a">
-          {conclusion}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function SunnyCalmDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Inwestowanie w spokojnych czasach"
-      : lang === "de"
-        ? "Investieren in ruhigen Zeiten"
-        : "Sunny Calm Investing";
-  const title =
-    lang === "pl"
-      ? "Spokojne morze: produktywne biznesy"
-      : lang === "de"
-        ? "Ruhige See: Produktive Betriebe"
-        : "Calm Seas: Productive Businesses";
-  const bakeryTitle =
-    lang === "pl" ? "Zyski piekarni" : lang === "de" ? "Bäckereigewinn" : "Bakery Profits";
-  const bakeryCoins = lang === "pl" ? "+5 monet" : lang === "de" ? "+5 Münzen" : "+5 Coins";
-  const shipsTitle =
-    lang === "pl" ? "Statki handlowe" : lang === "de" ? "Handelsschiffe" : "Trading Ships";
-  const shipsCoins = lang === "pl" ? "+8 monet" : lang === "de" ? "+8 Münzen" : "+8 Coins";
-  const conclusion =
-    lang === "pl"
-      ? "Monety kupują narzędzia, chleb"
-      : lang === "de"
-        ? "Münzen kaufen Werkzeug, Brot"
-        : "Coins buy tools, bread";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#166534">
-        {title}
-      </text>
-      {/* Bakery stall */}
-      <rect
-        x="70"
-        y="95"
-        width="110"
-        height="65"
-        rx="6"
-        fill="#fef3c7"
-        stroke="#f59e0b"
-        strokeWidth="2"
-      />
-      <text x="125" y="125" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#b45309">
-        {bakeryTitle}
-      </text>
-      <text x="125" y="145" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#15803d">
-        {bakeryCoins}
-      </text>
-      {/* Ship stall */}
-      <rect
-        x="220"
-        y="95"
-        width="110"
-        height="65"
-        rx="6"
-        fill="#e0f2fe"
-        stroke="#38bdf8"
-        strokeWidth="2"
-      />
-      <text x="275" y="125" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0369a1">
-        {shipsTitle}
-      </text>
-      <text x="275" y="145" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#0369a1">
-        {shipsCoins}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fill="#166534">
-          {conclusion}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function StormyCrisisDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl" ? "Burza gospodarcza" : lang === "de" ? "Wirtschaftssturm" : "Economic Storm";
-  const title =
-    lang === "pl"
-      ? "Burza gospodarcza: duża niepewność"
-      : lang === "de"
-        ? "Wirtschaftssturm: Hohe Unsicherheit"
-        : "Economic Storm: High Uncertainty";
-  const paperTitle =
-    lang === "pl" ? "Wahania papieru" : lang === "de" ? "Papier-Schwankung" : "Paper Volatility";
-  const paperSubtitle =
-    lang === "pl"
-      ? "Wartości gwałtownie skaczą"
-      : lang === "de"
-        ? "Werte schwanken stark"
-        : "Values swing wildly";
-  const conclusion =
-    lang === "pl"
-      ? "Ludzie chronią swoje oszczędności"
-      : lang === "de"
-        ? "Menschen schützen ihr Erspartes"
-        : "People protect their savings";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#94a3b8"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#334155">
-        {title}
-      </text>
-      {/* Storm clouds */}
-      <circle cx="100" cy="115" r="22" fill="#64748b" />
-      <circle cx="130" cy="110" r="28" fill="#475569" />
-      <circle cx="160" cy="115" r="22" fill="#64748b" />
-      {/* Lightning bolt SVG */}
-      <polygon points="132,108 122,124 130,124 126,140 140,120 132,120" fill="#facc15" />
-      {/* Flashing warning */}
-      <rect
-        x="220"
-        y="95"
-        width="120"
-        height="65"
-        rx="6"
-        fill="#fee2e2"
-        stroke="#ef4444"
-        strokeWidth="2"
-      />
-      <text x="280" y="125" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#991b1b">
-        {paperTitle}
-      </text>
-      <text x="280" y="145" textAnchor="middle" fontSize="11" fill="#b91c1c">
-        {paperSubtitle}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#dc2626">
-          {conclusion}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-export function SafeHarborDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Bezpieczna przystań w złocie"
-      : lang === "de"
-        ? "Sicherer Hafen in Gold"
-        : "Safe Harbor In Gold";
-  const title =
-    lang === "pl"
-      ? "Złoto jako bezpieczna przystań"
-      : lang === "de"
-        ? "Gold als sicherer Hafen"
-        : "Gold: a Safe Harbor";
-  const conclusion =
-    lang === "pl"
-      ? "Złoto chroni siłę nabywczą"
-      : lang === "de"
-        ? "Gold erhält die Kaufkraft"
-        : "Gold keeps buying power";
-
-  return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#fffbeb"
-        stroke="#fef08a"
-        strokeWidth="2"
-      />
-      <text x="200" y="70" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#854d0e">
-        {title}
-      </text>
-      {/* Shield SVG */}
-      <path
-        d="M200 90 L235 105 L235 135 Q200 165 200 165 Q165 135 165 105 Z"
-        fill="#eab308"
-        stroke="#a16207"
-        strokeWidth="2"
-      />
       <polygon
-        points="200,105 210,120 226,120 213,130 218,145 200,135 182,145 187,130 174,120 190,120"
-        fill="#ffffff"
+        points={`${x - 12},${y + 32} ${x + 100},${y + 32} ${x + 86},${y + 51} ${x},${y + 51}`}
+        fill="var(--color-amber)"
+        stroke="var(--color-ink)"
+        strokeWidth="4"
       />
-      {step >= 2 && (
-        <text x="200" y="188" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#78350f">
-          {conclusion}
-        </text>
-      )}
-    </svg>
+    </g>
   );
 }
-
-export function CentralBankVaultDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Rezerwy banku centralnego"
-      : lang === "de"
-        ? "Zentralbankreserven"
-        : "Central Bank Reserves";
-  const title =
-    lang === "pl"
-      ? "Krajowe rezerwy złota"
-      : lang === "de"
-        ? "Nationale Goldreserven"
-        : "National Gold Reserves";
-  const subtitle =
-    lang === "pl"
-      ? "Setki ton złota"
-      : lang === "de"
-        ? "Über 3.300 Tonnen Gold"
-        : "3,300+ tonnes of gold";
-  const conclusion =
-    lang === "pl"
-      ? "Kotwica, gdy waluty słabną"
-      : lang === "de"
-        ? "Anker, wenn Währungen schwanken"
-        : "Anchor when currencies wobble";
-
+export function GoldDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#cbd5e1"
-        strokeWidth="2"
-      />
-      <text x="200" y="65" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#1e293b">
-        {title}
-      </text>
-      <text x="200" y="90" textAnchor="middle" fontSize="12" fill="#475569">
-        {subtitle}
-      </text>
-      {/* Bars row */}
-      <rect x="110" y="115" width="50" height="25" rx="3" fill="#eab308" stroke="#a16207" />
-      <rect x="175" y="115" width="50" height="25" rx="3" fill="#eab308" stroke="#a16207" />
-      <rect x="240" y="115" width="50" height="25" rx="3" fill="#eab308" stroke="#a16207" />
-      {step >= 2 && (
-        <text x="200" y="175" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#334155">
-          {conclusion}
-        </text>
+    <DiagramCanvas label={text(lang, "Gold in a vault", "Gold im Tresor", "Złoto w skarbcu")}>
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      {step >= 1 && <CastPerson who="Pim" mood="think" x={62} y={105} size={150} />}{" "}
+      {step >= 2 && <Vault />}
+      {step >= 3 && <Bar x={456} y={106} />}{" "}
+      {step >= 4 && (
+        <TermChip x={215} y={193} w={202}>
+          {text(lang, "store of value", "Wertspeicher", "magazyn wartości")}
+        </TermChip>
       )}
-    </svg>
+    </DiagramCanvas>
+  );
+}
+export function CalmDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(lang, "A busy bakery", "Eine fleißige Bäckerei", "Ruchliwa piekarnia")}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-sun-tint)" />
+      {step >= 1 && <CastPerson who="Bea" mood="happy" x={80} y={110} size={150} />}
+      {step >= 2 && <image href={bread} x="270" y="112" width="92" height="92" />}
+      {step >= 3 && (
+        <>
+          <image href={coins} x="438" y="112" width="100" height="100" />
+          <Arrow from={[370, 158]} to={[435, 158]} />
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+export function StormDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(lang, "A storm worries town", "Ein Sturm sorgt", "Burza martwi miasto")}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      {step >= 1 && <CastPerson who="Sam" mood="sad" x={72} y={110} size={150} />}{" "}
+      {step >= 2 && <image href={coin} x="290" y="120" width="76" height="76" />}
+      {step >= 3 && (
+        <>
+          <path
+            d="M410 82 C470 42 535 75 550 125"
+            fill="none"
+            stroke="var(--color-teal)"
+            strokeWidth="16"
+            strokeLinecap="round"
+          />
+          <path
+            d="M425 160 L470 105 L455 105 L500 62"
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="9"
+          />
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+export function HarborDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "A safe harbor", "Ein sicherer Hafen", "Bezpieczna przystań")}>
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-river-light)" />
+      {step >= 1 && <image href={coins} x="74" y="126" width="92" height="92" />}
+      {step >= 2 && (
+        <>
+          <Arrow from={[175, 170]} to={[290, 170]} />
+          <Vault />
+        </>
+      )}
+      {step >= 3 && (
+        <path
+          d="M66 95 C110 50 170 50 215 95"
+          fill="none"
+          stroke="var(--color-teal)"
+          strokeWidth="15"
+        />
+      )}
+      {step >= 4 && (
+        <TermChip x={216} y={48} w={210}>
+          {text(lang, "safe harbor", "sicherer Hafen", "bezpieczna przystań")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+export function ReserveDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas label={text(lang, "Gold reserves", "Goldreserven", "Rezerwy złota")}>
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-surface-sunken)" />
+      {step >= 1 && <CastPerson who="Moss" mood="think" x={72} y={110} size={150} />}{" "}
+      {step >= 2 && <Vault />}
+      {step >= 3 && (
+        <Pop x={455} y={103}>
+          <Bar x={0} y={0} />
+        </Pop>
+      )}
+    </DiagramCanvas>
   );
 }
