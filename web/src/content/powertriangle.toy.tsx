@@ -1,260 +1,155 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CheckButton, Slider, Stage } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { CORNERS, cornerName, TownScene, type Corner } from "./powertriangle.diagrams";
+import "./powertriangle.css";
 
-interface PowerTriangleToyProps {
-  lang: Lang;
-  mode?: "toy" | "quiz";
-  onDone?: () => void;
+export type Power = Record<Corner, number>;
+
+/** A corner is in the balanced zone when its power is from LOW to HIGH. */
+export const LOW = 35;
+export const HIGH = 65;
+
+export type TownState = "balanced" | `${Corner}-high` | `${Corner}-low`;
+
+export function isBalanced(p: Power): boolean {
+  return CORNERS.every((c) => p[c] >= LOW && p[c] <= HIGH);
 }
 
-export function PowerTriangleToy({ lang, mode = "toy", onDone }: PowerTriangleToyProps) {
-  const [govPower, setGovPower] = useState(50);
-  const [businessPower, setBusinessPower] = useState(50);
-  const [citizenPower, setCitizenPower] = useState(50);
-  const [showQuizResult, setShowQuizResult] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(false);
+/** What is wrong with the town. The corner with the most say is named first, then the smallest one. */
+export function townState(p: Power): TownState {
+  if (isBalanced(p)) return "balanced";
+  const biggest = [...CORNERS].sort((a, b) => p[b] - p[a])[0];
+  if (p[biggest] > HIGH) return `${biggest}-high`;
+  const smallest = [...CORNERS].sort((a, b) => p[a] - p[b])[0];
+  return `${smallest}-low`;
+}
 
-  const isBalanced =
-    govPower >= 35 &&
-    govPower <= 65 &&
-    businessPower >= 35 &&
-    businessPower <= 65 &&
-    citizenPower >= 35 &&
-    citizenPower <= 65;
+function txt(en: string, de: string, pl: string, lang: Lang): string {
+  return lang === "pl" ? pl : lang === "de" ? de : en;
+}
 
-  const getSystemStatus = () => {
-    if (govPower > 80) {
-      return {
-        label:
-          lang === "pl"
-            ? "Autorytaryzm: Wolności obywatelskie stłumione"
-            : lang === "de"
-              ? "Autoritär: Freiheiten unterdrückt"
-              : "Authoritarian: Liberties Suppressed",
-        color: "text-red-600",
-        bg: "bg-red-50 border-red-200",
-      };
-    }
-    if (businessPower > 80) {
-      return {
-        label:
-          lang === "pl"
-            ? "Władza monopoli: Zatrucie środowiska, brak ochrony"
-            : lang === "de"
-              ? "Monopolherrschaft: Hohe Umweltbelastung, schwaches Netz"
-              : "Monopoly Rule: High Pollution, Weak Safety Net",
-        color: "text-amber-600",
-        bg: "bg-amber-50 border-amber-200",
-      };
-    }
-    if (citizenPower > 80 && govPower < 30) {
-      return {
-        label:
-          lang === "pl"
-            ? "Zapaść infrastruktury: Drogi i studnie niszczeją"
-            : lang === "de"
-              ? "Infrastrukturzerfall: Straßen & Brunnen verfallen"
-              : "Infrastructure Collapse: Roads & Wells Crumble",
-        color: "text-orange-600",
-        bg: "bg-orange-50 border-orange-200",
-      };
-    }
-    if (isBalanced) {
-      return {
-        label:
-          lang === "pl"
-            ? "Kwitnące społeczeństwo: Równowaga i wolność"
-            : lang === "de"
-              ? "Blühende Gesellschaft: Gleichgewicht & Freiheit"
-              : "Thriving Society: Equilibrium & Freedom",
-        color: "text-emerald-700",
-        bg: "bg-emerald-50 border-emerald-300",
-      };
-    }
-    return {
-      label:
-        lang === "pl"
-          ? "Brak równowagi: Przesuń suwaki w stronę środka"
-          : lang === "de"
-            ? "Ungleichgewicht: Regler zur Mitte anpassen"
-            : "Uneven Balance: Adjust knobs toward middle",
-      color: "text-slate-600",
-      bg: "bg-slate-50 border-slate-200",
-    };
-  };
+export function stateMessage(state: TownState, lang: Lang): string {
+  switch (state) {
+    case "balanced":
+      return txt(
+        "Everyone has a say and checks the others. The town is steady.",
+        "Alle haben etwas zu sagen und achten auf die anderen. Die Stadt steht stabil.",
+        "Każdy ma głos i pilnuje pozostałych. Miasteczko stoi stabilnie.",
+        lang,
+      );
+    case "gov-high":
+      return txt(
+        "Government has too much say. Pip and Bea cannot try their own ideas.",
+        "Der Staat hat zu viel Macht. Pip und Bea können ihre Ideen nicht ausprobieren.",
+        "Państwo ma za dużo władzy. Pip i Bea nie mogą wypróbować własnych pomysłów.",
+        lang,
+      );
+    case "biz-high":
+      return txt(
+        "Business has too much say. Nobody checks that work is safe and the river is clean.",
+        "Die Unternehmen haben zu viel Macht. Niemand prüft, ob Arbeit sicher und der Fluss sauber ist.",
+        "Firma ma za dużo władzy. Nikt nie pilnuje bezpiecznej pracy i czystej rzeki.",
+        lang,
+      );
+    case "cit-high":
+      return txt(
+        "Citizens want everything free. Nobody pays taxes, so the roads crumble.",
+        "Die Bürger wollen alles umsonst. Niemand zahlt Steuern, die Straßen zerfallen.",
+        "Obywatele chcą wszystkiego za darmo. Nikt nie płaci podatków, więc drogi się psują.",
+        lang,
+      );
+    case "gov-low":
+      return txt(
+        "Government has too little say. Nobody looks after the roads and wells.",
+        "Der Staat hat zu wenig Macht. Niemand kümmert sich um Straßen und Brunnen.",
+        "Państwo ma za mało władzy. Nikt nie dba o drogi i studnie.",
+        lang,
+      );
+    case "biz-low":
+      return txt(
+        "Business has too little say. There are few jobs and little bread.",
+        "Die Unternehmen haben zu wenig Macht. Es gibt wenig Arbeit und wenig Brot.",
+        "Firma ma za mało władzy. Jest mało pracy i mało chleba.",
+        lang,
+      );
+    case "cit-low":
+      return txt(
+        "Citizens have too little say. Nobody speaks up for the people.",
+        "Die Bürger haben zu wenig Macht. Niemand spricht für die Menschen.",
+        "Obywatele mają za mało władzy. Nikt nie mówi w imieniu ludzi.",
+        lang,
+      );
+  }
+}
 
-  const status = getSystemStatus();
+const FILL = {
+  balanced: "var(--color-meadow)",
+  off: "var(--color-surface-sunken)",
+} as const;
 
-  const handleCheck = () => {
-    if (mode === "quiz") {
-      const isCorrect = isBalanced;
-      setQuizCorrect(isCorrect);
-      setShowQuizResult(true);
-      if (isCorrect && onDone) {
-        onDone();
-      }
-    } else {
-      if (isBalanced && onDone) {
-        onDone();
-      }
-    }
-  };
+export function PowerTriangleToy({
+  lang,
+  onDone,
+  isWidget,
+  onWidgetAnswer,
+}: {
+  lang: Lang;
+  onDone?: () => void;
+  isWidget?: boolean;
+  onWidgetAnswer?: (correct: boolean) => void;
+}) {
+  // The toy starts balanced, like the end of the story. The question starts with Government far too big.
+  const [power, setPower] = useState<Power>(
+    isWidget ? { gov: 90, cit: 50, biz: 50 } : { gov: 50, cit: 50, biz: 50 },
+  );
+  const [sawTip, setSawTip] = useState(false);
+  const state = townState(power);
+  const balanced = state === "balanced";
 
-  const titleText =
-    lang === "pl"
-      ? "Symulator Trójkąta Władzy"
-      : lang === "de"
-        ? "Das Macht-Dreieck Simulator"
-        : "The Power Triangle Simulator";
+  useEffect(() => {
+    if (!balanced) setSawTip(true);
+  }, [balanced]);
 
-  const subText =
-    lang === "pl"
-      ? "Zadbaj o harmonijną równowagę między Państwem, Przedsiębiorcami i Obywatelami"
-      : lang === "de"
-        ? "Bringe Regierung, Wirtschaft und Bürger ins Gleichgewicht"
-        : "Balance Government, Businesses, and Citizens in harmony";
+  useEffect(() => {
+    if (!isWidget && sawTip && balanced) onDone?.();
+  }, [sawTip, balanced, onDone, isWidget]);
+
+  const set = (c: Corner) => (v: number) => setPower((p) => ({ ...p, [c]: v }));
 
   return (
-    <div className="powertriangle-toy p-4 bg-slate-50 rounded-xl max-w-md mx-auto">
-      <div className="text-center mb-3">
-        <h4 className="font-bold text-slate-800">{titleText}</h4>
-        <p className="text-xs text-slate-500">{subText}</p>
-      </div>
-
-      <div className={`p-3 rounded-lg border text-center mb-4 transition-colors ${status.bg}`}>
-        <div className={`text-xs font-bold ${status.color}`}>{status.label}</div>
-      </div>
-
-      {/* Triangle Visualization Canvas */}
-      <div className="relative h-44 bg-white rounded-lg border border-slate-200 mb-4 flex items-center justify-center">
-        <svg viewBox="0 0 300 160" className="w-full h-full">
-          <polygon
-            points="150,25 50,135 250,135"
-            fill={isBalanced ? "#dcfce7" : "#f8fafc"}
-            stroke={isBalanced ? "#22c55e" : "#cbd5e1"}
-            strokeWidth="3"
-            className="transition-colors duration-300"
-          />
-
-          {/* Government Node */}
-          <circle cx="150" cy="25" r={10 + govPower / 10} fill="#6366f1" />
-          <text x="150" y="29" textAnchor="middle" fontSize="10" fill="#ffffff" fontWeight="bold">
-            {lang === "pl" ? "P" : "G"}
-          </text>
-          <text x="150" y="10" textAnchor="middle" fontSize="9" fill="#4338ca" fontWeight="bold">
-            {lang === "pl" ? "Państwo" : lang === "de" ? "Staat" : "Gov"} ({govPower})
-          </text>
-
-          {/* Citizens Node */}
-          <circle cx="50" cy="135" r={10 + citizenPower / 10} fill="#16a34a" />
-          <text x="50" y="139" textAnchor="middle" fontSize="10" fill="#ffffff" fontWeight="bold">
-            {lang === "pl" ? "O" : "C"}
-          </text>
-          <text x="50" y="153" textAnchor="middle" fontSize="9" fill="#15803d" fontWeight="bold">
-            {lang === "pl" ? "Obywatele" : lang === "de" ? "Bürger" : "Citizens"} ({citizenPower})
-          </text>
-
-          {/* Businesses Node */}
-          <circle cx="250" cy="135" r={10 + businessPower / 10} fill="#d97706" />
-          <text x="250" y="139" textAnchor="middle" fontSize="10" fill="#ffffff" fontWeight="bold">
-            {lang === "pl" ? "B" : "B"}
-          </text>
-          <text x="250" y="153" textAnchor="middle" fontSize="9" fill="#b45309" fontWeight="bold">
-            {lang === "pl" ? "Biznes" : lang === "de" ? "Wirtschaft" : "Business"} ({businessPower})
-          </text>
-        </svg>
-      </div>
-
-      {/* Sliders */}
-      <div className="space-y-2 mb-4 bg-white p-3 rounded-lg border border-slate-200">
-        <div>
-          <div className="flex justify-between text-[11px] font-semibold text-indigo-900 mb-0.5">
-            <span>
-              🏛️{" "}
-              {lang === "pl"
-                ? "Władza państwa:"
-                : lang === "de"
-                  ? "Staatliche Macht:"
-                  : "Government Power:"}
-            </span>
-            <span>{govPower}%</span>
-          </div>
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={govPower}
-            onChange={(e) => setGovPower(parseInt(e.target.value))}
-            className="w-full accent-indigo-600"
-          />
-        </div>
-
-        <div>
-          <div className="flex justify-between text-[11px] font-semibold text-emerald-900 mb-0.5">
-            <span>
-              👥{" "}
-              {lang === "pl"
-                ? "Prawa i roszczenia obywateli:"
-                : lang === "de"
-                  ? "Bürgerrechte & Forderungen:"
-                  : "Citizen Rights & Demands:"}
-            </span>
-            <span>{citizenPower}%</span>
-          </div>
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={citizenPower}
-            onChange={(e) => setCitizenPower(parseInt(e.target.value))}
-            className="w-full accent-emerald-600"
-          />
-        </div>
-
-        <div>
-          <div className="flex justify-between text-[11px] font-semibold text-amber-900 mb-0.5">
-            <span>
-              🏪{" "}
-              {lang === "pl"
-                ? "Swoboda przedsiębiorców:"
-                : lang === "de"
-                  ? "Wirtschaftliche Freiheit:"
-                  : "Business Freedom:"}
-            </span>
-            <span>{businessPower}%</span>
-          </div>
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={businessPower}
-            onChange={(e) => setBusinessPower(parseInt(e.target.value))}
-            className="w-full accent-amber-600"
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-col items-center">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showQuizResult && (
-          <div
-            className={`mt-2 text-xs font-bold ${quizCorrect ? "text-green-600" : "text-amber-600"}`}
-          >
-            {quizCorrect
-              ? lang === "pl"
-                ? "✓ Idealna harmonia! Wszystkie trzy bieguny są zrównoważone."
-                : lang === "de"
-                  ? "✓ Perfekte Harmonie! Alle drei Ecken sind ausgewogen."
-                  : "✓ Perfect harmony! All three corners are balanced."
-              : lang === "pl"
-                ? "Wskazówka: Ustaw wszystkie trzy suwaki w strefie środkowej (około 50 każdy)."
-                : lang === "de"
-                  ? "Hinweis: Stelle alle drei Schieberegler in die ausgewogene Mitte (ca. 50 jeweils)."
-                  : "Adjust the three sliders to the balanced middle zone (approx 50 each)."}
-          </div>
+    <div className="pt-toy">
+      <Stage
+        label={txt(
+          "Power Triangle simulator",
+          "Macht-Dreieck-Simulator",
+          "Symulator Trójkąta Władzy",
+          lang,
         )}
+      >
+        <TownScene lang={lang} power={power} fill={balanced ? FILL.balanced : FILL.off} />
+      </Stage>
+      <p className={balanced ? "pt-status is-balanced" : "pt-status"} aria-live="polite">
+        {stateMessage(state, lang)}
+      </p>
+      <div className="pt-sliders">
+        {CORNERS.map((c) => (
+          <Slider
+            key={c}
+            label={cornerName(c, lang)}
+            value={power[c]}
+            min={10}
+            max={100}
+            step={5}
+            onChange={set(c)}
+          />
+        ))}
       </div>
+      {isWidget && onWidgetAnswer && (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={() => onWidgetAnswer(balanced)} />
+        </div>
+      )}
     </div>
   );
 }

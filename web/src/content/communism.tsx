@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  CentralDeskDiagram,
-  KnowledgeProblemDiagram,
-  ShortagesQueuesDiagram,
-  CoreDifferenceDiagram,
-  PlanningOutcomeDiagram,
+  DeskDiagram,
+  KnowledgeDiagram,
+  MissDiagram,
+  PlanDiagram,
+  ShortageDiagram,
+  TwoWaysDiagram,
 } from "./communism.diagrams";
 import { CommunismToy } from "./communism.toy";
 
@@ -16,216 +17,253 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <CommunismToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <CommunismToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "communism",
+  takeaway: T(
+    "In communism, one desk plans what everyone gets. A desk far away can miss what each village really needs.",
+    "Im Kommunismus plant ein Schreibtisch, was alle bekommen. Ein weit entfernter Schreibtisch kann übersehen, was jedes Dorf wirklich braucht.",
+    "W komunizmie jedno biurko planuje, co dostaje każdy. Biurko daleko stąd może nie zauważyć, czego naprawdę potrzebuje każda wioska.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In High Valley, leaders decided that private shops and businesses were unfair.",
-          "Im Hohen Tal beschlossen die Anführer, dass private Läden und Betriebe ungerecht seien.",
-          "W Wysokiej Dolinie przywódcy uznali, że prywatne sklepiki i warsztaty są niesprawiedliwe.",
+          "Imagine one big desk in the town hall. Mayor Moss sits there.",
+          "Stell dir einen großen Schreibtisch im Rathaus vor. Bürgermeister Moss sitzt dort.",
+          "Wyobraź sobie wielkie biurko w ratuszu. Siedzi przy nim burmistrz Moss.",
         ),
         T(
-          "They announced that all ovens, fishing nets, and workshops belong to everyone together.",
-          "Sie verkündeten, dass alle Öfen, Netze und Werkstätten allen gemeinsam gehören sollten.",
-          "Ogłosili, że wszystkie piece, sieci rybackie i warsztaty należą wspólnie do całego państwa.",
+          "Every shop and workshop belongs to the town. Nobody has a shop of their own.",
+          "Jeder Laden und jede Werkstatt gehört der Stadt. Niemand hat einen eigenen Laden.",
+          "Każdy sklep i każdy warsztat należy do miasta. Nikt nie ma własnego sklepu.",
         ),
         T(
-          "An economic system where the state owns all tools and plans production is called *communism*.",
-          "Ein Wirtschaftssystem, in dem der Staat alle Werkzeuge besitzt und die Produktion plant, heißt *Kommunismus*.",
-          "Ustrój gospodarczy, w którym państwo posiada wszystkie narzędzia i odgórnie planuje produkcję, nazywamy *komunizmem*.",
+          "Moss decides what each shop makes and who gets it.",
+          "Moss entscheidet, was jeder Laden herstellt und wer es bekommt.",
+          "Moss decyduje, co robi każdy sklep i kto to dostaje.",
         ),
         T(
-          "A Central Planning Desk was set up in the capital. It would decide what gets made and shared.",
-          "Eine zentrale Planungsstelle in der Hauptstadt sollte entscheiden, was hergestellt und verteilt wird.",
-          "W stolicy powołano Centralne Biuro Planowania. Miało z góry decydować o produkcji i podziale dóbr.",
+          "When the state owns the shops and one desk plans everything, it is called *communism*.",
+          "Wenn der Staat die Läden besitzt und ein Schreibtisch alles plant, heißt das *Kommunismus*.",
+          "Gdy państwo ma sklepy, a jedno biurko wszystko planuje, nazywamy to *komunizmem*.",
         ),
       ],
-      CentralDeskDiagram,
+      DeskDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The central desk wanted to treat everyone equally. Every district would get 33 coats and 33 shoes.",
-          "Das Planungsbüro wollte alle gleich behandeln: Jeder Bezirk sollte 33 Mäntel und 33 Schuhe bekommen.",
-          "Planiści postanowili potraktować wszystkich równo: każdy okręg otrzyma po 33 płaszcze i 33 pary butów.",
+          "One cold day, Moss has eight new coats to give out.",
+          "An einem kalten Tag hat Moss acht neue Mäntel zu verteilen.",
+          "W zimny dzień Moss ma do rozdania osiem nowych płaszczy.",
         ),
         T(
-          "At first glance, dividing everything equally sounded very fair to the planners.",
-          "Auf den ersten Blick klang das gleichmäßige Aufteilen für die Planer sehr gerecht.",
-          "Na pierwszy rzut oka taki równy podział wydawał się urzędnikom bardzo sprawiedliwy.",
+          "Two villages need coats: Hill Village and Harbor Village.",
+          "Zwei Dörfer brauchen Mäntel: das Bergdorf und das Hafendorf.",
+          "Dwie wioski potrzebują płaszczy: wioska w górach i wioska w porcie.",
         ),
         T(
-          "However, the distant desk officer had no idea what was actually happening on the ground.",
-          "Doch der ferne Planer wusste überhaupt nicht, was vor Ort wirklich geschah.",
-          "Jednak urzędnik w odległej stolicy nie miał pojęcia, co dzieje się w terenie.",
+          "Moss splits them equally. Four coats go to each village.",
+          "Moss teilt sie gleich auf. Jedes Dorf bekommt vier Mäntel.",
+          "Moss dzieli je po równo. Każda wioska dostaje cztery płaszcze.",
         ),
         T(
-          "This challenge is known as the *local knowledge problem*.",
-          "Diese Herausforderung nennt man das *lokale Wissensproblem*.",
-          "To wyzwanie w ekonomii nazywane jest *problemem wiedzy lokalnej*.",
+          "That is a *central plan*: one desk decides for everyone.",
+          "Das ist ein *zentraler Plan*: Ein Schreibtisch entscheidet für alle.",
+          "To jest *centralny plan*: jedno biurko decyduje za wszystkich.",
         ),
       ],
-      KnowledgeProblemDiagram,
+      PlanDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Mountain District had freezing blizzards and needed 60 heavy coats, but received only 33.",
-          "Der Gebirgsbezirk hatte Schneestürme und brauchte 60 dicke Mäntel, bekam aber nur 33.",
-          "W Górskim Okręgu szalały zamiecie śnieżne i potrzebowano 60 grubych płaszczy, a przysłano tylko 33.",
+          "Hill Village is snowy. Six people there need a coat.",
+          "Im Bergdorf liegt Schnee. Sechs Leute dort brauchen einen Mantel.",
+          "W wiosce w górach leży śnieg. Sześć osób potrzebuje płaszcza.",
         ),
         T(
-          "Harbor District had warm sunny weather and received piles of winter coats nobody could wear.",
-          "Der Hafenbezirk hatte sonniges Wetter und stapelweise Wintermäntel, die niemand brauchte.",
-          "W Okręgu Nadmorskim panowało upalne słońce, więc przysłane zimowe płaszcze leżały bezużytecznie.",
+          "Only four coats arrive. Two people stay cold.",
+          "Es kommen nur vier Mäntel an. Zwei Leute frieren.",
+          "Przychodzą tylko cztery płaszcze. Dwie osoby marzną.",
         ),
         T(
-          "Empty store shelves and long waiting lines formed because quotas did not match real needs.",
-          "Leere Regale und lange Warteschlangen entstanden, weil Quoten nicht zum echten Bedarf passten.",
-          "Sklepy świeciły pustkami, a przed drzwiami wiły się kolejki. Urzędowe plany nie pasowały do rzeczywistości.",
+          "Harbor Village is warm. Only two people need a coat.",
+          "Das Hafendorf ist warm. Nur zwei Leute brauchen einen Mantel.",
+          "W wiosce w porcie jest ciepło. Tylko dwie osoby potrzebują płaszcza.",
         ),
         T(
-          "Without private ownership, workers also lost the motivation to invent new products.",
-          "Ohne Privateigentum verloren die Arbeiter zudem den Antrieb, neue Produkte zu erfinden.",
-          "Bez własności prywatnej rzemieślnicy stracili też chęć do ulepszania narzędzi i tworzenia nowych rzeczy.",
+          "Two coats are left over. Nobody wants them.",
+          "Zwei Mäntel bleiben übrig. Niemand will sie.",
+          "Zostają dwa płaszcze. Nikt ich nie chce.",
         ),
       ],
-      ShortagesQueuesDiagram,
+      MissDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "In a market economy, price signals and customer choices tell producers what to make.",
-          "In einer Marktwirtschaft signalisieren Preise und Kundenwünsche, was gebraucht wird.",
-          "W gospodarce rynkowej sygnały cenowe i wybory klientów pokazują wytwórcom, co warto produkować.",
+          "Moss was not unkind. Moss just could not see the villages.",
+          "Moss war nicht gemein. Moss konnte die Dörfer nur nicht sehen.",
+          "Moss nie był złośliwy. Po prostu nie widział tych wiosek.",
         ),
         T(
-          "In a planned economy, one office tries to guess millions of details. That leads to shortages again and again.",
-          "In einer Planwirtschaft versucht ein einziges Büro Millionen Details zu erraten, was zu Mangel führt.",
-          "W gospodarce planowej jedno biuro próbuje odgadnąć miliony szczegółów, co prowadzi do chronicznych braków.",
+          "Pim and Pip know their own village best. They know who needs a coat.",
+          "Pim und Pip kennen ihr Dorf am besten. Sie wissen, wer einen Mantel braucht.",
+          "Pim i Pip najlepiej znają swoją wioskę. Wiedzą, kto potrzebuje płaszcza.",
         ),
         T(
-          "Understanding how information moves in society helps explain why market coordination succeeds.",
-          "Zu verstehen wie Information fließt hilft zu erklären, warum Markt-Koordination funktioniert.",
-          "Zrozumienie przepływu informacji wyjaśnia, dlaczego koordynacja rynkowa sprawdza się znacznie lepiej.",
+          "What people know about their own place is called *local knowledge*.",
+          "Was Menschen über ihren eigenen Ort wissen, heißt *Wissen vor Ort*.",
+          "To, co ludzie wiedzą o swoim miejscu, nazywamy *wiedzą z miejsca*.",
+        ),
+        T(
+          "One desk far away cannot learn all of it.",
+          "Ein Schreibtisch weit weg kann nicht alles davon erfahren.",
+          "Jedno biurko daleko stąd nie może poznać tego wszystkiego.",
         ),
       ],
-      CoreDifferenceDiagram,
+      KnowledgeDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Without prices and voluntary trade, planners get no signals. They cannot know what people really value.",
-          "Ohne Preise und freiwilligen Handel fehlen Planern die Signale. So wissen sie nicht, was Menschen wirklich schätzen.",
-          "Bez cen i dobrowolnego handlu planiści nie dostają żadnych sygnałów. Nie wiedzą, czego ludzie naprawdę potrzebują.",
+          "Plans can miss in many shops. Then a shelf can be empty.",
+          "Pläne können in vielen Läden danebenliegen. Dann ist ein Regal vielleicht leer.",
+          "Plany mogą chybiać w wielu sklepach. Wtedy półka bywa pusta.",
         ),
         T(
-          "Economies that let people choose for themselves adapt faster. They also serve daily needs better.",
-          "Wirtschaftssysteme, die Menschen eigene Entscheidungen zutrauen, passen sich schneller an und versorgen den Alltag besser.",
-          "Gospodarki, które pozwalają ludziom na swobodne wybory, reagują błyskawicznie i lepiej służą codziennym potrzebom.",
+          "People line up and wait for bread.",
+          "Die Leute stellen sich an und warten auf Brot.",
+          "Ludzie stoją w kolejce po chleb.",
+        ),
+        T(
+          "When people want more than there is, it is called a *shortage*.",
+          "Wenn Leute mehr wollen, als es gibt, nennt man das einen *Mangel*.",
+          "Gdy ludzie chcą więcej, niż jest, nazywamy to *niedoborem*.",
         ),
       ],
-      PlanningOutcomeDiagram,
+      ShortageDiagram,
+      "think",
+    ),
+    animatedBeat(
+      [
+        T(
+          "A town can plan everything from one desk, like Moss did.",
+          "Eine Stadt kann alles von einem Schreibtisch aus planen, wie Moss.",
+          "Miasto może planować wszystko z jednego biurka, jak Moss.",
+        ),
+        T(
+          "Other places let shops and buyers decide, using prices.",
+          "Andere Orte lassen Läden und Kunden entscheiden, mit Preisen.",
+          "W innych miejscach sklepy i kupujący decydują, a pomagają im ceny.",
+        ),
+        T(
+          "Every town wants people to have what they need. The hard part is knowing what that is.",
+          "Jede Stadt will, dass die Leute bekommen, was sie brauchen. Schwer ist, das zu wissen.",
+          "Każde miasto chce, by ludzie mieli, czego potrzebują. Trudno jest to wiedzieć.",
+        ),
+      ],
+      TwoWaysDiagram,
     ),
   ],
   toyIntro: T(
-    "Step into the Central Planning Desk and discover the local knowledge problem across three districts.",
-    "Tritt in die Plankommission ein und entdecke das lokale Wissensproblem über drei Bezirke.",
-    "Zajrzyj do Centralnego Biura Planowania i zobacz, jak brak informacji prowadzi do pustych półek w okręgach.",
+    "You are the town desk now. Send eight coats to two villages, then ask what they really need.",
+    "Du bist jetzt der Schreibtisch der Stadt. Schick acht Mäntel an zwei Dörfer und frag dann, was sie wirklich brauchen.",
+    "Teraz ty jesteś biurkiem miasta. Wyślij osiem płaszczy do dwóch wiosek, a potem zapytaj, czego naprawdę potrzebują.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is the main idea of a communist planned economy?",
-        "Was ist die Grundidee einer kommunistischen Planwirtschaft?",
-        "Jaka jest główna cecha gospodarki centralnie planowanej?",
+        "What happens in communism?",
+        "Was passiert im Kommunismus?",
+        "Co dzieje się w komunizmie?",
       ),
       options: [
         {
           text: T(
-            "The state or community owns all factories, and a central desk sets quotas",
-            "Der Staat besitzt alle Fabriken und Werkzeuge, und ein zentrales Büro bestimmt Produktionsquoten",
-            "Państwo posiada wszystkie fabryki i warsztaty, a urzędnicy w stolicy wyznaczają odgórne limity produkcji",
+            "Everyone opens a shop of their own",
+            "Jeder eröffnet einen eigenen Laden",
+            "Każdy otwiera własny sklep",
+          ),
+        },
+        {
+          text: T(
+            "The state owns the shops and one desk plans",
+            "Der Staat besitzt die Läden und ein Schreibtisch plant",
+            "Państwo ma sklepy, a jedno biurko planuje",
           ),
           correct: true,
         },
         {
           text: T(
-            "Every person buys five different rocket ships",
-            "Jeder Mensch kauft sich fünf verschiedene Raketenschiffe",
-            "Każdy mieszkaniec kupuje po pięć rakiet kosmicznych",
-          ),
-        },
-        {
-          text: T(
-            "There are no schools, hospitals, or roads anywhere",
-            "Es gibt nirgendwo Schulen, Krankenhäuser oder Straßen",
-            "Nigdzie na świecie nie buduje się szkół ani szpitali",
+            "Nobody makes anything at all",
+            "Niemand stellt irgendetwas her",
+            "Nikt niczego nie robi",
           ),
         },
       ],
       hint: T(
-        "In communism, private businesses are replaced by state-directed central planning.",
-        "Im Kommunismus werden Privatbetriebe durch staatlich gelenkte Planwirtschaft ersetzt.",
-        "W gospodarce nakazowej prywatne firmy zastępowane są państwowymi planami gospodarczymi.",
+        "In communism the state owns the shops, and one desk plans what is made and shared.",
+        "Im Kommunismus besitzt der Staat die Läden, und ein Schreibtisch plant, was hergestellt und verteilt wird.",
+        "W komunizmie państwo ma sklepy, a jedno biurko planuje, co się robi i rozdziela.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why do central planning offices struggle to supply what citizens actually need?",
-        "Warum haben Planungsbüros Schwierigkeiten, den echten Bedarf der Bürger zu decken?",
-        "Dlaczego urzędy planowania nie potrafią zapewnić tego, czego ludzie naprawdę potrzebują?",
+        "Why did Hill Village stay cold?",
+        "Warum blieb das Bergdorf kalt?",
+        "Dlaczego w wiosce w górach było zimno?",
       ),
       options: [
         {
           text: T(
-            "Because a distant office cannot know the changing needs and tastes of millions",
-            "Weil ein fernes Büro die wechselnden Bedürfnisse und Wünsche von Millionen nicht kennen kann",
-            "Ponieważ odległe biuro nie zna codziennych, zmieniających się potrzeb i gustów milionów mieszkańców",
+            "The desk did not know how many coats they needed",
+            "Der Schreibtisch wusste nicht, wie viele Mäntel sie brauchten",
+            "Biurko nie wiedziało, ilu płaszczy potrzebują",
           ),
           correct: true,
         },
         {
           text: T(
-            "Because pens run out of blue ink in government offices",
-            "Weil den Stiften in Behörden die blaue Tinte ausgeht",
-            "Bo w urzędowych długopisach kończy się niebieski tusz",
+            "The coats were too small for everyone",
+            "Die Mäntel waren für alle zu klein",
+            "Płaszcze były dla wszystkich za małe",
           ),
         },
         {
           text: T(
-            "Because everyone only wants to wear wooden shoes",
-            "Weil jeder Mensch ausschließlich Holzschuhe tragen möchte",
-            "Ponieważ wszyscy ludzie chcą chodzić tylko w drewniakach",
+            "Coats cannot keep anybody warm",
+            "Mäntel können niemanden wärmen",
+            "Płaszcze nikogo nie ogrzewają",
           ),
         },
       ],
       hint: T(
-        "The local knowledge problem explains that decentralized prices coordinate information better than one office.",
-        "Das Wissensproblem zeigt, dass dezentrale Preise Information besser koordinieren als ein Zentralbüro.",
-        "Problem wiedzy lokalnej dowodzi, że wolne ceny przekazują informacje skuteczniej niż pojedyncze biuro.",
+        "Moss sent four coats to each village, but Hill Village needed six. A far desk missed that local knowledge.",
+        "Moss schickte jedem Dorf vier Mäntel, aber das Bergdorf brauchte sechs. Der ferne Schreibtisch kannte das Wissen vor Ort nicht.",
+        "Moss wysłał każdej wiosce po cztery płaszcze, a wioska w górach potrzebowała sześciu. Dalekie biurko nie znało wiedzy z miejsca.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Why did the central planning desk produce the wrong amounts of coats and shoes for the districts?",
-        "Warum plante das zentrale Planungsbüro die falschen Mengen an Mänteln und Schuhen?",
-        "Dlaczego centralne biuro wyprodukowało niewłaściwe ilości butów i płaszczy dla poszczególnych regionów?",
+        "Ask the villages, then send each one the coats it needs.",
+        "Frag die Dörfer und schick jedem die Mäntel, die es braucht.",
+        "Zapytaj wioski i wyślij każdej płaszcze, których potrzebuje.",
       ),
       Widget,
       hint: T(
-        "Recall what happens when a distant office tries to guess local needs without market feedback.",
-        "Erinnere dich, was passiert, wenn ein fernes Büro den lokalen Bedarf ohne Rückmeldung erraten muss.",
-        "Przypomnij sobie, co dzieje się, gdy odległy urząd próbuje zgadywać lokalne potrzeby bez informacji z rynku.",
+        "Press the ask button to learn what each village needs. Then move the slider until both are just right.",
+        "Drück auf den Frage-Knopf, um zu erfahren, was jedes Dorf braucht. Schieb dann den Regler, bis beide genau richtig sind.",
+        "Naciśnij przycisk pytania, by poznać potrzeby wiosek. Potem przesuwaj suwak, aż obie będą mieć w sam raz.",
       ),
     },
   ],
