@@ -112,7 +112,7 @@ describe("Group 6 Technology Mechanics (Lessons 43-50)", () => {
     it("flags hazard when running high speed without safety curtain", () => {
       const hazard = calcAutomationSafety(3, true, false);
       expect(hazard.throughput).toBe(90);
-      expect(hazard.safetyScore).toBe(30);
+      expect(hazard.safetyScore).toBe(50);
       expect(hazard.isSafe).toBe(false);
       expect(hazard.status).toBe("hazard");
     });

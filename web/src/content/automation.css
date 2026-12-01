@@ -1,137 +1,163 @@
-.automation-wrap {
+.automation-swing {
+  transform-box: fill-box;
+  animation: automation-arm 1.4s ease-in-out infinite alternate;
+}
+
+.automation-swing-paused {
+  animation-play-state: paused;
+}
+
+.automation-beam {
+  animation: automation-beam 1.2s linear infinite;
+}
+
+.automation-toy {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 8px 0;
+  width: min(640px, 100%);
+  margin: 0 auto;
 }
 
-.automation-speed-bar {
+.automation-status {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: #f8fafc;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-}
-
-.automation-speed-bar .speed-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-}
-
-.automation-speed-bar .speed-btns {
-  display: flex;
-  gap: 6px;
-}
-
-.speed-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.speed-btn.active {
-  border-color: #0284c7;
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.automation-safety-toggles {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.safety-toggle-btn {
+  justify-content: space-between;
+  gap: 12px;
   padding: 10px 14px;
-  border-radius: 8px;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.15s ease;
+  border: 2px solid var(--color-choice-border);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
 }
 
-.safety-toggle-btn.active {
-  border-color: #059669;
-  background: #ecfdf5;
-  color: #047857;
+.automation-status strong {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
 }
 
-.automation-status-card {
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.automation-status-safe {
+  background: var(--color-teal-tint);
+  color: var(--color-teal-shadow);
 }
 
-.automation-status-card.optimal {
-  border-color: #10b981;
-  background: #f0fdf4;
+.automation-status-risk {
+  background: var(--color-sun-tint);
+  color: var(--color-accent-shadow);
 }
 
-.automation-status-card.hazard {
-  border-color: #ef4444;
-  background: #fef2f2;
+.automation-toy-scene {
+  display: block;
+  width: 100%;
+  max-height: min(38vh, 280px);
 }
 
-.automation-status-card .status-metric-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: #475569;
+.automation-cell-floor {
+  fill: var(--color-surface-sunken);
+  stroke: var(--color-choice-border);
+  stroke-width: 3;
 }
 
-.automation-status-card .metric-val.safe {
-  color: #059669;
+.automation-floor-line {
+  fill: none;
+  stroke: var(--color-ink-subtle);
+  stroke-width: 5;
+  stroke-linecap: round;
 }
 
-.automation-status-card .metric-val.danger {
-  color: #dc2626;
+.automation-sensor-off circle {
+  fill: var(--color-surface-sunken);
+  stroke: var(--color-ink);
+  stroke-width: 3;
 }
 
-.automation-status-card .status-explanation {
-  font-size: 11px;
-  color: #64748b;
-  margin-top: 4px;
+.automation-sensor-on circle {
+  fill: var(--color-teal);
+  stroke: var(--color-ink);
+  stroke-width: 3;
 }
 
-.automation-actions {
+.automation-ok-badge circle {
+  fill: var(--color-teal);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.automation-ok-badge path {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.automation-scene-label {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.automation-controls,
+.automation-check {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.automation-ready {
+  padding: 10px 16px;
+  border: 2px solid var(--color-teal);
+  border-radius: var(--radius-tag);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-shadow);
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
 
 .automation-feedback {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+  max-width: 520px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--color-hint-border);
+  border-radius: var(--radius-tag);
+  background: var(--color-sun-tint);
+  color: var(--color-hint-ink);
   text-align: center;
 }
 
-.automation-feedback.success {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+.automation-feedback-good {
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-shadow);
 }
 
-.automation-feedback.warning {
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+@keyframes automation-arm {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes automation-beam {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@media (max-width: 460px) {
+  .automation-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .automation-toy-scene {
+    max-height: 230px;
+  }
 }
