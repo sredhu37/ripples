@@ -1,13 +1,14 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
+  CommonsDiagram,
   CouncilDiagram,
+  GovernmentDiagram,
   PotDiagram,
-  ProblemDiagram,
-  RulesDiagram,
+  RoadDiagram,
   WellDiagram,
 } from "./whygovernment.diagrams";
-import { WhyGovernmentToy } from "./whygovernment.toy";
+import { WhyGovernmentToy, WhyGovernmentWidget } from "./whygovernment.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
@@ -16,33 +17,38 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <WhyGovernmentToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <WhyGovernmentWidget lang={lang} onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "whygovernment",
+  takeaway: T(
+    "When nobody looks after what everyone shares, it breaks. A government looks after it.",
+    "Wenn sich niemand um das kümmert, was allen gehört, geht es kaputt. Eine Regierung kümmert sich darum.",
+    "Gdy nikt nie dba o to, co wspólne, to się psuje. Rząd o to dba.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Ripple Town started as a few small huts by the river.",
-          "Ripple Town begann als ein paar kleine Hütten am Fluss.",
-          "Ripple Town zaczynało jako kilka małych chat rybackich nad brzegiem rzeki.",
+          "Ripple Town has one well. Everyone gets drinking water there.",
+          "Ripple Town hat einen Brunnen. Alle holen dort ihr Trinkwasser.",
+          "Ripple Town ma jedną studnię. Wszyscy biorą z niej wodę do picia.",
         ),
         T(
-          "As more families arrived, the village grew bigger and busier.",
-          "Als mehr Familien ankamen, wurde das Dorf größer und geschäftiger.",
-          "Gdy przybywało nowych rodzin, osada stawała się coraz większa i bardziej gwarna.",
+          "Finn, Bea and Sam keep their own houses tidy.",
+          "Finn, Bea und Sam halten ihre eigenen Häuser sauber.",
+          "Finn, Bea i Sam dbają o porządek we własnych domach.",
         ),
         T(
-          "Carts bumped into each other on narrow unpaved tracks.",
-          "Kutschen stießen auf engen unbefestigten Wegen zusammen.",
-          "Ciężkie wozy zderzały się ze sobą na wąskich, nieutwardzonych dróżkach.",
+          "But nobody feels it is their job to mend the well.",
+          "Aber niemand fühlt sich dafür zuständig, den Brunnen zu reparieren.",
+          "Ale nikt nie czuje, że naprawa studni należy do niego.",
         ),
         T(
-          "The town's shared drinking well cracked because nobody felt responsible for fixing shared stones.",
-          "Der gemeinsame Dorfbrunnen bekam Risse, weil sich niemand für die gemeinsamen Steine verantwortlich fühlte.",
-          "Wspólna studnia pękła. Nikt nie czuł się odpowiedzialny za naprawę jej kamieni.",
+          "Each one thinks: someone else will do it. Then the well cracks.",
+          "Jeder denkt: Das macht bestimmt ein anderer. Dann bekommt der Brunnen einen Riss.",
+          "Każdy myśli: zrobi to ktoś inny. Aż studnia pęka.",
         ),
       ],
       WellDiagram,
@@ -50,49 +56,69 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Everyone took good care of their own doorstep.",
-          "Jeder kümmerte sich gut um seine eigene Haustür.",
-          "Każdy starannie dbał o próg własnego domu.",
+          "The town has one narrow road. Carts use it every day.",
+          "Die Stadt hat eine schmale Straße. Jeden Tag fahren Karren darauf.",
+          "Miasteczko ma jedną wąską drogę. Codziennie jeżdżą nią wozy.",
         ),
         T(
-          "People swept their own paths and repaired their own roofs.",
-          "Die Menschen fegten ihre eigenen Wege und reparierten ihre eigenen Dächer.",
-          "Ludzie zamiatali własne ścieżki i naprawiali dachy swoich stodół.",
+          "Nobody has agreed who goes first.",
+          "Niemand hat abgemacht, wer zuerst fährt.",
+          "Nikt nie ustalił, kto jedzie pierwszy.",
         ),
         T(
-          "But nobody felt responsible for fixing the main road.",
-          "Aber niemand fühlte sich verantwortlich, die Hauptstraße zu reparieren.",
-          "Lecz nikt nie czuł się odpowiedzialny za naprawę głównego traktu w miasteczku.",
+          "Two carts meet in the middle. Crash!",
+          "Zwei Karren treffen sich in der Mitte. Rumms!",
+          "Dwa wozy spotykają się na środku. Trzask!",
         ),
         T(
-          "Shared spaces started to fall apart because everyone waited for someone else.",
-          "Gemeinsame Räume begannen auseinanderzufallen, weil jeder auf jemand anderen wartete.",
-          "Wspólna przestrzeń niszczała, ponieważ każdy czekał, aż to ktoś inny się nią zajmie.",
+          "Now the road is blocked and everyone is stuck.",
+          "Jetzt ist die Straße versperrt und alle stecken fest.",
+          "Teraz droga jest zablokowana i wszyscy utknęli.",
         ),
       ],
-      ProblemDiagram,
+      RoadDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Otto gathered all the villagers at the central square.",
-          "Otto versammelte alle Dorfbewohner auf dem zentralen Platz.",
-          "Otto zwołał wszystkich mieszkańców na naradę na rynku miasteczka.",
+          "The well and the road belong to everyone.",
+          "Der Brunnen und die Straße gehören allen.",
+          "Studnia i droga należą do wszystkich.",
         ),
         T(
-          "He said: 'We need to make a plan together for the things we all use.'",
-          "Er sagte: 'Wir müssen gemeinsam einen Plan für die Dinge machen, die wir alle nutzen.'",
-          "Powiedział: 'Musimy wspólnie stworzyć plan dla rzeczy, z których korzystamy wszyscy razem.'",
+          "When nobody looks after what everyone shares, it breaks.",
+          "Wenn sich niemand um das kümmert, was allen gehört, geht es kaputt.",
+          "Gdy nikt nie dba o to, co wspólne, to się psuje.",
         ),
         T(
-          "'We need traffic rules so our carts do not crash.'",
-          "'Wir brauchen Verkehrsregeln, damit unsere Kutschen nicht zusammenstoßen.'",
-          "'Potrzebujemy zasad poruszania się, aby wozy nie wpadały na siebie na zakrętach.'",
+          "That problem has a name: the *tragedy of the commons*.",
+          "Dieses Problem hat einen Namen: die *Tragik der Allmende*.",
+          "Ten problem ma nazwę: *tragedia wspólnego pastwiska*.",
+        ),
+      ],
+      CommonsDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Mayor Moss calls everyone to the town square.",
+          "Bürgermeister Moss ruft alle auf den Dorfplatz.",
+          "Burmistrz Moss zwołuje wszystkich na rynek.",
         ),
         T(
-          "The villagers agreed to form a council to organize these rules.",
-          "Die Dorfbewohner stimmten zu, einen Rat zu bilden, um diese Regeln zu organisieren.",
-          "Mieszkańcy jednogłośnie zgodzili się powołać radę, by ustalić jasne reguły i dbać o porządek.",
+          "Moss says: We need a plan for the things we all use.",
+          "Moss sagt: Wir brauchen einen Plan für die Dinge, die wir alle benutzen.",
+          "Moss mówi: Potrzebujemy planu dla rzeczy, z których korzystamy wszyscy.",
+        ),
+        T(
+          "The villagers choose some people to make the plans. They are the *council*.",
+          "Die Dorfbewohner wählen ein paar Leute, die die Pläne machen. Sie sind der *Rat*.",
+          "Mieszkańcy wybierają kilka osób, które układają plany. To jest *rada*.",
+        ),
+        T(
+          "The council writes a rule: carts keep to the right.",
+          "Der Rat schreibt eine Regel: Karren fahren rechts.",
+          "Rada zapisuje zasadę: wozy jadą prawą stroną.",
         ),
       ],
       CouncilDiagram,
@@ -100,24 +126,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "The council suggested creating a shared town pot.",
-          "Der Rat schlug vor, einen gemeinsamen Dorftopf anzulegen.",
-          "Rada zaproponowała utworzenie wspólnej kasy miasteczka.",
+          "The council has an idea: a shared town pot.",
+          "Der Rat hat eine Idee: einen gemeinsamen Dorftopf.",
+          "Rada ma pomysł: wspólną kasę miasteczka.",
         ),
         T(
           "Every family puts a few coins into the pot each month.",
           "Jede Familie legt jeden Monat ein paar Münzen in den Topf.",
-          "Każda rodzina dorzuca co miesiąc kilka monet do wspólnego funduszu.",
+          "Każda rodzina wrzuca co miesiąc kilka monet do kasy.",
         ),
         T(
-          "The shared pot pays a town mason to repair the well and fix bridges.",
-          "Der gemeinsame Topf bezahlt einen Dorfmaurer, um den Brunnen und Brücken zu reparieren.",
-          "Ze wspólnej kasy opłacany jest mularz, który naprawia kamienie studni i wzmacnia mosty.",
+          "The pot pays a mason to mend the well and the road.",
+          "Aus dem Topf wird ein Maurer bezahlt, der Brunnen und Straße repariert.",
+          "Z kasy płaci się mularzowi, który naprawia studnię i drogę.",
         ),
         T(
-          "Now clean drinking water flows into every bucket, and the roads are safe.",
-          "Jetzt fließt sauberes Trinkwasser in jeden Eimer und die Straßen sind sicher.",
-          "Teraz czysta woda pitna płynie do każdego wiadra, a drogi są równe i bezpieczne.",
+          "Now the water is clean and the carts roll safely.",
+          "Jetzt ist das Wasser sauber und die Karren fahren sicher.",
+          "Teraz woda jest czysta, a wozy jadą bezpiecznie.",
         ),
       ],
       PotDiagram,
@@ -125,117 +151,117 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Without shared rules and public coordination, shared resources fall into disrepair.",
-          "Ohne gemeinsame Regeln und öffentliche Koordination verfallen gemeinsame Ressourcen.",
-          "Bez wspólnych reguł i koordynacji wspólne dobra szybko popadają w zaniedbanie i ruinę.",
+          "A *government* is a group of people chosen to look after shared things.",
+          "Eine *Regierung* sind gewählte Menschen, die sich um gemeinsame Dinge kümmern.",
+          "*Rząd* to grupa wybranych ludzi, którzy dbają o wspólne sprawy.",
         ),
         T(
-          "This problem is called the *tragedy of the commons* or a *coordination failure*.",
-          "Dieses Problem nennt man *Tragik der Allmende* oder *Koordinationsversagen*.",
-          "Zjawisko to nazywamy *tragedią wspólnego pastwiska* lub *błędem koordynacji*.",
+          "It makes *rules* and helps settle arguments.",
+          "Sie macht *Regeln* und hilft, Streit zu lösen.",
+          "Ustala *zasady* i pomaga rozstrzygać spory.",
         ),
         T(
-          "A *government* is a group of people chosen to organize shared *rules*. It settles disputes and cares for *public goods*. No single family can build those alone.",
-          "Eine *Regierung* sind gewählte Menschen, die gemeinsame *Regeln* organisieren. Sie löst Streit und kümmert sich um *öffentliche Güter*. Keine Familie kann sie allein bauen.",
-          "A *rząd* lub *władza samorządowa* to grupa ludzi wybrana do ustalania *reguł*. Rozstrzyga spory i dba o *dobra publiczne*, których żadna rodzina nie zbuduje sama.",
+          "It looks after *public goods*, like wells and roads, that no family can build alone.",
+          "Sie sorgt für *öffentliche Güter* wie Brunnen und Straßen, die keine Familie allein baut.",
+          "Dba o *dobra publiczne*, jak studnie i drogi, których żadna rodzina nie zbuduje sama.",
         ),
       ],
-      RulesDiagram,
+      GovernmentDiagram,
     ),
   ],
   toyIntro: T(
-    "Set the town rules slider so carts can deliver food smoothly and the shared water well stays clean.",
-    "Stelle den Dorfregler-Schieber so ein, dass Kutschen Lebensmittel reibungslos liefern können und der gemeinsame Wasserbrunnen sauber bleibt.",
-    "Ustaw suwak reguł tak, aby wozy mogły płynnie dowozić żywność, a wspólna studnia pozostała czysta.",
+    "Slide the rules and watch the road and the well.",
+    "Schiebe die Regeln hin und her und schau auf Straße und Brunnen.",
+    "Przesuwaj zasady i patrz, co dzieje się z drogą i studnią.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why does a village need a government?",
-        "Warum braucht ein Dorf eine Regierung?",
-        "Dlaczego miasteczko lub państwo potrzebuje rządu i władz samorządowych?",
+        "Why does a town need a government?",
+        "Warum braucht eine Stadt eine Regierung?",
+        "Dlaczego miasteczko potrzebuje rządu?",
       ),
       options: [
         {
           text: T(
-            "To organize shared rules and look after public goods no family can build alone",
-            "Um Regeln aufzustellen und öffentliche Güter zu pflegen, die keine Familie allein baut",
-            "Aby ustalać wspólne reguły i utrzymywać dobra publiczne, których żadna rodzina nie stworzy sama",
+            "So every family builds its own well and road",
+            "Damit jede Familie ihren eigenen Brunnen und ihre eigene Straße baut",
+            "Żeby każda rodzina budowała własną studnię i drogę",
+          ),
+        },
+        {
+          text: T(
+            "To look after shared things, like wells and roads",
+            "Um sich um gemeinsame Dinge wie Brunnen und Straßen zu kümmern",
+            "Żeby dbać o wspólne rzeczy, jak studnie i drogi",
           ),
           correct: true,
         },
         {
           text: T(
-            "To make sure nobody ever plays outside",
-            "Damit niemand jemals draußen spielt",
-            "Aby zabronić dzieciom zabawy na świeżym powietrzu",
-          ),
-        },
-        {
-          text: T(
-            "To hide all the coins in the river",
-            "Um alle Münzen im Fluss zu verstecken",
-            "Aby wrzucić wszystkie monety na dno rzeki",
+            "So nobody is allowed to play outside",
+            "Damit niemand draußen spielen darf",
+            "Żeby nikt nie mógł bawić się na dworze",
           ),
         },
       ],
       hint: T(
-        "A government helps solve coordination failures and looks after shared resources.",
-        "Eine Regierung hilft, Koordinationsprobleme zu lösen und sich um gemeinsame Ressourcen zu kümmern.",
-        "Rząd pomaga rozwiązywać problemy koordynacji i dbać o wspólne dobra.",
+        "A well is too big for one family. A government looks after shared things like it.",
+        "Ein Brunnen ist zu groß für eine Familie. Eine Regierung kümmert sich um solche gemeinsamen Dinge.",
+        "Studnia to za dużo dla jednej rodziny. Rząd dba o takie wspólne rzeczy.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What happens when nobody is responsible for shared spaces like roads and wells?",
-        "Was passiert, wenn niemand für gemeinsame Räume wie Straßen und Brunnen verantwortlich ist?",
-        "Co się dzieje, gdy nikt nie odpowiada za wspólne przestrzenie, takie jak drogi i studnie?",
+        "Everyone uses the well, but nobody mends it. What happens?",
+        "Alle benutzen den Brunnen, aber niemand repariert ihn. Was passiert?",
+        "Wszyscy korzystają ze studni, ale nikt jej nie naprawia. Co się stanie?",
       ),
       options: [
         {
           text: T(
-            "They fall into disrepair because of the tragedy of the commons",
-            "Sie verfallen wegen der Tragik der Allmende",
-            "Popadają w ruinę i zniszczenie z powodu tragedii wspólnego pastwiska",
+            "It mends itself overnight",
+            "Er repariert sich über Nacht von selbst",
+            "Naprawi się sama w nocy",
+          ),
+        },
+        {
+          text: T(
+            "It turns into a chocolate cake",
+            "Er verwandelt sich in einen Schokoladenkuchen",
+            "Zamieni się w czekoladowy tort",
+          ),
+        },
+        {
+          text: T(
+            "It cracks, because everyone waits for someone else",
+            "Er bekommt Risse, weil jeder auf einen anderen wartet",
+            "Pęknie, bo każdy czeka na kogoś innego",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "They automatically repair themselves with magic",
-            "Sie reparieren sich automatisch durch Magie",
-            "Naprawiają się same za pomocą czarodziejskiej różdżki",
-          ),
-        },
-        {
-          text: T(
-            "They turn into chocolate cake",
-            "Sie verwandeln sich in Schokoladenkuchen",
-            "Same zamieniają się w wielki czekoladowy tort",
-          ),
-        },
       ],
       hint: T(
-        "When everyone expects someone else to fix shared things, nobody fixes them.",
-        "Wenn jeder erwartet, dass jemand anderes gemeinsame Dinge repariert, repariert sie niemand.",
-        "Gdy każdy czeka, aż ktoś inny naprawi wspólne rzeczy, nikt ich nie naprawia.",
+        "Each person waits for someone else, so nobody mends it. Shared things need someone to look after them.",
+        "Jeder wartet auf einen anderen, also repariert ihn niemand. Gemeinsame Dinge brauchen jemanden, der sich kümmert.",
+        "Każdy czeka na kogoś innego, więc nikt jej nie naprawia. Wspólne rzeczy potrzebują kogoś, kto o nie zadba.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Find the balanced rules setting where carts drive smoothly and the well stays clean.",
-        "Finde die ausgewogene Regeleinstellung, bei der Kutschen reibungslos fahren und der Brunnen sauber bleibt.",
-        "Ustaw zrównoważony poziom reguł, przy którym wozy jeżdżą płynnie, a studnia jest czysta.",
+        "Set the rules so the carts roll and the well is clean. Then press Check.",
+        "Stelle die Regeln so ein, dass die Karren rollen und der Brunnen sauber ist. Dann tippe auf Prüfen.",
+        "Ustaw zasady tak, by wozy jechały, a studnia była czysta. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Move the slider to the green balanced zone in the middle.",
-        "Bewege den Schieberegler in die grüne ausgewogene Zone in der Mitte.",
-        "Przesuń suwak do środka, w stronę zielonej strefy równowagi.",
+        "With no rules the carts crash. With rules for everything the road jams. Try the middle.",
+        "Ohne Regeln stoßen die Karren zusammen. Bei Regeln für alles staut sich die Straße. Probiere die Mitte.",
+        "Bez zasad wozy się zderzają. Przy zasadach na wszystko droga się korkuje. Spróbuj środka.",
       ),
     },
   ],

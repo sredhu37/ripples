@@ -1,196 +1,121 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { CheckButton, Slider } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { TownScene } from "./whygovernment.diagrams";
+import { RULES_MAX, RULES_MIN, isBalanced } from "./whygovernment.logic";
+import "./whygovernment.css";
 
-interface WhyGovernmentToyProps {
-  lang: Lang;
-  mode?: "toy" | "quiz";
-  onDone?: () => void;
+const alt = (en: string, de: string, pl: string, lang: Lang) =>
+  lang === "pl" ? pl : lang === "de" ? de : en;
+
+function status(level: number, lang: Lang): string {
+  switch (level) {
+    case 0:
+      return alt(
+        "No rules: carts crash and the well is muddy.",
+        "Keine Regeln: Die Karren stoßen zusammen und der Brunnen ist schlammig.",
+        "Brak zasad: wozy się zderzają, a studnia jest brudna.",
+        lang,
+      );
+    case 1:
+      return alt(
+        "Too few rules: carts still crash, the well stays muddy.",
+        "Zu wenige Regeln: Die Karren stoßen noch zusammen, der Brunnen bleibt schlammig.",
+        "Za mało zasad: wozy nadal się zderzają, a studnia jest brudna.",
+        lang,
+      );
+    case 2:
+      return alt(
+        "A few clear rules: carts roll and the well is clean.",
+        "Ein paar klare Regeln: Die Karren rollen und der Brunnen ist sauber.",
+        "Kilka jasnych zasad: wozy jadą, a studnia jest czysta.",
+        lang,
+      );
+    case 3:
+      return alt(
+        "Many rules: carts wait at every sign. It is slow.",
+        "Viele Regeln: Die Karren warten an jedem Schild. Es geht langsam.",
+        "Dużo zasad: wozy czekają przy każdym znaku. Jedzie się wolno.",
+        lang,
+      );
+    default:
+      return alt(
+        "Rules for everything: the road is jammed.",
+        "Regeln für alles: Die Straße ist verstopft.",
+        "Zasady na wszystko: droga jest zakorkowana.",
+        lang,
+      );
+  }
 }
 
-export function WhyGovernmentToy({ lang, mode = "toy", onDone }: WhyGovernmentToyProps) {
-  // Start in the "no rules" zone: the balanced zone (40 to 60) completes the toy and the quiz.
-  const [rulesLevel, setRulesLevel] = useState(10);
-  const [showQuizResult, setShowQuizResult] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(false);
-
-  // Update the visual state based on rules level
-  const getTownState = () => {
-    if (rulesLevel < 20) {
-      return {
-        cartState: "colliding",
-        wellState: "dirty",
-        checkpointCount: 0,
-        description:
-          lang === "pl"
-            ? "Wozy zderzają się na zakrętach, woda w studni mętnieje, a mieszkańcy kłócą się bezradnie."
-            : lang === "en"
-              ? "Carts collide, well water turns brown, villagers complain"
-              : "Kutschen stoßen zusammen, Brunnenwasser wird braun, Dorfbewohner beschweren sich",
-      };
-    } else if (rulesLevel > 80) {
-      return {
-        cartState: "blocked",
-        wellState: "clean",
-        checkpointCount: 5,
-        description:
-          lang === "pl"
-            ? "Pięć punktów kontrolnych blokuje przejazd, wozy stoją w korku, a dostawy żywności zamierają."
-            : lang === "en"
-              ? "Five checkpoints block the road, carts cannot move, deliveries freeze"
-              : "Fünf Kontrollpunkte blockieren die Straße, Kutschen können sich nicht bewegen, Lieferungen frieren ein",
-      };
-    } else {
-      return {
-        cartState: "smooth",
-        wellState: "clean",
-        checkpointCount: 2,
-        description:
-          lang === "pl"
-            ? "Wozy płynnie mijają się prawą stroną, wiejski mularz naprawia kamienie studni i płynie czysta woda."
-            : lang === "en"
-              ? "Carts drive on the right side smoothly, town mason repairs well stones, sparkling water flows"
-              : "Kutschen fahren auf der rechten Seite reibungslos, Dorfmaurer repariert Brunnensteine, sprudelndes Wasser fließt",
-      };
-    }
-  };
-
-  const townState = getTownState();
-
-  const handleCheck = () => {
-    if (mode === "quiz") {
-      // Quiz mode: check if rulesLevel is in balanced zone (40-60)
-      const isCorrect = rulesLevel >= 40 && rulesLevel <= 60;
-      setQuizCorrect(isCorrect);
-      setShowQuizResult(true);
-      if (isCorrect && onDone) {
-        onDone();
-      }
-    } else {
-      // Toy mode: just trigger done
-      if (onDone) onDone();
-    }
-  };
-
-  useEffect(() => {
-    // In toy mode, auto-complete when user finds balanced zone
-    if (mode === "toy" && rulesLevel >= 40 && rulesLevel <= 60 && onDone) {
-      const timer = setTimeout(() => {
-        onDone();
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [rulesLevel, mode, onDone]);
-
-  const controlLabel =
-    lang === "pl"
-      ? "Poziom reguł i koordynacji"
-      : lang === "de"
-        ? "Regeln & Pflege-Stufe"
-        : "Rules & Care Level";
-  const noRulesLabel = lang === "pl" ? "Brak reguł" : lang === "de" ? "Keine Regeln" : "No Rules";
-  const balancedLabel = lang === "pl" ? "Równowaga" : lang === "de" ? "Ausgewogen" : "Balanced";
-  const overRegulatedLabel =
-    lang === "pl" ? "Przeregulowanie" : lang === "de" ? "Überreguliert" : "Over-regulated";
-  const levelText =
-    lang === "pl"
-      ? `Poziom: ${rulesLevel}`
-      : lang === "de"
-        ? `Stufe: ${rulesLevel}`
-        : `Level: ${rulesLevel}`;
-
-  const quizInstruction =
-    lang === "pl"
-      ? "Ustaw suwak reguł tak, aby wozy mogły płynnie dowozić żywność, a wspólna studnia pozostała czysta."
-      : lang === "de"
-        ? "Stelle den Dorfregler-Schieber so ein, dass Kutschen Lebensmittel reibungslos liefern können und der gemeinsame Wasserbrunnen sauber bleibt."
-        : "Set the town rules slider so carts can deliver food smoothly and the shared water well stays clean.";
-
-  const toyInstruction =
-    lang === "pl"
-      ? "Znajdź zieloną strefę równowagi, w której miasteczko działa harmonijnie!"
-      : lang === "de"
-        ? "Finde die ausgewogene Zone, in der das Dorf gut funktioniert!"
-        : "Find the balanced zone where the town works well!";
-
-  const quizSuccess =
-    lang === "pl"
-      ? "✓ Idealna równowaga!"
-      : lang === "de"
-        ? "✓ Perfekte Balance!"
-        : "✓ Perfect balance!";
-  const quizRetry =
-    lang === "pl"
-      ? "Spróbuj przesunąć suwak w stronę środkowej zielonej strefy"
-      : lang === "de"
-        ? "Versuche, den Schieber in die grüne Zone zu stellen"
-        : "Try adjusting the slider to the green zone";
-
+function RulesSlider({
+  lang,
+  level,
+  onChange,
+}: {
+  lang: Lang;
+  level: number;
+  onChange: (v: number) => void;
+}) {
   return (
-    <div className="whygovernment-toy">
-      <div className="town-visualization">
-        <div className={`well ${townState.wellState}`}>
-          {townState.wellState === "dirty" ? "💧🟤" : "💧💙"}
-        </div>
-        <div className={`road ${townState.cartState}`}>
-          {townState.checkpointCount > 0 &&
-            Array(townState.checkpointCount)
-              .fill(0)
-              .map((_, i) => (
-                <span key={i} className="checkpoint">
-                  🚧
-                </span>
-              ))}
-          <div className="cart">🛒</div>
-          <div className="cart">🛒</div>
-        </div>
-        <div className="mason">{rulesLevel >= 40 && rulesLevel <= 60 ? "🧱🔨" : "🧱"}</div>
-      </div>
+    <Slider
+      label={alt("Rules", "Regeln", "Zasady", lang)}
+      value={level}
+      min={RULES_MIN}
+      max={RULES_MAX}
+      onChange={onChange}
+      left={alt("No rules", "Keine Regeln", "Brak zasad", lang)}
+      right={alt("Rules for everything", "Regeln für alles", "Zasady na wszystko", lang)}
+    />
+  );
+}
 
-      <div className="rules-control">
-        <label>{controlLabel}</label>
-        <input
-          type="range"
-          min="0"
-          max="100"
-          value={rulesLevel}
-          onChange={(e) => setRulesLevel(parseInt(e.target.value))}
-          className="rules-slider"
-        />
-        <div className="slider-labels">
-          <span>{noRulesLabel}</span>
-          <span className="balanced-zone">{balancedLabel}</span>
-          <span>{overRegulatedLabel}</span>
-        </div>
-        <div className="rules-value">{levelText}</div>
-      </div>
+export function WhyGovernmentToy({ lang, onDone }: { lang: Lang; onDone?: () => void }) {
+  const [level, setLevel] = useState(0);
+  const [done, setDone] = useState(false);
+  const change = (v: number) => {
+    setLevel(v);
+    if (!done && isBalanced(v)) {
+      setDone(true);
+      onDone?.();
+    }
+  };
+  return (
+    <div className="wg">
+      <p className="wg-prompt">
+        {alt(
+          "Find the setting where the carts roll and the well is clean.",
+          "Finde die Stufe, bei der die Karren rollen und der Brunnen sauber ist.",
+          "Znajdź poziom, przy którym wozy jadą, a studnia jest czysta.",
+          lang,
+        )}
+      </p>
+      <TownScene lang={lang} level={level} />
+      <RulesSlider lang={lang} level={level} onChange={change} />
+      <p className={`wg-status ${isBalanced(level) ? "wg-ok" : "wg-bad"}`} role="status">
+        {status(level, lang)}
+      </p>
+    </div>
+  );
+}
 
-      <div className="town-status">
-        <p>{townState.description}</p>
-      </div>
-
-      {mode === "quiz" && (
-        <div className="quiz-instruction">
-          <p>{quizInstruction}</p>
-        </div>
-      )}
-
-      {mode === "toy" && onDone && (
-        <div className="toy-completion">
-          <p>{toyInstruction}</p>
-        </div>
-      )}
-
-      {mode === "quiz" && (
-        <div className="quiz-check">
-          <CheckButton lang={lang} onClick={handleCheck} />
-          {showQuizResult && (
-            <div className={`quiz-feedback ${quizCorrect ? "correct" : "incorrect"}`}>
-              {quizCorrect ? quizSuccess : quizRetry}
-            </div>
-          )}
-        </div>
-      )}
+/** Widget question: set the slider, then press Check. Wrong answers can be tried again. */
+export function WhyGovernmentWidget({
+  lang,
+  onAnswer,
+}: {
+  lang: Lang;
+  onAnswer: (correct: boolean) => void;
+}) {
+  const [level, setLevel] = useState(RULES_MAX);
+  return (
+    <div className="wg">
+      <TownScene lang={lang} level={level} />
+      <RulesSlider lang={lang} level={level} onChange={setLevel} />
+      <p className="wg-status" role="status">
+        {status(level, lang)}
+      </p>
+      <CheckButton lang={lang} onClick={() => onAnswer(isBalanced(level))} />
     </div>
   );
 }
