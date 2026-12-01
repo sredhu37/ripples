@@ -1,24 +1,27 @@
 import { Counter, Villager } from "../components/cast";
 import { Arrow, Bubble, DiagramCanvas, Pop, TermChip } from "../components/diagram";
-import {
-  Apple,
-  Bread,
-  Clock,
-  Coin,
-  Fish,
-  Magnifier,
-  NoSign,
-  Piggy,
-  Shoe,
-  Swap,
-  Tag,
-} from "../components/icons";
+import { Clock, Magnifier, NoSign, Swap, Tag } from "../components/icons";
 import type { DiagramProps } from "../lesson/types";
+import { Obj } from "./money.kit";
+import "./money.css";
 
 /** Animated diagrams for the Money lesson, one per story beat. `step` is how many taps so far. */
 
 const alt = (en: string, de: string, pl: string, lang: DiagramProps["lang"]) =>
   lang === "pl" ? pl : lang === "de" ? de : en;
+
+const INK = "var(--color-ink)";
+
+/** A loaf row on a shopkeeper's counter (the counter plank is 190 wide, at y 214). */
+function Loaves() {
+  return (
+    <>
+      {[0, 1, 2, 3].map((i) => (
+        <Obj key={i} name="bread" x={8 + i * 46} y={180} w={44} />
+      ))}
+    </>
+  );
+}
 
 /** Beat 1: meet Finn, his fish, Bea and her bread. */
 export function MeetDiagram({ lang, step }: DiagramProps) {
@@ -34,35 +37,35 @@ export function MeetDiagram({ lang, step }: DiagramProps) {
       {step >= 1 && <Villager who="Finn" x={20} />}
       {step >= 2 && (
         <Pop>
-          <path d="M120 176 L205 44" stroke="#8a5a36" strokeWidth="6" strokeLinecap="round" />
-          <path d="M205 44 L214 190" stroke="#23383f" strokeWidth="2.5" fill="none" />
-          <Fish x={186} y={178} size={64} />
+          <path
+            d="M120 176 L205 44"
+            stroke="var(--color-accent-shadow)"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          <path d="M205 44 L222 186" stroke={INK} strokeWidth="2.5" fill="none" />
+          <Obj name="fish" x={190} y={186} w={68} />
         </Pop>
       )}
       {step >= 3 && (
         <>
           <Pop>
-            <Fish x={256} y={178} size={64} />
+            <Obj name="fish" x={266} y={186} w={68} />
           </Pop>
           <Pop>
-            <Fish x={326} y={178} size={64} />
+            <Obj name="fish" x={342} y={186} w={68} />
           </Pop>
         </>
       )}
       {step >= 4 && (
         <Bubble x={44} y={8} w={112} h={66} thought tail="bottom-left">
-          <Bread x={28} y={6} size={58} />
+          <Obj name="bread" x={20} y={8} w={72} />
         </Bubble>
       )}
       {step >= 5 && (
         <>
           <Villager who="Bea" x={490} />
-          <Counter
-            x={440}
-            goods={[0, 1, 2, 3].map((i) => (
-              <Bread key={i} x={8 + i * 46} y={164} size={54} />
-            ))}
-          />
+          <Counter x={440} goods={<Loaves />} />
         </>
       )}
     </DiagramCanvas>
@@ -85,25 +88,25 @@ export function BarterDiagram({ lang, step }: DiagramProps) {
       {step >= 1 && (
         <>
           <Pop>
-            <Fish x={178} y={40} size={62} />
+            <Obj name="fish" x={248} y={64} w={72} />
           </Pop>
-          <Arrow from={[170, 112]} to={[420, 112]} />
+          <Arrow from={[170, 112]} to={[420, 112]} color={INK} />
           <Pop>
-            <Bread x={410} y={150} size={62} />
+            <Obj name="bread" x={248} y={148} w={72} />
           </Pop>
-          <Arrow from={[400, 200]} to={[160, 200]} />
+          <Arrow from={[420, 196]} to={[170, 196]} color={INK} />
         </>
       )}
       {step >= 2 && (
-        <TermChip x={200} y={222} w={240}>
+        <TermChip x={200} y={218} w={240}>
           {alt("barter", "Tauschhandel", "handel wymienny", lang)}
         </TermChip>
       )}
       {step >= 3 && (
         <Bubble x={380} y={8} w={200} h={72} tail="bottom-right">
-          <Fish x={22} y={12} size={56} />
-          <NoSign x={22} y={12} size={56} />
-          <Shoe x={108} y={10} size={62} />
+          <Obj name="fish" x={16} y={26} w={72} />
+          <NoSign x={22} y={8} size={56} />
+          <Obj name="shoe" x={112} y={12} w={70} />
         </Bubble>
       )}
     </DiagramCanvas>
@@ -123,12 +126,12 @@ export function SearchDiagram({ lang, step }: DiagramProps) {
     >
       <Villager who="Finn" x={20} mood={step >= 3 ? "sad" : "think"} />
       <Pop>
-        <Fish x={150} y={170} size={60} />
+        <Obj name="fish" x={158} y={186} w={72} />
       </Pop>
       {step === 1 && (
         <Bubble x={44} y={8} w={150} h={66} thought tail="bottom-left">
-          <Shoe x={14} y={6} size={58} />
-          <Magnifier x={76} y={4} size={60} />
+          <Obj name="shoe" x={14} y={12} w={60} />
+          <Magnifier x={82} y={4} size={58} />
         </Bubble>
       )}
       {step >= 2 && (
@@ -137,16 +140,16 @@ export function SearchDiagram({ lang, step }: DiagramProps) {
           <Counter
             x={440}
             goods={[0, 1, 2].map((i) => (
-              <Shoe key={i} x={14 + i * 58} y={166} size={56} />
+              <Obj key={i} name="shoe" x={10 + i * 58} y={174} w={54} />
             ))}
           />
         </>
       )}
       {step >= 3 && (
         <Bubble x={380} y={8} w={200} h={72} tail="bottom-right">
-          <Fish x={22} y={12} size={56} />
-          <NoSign x={22} y={12} size={56} />
-          <Apple x={116} y={12} size={56} />
+          <Obj name="fish" x={16} y={26} w={72} />
+          <NoSign x={22} y={8} size={56} />
+          <Obj name="apple" x={122} y={18} w={42} />
         </Bubble>
       )}
       {step >= 4 && (
@@ -176,7 +179,7 @@ export function MoneyDiagram({ lang, step }: DiagramProps) {
           </TermChip>
           {[0, 1, 2].map((i) => (
             <Pop key={i}>
-              <Coin x={196 + i * 82} y={60} size={76} />
+              <Obj name="coin" x={196 + i * 82} y={64} w={76} />
             </Pop>
           ))}
         </>
@@ -208,56 +211,51 @@ export function SwapWithCoinsDiagram({ lang, step }: DiagramProps) {
         <>
           <Villager who="Sam" x={490} />
           <Pop>
-            <Fish x={290} y={26} size={58} />
+            <Obj name="fish" x={286} y={44} w={68} />
           </Pop>
-          <Arrow from={[165, 104]} to={[470, 104]} />
+          <Arrow from={[165, 104]} to={[470, 104]} color={INK} />
           <Pop>
-            <Coin x={262} y={132} size={46} />
+            <Obj name="coin" x={262} y={132} w={46} />
           </Pop>
           <Pop>
-            <Coin x={320} y={132} size={46} />
+            <Obj name="coin" x={320} y={132} w={46} />
           </Pop>
-          <Arrow from={[470, 200]} to={[165, 200]} />
+          <Arrow from={[470, 200]} to={[165, 200]} color={INK} />
         </>
       )}
       {step >= 2 && (
         <>
           <Villager who="Bea" x={490} />
-          <Counter
-            x={440}
-            goods={[0, 1, 2, 3].map((i) => (
-              <Bread key={i} x={8 + i * 46} y={164} size={54} />
-            ))}
-          />
+          <Counter x={440} goods={<Loaves />} />
         </>
       )}
       {step === 2 && (
         <>
           <Pop>
-            <Coin x={46} y={34} size={42} />
+            <Obj name="coin" x={46} y={34} w={42} />
           </Pop>
           <Pop>
-            <Coin x={92} y={34} size={42} />
+            <Obj name="coin" x={92} y={34} w={42} />
           </Pop>
-          <Arrow from={[170, 150]} to={[420, 150]} />
+          <Arrow from={[170, 150]} to={[420, 150]} color={INK} />
         </>
       )}
       {step >= 3 && (
         <>
           <Pop>
-            <Coin x={262} y={30} size={46} />
+            <Obj name="coin" x={262} y={30} w={46} />
           </Pop>
           <Pop>
-            <Coin x={320} y={30} size={46} />
+            <Obj name="coin" x={320} y={30} w={46} />
           </Pop>
-          <Arrow from={[165, 104]} to={[430, 104]} />
+          <Arrow from={[165, 104]} to={[430, 104]} color={INK} />
           <Pop>
-            <Bread x={290} y={134} size={58} />
+            <Obj name="bread" x={284} y={140} w={70} />
           </Pop>
           <Pop>
-            <Bread x={146} y={172} size={58} />
+            <Obj name="bread" x={150} y={186} w={64} />
           </Pop>
-          <Arrow from={[430, 200]} to={[165, 200]} />
+          <Arrow from={[430, 200]} to={[165, 200]} color={INK} />
         </>
       )}
     </DiagramCanvas>
@@ -268,7 +266,7 @@ export function SwapWithCoinsDiagram({ lang, step }: DiagramProps) {
 export function JobsDiagram({ lang, step }: DiagramProps) {
   const badge = (x: number, n: number) => (
     <Pop x={x} y={14}>
-      <circle cx="0" cy="22" r="22" fill="#1b8a9a" />
+      <circle cx="0" cy="22" r="22" fill="var(--color-teal)" />
       <text x="0" y="31" textAnchor="middle" className="chip-text">
         {n}
       </text>
@@ -287,19 +285,19 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
         <>
           {badge(107, 1)}
           <Pop>
-            <Fish x={85} y={72} size={44} />
+            <Obj name="fish" x={75} y={68} w={64} />
           </Pop>
           <Pop>
-            <Swap x={90} y={118} size={34} rotate />
+            <Swap x={90} y={102} size={34} rotate />
           </Pop>
           <Pop>
-            <Coin x={85} y={150} size={44} />
+            <Obj name="coin" x={83} y={142} w={48} />
           </Pop>
           <Pop>
-            <Swap x={90} y={196} size={34} rotate />
+            <Swap x={90} y={190} size={34} rotate />
           </Pop>
           <Pop>
-            <Bread x={85} y={228} size={44} />
+            <Obj name="bread" x={77} y={230} w={60} />
           </Pop>
         </>
       )}
@@ -308,14 +306,14 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
           {badge(320, 2)}
           <Pop x={265} y={80}>
             <Tag size={110}>
-              <Bread x={40} y={30} size={46} />
+              <Obj name="bread" x={34} y={32} w={50} />
             </Tag>
           </Pop>
           <Pop>
-            <Coin x={276} y={200} size={44} />
+            <Obj name="coin" x={276} y={204} w={44} />
           </Pop>
           <Pop>
-            <Coin x={326} y={200} size={44} />
+            <Obj name="coin" x={326} y={204} w={44} />
           </Pop>
         </>
       )}
@@ -323,10 +321,10 @@ export function JobsDiagram({ lang, step }: DiagramProps) {
         <>
           {badge(533, 3)}
           <Pop>
-            <Piggy x={473} y={116} size={120} />
+            <Obj name="piggy-bank" x={473} y={126} w={120} />
           </Pop>
           <Pop>
-            <Coin x={508} y={70} size={44} />
+            <Obj name="coin" x={508} y={70} w={44} />
           </Pop>
         </>
       )}
