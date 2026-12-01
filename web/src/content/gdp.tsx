@@ -22,6 +22,11 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "gdp",
+  takeaway: T(
+    "GDP adds up the coins of everything made and sold in a year. It leaves out things nobody pays for.",
+    "Das BIP zählt die Münzen für alles zusammen, was in einem Jahr hergestellt und verkauft wird. Was niemand bezahlt, lässt es aus.",
+    "PKB dodaje monety za wszystko, co w ciągu roku wytworzono i sprzedano. Pomija to, za co nikt nie płaci.",
+  ),
   story: [
     animatedBeat(
       [
@@ -31,9 +36,14 @@ export const lesson: Lesson = {
           "Ripple Town chce wiedzieć, ile wytwarza w ciągu roku.",
         ),
         T(
-          "Let us count at the market. Finn sells 3 fish at 2 coins each.",
-          "Zählen wir auf dem Markt. Finn verkauft 3 Fische für je 2 Münzen.",
-          "Policzmy na targu. Finn sprzedaje 3 ryby po 2 monety.",
+          "Finn is a fisherman. His job is to catch fish and sell them.",
+          "Finn ist Fischer. Sein Job ist es, Fische zu fangen und zu verkaufen.",
+          "Finn jest rybakiem. Jego praca to łowić ryby i je sprzedawać.",
+        ),
+        T(
+          "Today Finn sells 3 fish at 2 coins each.",
+          "Heute verkauft Finn 3 Fische für je 2 Münzen.",
+          "Dziś Finn sprzedaje 3 ryby po 2 monety.",
         ),
         T(
           "3 times 2 is 6. Finn's fish are worth 6 coins.",
@@ -52,9 +62,9 @@ export const lesson: Lesson = {
           "Bea piecze 4 bochenki i sprzedaje każdy za 2 monety. To 8 monet.",
         ),
         T(
-          "Sam sells 2 pairs of shoes at 4 coins each. That is 8 coins too.",
-          "Sam verkauft 2 Paar Schuhe für je 4 Münzen. Das sind auch 8 Münzen.",
-          "Sam sprzedaje 2 pary butów po 4 monety. To też 8 monet.",
+          "Sam is a shoemaker. He sells 2 pairs of shoes at 4 coins each. That is 8 coins too.",
+          "Sam ist Schuhmacher. Er verkauft 2 Paar Schuhe für je 4 Münzen. Das sind auch 8 Münzen.",
+          "Sam jest szewcem. Sprzedaje 2 pary butów po 4 monety. To też 8 monet.",
         ),
         T(
           "So Finn's fish are worth 6 coins, Bea's bread 8 and Sam's shoes 8.",

@@ -16,3 +16,29 @@ export interface TownYear {
 export function townGdp({ fish, bread, breadSold }: TownYear): number {
   return fish * FISH_PRICE + (breadSold ? bread * BREAD_PRICE : 0);
 }
+
+/** What the child has done in the toy so far. The prompt line follows it. */
+export interface ToyProgress {
+  fishMoved: boolean;
+  gaveAway: boolean;
+  breadMovedWhileGiven: boolean;
+}
+
+export type ToyStep = "fish" | "give" | "bread" | "done";
+
+/** The next thing to try: slide the fish, give the bread away, slide the bread, done. */
+export function toyStep({ fishMoved, gaveAway, breadMovedWhileGiven }: ToyProgress): ToyStep {
+  if (!fishMoved) return "fish";
+  if (!gaveAway) return "give";
+  if (!breadMovedWhileGiven) return "bread";
+  return "done";
+}
+
+/** Polish plural of "moneta" for a count: 1 moneta, 2 to 4 monety, 5 to 21 monet, 22 monety. */
+export function coinsWordPl(n: number): string {
+  if (n === 1) return "moneta";
+  const lastTwo = n % 100;
+  const last = n % 10;
+  if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) return "monety";
+  return "monet";
+}
