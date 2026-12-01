@@ -1,13 +1,15 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  MagnifyingGlassArchiveDiagram,
-  PrimarySourcesTapestryDiagram,
-  MemorialStolpersteineDiagram,
-  CompassFutureCompassDiagram,
-  InterlockingGenerationsDiagram,
+  CompareDiagram,
+  CompassDiagram,
+  HistoryDiagram,
+  MuseumBoxDiagram,
+  PrimarySourceDiagram,
+  RememberDiagram,
+  RipplesDiagram,
 } from "./whyhistory.diagrams";
-import { WhyHistoryToy } from "./whyhistory.toy";
+import { SourceSort, WhyHistoryToy } from "./whyhistory.toy";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
@@ -16,231 +18,288 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <WhyHistoryToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <SourceSort lang={lang} onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "whyhistory",
+  takeaway: T(
+    "History shows how people lived long ago. Honest clues help us choose well today.",
+    "Geschichte zeigt, wie Menschen früher lebten. Ehrliche Spuren helfen uns, heute klug zu entscheiden.",
+    "Historia pokazuje, jak żyli ludzie dawno temu. Uczciwe ślady pomagają nam dziś mądrze wybierać.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Why do we spend time learning about events that happened decades, centuries, or millennia ago?",
-          "Warum beschäftigen wir uns mit Ereignissen, die Jahrzehnte, Jahrhunderte oder Jahrtausende zurückliegen?",
-          "Dlaczego poświęcamy czas na poznawanie wydarzeń, które miały miejsce dziesiątki, setki lub tysiące lat temu?",
+          "Anjali visits the museum in Ripple Town.",
+          "Mia besucht das Museum in Ripple Town.",
+          "Zofia odwiedza muzeum w Ripple Town.",
         ),
         T(
-          "Every bridge, law, book, and freedom we enjoy today was built by earlier generations.",
-          "Weil jede Brücke, jedes Gesetz und jede Freiheit von früheren Generationen geschaffen wurde.",
-          "Każdy most, prawo, książka i każda wolność, które znamy, powstały dzięki dawnym pokoleniom.",
+          "In a dusty box she finds a diary, a shoe and a map.",
+          "In einer staubigen Kiste findet sie ein Tagebuch, einen Schuh und eine Karte.",
+          "W zakurzonym pudełku znajduje pamiętnik, but i mapę.",
         ),
         T(
-          "History is not a dusty list of dry dates and dead kings.",
-          "Geschichte ist keine verstaubte Liste aus trockenen Jahreszahlen für eine Prüfung.",
-          "Historia nie jest zakurzoną listą suchych dat i dawnych królów do zapamiętania na sprawdzian.",
+          "They are very old. People used them long ago.",
+          "Sie sind sehr alt. Menschen haben sie vor langer Zeit benutzt.",
+          "Są bardzo stare. Ludzie używali ich dawno temu.",
         ),
         T(
-          "It is the living, breathing human story of how our modern world came to be.",
-          "Sie ist die lebendige Erzählung darüber, wie unsere heutige Welt entstanden ist.",
-          "To żywa opowieść o ludziach, ich wyborach i drogach, które ukształtowały nasz dzisiejszy świat.",
+          "Who were those people? Anjali wants to find out.",
+          "Wer waren diese Menschen? Mia will es herausfinden.",
+          "Kim byli ci ludzie? Zofia chce się dowiedzieć.",
         ),
       ],
-      MagnifyingGlassArchiveDiagram,
+      MuseumBoxDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "When historians investigate the past, they search for genuine *primary sources*.",
-          "Wenn Historiker die Vergangenheit erforschen, suchen sie nach echten *Primärquellen*.",
-          "Gdy historycy badają przeszłość, poszukują autentycznych *źródeł pierwotnych*.",
+          "Learning about the past is called *history*.",
+          "Das Lernen über die Vergangenheit heißt *Geschichte*.",
+          "Poznawanie przeszłości to *historia*.",
         ),
         T(
-          "A primary source is direct evidence made at the time. Think of diaries, stone seals, letters, and tools.",
-          "Eine Primärquelle ist ein direktes Zeugnis aus der Zeit: Tagebücher, Urkunden, Briefe und Werkzeuge.",
-          "Źródło pierwotne to bezpośrednie świadectwo z epoki: ręcznie pisane pamiętniki, pieczęcie, listy i narzędzia.",
+          "History is the story of how people lived before us.",
+          "Geschichte erzählt, wie Menschen vor uns gelebt haben.",
+          "Historia opowiada, jak żyli ludzie przed nami.",
         ),
         T(
-          "Historians compare different eyewitness accounts to separate verified facts from exaggeration or bias.",
-          "Sie vergleichen Augenzeugenberichte, um echte Fakten von Übertreibung und Vorurteilen zu trennen.",
-          "Badacze porównują relacje naocznych świadków, by odróżnić sprawdzone fakty od uprzedzeń i mitów.",
+          "Many bridges, laws and books we use today were made long ago.",
+          "Viele Brücken, Gesetze und Bücher von heute haben Menschen vor langer Zeit gemacht.",
+          "Wiele mostów, praw i książek, których dziś używamy, zrobili ludzie dawno temu.",
         ),
         T(
-          "Just like detectives, they follow the evidence wherever the honest truth leads.",
-          "Wie Detektive folgen Historiker den Beweisen dorthin, wo die ehrliche Wahrheit liegt.",
-          "Niczym detektywi podążają za dowodami tam, gdzie prowadzi prawda.",
+          "So history helps us understand the world we live in.",
+          "So hilft uns Geschichte, die Welt von heute zu verstehen.",
+          "Dzięki temu historia pomaga nam zrozumieć świat, w którym żyjemy.",
         ),
       ],
-      PrimarySourcesTapestryDiagram,
+      HistoryDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In Germany and across Europe, communities practice *Erinnerungskultur* (memorial culture).",
-          "In Deutschland und ganz Europa pflegen Menschen eine lebendige *Erinnerungskultur*.",
-          "W Polsce i w całej Europie społeczeństwa pielęgnują *kulturę pamięci* (Erinnerungskultur).",
+          "A clue made at the time is a *primary source*.",
+          "Ein Zeugnis aus der Zeit selbst heißt *Primärquelle*.",
+          "Ślad z tamtych czasów to *źródło pierwotne*.",
         ),
         T(
-          "This means confronting both glorious achievements and painful mistakes with total honesty.",
-          "Das bedeutet, sowohl Errungenschaften als auch schmerzhafte Fehler ehrlich anzuschauen.",
-          "Oznacza to rzetelne i uczciwe spojrzenie zarówno na wielkie osiągnięcia, jak i na bolesne błędy.",
+          "A diary, a letter or a tool from long ago is one.",
+          "Ein Tagebuch, ein Brief oder ein Werkzeug von früher ist eine.",
+          "Pamiętnik, list albo narzędzie sprzed wielu lat to właśnie takie źródło.",
         ),
         T(
-          "By remembering injustice, societies ensure they never repeat the dark choices of authoritarian pasts.",
-          "Indem wir uns an Unrecht erinnern, stellen wir sicher, Fehler der Vergangenheit niemals zu wiederholen.",
-          "Pamiętamy o krzywdach i niesprawiedliwości. Dzięki temu nie powtarzamy wyborów z czasów tyranii.",
+          "A book written this year about the past is not.",
+          "Ein Buch von diesem Jahr über die Vergangenheit ist keine.",
+          "Książka z tego roku o przeszłości takim źródłem nie jest.",
         ),
         T(
-          "True courage means learning from the past. It does not mean hiding it.",
-          "Wahrer Mut bedeutet, aus der Geschichte zu lernen, statt wegzuschauen oder sie zu verschweigen.",
-          "Prawdziwa odwaga polega na wyciąganiu wniosków z przeszłości zamiast jej przemilczania.",
+          "Historians study the past. They look closely at clues.",
+          "Historikerinnen und Historiker erforschen die Vergangenheit. Sie schauen Spuren genau an.",
+          "Historycy badają przeszłość. Uważnie oglądają ślady.",
         ),
       ],
-      MemorialStolpersteineDiagram,
+      PrimarySourceDiagram,
     ),
     animatedBeat(
       [
         T(
-          "History acts as our ultimate navigation compass for charting the uncharted waters ahead.",
-          "Geschichte ist unser Kompass, um sichere Wege in die Zukunft zu finden.",
-          "Historia służy nam jako niezawodny kompas pomagający odnaleźć drogę w nieznaną przyszłość.",
+          "One person's story can leave things out.",
+          "Die Geschichte eines Menschen lässt manchmal etwas weg.",
+          "Opowieść jednej osoby może coś pomijać.",
         ),
         T(
-          "It shows us which paths led to flourishing cooperation, and which paths led to tragedy.",
-          "Sie zeigt uns, welche Wege zu blühendem Frieden und welche in die Sackgasse führten.",
-          "Ukazuje, które drogi prowadziły do rozkwitu i współpracy, a które do tragedii i upadku.",
+          "So historians compare clues from different people.",
+          "Darum vergleichen Historiker Spuren von verschiedenen Menschen.",
+          "Dlatego historycy porównują ślady od różnych osób.",
         ),
         T(
-          "When we understand why past institutions succeeded or failed, we make smarter decisions today.",
-          "Wenn wir verstehen, warum Ideen funktionierten oder scheiterten, treffen wir heute klügere Entscheidungen.",
-          "Gdy rozumiemy, dlaczego dawne instytucje odnosiły sukcesy lub upadały, podejmujemy dziś mądrzejsze decyzje.",
+          "When clues agree, the story is easier to trust.",
+          "Wenn die Spuren zusammenpassen, kann man der Geschichte leichter trauen.",
+          "Gdy ślady się zgadzają, łatwiej zaufać opowieści.",
         ),
         T(
-          "History empowers every citizen with wisdom, perspective, and moral clarity.",
-          "Geschichte schenkt jedem Bürger Weitsicht, Urteilskraft und Klarheit.",
-          "Znajomość historii obdarza każdego obywatela mądrością, szerszą perspektywą i jasnością moralną.",
+          "Like detectives, they follow the clues.",
+          "Wie Detektive folgen sie den Spuren.",
+          "Jak detektywi, podążają śladami.",
         ),
       ],
-      CompassFutureCompassDiagram,
+      CompareDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Now, the torch of human history passes into your capable, curious hands.",
-          "Nun wird die Fackel der Menschheitsgeschichte an dich weitergereicht.",
-          "Teraz pochodnia ludzkiej historii trafia w Twoje dociekliwe, pełne energii ręce.",
+          "Some things in the past were good. Some were unfair.",
+          "Manches in der Vergangenheit war gut. Manches war ungerecht.",
+          "Niektóre rzeczy w przeszłości były dobre. Niektóre były niesprawiedliwe.",
         ),
         T(
-          "Every kind word, fair rule, and good idea ripples forward in time.",
-          "Jedes freundliche Wort, jede faire Regel und jede gute Idee schlägt Wellen in die Zukunft.",
-          "Każde dobre słowo, sprawiedliwa zasada, którą szanujesz, i pomysł, który tworzysz, zataczają fale w przyszłość.",
+          "In Germany and across Europe, remembering together has a name: *Erinnerungskultur*.",
+          "In Deutschland und ganz Europa hat gemeinsames Erinnern einen Namen: *Erinnerungskultur*.",
+          "W Niemczech i w całej Europie wspólne pamiętanie ma nazwę: *Erinnerungskultur*.",
         ),
         T(
-          "You are not just a spectator watching history; you are actively writing the next page.",
-          "Du bist nicht nur Zuschauer der Geschichte; du schreibst aktiv das nächste Kapitel.",
-          "Nie jesteś tylko widzem obserwującym przeszłość; piszesz kolejną stronę historii świata.",
+          "It means looking honestly at proud moments and sad moments.",
+          "Dazu gehört, stolze und traurige Momente ehrlich anzuschauen.",
+          "Chodzi o to, by uczciwie spojrzeć na dumne i smutne chwile.",
         ),
         T(
-          "Let us build an open, thoughtful, and compassionate tomorrow for everyone on Earth!",
-          "Lasst uns eine offene, kluge und friedliche Zukunft für alle Menschen gestalten!",
-          "Zbudujmy otwarte, mądre i pełne życzliwości jutro dla wszystkich ludzi na Ziemi!",
+          "Remembering helps people choose better next time.",
+          "Erinnern hilft Menschen, beim nächsten Mal besser zu wählen.",
+          "Pamiętanie pomaga ludziom następnym razem wybrać lepiej.",
         ),
       ],
-      InterlockingGenerationsDiagram,
+      RememberDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "History is like a compass for the road ahead.",
+          "Geschichte ist wie ein Kompass für den Weg nach vorn.",
+          "Historia jest jak kompas na drodze przed nami.",
+        ),
+        T(
+          "It shows which choices helped people work together.",
+          "Sie zeigt, welche Entscheidungen Menschen zusammengebracht haben.",
+          "Pokazuje, które decyzje pomogły ludziom współpracować.",
+        ),
+        T(
+          "It also shows which choices led to trouble.",
+          "Sie zeigt auch, welche Entscheidungen in Schwierigkeiten führten.",
+          "Pokazuje też, które decyzje prowadziły do kłopotów.",
+        ),
+        T(
+          "Then we can choose wisely today.",
+          "Dann können wir heute klug entscheiden.",
+          "Wtedy możemy dziś mądrze wybierać.",
+        ),
+      ],
+      CompassDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "You are part of history too.",
+          "Du bist auch ein Teil der Geschichte.",
+          "Ty też jesteś częścią historii.",
+        ),
+        T(
+          "A kind word or a fair rule can ripple forward.",
+          "Ein freundliches Wort oder eine faire Regel kann Wellen in die Zukunft schlagen.",
+          "Dobre słowo albo sprawiedliwa zasada mogą zataczać fale w przyszłość.",
+        ),
+        T(
+          "One day, someone may look back at what we did.",
+          "Eines Tages schaut vielleicht jemand zurück auf das, was wir getan haben.",
+          "Pewnego dnia ktoś może spojrzeć wstecz na to, co zrobiliśmy.",
+        ),
+        T(
+          "What will you add to the story?",
+          "Was wirst du zur Geschichte hinzufügen?",
+          "Co ty dodasz do tej opowieści?",
+        ),
+      ],
+      RipplesDiagram,
     ),
   ],
   toyIntro: T(
-    "Connect each historical artifact in the archive with its enduring lesson for humanity.",
-    "Verknüpfe jedes Fundstück im Archiv mit seiner bleibenden Bedeutung für die Menschheit.",
-    "Połącz każde znalezisko w archiwum z jego trwałą lekcją dla ludzkości.",
+    "Match each clue from the museum box to what it can tell us.",
+    "Ordne jede Spur aus der Museumskiste dem zu, was sie uns zeigen kann.",
+    "Dopasuj każdy ślad z muzealnego pudełka do tego, co może nam pokazać.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What is a primary source in historical research?",
-        "Was versteht man unter einer Primärquelle in der Geschichtswissenschaft?",
-        "Czym jest źródło pierwotne w badaniach historycznych?",
+        "What is a primary source?",
+        "Was ist eine Primärquelle?",
+        "Czym jest źródło pierwotne?",
       ),
       options: [
         {
           text: T(
-            "Direct evidence created at the time, such as diaries, handwritten letters, treaties, or tools",
-            "Ein direktes Zeugnis aus der Zeit, wie Tagebücher, Briefe, Verträge oder Werkzeuge",
-            "Bezpośrednim świadectwem powstałym w epoce, jak pamiętniki, listy, traktaty czy narzędzia",
+            "A book written this year about the past",
+            "Ein Buch von diesem Jahr über die Vergangenheit",
+            "Książką z tego roku o przeszłości",
+          ),
+        },
+        {
+          text: T(
+            "A diary, letter or tool from the time",
+            "Ein Tagebuch, Brief oder Werkzeug aus der Zeit",
+            "Pamiętnikiem, listem lub narzędziem z tamtych czasów",
           ),
           correct: true,
         },
         {
           text: T(
-            "A magic crystal ball that plays cartoon music when placed in warm milk",
-            "Eine Kristallkugel, die Musik abspielt, wenn man sie in warme Milch legt",
-            "Kryształową kulą wygrywającą melodie z kreskówek po włożeniu do ciepłego mleka",
-          ),
-        },
-        {
-          text: T(
-            "A comic book written yesterday about dragons dancing in sixteenth-century castles",
-            "Ein Comic von gestern über tanzende Drachen in Schlössern",
-            "Komiksem napisanym wczoraj o smokach tańczących w szesnastowiecznych zamkach",
+            "A story someone made up yesterday",
+            "Eine Geschichte, die jemand gestern erfunden hat",
+            "Historią, którą ktoś wymyślił wczoraj",
           ),
         },
       ],
       hint: T(
-        "Primary sources are genuine physical artifacts and written documents from the period.",
-        "Primärquellen stammen unmittelbar aus der Zeit, die erforscht wird.",
-        "Źródła pierwotne to autentyczne przedmioty i dokumenty powstałe bezpośrednio w badanych czasach.",
+        "A primary source was made at the time you study. A book written later only tells about it.",
+        "Eine Primärquelle ist zu der Zeit entstanden, die man erforscht. Ein späteres Buch erzählt nur davon.",
+        "Źródło pierwotne powstało w czasach, które badamy. Późniejsza książka tylko o nich opowiada.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why do societies practice memorial culture (Erinnerungskultur)?",
-        "Warum pflegen Gesellschaften eine lebendige Erinnerungskultur?",
-        "Dlaczego społeczeństwa pielęgnują kulturę pamięci (Erinnerungskultur)?",
+        "Why do people remember sad and unfair times honestly?",
+        "Warum erinnern sich Menschen ehrlich an traurige und ungerechte Zeiten?",
+        "Dlaczego ludzie uczciwie pamiętają smutne i niesprawiedliwe czasy?",
       ),
       options: [
         {
           text: T(
-            "To learn honestly from past mistakes, protect human dignity, and defend democratic freedoms",
-            "Um aus Fehlern zu lernen, die Menschenwürde zu schützen und die Freiheit zu verteidigen",
-            "Aby rzetelnie uczyć się na błędach, chronić ludzką godność i bronić wolności demokratycznych",
+            "So nobody ever talks about it",
+            "Damit nie wieder jemand darüber spricht",
+            "Żeby nikt nigdy o tym nie mówił",
+          ),
+        },
+        {
+          text: T(
+            "To forget it as fast as possible",
+            "Um es so schnell wie möglich zu vergessen",
+            "Żeby jak najszybciej o tym zapomnieć",
+          ),
+        },
+        {
+          text: T(
+            "To learn from it and choose better",
+            "Um daraus zu lernen und besser zu wählen",
+            "Żeby się z tego uczyć i wybierać lepiej",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "To test how many museum postcards can fit inside an empty cereal box",
-            "Um auszuprobieren, wie viele Museumskarten in eine Müslischachtel passen",
-            "Aby sprawdzić, ile pocztówek z muzeum zmieści się w pustym pudełku po płatkach",
-          ),
-        },
-        {
-          text: T(
-            "To forbid all students from ever eating strawberry ice cream after school",
-            "Um allen Schülern zu verbieten, jemals wieder Erdbeereis zu essen",
-            "Aby zabronić uczniom jedzenia lodów truskawkowych po lekcjach",
-          ),
-        },
       ],
       hint: T(
-        "Remembering the past with honesty is essential for safeguarding democracy.",
-        "Ehrliches Erinnern ist die beste Verteidigung unserer Demokratie.",
-        "Uczciwa pamięć o przeszłości stanowi najlepszą tarczę ochronną dla demokracji.",
+        "Remembering honestly shows what went wrong, so people can do better next time.",
+        "Ehrliches Erinnern zeigt, was schiefging, damit man es beim nächsten Mal besser macht.",
+        "Uczciwa pamięć pokazuje, co poszło źle, żeby następnym razem zrobić to lepiej.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Match all 4 historical artifacts in the archive to their meaning to achieve 100% insight.",
-        "Ordne alle 4 Fundstücke im Archiv ihrer Bedeutung zu, um 100% Erkenntnis zu erreichen.",
-        "Dopasuj wszystkie 4 obiekty w archiwum do ich znaczenia, aby osiągnąć 100% wiedzy.",
+        "Tap the clues that were made at the time. Then press Check.",
+        "Tippe auf die Spuren, die zu der Zeit entstanden sind. Dann drücke auf Prüfen.",
+        "Dotknij śladów, które powstały w tamtych czasach. Potem naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Select Cultural Dialogue for Astrolabe, Self-Reliance for Yarn, Diplomacy for Treaty, and Reconciliation for Steel Beam.",
-        "Wähle Kulturaustausch fürs Astrolabium, Selbstbestimmung für Garn, Diplomatie für Vertrag und Versöhnung für Stahl.",
-        "Wybierz Dialog kulturowy dla Astrolabium, Samowystarczalność dla Przędzy, Dyplomację dla Traktatu i Pojednanie dla Dźwigara.",
+        "A diary and an old shoe were made long ago. A new film or book only tells about the past.",
+        "Tagebuch und alter Schuh stammen von früher. Ein neuer Film oder ein neues Buch erzählt nur von der Vergangenheit.",
+        "Pamiętnik i stary but pochodzą sprzed wielu lat. Nowy film albo nowa książka tylko opowiada o przeszłości.",
       ),
     },
   ],

@@ -1,11 +1,13 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  AbacusGearsDiagram,
-  AdaLovelaceEngineDiagram,
-  KonradZuseZ3Diagram,
-  TransistorSwitchesDiagram,
-  DigitalPixelsAudioDiagram,
+  AbacusDiagram,
+  AdaDiagram,
+  FourSwitchesDiagram,
+  GearsDiagram,
+  LightSwitchDiagram,
+  ModernChipDiagram,
+  ZuseDiagram,
 } from "./computers.diagrams";
 import { ComputersToy } from "./computers.toy";
 
@@ -16,206 +18,276 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <ComputersToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <ComputersToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "computers",
+  takeaway: T(
+    "A computer is made of tiny switches. Each one is on or off, and together they make numbers, pictures and music.",
+    "Ein Computer besteht aus winzigen Schaltern. Jeder ist an oder aus, und zusammen machen sie Zahlen, Bilder und Musik.",
+    "Komputer składa się z malutkich przełączników. Każdy jest włączony albo wyłączony, a razem tworzą liczby, obrazy i muzykę.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Long before computers had colorful screens, people used wooden abacus frames to count.",
-          "Lange bevor Computer bunte Bildschirme hatten, nutzten Menschen Rechenrahmen aus Holz zum Zählen.",
-          "Długo zanim komputery zyskały kolorowe ekrany, ludzie używali do liczenia drewnianych liczysk i abakusów.",
+          "Bea sells bread all day. Counting lots of coins takes a long time.",
+          "Bea verkauft den ganzen Tag Brot. Viele Münzen zu zählen dauert lange.",
+          "Bea przez cały dzień sprzedaje chleb. Liczenie wielu monet trwa długo.",
         ),
         T(
-          "Sliding wooden beads along metal rods helped merchants add and subtract coin totals quickly.",
-          "Das Schieben von Holzperlen auf Stangen half Händlern, Geldsummen schnell zusammenzuzählen.",
-          "Przesuwanie drewnianych koralików na metalowych prętach pomagało kupcom błyskawicznie dodawać i odejmować sumy monet.",
+          "Long ago, people made a counting frame with beads. It is called an *abacus*.",
+          "Vor langer Zeit bauten Menschen einen Rechenrahmen mit Perlen. Er heißt *Abakus*.",
+          "Dawno temu ludzie zrobili ramę z koralikami do liczenia. Nazywa się *liczydło*.",
         ),
         T(
-          "Inventors built brass clockwork calculators with cogs, but each could only perform basic arithmetic.",
-          "Erfinder bauten Rechenmaschinen aus Messing mit Zahnrädern, die aber nur einfache Rechnungen schafften.",
-          "Wynalazcy konstruowali mosiężne maszyny liczące z kołami zębatymi. Potrafiły jednak tylko proste działania.",
+          "Slide a bead, and the number changes. The beads remember it for you.",
+          "Schiebst du eine Perle, ändert sich die Zahl. Die Perlen merken sie sich für dich.",
+          "Przesuwasz koralik, a liczba się zmienia. Koraliki zapamiętują ją za ciebie.",
         ),
       ],
-      AbacusGearsDiagram,
+      AbacusDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In the 1840s, English mathematician Ada Lovelace studied Charles Babbage's mechanical engine.",
-          "In den 1840er-Jahren erforschte die Mathematikerin Ada Lovelace Charles Babbages Rechenmaschine.",
-          "W latach czterdziestych XIX wieku angielska matematyczka Ada Lovelace badała mechaniczną maszynę Charlesa Babbage'a.",
+          "Later, inventors built counting machines with gears and a handle.",
+          "Später bauten Erfinder Rechenmaschinen mit Zahnrädern und einer Kurbel.",
+          "Później wynalazcy zbudowali maszyny liczące z kołami zębatymi i korbką.",
         ),
         T(
-          "She realized paper cards with punched holes could feed the machine clear instructions.",
-          "Sie erkannte, dass Lochkarten aus Papier der Maschine eine Folge von klaren Befehlen geben konnten.",
-          "Zrozumiała, że papierowe karty z dziurkami mogą dawać maszynie precyzyjne instrukcje krok po kroku.",
+          "Turn the handle, and the gears move the numbers.",
+          "Du drehst die Kurbel, und die Zahnräder bewegen die Zahlen.",
+          "Kręcisz korbką, a koła zębate przesuwają liczby.",
         ),
         T(
-          "Lovelace wrote the world's very first computer *algorithm*, becoming the first computer programmer.",
-          "Lovelace schrieb den weltweit ersten *Algorithmus* und wurde so zur ersten Programmiererin der Geschichte.",
-          "Lovelace napisała pierwszy na świecie *algorytm* komputerowy, stając się pierwszą programistką w historii ludzkości.",
+          "But each machine could only do simple sums. It could do nothing else.",
+          "Aber jede Maschine konnte nur einfache Rechnungen. Etwas anderes konnte sie nicht.",
+          "Ale każda maszyna umiała tylko proste działania. Nic innego jej nie wychodziło.",
         ),
       ],
-      AdaLovelaceEngineDiagram,
+      GearsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In 1941 in Berlin, inventor Konrad Zuse built the Z3 in his parents' living room.",
-          "1941 baute der Erfinder Konrad Zuse in Berlin die Z3 im Wohnzimmer seiner Eltern.",
-          "W 1941 roku w Berlinie wynalazca Konrad Zuse skonstruował maszynę Z3 w salonie swoich rodziców.",
+          "In 1843, Ada Lovelace wrote about a big machine that Charles Babbage planned.",
+          "1843 schrieb Ada Lovelace über eine große Maschine, die Charles Babbage plante.",
+          "W 1843 roku Ada Lovelace napisała o wielkiej maszynie, którą zaplanował Charles Babbage.",
         ),
         T(
-          "Using thousands of telephone relays, it was the first programmable digital *computer*.",
-          "Mit tausenden ausrangierten Telefonrelais schuf er den ersten programmierbaren *Computer* der Welt.",
-          "Wykorzystując tysiące przekaźników telefonicznych, zbudował pierwszy na świecie w pełni programowalny *komputer* cyfrowy.",
+          "Cards with holes could tell the machine what to do.",
+          "Karten mit Löchern konnten der Maschine sagen, was sie tun soll.",
+          "Karty z dziurkami mogły mówić maszynie, co ma robić.",
         ),
         T(
-          "Instead of decimal fingers, Zuse's machine calculated entirely using electrical on and off switches.",
-          "Statt mit zehn Fingern rechnete Zuses Maschine vollständig mit elektrischen Ein- und Ausschaltern.",
-          "Zamiast liczenia na dziesięciu palcach, maszyna Zusego liczyła wyłącznie za pomocą elektrycznych przełączników włącz-wyłącz.",
+          "Ada wrote clear steps for the machine, like a recipe.",
+          "Ada schrieb der Maschine klare Schritte auf, wie bei einem Rezept.",
+          "Ada zapisała maszynie jasne kroki, jak w przepisie.",
+        ),
+        T(
+          "Clear steps like that are called an *algorithm*.",
+          "Klare Schritte wie diese heißen *Algorithmus*.",
+          "Takie jasne kroki nazywają się *algorytm*.",
+        ),
+        T(
+          "Many people call Ada the first computer programmer.",
+          "Viele nennen Ada die erste Computer-Programmiererin.",
+          "Wiele osób nazywa Adę pierwszą programistką komputerów.",
         ),
       ],
-      KonradZuseZ3Diagram,
+      AdaDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Modern microchips replaced clunky mechanical switches with billions of microscopic transistors.",
-          "Moderne Mikrochips ersetzten die lauten mechanischen Schalter durch Milliarden winziger Transistoren.",
-          "Współczesne mikrochipy zastąpiły głośne przełączniki mechaniczne miliardami mikroskopijnych tranzystorów.",
+          "In 1941, Konrad Zuse finished the Z3 in Berlin.",
+          "1941 wurde Konrad Zuse in Berlin mit der Z3 fertig.",
+          "W 1941 roku Konrad Zuse skończył w Berlinie maszynę Z3.",
         ),
         T(
-          "A switch turned on represents the number one, while a switch turned off represents zero.",
-          "Ein eingeschalteter Schalter steht für die Zahl eins, ein ausgeschalteter für die Zahl null.",
-          "Przełącznik włączony reprezentuje cyfrę jeden, podczas gdy przełącznik wyłączony oznacza zero.",
+          "Inside, telephone switches clicked on and off, on and off.",
+          "Innen klickten Telefonschalter an und aus, an und aus.",
+          "W środku przełączniki telefoniczne klikały: włącz, wyłącz, włącz, wyłącz.",
         ),
         T(
-          "This two-digit counting system is called *binary*, forming the universal alphabet of all digital technology.",
-          "Dieses Zählsystem mit nur zwei Ziffern heißt *Binärcode* und bildet die Sprache aller Digitaltechnik.",
-          "Ten dwójkowy system liczenia nazywamy *kodem binarnym*, który tworzy uniwersalny alfabet całej technologii cyfrowej.",
+          "You could give it new steps each time.",
+          "Man konnte ihr jedes Mal neue Schritte geben.",
+          "Można było za każdym razem dać jej nowe kroki.",
+        ),
+        T(
+          "It was the first working *computer* that you could program.",
+          "Sie war der erste funktionierende *Computer*, den man programmieren konnte.",
+          "To był pierwszy działający *komputer*, który można było programować.",
         ),
       ],
-      TransistorSwitchesDiagram,
+      ZuseDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Computers do not think like humans. They simply flip billions of binary switches at blinding speed.",
-          "Computer denken nicht wie Menschen; sie schalten lediglich Milliarden Schalter blitzschnell um.",
-          "Komputery nie myślą jak ludzie; po prostu przełączają miliardy binarnych styków z zawrotną prędkością.",
+          "Think of a light switch. It is either on or off.",
+          "Denk an einen Lichtschalter. Er ist entweder an oder aus.",
+          "Pomyśl o włączniku światła. Jest włączony albo wyłączony.",
         ),
         T(
-          "By arranging millions of zeros and ones, processors paint vibrant pictures on your screen.",
-          "Aus Millionen von Nullen und Einsen zaubern Prozessoren leuchtende Bilder auf den Bildschirm.",
-          "Układając miliony zer i jedynek w ułamku sekundy, procesory malują barwne obrazy na twoim ekranie.",
+          "Let on be 1 and off be 0.",
+          "An heißt 1 und aus heißt 0.",
+          "Włączony niech znaczy 1, a wyłączony 0.",
         ),
         T(
-          "Binary instructions play your favorite songs, render 3D video games, and steer spaceships safely.",
-          "Binäre Befehle spielen deine Lieblingsmusik ab, berechnen Spiele und steuern Raumschiffe sicher.",
-          "Instrukcje binarne odtwarzają twoje ulubione piosenki, generują gry trójwymiarowe i bezpiecznie sterują rakietami w kosmosie.",
+          "Counting with only 0 and 1 is called *binary*.",
+          "Zählen nur mit 0 und 1 nennt man *binär*.",
+          "Takie liczenie tylko zerami i jedynkami nazywa się *binarne*.",
         ),
       ],
-      DigitalPixelsAudioDiagram,
+      LightSwitchDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Put four switches in a row. Give them the values 8, 4, 2 and 1.",
+          "Stell vier Schalter in eine Reihe. Gib ihnen die Werte 8, 4, 2 und 1.",
+          "Ustaw cztery przełączniki w rzędzie. Daj im wartości 8, 4, 2 i 1.",
+        ),
+        T(
+          "Only the switches that are on count.",
+          "Nur die Schalter, die an sind, zählen.",
+          "Liczą się tylko włączone przełączniki.",
+        ),
+        T(
+          "The 4 and the 1 are on. 4 plus 1 makes 5.",
+          "Die 4 und die 1 sind an. 4 plus 1 ergibt 5.",
+          "Włączone są 4 i 1. 4 plus 1 to 5.",
+        ),
+      ],
+      FourSwitchesDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Inside a phone is a chip full of tiny switches.",
+          "In einem Handy steckt ein Chip voller winziger Schalter.",
+          "W telefonie jest chip pełen malutkich przełączników.",
+        ),
+        T(
+          "They are called *transistors*. Modern chips hold tens of billions of them.",
+          "Sie heißen *Transistoren*. Moderne Chips enthalten zig Milliarden davon.",
+          "Nazywają się *tranzystory*. Nowoczesne chipy mają ich dziesiątki miliardów.",
+        ),
+        T(
+          "Each one is on or off, 1 or 0, very fast.",
+          "Jeder ist an oder aus, 1 oder 0, und das sehr schnell.",
+          "Każdy jest włączony albo wyłączony, 1 albo 0, i to bardzo szybko.",
+        ),
+        T(
+          "Together they make pictures, music and games.",
+          "Zusammen machen sie Bilder, Musik und Spiele.",
+          "Razem tworzą obrazy, muzykę i gry.",
+        ),
+        T(
+          "A computer does not think like you. It flips switches, very fast.",
+          "Ein Computer denkt nicht wie du. Er schaltet Schalter um, sehr schnell.",
+          "Komputer nie myśli jak ty. Bardzo szybko przestawia przełączniki.",
+        ),
+      ],
+      ModernChipDiagram,
     ),
   ],
   toyIntro: T(
-    "Flip the four binary switches (8, 4, 2, 1) to compose the target decimal number 5.",
-    "Schalte die vier Binärschalter (8, 4, 2, 1) um, damit sie zusammen die Zahl 5 ergeben.",
-    "Przestaw cztery binarne przełączniki (8, 4, 2, 1), aby złożyć docelową liczbę dziesiętną 5.",
+    "Bea needs five loaves. Flip the switches until you have exactly five.",
+    "Bea braucht fünf Brote. Schalte, bis es genau fünf sind.",
+    "Bea potrzebuje pięciu bochenków. Przestawiaj przełączniki, aż będzie dokładnie pięć.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Who wrote the very first computer algorithm for an automated calculating machine?",
-        "Wer verfasste den allerersten Computeralgorithmus für eine Rechenmaschine?",
-        "Kto napisał pierwszy w historii algorytm komputerowy dla maszyny liczącej?",
+        "What is counting with only zero and one called?",
+        "Wie heißt Zählen mit nur null und eins?",
+        "Jak nazywa się liczenie tylko zerem i jedynką?",
       ),
       options: [
         {
           text: T(
-            "Ada Lovelace, who realized punched cards could program machines to handle complex tasks",
-            "Ada Lovelace, die erkannte, dass Lochkarten Maschinen für komplexe Aufgaben anleiten können",
-            "Ada Lovelace, która zrozumiała, że karty perforowane mogą programować maszyny do złożonych zadań",
+            "An abacus, a frame with beads",
+            "Ein Abakus, ein Rahmen mit Perlen",
+            "Liczydło, rama z koralikami",
+          ),
+        },
+        {
+          text: T(
+            "Binary, like a switch that is on or off",
+            "Binär, wie ein Schalter, der an oder aus ist",
+            "Binarne, jak przełącznik włączony albo wyłączony",
           ),
           correct: true,
         },
         {
           text: T(
-            "A friendly owl who typed on a typewriter made of pinecones",
-            "Eine freundliche Eule, die auf einer Schreibmaschine aus Tannenzapfen tippte",
-            "Sympatyczna sowa pisząca na maszynie do pisania zrobionej z szyszek",
-          ),
-        },
-        {
-          text: T(
-            "Captain Blackbeard while steering his pirate ship across the Caribbean",
-            "Kapitän Schwarzbart, während er sein Piratenschiff durch die Karibik steuerte",
-            "Kapitan Czarnobrody podczas sterowania statkiem pirackim po Karaibach",
+            "An algorithm, steps like a recipe",
+            "Ein Algorithmus, Schritte wie im Rezept",
+            "Algorytm, kroki jak w przepisie",
           ),
         },
       ],
       hint: T(
-        "Ada Lovelace pioneered computer programming in the 1840s working on Babbage's designs.",
-        "Ada Lovelace entwickelte in den 1840er-Jahren die ersten Grundlagen der Computerprogrammierung.",
-        "Ada Lovelace zapoczątkowała programowanie komputerowe w latach czterdziestych XIX wieku przy projektach Babbage'a.",
+        "An abacus has beads, and an algorithm is a list of steps. Counting with only zero and one, like a switch, is binary.",
+        "Ein Abakus hat Perlen, und ein Algorithmus ist eine Liste von Schritten. Zählen mit nur null und eins, wie bei einem Schalter, heißt binär.",
+        "Liczydło ma koraliki, a algorytm to lista kroków. Liczenie tylko zerem i jedynką, jak przy przełączniku, nazywa się binarne.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What does binary code use to represent numbers, text, and pictures?",
-        "Woraus besteht der Binärcode, mit dem Computer Zahlen, Texte und Bilder darstellen?",
-        "Czego używa kod binarny do przedstawiania liczb, tekstu i obrazów?",
+        "What did Ada Lovelace write for Babbage's machine?",
+        "Was schrieb Ada Lovelace für Babbages Maschine?",
+        "Co napisała Ada Lovelace dla maszyny Babbage'a?",
       ),
       options: [
         {
           text: T(
-            "Only two numbers, 0 and 1, represented by microscopic switches being off or on",
-            "Aus nur zwei Ziffern, 0 und 1, dargestellt durch mikroskopische Aus- und Ein-Schalter",
-            "Tylko dwóch cyfr, 0 i 1, odpowiadających wyłączonym lub włączonym mikroskopijnym przełącznikom",
+            "A new abacus with more beads",
+            "Einen neuen Abakus mit mehr Perlen",
+            "Nowe liczydło z większą liczbą koralików",
+          ),
+        },
+        {
+          text: T(
+            "A song for the machine to sing",
+            "Ein Lied, das die Maschine singt",
+            "Piosenkę, którą maszyna ma śpiewać",
+          ),
+        },
+        {
+          text: T(
+            "Clear steps for the machine to follow",
+            "Klare Schritte, denen die Maschine folgt",
+            "Jasne kroki, które maszyna ma wykonać",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Alphabet soup noodles floating in a bowl of warm broth",
-            "Aus Buchstabensuppen-Nudeln, die in einer Schüssel Gemüsebrühe schwimmen",
-            "Literek makaronu pływających w misce ciepłego rosołu",
-          ),
-        },
-        {
-          text: T(
-            "Secret handshakes practiced by mathematicians on mountain peaks",
-            "Aus geheimen Handschlägen, die Mathematiker auf Berggipfeln üben",
-            "Sekretnych uścisków dłoni ćwiczonych przez matematyków na szczytach gór",
-          ),
-        },
       ],
       hint: T(
-        "Binary represents all digital information using patterns of 0 and 1.",
-        "Der Binärcode drückt alle digitalen Informationen durch Folgen von 0 und 1 aus.",
-        "Kod binarny wyraża wszystkie informacje cyfrowe za pomocą wzorców złożonych z 0 i 1.",
+        "Ada wrote clear steps for the machine, like a recipe. Steps like that are called an algorithm.",
+        "Ada schrieb der Maschine klare Schritte auf, wie bei einem Rezept. Solche Schritte heißen Algorithmus.",
+        "Ada zapisała maszynie jasne kroki, jak w przepisie. Takie kroki nazywają się algorytm.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Flip the switches to compose binary 1010, which equals decimal 10 (8 + 2).",
-        "Schalte die Bits so, dass sie binär 1010 ergeben, was der Dezimalzahl 10 (8 + 2) entspricht.",
-        "Przestaw bity, aby uzyskać liczbę binarną 1010, co odpowiada liczbie dziesiętnej 10 (8 + 2).",
+        "Bea needs ten loaves. Flip the switches to make ten, then press Check.",
+        "Bea braucht zehn Brote. Schalte so, dass es zehn sind, und tippe auf Prüfen.",
+        "Bea potrzebuje dziesięciu bochenków. Ustaw dziesięć i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Turn on the +8 switch and the +2 switch, leaving +4 and +1 off, then tap check.",
-        "Schalte die Schalter für +8 und +2 ein, lasse +4 und +1 aus und tippe auf prüfen.",
-        "Włącz przełączniki +8 i +2, pozostawiając +4 i +1 wyłączone, a następnie kliknij sprawdź.",
+        "Ten is 8 plus 2. Switch on the 8 and the 2, and keep the 4 and the 1 off.",
+        "Zehn ist 8 plus 2. Schalte die 8 und die 2 an, und lass die 4 und die 1 aus.",
+        "Dziesięć to 8 plus 2. Włącz 8 i 2, a 4 i 1 zostaw wyłączone.",
       ),
     },
   ],

@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  MusclePlowDiagram,
-  WindWaterMillDiagram,
-  BoilingKettlePistonDiagram,
-  JamesWattEngineDiagram,
-  SteamLocomotiveTrainDiagram,
+  EngineDiagram,
+  InventorsDiagram,
+  KettleDiagram,
+  MuscleDiagram,
+  TrainDiagram,
+  WaterWindDiagram,
 } from "./tools.diagrams";
 import { ToolsToy } from "./tools.toy";
 
@@ -16,206 +17,282 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <ToolsToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <ToolsToy lang={lang} isWidget onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "tools",
+  takeaway: T(
+    "Muscles get tired and rivers freeze. A steam engine runs on coal and water, so it keeps working in any weather.",
+    "Muskeln werden müde und Flüsse frieren zu. Eine Dampfmaschine läuft mit Kohle und Wasser und arbeitet bei jedem Wetter weiter.",
+    "Mięśnie się męczą, a rzeki zamarzają. Maszyna parowa działa na węgiel i wodę, więc pracuje przy każdej pogodzie.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "For thousands of years, people built and farmed with muscle power alone.",
-          "Jahrtausende lang war jeder gehauene Stein und jeder gepflügte Acker durch Muskelkraft begrenzt.",
-          "Przez tysiące lat każdy ociosany kamień, zaorane pole i wzniesiony mur były ograniczone siłą mięśni.",
+          "Long ago, there were no engines. People did hard work with their muscles.",
+          "Vor langer Zeit gab es keine Maschinen. Menschen leisteten harte Arbeit mit ihren Muskeln.",
+          "Dawno temu nie było maszyn. Ludzie wykonywali ciężką pracę siłą swoich mięśni.",
         ),
         T(
-          "Farmers pushed heavy wooden plows by hand. Or they hitched oxen and horses to pull them through thick clay.",
-          "Bauern schoben schwere Holzpflüge von Hand oder spannten Ochsen und Pferde vor das Gespann.",
-          "Rolnicy pchali ciężkie drewniane pługi rękami. Albo zaprzęgali woły i konie do ciągnięcia w gliniastej ziemi.",
+          "Pim is a farmer. Pim pushes a heavy plow through the hard ground.",
+          "Pim ist Bauer. Pim schiebt einen schweren Pflug durch den harten Boden.",
+          "Pim jest rolnikiem. Pim pcha ciężki pług przez twardą ziemię.",
         ),
         T(
-          "Even with animals, work was slow and exhausting. When muscles grew tired, all work had to stop.",
-          "Selbst mit Tieren war die Arbeit mühsam. Wenn die Kräfte schwanden, stand alles still.",
-          "Nawet ze zwierzętami praca była powolna i wyczerpująca. Gdy brakowało sił, wszystko musiało stanąć w miejscu.",
+          "An ox helps by pulling the plow. But the ox gets tired too.",
+          "Ein Ochse hilft und zieht den Pflug. Aber auch der Ochse wird müde.",
+          "Wół pomaga i ciągnie pług. Ale wół też się męczy.",
+        ),
+        T(
+          "When Pim and the ox are tired, the work has to stop.",
+          "Wenn Pim und der Ochse müde sind, muss die Arbeit pausieren.",
+          "Gdy Pim i wół są zmęczeni, praca musi się zatrzymać.",
+        ),
+        T(
+          "The strength of people and animals is called *muscle power*.",
+          "Die Kraft von Menschen und Tieren heißt *Muskelkraft*.",
+          "Siła ludzi i zwierząt to *siła mięśni*.",
         ),
       ],
-      MusclePlowDiagram,
+      MuscleDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Clever builders caught the wind with sails. They used river currents to turn mill wheels.",
-          "Kluge Baumeister nutzten den Wind für Segelschiffe und Wasserströme für Mühlräder.",
-          "Pomysłowi rzemieślnicy łapali wiatr w żagle statków. Nurt rzek obracał koła młyńskie.",
+          "A river never stops moving. Its push can turn a *waterwheel*.",
+          "Ein Fluss bleibt nie stehen. Seine Kraft kann ein *Wasserrad* drehen.",
+          "Rzeka nigdy nie stoi w miejscu. Jej nurt może obracać *koło wodne*.",
         ),
         T(
-          "Waterwheels ground grain into flour and sawed timber, but they depended completely on the weather.",
-          "Wasserräder mahlten Korn zu Mehl und sägten Holz, doch sie hingen völlig vom Wetter ab.",
-          "Koła wodne mieliły ziarno na mąkę i przecierały drewno. Ale zależały całkowicie od pogody.",
+          "The wheel turns a mill. Bea grinds grain into flour for her bread.",
+          "Das Rad treibt eine Mühle an. Bea mahlt Korn zu Mehl für ihr Brot.",
+          "Koło napędza młyn. Bea miele ziarno na mąkę do swojego chleba.",
         ),
         T(
-          "In freezing winters rivers iced over. In dry summers they shrank to a trickle.",
-          "Im eisigen Winter fror der Fluss zu. Im trockenen Sommer floss oft nur ein kleines Rinnsal.",
-          "W mroźne zimy rzeki zamarzały pod lodem. W upalne lata zamieniały się w wyschnięte koryta.",
+          "Wind can push the blades of a windmill too.",
+          "Auch Wind kann die Flügel einer Windmühle antreiben.",
+          "Wiatr też potrafi poruszać skrzydłami wiatraka.",
+        ),
+        T(
+          "But in winter, the river freezes. The waterwheel cannot turn.",
+          "Aber im Winter friert der Fluss zu. Das Wasserrad kann sich nicht drehen.",
+          "Ale zimą rzeka zamarza. Koło wodne nie może się kręcić.",
+        ),
+        T(
+          "On a calm day, the wind stops. Water and wind depend on the weather.",
+          "An einem windstillen Tag hört der Wind auf. Wasser und Wind hängen vom Wetter ab.",
+          "W bezwietrzny dzień wiatr cichnie. Woda i wiatr zależą od pogody.",
         ),
       ],
-      WindWaterMillDiagram,
+      WaterWindDiagram,
+      "think",
     ),
     animatedBeat(
       [
         T(
-          "Inventors noticed that heating water in a closed pot creates tremendous expansion pressure.",
-          "Erfinder bemerkten, dass erhitztes Wasser in einem geschlossenen Kessel gewaltigen Druck erzeugt.",
-          "Wynalazcy zauważyli, że podgrzewanie wody w zamkniętym zbiorniku wytwarza ogromne ciśnienie rozprężania.",
+          "Bea puts a pot of water on the fire.",
+          "Bea stellt einen Topf Wasser aufs Feuer.",
+          "Bea stawia garnek z wodą na ogniu.",
         ),
         T(
-          "When water boils into steam, it expands. Steam takes up over a thousand times more space.",
-          "Wenn Wasser zu Dampf kocht, dehnt es sich auf das über tausendfache Volumen aus.",
-          "Gdy woda wrze, zmienia się w parę i rozpręża się. Para zajmuje ponad tysiąc razy więcej miejsca niż woda.",
+          "The water gets hot and boils. It turns into steam.",
+          "Das Wasser wird heiß und kocht. Es wird zu Dampf.",
+          "Woda robi się gorąca i wrze. Zamienia się w parę.",
         ),
         T(
-          "Thomas Newcomen built an early *steam engine* to pump water out of deep coal mines.",
-          "Thomas Newcomen baute eine frühe *Dampfmaschine*, um Grubenwasser aus Bergwerken zu pumpen.",
-          "Thomas Newcomen skonstruował wczesną *maszynę parową*, by wypompowywać wodę zalewającą kopalnie węgla.",
+          "Steam needs much more room than water, so it pushes the lid up!",
+          "Dampf braucht viel mehr Platz als Wasser, darum hebt er den Deckel an!",
+          "Para potrzebuje dużo więcej miejsca niż woda, więc unosi pokrywkę!",
+        ),
+        T(
+          "A machine that works with the push of steam is a *steam engine*.",
+          "Eine Maschine, die mit der Kraft von Dampf arbeitet, ist eine *Dampfmaschine*.",
+          "Maszyna, która działa dzięki sile pary, to *maszyna parowa*.",
         ),
       ],
-      BoilingKettlePistonDiagram,
+      KettleDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In Scotland, James Watt dramatically improved the design with a separate cooling condenser.",
-          "In Schottland verbesserte James Watt den Entwurf entscheidend durch einen getrennten Kondensator.",
-          "W Szkocji James Watt radykalnie ulepszył konstrukcję, dodając oddzielny skraplacz do chłodzenia pary.",
+          "A steam engine has a furnace and a boiler.",
+          "Eine Dampfmaschine hat einen Ofen und einen Kessel.",
+          "Maszyna parowa ma piec i kocioł.",
         ),
         T(
-          "Instead of only pumping up and down, Watt designed gears to produce continuous *rotary motion*.",
-          "Statt nur auf und ab zu pumpen, erzeugte Watts Maschine eine gleichmäßige *Drehbewegung*.",
-          "Zamiast ruchu w górę i w dół, Watt dodał przekładnie dające ciągły *ruch obrotowy*.",
+          "Coal burns in the furnace and makes heat.",
+          "Im Ofen brennt Kohle und macht Hitze.",
+          "W piecu pali się węgiel i daje ciepło.",
         ),
         T(
-          "Now a steam engine could turn factory wheels day and night without stopping.",
-          "Nun konnte eine Dampfmaschine Spinnräder und Fabrikwellen Tag und Nacht zuverlässig drehen.",
-          "Od tej pory maszyna parowa mogła napędzać wrzeciona i wały fabryczne dzień i noc.",
+          "The heat boils the water in the boiler. That makes steam.",
+          "Die Hitze bringt das Wasser im Kessel zum Kochen. So entsteht Dampf.",
+          "Ciepło gotuje wodę w kotle. Tak powstaje para.",
+        ),
+        T(
+          "The steam pushes a piston back and forth. The piston turns a wheel.",
+          "Der Dampf schiebt einen Kolben hin und her. Der Kolben dreht ein Rad.",
+          "Para pcha tłok tam i z powrotem. Tłok kręci koło.",
+        ),
+        T(
+          "As long as it has coal and water, the engine does not get tired. Summer or winter, it keeps going.",
+          "Solange die Maschine Kohle und Wasser hat, wird sie nicht müde. Ob Sommer oder Winter, sie läuft weiter.",
+          "Dopóki ma węgiel i wodę, maszyna się nie męczy. Latem i zimą pracuje dalej.",
         ),
       ],
-      JamesWattEngineDiagram,
+      EngineDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Steam power sparked the *Industrial Revolution*, reshaping manufacturing, travel, and cities.",
-          "Die Dampfkraft entfachte die *Industrielle Revolution* und veränderte Handwerk, Reisen und Städte.",
-          "Energia pary zapoczątkowała *rewolucję przemysłową*, odmieniając fabryki, podróże i rozwój miast.",
+          "Deep coal mines kept filling with water. The water had to be pumped out.",
+          "Tiefe Kohlegruben liefen immer wieder voll Wasser. Es musste abgepumpt werden.",
+          "Głębokie kopalnie węgla wciąż zalewała woda. Trzeba ją było wypompowywać.",
         ),
         T(
-          "Steam locomotives carried grain, coal, and passengers across vast countries in just hours.",
-          "Dampflokomotiven transportierten Getreide, Kohle und Fahrgäste in wenigen Stunden über Land.",
-          "Parowozy przewoziły zboże, węgiel i pasażerów przez całe kraje w zaledwie kilka godzin.",
+          "An inventor named Thomas Newcomen built a steam engine to pump the water out.",
+          "Der Erfinder Thomas Newcomen baute eine Dampfmaschine, die das Wasser abpumpte.",
+          "Wynalazca Thomas Newcomen zbudował maszynę parową, która wypompowywała wodę.",
         ),
         T(
-          "Humanity had stepped beyond muscle power into an era of tireless mechanical energy.",
-          "Die Menschheit ließ die reine Muskelkraft hinter sich und betrat das Zeitalter der Maschinen.",
-          "Ludzkość wykroczyła poza ograniczenia siły mięśni, wkraczając w erę niestrudzonej energii mechanicznej.",
+          "Later, James Watt made steam engines that needed much less coal.",
+          "Später baute James Watt Dampfmaschinen, die viel weniger Kohle brauchten.",
+          "Później James Watt zbudował maszyny parowe, które zużywały dużo mniej węgla.",
+        ),
+        T(
+          "Watt's engine could also turn a wheel round and round. That is *rotary motion*.",
+          "Watts Maschine konnte auch ein Rad im Kreis drehen. Das nennt man *Drehbewegung*.",
+          "Maszyna Watta potrafiła też obracać koło dookoła. To jest *ruch obrotowy*.",
+        ),
+        T(
+          "Now an engine could drive the machines in a factory.",
+          "Nun konnte eine Dampfmaschine die Maschinen in einer Fabrik antreiben.",
+          "Teraz maszyna parowa mogła napędzać maszyny w fabryce.",
         ),
       ],
-      SteamLocomotiveTrainDiagram,
+      InventorsDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "A steam engine on wheels can pull a train. That is a *locomotive*.",
+          "Eine Dampfmaschine auf Rädern kann einen Zug ziehen. Das ist eine *Lokomotive*.",
+          "Maszyna parowa na kołach może ciągnąć pociąg. To jest *lokomotywa*.",
+        ),
+        T(
+          "It pulls wagons full of coal, grain and people.",
+          "Sie zieht Wagen voll Kohle, Getreide und Menschen.",
+          "Ciągnie wagony pełne węgla, zboża i ludzi.",
+        ),
+        T(
+          "In Germany, a steam locomotive named Adler carried people between Nuremberg and Fürth.",
+          "In Deutschland brachte die Dampflokomotive Adler Menschen von Nürnberg nach Fürth.",
+          "W Niemczech parowóz Adler woził ludzi między Norymbergą a Fürth.",
+        ),
+        T(
+          "Now heavy work no longer depended on tired muscles or frozen rivers.",
+          "Jetzt hing schwere Arbeit nicht mehr von müden Muskeln oder gefrorenen Flüssen ab.",
+          "Teraz ciężka praca nie zależała już od zmęczonych mięśni ani zamarzniętych rzek.",
+        ),
+      ],
+      TrainDiagram,
     ),
   ],
   toyIntro: T(
-    "Choose a power source and run the steam engine with coal and water to produce continuous power.",
-    "Wähle eine Kraftquelle und betreibe die Dampfmaschine mit Kohle und Wasser für dauerhafte Kraft.",
-    "Wybierz źródło zasilania i uruchom maszynę parową z węglem i wodą, aby wytworzyć ciągłą moc.",
+    "Choose what turns the mill. Then try winter. Which power keeps going?",
+    "Wähle, was die Mühle antreibt. Probiere dann den Winter aus. Welche Kraft läuft immer weiter?",
+    "Wybierz, co napędza młyn. Potem wypróbuj zimę. Która moc działa bez przerwy?",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why did waterwheels sometimes stop working before steam engines were invented?",
-        "Warum standen Wasserräder manchmal still, bevor Dampfmaschinen erfunden wurden?",
-        "Dlaczego koła wodne czasami przestawały działać, zanim wynaleziono maszyny parowe?",
+        "Why did waterwheels sometimes stop before steam engines came along?",
+        "Warum standen Wasserräder manchmal still, bevor es Dampfmaschinen gab?",
+        "Dlaczego koła wodne czasem stawały, zanim wymyślono maszyny parowe?",
       ),
       options: [
         {
           text: T(
-            "Rivers could freeze in winter or dry up during hot summers",
-            "Flüsse konnten im Winter zufrieren oder im Sommer austrocknen",
-            "Rzeki mogły zamarznąć zimą lub wyschnąć w czasie upalnego lata",
+            "The wheel needed a nap after lunch",
+            "Das Rad brauchte nach dem Mittagessen ein Nickerchen",
+            "Koło potrzebowało drzemki po obiedzie",
+          ),
+        },
+        {
+          text: T(
+            "The river froze in winter or ran low",
+            "Der Fluss fror im Winter zu oder führte wenig Wasser",
+            "Rzeka zamarzała zimą albo robiła się płytka",
           ),
           correct: true,
         },
         {
           text: T(
-            "Fish refused to let the water turn the wooden blades",
-            "Fische weigerten sich, das Wasser an die Holzschaufeln zu lassen",
-            "Ryby odmawiały przepływu wody przez drewniane łopatki",
-          ),
-        },
-        {
-          text: T(
-            "The wheels had to be tucked into bed for an afternoon nap",
-            "Die Räder mussten sich für einen Mittagsschlaf ins Bett legen",
-            "Koła młyńskie musiały położyć się do łóżka na popołudniową drzemkę",
+            "The mill ran out of coal",
+            "Der Mühle ging die Kohle aus",
+            "Młynowi skończył się węgiel",
           ),
         },
       ],
       hint: T(
-        "Waterwheels depended on river flow, which changed with seasons and weather.",
-        "Wasserräder hingen vom Fluss ab, der sich je nach Jahreszeit veränderte.",
-        "Koła wodne zależały od poziomu wody w rzece, który zmieniał się wraz z porami roku i pogodą.",
+        "A waterwheel needs a moving river. In winter the river freezes, and in a dry summer it can run low.",
+        "Ein Wasserrad braucht fließendes Wasser. Im Winter friert der Fluss zu, und in einem trockenen Sommer wird er sehr flach.",
+        "Koło wodne potrzebuje płynącej rzeki. Zimą rzeka zamarza, a podczas suchego lata może zrobić się bardzo płytka.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What key improvement did James Watt make to the steam engine?",
-        "Welche wichtige Verbesserung erfand James Watt für die Dampfmaschine?",
-        "Jakiego kluczowego ulepszenia dokonał James Watt w maszynie parowej?",
+        "What new thing could James Watt's steam engine do?",
+        "Was konnte James Watts Dampfmaschine, das früher nicht ging?",
+        "Co nowego potrafiła maszyna parowa Jamesa Watta?",
       ),
       options: [
         {
           text: T(
-            "He created a separate condenser and converted piston strokes into rotary motion",
-            "Er baute einen getrennten Kondensator und wandelte Hubbewegungen in Drehbewegung um",
-            "Dodał oddzielny skraplacz i przekształcił ruch posuwisty tłoka w ciągły ruch obrotowy",
+            "Make rain for the fields",
+            "Regen für die Felder machen",
+            "Sprawić, że deszcz pada na pola",
+          ),
+        },
+        {
+          text: T(
+            "Work without coal or water",
+            "Ohne Kohle und Wasser arbeiten",
+            "Pracować bez węgla i wody",
+          ),
+        },
+        {
+          text: T(
+            "Turn a wheel round and round to run machines",
+            "Ein Rad im Kreis drehen und Maschinen antreiben",
+            "Obracać koło dookoła i napędzać maszyny",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "He painted the boilers purple so they ran faster on Tuesdays",
-            "Er strich die Kessel lila an, damit sie dienstags schneller liefen",
-            "Pomalował kotły na fioletowo, by działały szybciej we wtorki",
-          ),
-        },
-        {
-          text: T(
-            "He replaced coal with scoops of vanilla ice cream",
-            "Er ersetzte die Kohle durch Löffel voller Vanilleeis",
-            "Zastąpił węgiel gałkami lodów waniliowych",
-          ),
-        },
       ],
       hint: T(
-        "Watt made the engine far more efficient and capable of turning factory wheels.",
-        "Watt machte die Maschine viel sparsamer und ließ sie Fabrikräder drehen.",
-        "Watt uczynił maszynę znacznie wydajniejszą i zdolną do ciągłego napędzania fabryk.",
+        "Watt made the engine turn a wheel round and round. That is how it could run the machines in a factory.",
+        "Watt ließ die Maschine ein Rad im Kreis drehen. So konnte sie die Maschinen in einer Fabrik antreiben.",
+        "Watt sprawił, że maszyna obracała koło dookoła. Dzięki temu mogła napędzać maszyny w fabryce.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Switch to the Steam Engine, add coal to the furnace, and fill the boiler with water.",
-        "Wähle die Dampfmaschine, gib Kohle in den Ofen und fülle den Kessel mit Wasser.",
-        "Przełącz na Maszynę parową, dorzuć węgiel do pieca i napełnij kocioł wodą.",
+        "Pick winter. Then power the mill with the steam engine: give it coal and water. Press Check.",
+        "Wähle Winter. Treibe die Mühle dann mit der Dampfmaschine an: Gib ihr Kohle und Wasser. Tippe auf Prüfen.",
+        "Wybierz zimę. Napędź młyn maszyną parową: daj jej węgiel i wodę. Naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click Steam Engine, activate both coal fuel and boiler water, then tap check.",
-        "Klicke auf Dampfmaschine, aktiviere Kohle und Wasser, und tippe auf prüfen.",
-        "Wybierz Maszynę parową, włącz węgiel i wodę, a następnie kliknij sprawdź.",
+        "Winter stops the waterwheel. Pick winter, choose the steam engine, and switch on both coal and water.",
+        "Im Winter steht das Wasserrad still. Wähle Winter und die Dampfmaschine und schalte Kohle und Wasser ein.",
+        "Zimą koło wodne stoi. Wybierz zimę i maszynę parową, a potem włącz węgiel i wodę.",
       ),
     },
   ],
