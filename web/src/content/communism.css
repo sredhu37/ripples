@@ -1,0 +1,103 @@
+.communism-toy {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+.communism-prompt {
+  display: grid;
+  gap: 3px;
+  padding: 14px 18px;
+  border: 3px dashed var(--color-hint-border);
+  border-radius: 20px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+.communism-prompt strong {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.15rem;
+}
+.communism-scene {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 3px solid var(--color-ink);
+  border-radius: 26px;
+  background: var(--color-sun-tint);
+}
+.communism-village {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 140px;
+  padding: 14px;
+  border: 3px solid var(--color-ink);
+  border-radius: 20px;
+  color: var(--color-ink);
+  text-align: center;
+}
+.communism-hill {
+  background: var(--color-river-light);
+}
+.communism-harbor {
+  background: var(--color-meadow);
+}
+.communism-name {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.15rem;
+}
+.communism-coats {
+  width: 100%;
+  max-width: 290px;
+  height: 46px;
+}
+.communism-count {
+  font-weight: 700;
+}
+.communism-status {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  font-weight: 700;
+}
+.communism-short {
+  background: var(--color-accent-tint);
+}
+.communism-extra {
+  background: var(--color-sun-tint);
+}
+.communism-match {
+  background: var(--color-teal-tint);
+}
+.communism-unknown {
+  color: var(--color-ink-muted);
+}
+.communism-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) auto;
+  align-items: center;
+  gap: 18px;
+}
+.communism-actions {
+  justify-content: center;
+}
+.communism-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--color-accent-tint);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+@media (max-width: 650px) {
+  .communism-controls {
+    grid-template-columns: 1fr;
+  }
+  .communism-scene {
+    grid-template-columns: 1fr;
+  }
+  .communism-village {
+    min-height: 130px;
+  }
+}
