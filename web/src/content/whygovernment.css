@@ -1,0 +1,48 @@
+.wg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* keep the toy inside a 1366x768 window, also in German */
+.wg .diagram {
+  max-height: 36vh;
+}
+
+.wg .slider {
+  gap: 2px;
+}
+
+.wg .slider input[type="range"] {
+  height: 28px;
+}
+
+.wg-prompt {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.wg-status {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-tag);
+  border: 2px solid var(--color-choice-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+  max-width: 460px;
+}
+
+.wg-status.wg-ok {
+  background: var(--color-teal-tint);
+  border-color: var(--color-teal);
+}
+
+.wg-status.wg-bad {
+  background: var(--color-sun-tint);
+  border-color: var(--color-sun-shadow);
+}
