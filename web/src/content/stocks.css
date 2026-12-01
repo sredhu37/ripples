@@ -1,127 +1,106 @@
-.stocks-wrap {
-  display: flex;
-  flex-direction: column;
+.stocks-toy {
+  display: grid;
   gap: 16px;
   width: 100%;
 }
-
-.stocks-grid {
+.stocks-prompt {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1fr;
-  gap: 12px;
-  align-items: stretch;
-}
-
-.stocks-panel {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 8px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.harvest-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-
-.harvest-btn {
-  padding: 6px 8px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 6px;
-  border: 1px solid var(--border, #cbd5e1);
-  background: var(--card, #ffffff);
-  cursor: pointer;
+  gap: 3px;
+  padding: 12px 16px;
+  border: 3px solid var(--color-ink);
+  border-radius: 18px;
+  background: var(--color-sun-tint);
   text-align: left;
 }
-
-.harvest-btn.active {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: #c2410c;
+.stocks-prompt strong {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.15rem;
 }
-
-.profit-display {
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.dividend-tag {
-  font-size: 13px;
-  color: #166534;
-  font-weight: 700;
-}
-
-.tiles-holder {
+.stocks-scene {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-  margin: 6px 0;
-}
-
-.share-tile {
-  width: 32px;
-  height: 28px;
-  border-radius: 4px;
-  display: flex;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  border: 1px solid #cbd5e1;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--color-teal-tint);
 }
-
-.share-tile.owned {
-  background: #ffedd5;
-  border-color: #ea580c;
+.stocks-mill,
+.stocks-dividend {
+  display: grid;
+  place-items: center;
+  min-height: 124px;
+  border: 4px solid var(--color-ink);
+  border-radius: 22px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
 }
-
-.share-tile.other {
-  background: #f1f5f9;
-  color: #94a3b8;
+.stocks-mill {
+  border-top: 20px solid var(--color-accent);
 }
-
-.shares-count {
-  font-size: 12px;
-  font-weight: 600;
+.stocks-mill span,
+.stocks-dividend strong {
+  font-family: Fredoka, sans-serif;
+  font-size: clamp(2.3rem, 8vw, 3.3rem);
+  line-height: 1;
 }
-
-.wallet-badge {
-  background: #dcfce7;
-  color: #166534;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 13px;
-}
-
-.board-price {
-  font-size: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.price-num {
-  font-size: 18px;
+.stocks-mill small,
+.stocks-dividend span {
+  padding: 0 10px 12px;
   font-weight: 800;
-  color: #0284c7;
 }
-
-.trading-desc {
-  font-size: 11px;
-  color: var(--muted-foreground, #64748b);
-  margin-bottom: 4px;
+.stocks-dividend {
+  background: var(--color-sun-tint);
 }
-
+.stocks-arrow {
+  color: var(--color-teal);
+}
+.stocks-harvests,
 .stocks-actions {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.stocks-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stocks-summary div {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--color-surface-sunken);
+  text-align: center;
+}
+.stocks-summary strong {
+  font-family: Fredoka, sans-serif;
+  font-size: 1.5rem;
+}
+.stocks-summary span {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.stocks-feedback {
+  margin: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--color-teal-tint);
+  font-weight: 700;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .stocks-scene {
+    grid-template-columns: 1fr;
+  }
+  .stocks-arrow {
+    transform: rotate(90deg);
+  }
+  .stocks-mill,
+  .stocks-dividend {
+    min-height: 92px;
+  }
 }

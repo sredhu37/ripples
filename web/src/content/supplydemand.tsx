@@ -1,13 +1,15 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  EquilibriumDiagram,
-  HarborCatchDiagram,
+  BalanceDiagram,
+  DemandDiagram,
   HighPriceDiagram,
   LowPriceDiagram,
-  MarketHarmonyDiagram,
+  SignalDiagram,
+  SupplyDiagram,
 } from "./supplydemand.diagrams";
 import { SupplyDemandToy } from "./supplydemand.toy";
+import "./supplydemand.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
@@ -16,58 +18,78 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <SupplyDemandToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <SupplyDemandToy lang={lang} mode="quiz" onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "supplydemand",
+  takeaway: T(
+    "Finn found the market price: every fish was sold and nobody was left out.",
+    "Finn fand den Marktpreis: Jeder Fisch wurde verkauft und niemand ging leer aus.",
+    "Finn znalazł cenę rynkową: każda ryba się sprzedała i nikt nie został bez ryby.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Finn arrives at the Ripple Town pier with six freshly caught fish.",
-          "Finn kommt mit sechs frisch gefangenen Fischen am Pier von Ripple Town an.",
-          "Finn przybija do molo w Ripple Town z sześcioma świeżo złowionymi rybami.",
+          "Meet Finn. He is a fisherman, so he catches fish.",
+          "Das ist Finn. Er ist Fischer, also fängt er Fische.",
+          "To Finn. Jest rybakiem, więc łowi ryby.",
         ),
         T(
-          "Six villagers are walking by looking for a warm lunch.",
-          "Sechs Dorfbewohner kommen vorbei und suchen nach einem warmen Mittagessen.",
-          "Sześciu mieszkańców spaceruje w pobliżu, szukając czegoś na ciepły obiad.",
+          "Today Finn brings six fresh fish to the market.",
+          "Heute bringt Finn sechs frische Fische zum Markt.",
+          "Dziś Finn przynosi na targ sześć świeżych ryb.",
         ),
         T(
-          "The fish are the *supply*, and hungry bellies create the *demand*.",
-          "Die Fische sind das *Angebot*, und hungrige Bäuche schaffen die *Nachfrage*.",
-          "Ryby to *podaż*, a głodne brzuchy mieszkańców tworzą *popyt*.",
-        ),
-        T(
-          "Finn must pick a price tag to offer at the market stall.",
-          "Finn muss ein Preisschild für seinen Marktstand auswählen.",
-          "Finn musi ustalić cenę na swoim targu.",
+          "The fish Finn has to sell are the *supply*.",
+          "Die Fische, die Finn verkaufen kann, sind das *Angebot*.",
+          "Ryby, które Finn może sprzedać, to *podaż*.",
         ),
       ],
-      HarborCatchDiagram,
+      SupplyDiagram,
     ),
     animatedBeat(
       [
         T(
-          "First, Finn sets a greedy price of eight coins per fish.",
-          "Zuerst verlangt Finn einen stolzen Preis von acht Münzen pro Fisch.",
-          "Początkowo Finn ustala wygórowaną cenę ośmiu monet za rybę.",
+          "Now hungry villagers walk by. They want lunch.",
+          "Jetzt kommen hungrige Dorfbewohner vorbei. Sie wollen Mittagessen.",
+          "Przechodzą głodni mieszkańcy. Chcą zjeść obiad.",
         ),
         T(
-          "Only one wealthy sea captain can afford such an expensive meal.",
-          "Nur ein wohlhabender Kapitän kann sich ein so teures Essen leisten.",
-          "Tylko jeden bogaty kapitan statku może pozwolić sobie na tak drogi posiłek.",
+          "Six of them would pay four coins for a fish.",
+          "Sechs von ihnen würden vier Münzen für einen Fisch zahlen.",
+          "Sześciu z nich zapłaci cztery monety za rybę.",
         ),
         T(
-          "Five fresh fish sit unsold under the hot sun and begin to spoil.",
-          "Fünf frische Fische bleiben in der heißen Sonne liegen und beginnen zu verderben.",
-          "Pięć świeżych ryb leży niesprzedanych w pełnym słońcu i zaczyna się psuć.",
+          "How many people want to buy is the *demand*.",
+          "Wie viele Menschen kaufen wollen, nennt man *Nachfrage*.",
+          "To, ilu ludzi chce kupić, nazywamy *popytem*.",
+        ),
+      ],
+      DemandDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Finn feels greedy. He asks eight coins for each fish.",
+          "Finn ist gierig. Er verlangt acht Münzen für jeden Fisch.",
+          "Finn jest chciwy. Chce osiem monet za każdą rybę.",
         ),
         T(
-          "When price is too high, supply is bigger than demand, causing waste.",
-          "Ist der Preis zu hoch, ist das Angebot größer als die Nachfrage. Das führt zu Verschwendung.",
-          "Gdy cena jest zbyt wysoka, podaż przewyższa popyt, co prowadzi do marnotrawstwa.",
+          "That is a lot. Only one rich captain buys a fish.",
+          "Das ist viel. Nur ein reicher Kapitän kauft einen Fisch.",
+          "To dużo. Tylko jeden bogaty kapitan kupuje rybę.",
+        ),
+        T(
+          "Five fish sit in the sun and begin to spoil.",
+          "Fünf Fische liegen in der Sonne und fangen an zu verderben.",
+          "Pięć ryb leży na słońcu i zaczyna się psuć.",
+        ),
+        T(
+          "When the price is too high, fish are left over.",
+          "Ist der Preis zu hoch, bleiben Fische übrig.",
+          "Gdy cena jest za wysoka, ryby zostają.",
         ),
       ],
       HighPriceDiagram,
@@ -75,24 +97,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Next, Finn drops the price all the way down to just one coin.",
-          "Als Nächstes senkt Finn den Preis auf nur eine einzige Münze.",
-          "Następnie Finn obniża cenę do zaledwie jednej monety.",
+          "Next Finn asks only one coin for a fish.",
+          "Als Nächstes verlangt Finn nur eine Münze für einen Fisch.",
+          "Teraz Finn chce tylko jedną monetę za rybę.",
         ),
         T(
-          "Fifteen hungry villagers rush forward shouting and waving coins.",
-          "Fünfzehn hungrige Dorfbewohner stürmen heran, rufen und winken mit Münzen.",
-          "Piętnastu głodnych mieszkańców nadbiega, machając monetami.",
+          "Fifteen villagers run over, waving their coins.",
+          "Fünfzehn Dorfbewohner rennen herbei und winken mit ihren Münzen.",
+          "Piętnastu mieszkańców biegnie z monetami w rękach.",
         ),
         T(
-          "All six fish vanish in ten seconds, leaving nine villagers with empty stomachs.",
-          "Alle sechs Fische sind in zehn Sekunden weg und neun Dorfbewohner gehen leer aus.",
-          "Wszystkie sześć ryb znika w dziesięć sekund, a dziewięciu mieszkańców odchodzi z pustym brzuchem.",
+          "All six fish are gone in a flash. Nine people get none.",
+          "Alle sechs Fische sind sofort weg. Neun Leute bekommen keinen.",
+          "Wszystkie sześć ryb znika w mgnieniu oka. Dziewięć osób nie dostaje nic.",
         ),
         T(
-          "When price is too low, demand exceeds supply, causing a shortage.",
-          "Wenn der Preis zu niedrig ist, übersteigt die Nachfrage das Angebot, was zu Mangel führt.",
-          "Gdy cena jest zbyt niska, popyt przewyższa podaż, co powoduje niedobór.",
+          "When the price is too low, there are not enough fish.",
+          "Ist der Preis zu niedrig, reichen die Fische nicht.",
+          "Gdy cena jest za niska, ryb nie wystarcza.",
         ),
       ],
       LowPriceDiagram,
@@ -100,147 +122,138 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Finally, Finn sets the price tag at exactly four coins.",
-          "Schließlich setzt Finn das Preisschild auf genau vier Münzen.",
-          "W końcu Finn ustala cenę na dokładnie cztery monety.",
+          "Then Finn asks four coins for each fish.",
+          "Dann verlangt Finn vier Münzen für jeden Fisch.",
+          "Potem Finn chce cztery monety za każdą rybę.",
         ),
         T(
-          "Exactly six villagers decide the meal is worth four coins.",
-          "Genau sechs Dorfbewohner entscheiden, dass das Essen vier Münzen wert ist.",
-          "Dokładnie sześciu mieszkańców uznaje, że ryba jest warta czterech monet.",
+          "Exactly six villagers say yes to that price.",
+          "Genau sechs Dorfbewohner sagen Ja zu diesem Preis.",
+          "Dokładnie sześciu mieszkańców się na to zgadza.",
         ),
         T(
-          "Every fish is sold, no food is wasted, and everyone is satisfied.",
-          "Jeder Fisch wird verkauft, kein Essen wird verschwendet und alle sind zufrieden.",
-          "Każda ryba zostaje sprzedana, jedzenie się nie marnuje, a wszyscy są zadowoleni.",
+          "All six fish are sold and nothing is wasted.",
+          "Alle sechs Fische sind verkauft und nichts wird verschwendet.",
+          "Wszystkie sześć ryb sprzedane i nic się nie marnuje.",
         ),
         T(
-          "This balance point is called the *market price*.",
-          "Diesen Ausgleichspunkt nennt man den *Marktpreis*.",
-          "Ten punkt równowagi nazywamy *ceną rynkową*.",
+          "This price, where every fish finds a buyer, is the *market price*.",
+          "Dieser Preis, bei dem jeder Fisch einen Käufer findet, ist der *Marktpreis*.",
+          "Ta cena, przy której każda ryba ma kupca, to *cena rynkowa*.",
         ),
       ],
-      EquilibriumDiagram,
+      BalanceDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Markets use prices like signals to balance supply and demand.",
-          "Märkte nutzen Preise wie Signale, um Angebot und Nachfrage auszugleichen.",
-          "Rynki wykorzystują ceny niczym sygnały do równoważenia podaży i popytu.",
+          "Prices are like signals for sellers and buyers.",
+          "Preise sind wie Signale für Verkäufer und Käufer.",
+          "Ceny są jak sygnały dla sprzedawców i kupujących.",
         ),
         T(
-          "When more people want something, the price nudges sellers to bring more.",
-          "Wenn mehr Menschen etwas wollen, ermutigt der Preis Verkäufer, mehr zu bringen.",
-          "Gdy więcej ludzi czegoś pragnie, rosnąca cena zachęca sprzedawców do dostarczenia większej ilości.",
+          "If many people want fish, the price goes up and Finn catches more.",
+          "Wollen viele Fisch, steigt der Preis und Finn fängt mehr.",
+          "Gdy wielu ludzi chce ryb, cena rośnie i Finn łowi więcej.",
         ),
         T(
-          "When goods are plentiful, prices fall so buyers can enjoy them.",
-          "Wenn Waren reichlich vorhanden sind, sinken die Preise, damit Käufer zugreifen können.",
-          "Gdy towaru jest pod dostatkiem, ceny spadają, by kupujący mogli z nich skorzystać.",
-        ),
-        T(
-          "Prices help guide resources to where people need them most.",
-          "Preise lenken Ressourcen dorthin, wo Menschen sie am meisten brauchen.",
-          "Ceny pomagają kierować zasoby tam, gdzie ludzie najbardziej ich potrzebują.",
+          "If there are lots of fish, the price falls and more people buy.",
+          "Gibt es viele Fische, sinkt der Preis und mehr Leute kaufen.",
+          "Gdy ryb jest dużo, cena spada i więcej ludzi kupuje.",
         ),
       ],
-      MarketHarmonyDiagram,
+      SignalDiagram,
     ),
   ],
   toyIntro: T(
-    "Set the price slider to find the point where all fish are sold without shortage or waste.",
-    "Bewege den Preisschieber, um den Punkt zu finden, an dem alle Fische ohne Mangel oder Verschwendung verkauft werden.",
-    "Ustaw suwak ceny, aby znaleźć punkt równowagi, w którym wszystkie ryby zostaną sprzedane bez braków i strat.",
+    "Move the price slider. Find the price where every fish is sold.",
+    "Bewege den Preisregler. Finde den Preis, bei dem jeder Fisch verkauft wird.",
+    "Przesuń suwak ceny. Znajdź cenę, przy której każda ryba się sprzedaje.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What happens when a seller sets the price much too high?",
-        "Was passiert, wenn ein Verkäufer den Preis viel zu hoch ansetzt?",
-        "Co się dzieje, gdy sprzedawca ustali zbyt wysoką cenę?",
+        "Finn asks eight coins for each fish. What happens to most fish?",
+        "Finn verlangt acht Münzen für jeden Fisch. Was passiert mit den meisten Fischen?",
+        "Finn chce osiem monet za rybę. Co dzieje się z większością ryb?",
       ),
       options: [
         {
           text: T(
-            "Goods sit unsold because few buyers can afford them",
-            "Waren bleiben unverkauft liegen, weil sich nur wenige Käufer das leisten können",
-            "Towary leżą niesprzedane, ponieważ niewielu kupców może sobie na nie pozwolić",
+            "They are all gone in a flash",
+            "Sie sind sofort alle weg",
+            "Wszystkie znikają w mgnieniu oka",
+          ),
+        },
+        {
+          text: T(
+            "Most stay unsold and begin to spoil",
+            "Die meisten bleiben liegen und verderben",
+            "Większość leży niesprzedana i się psuje",
           ),
           correct: true,
         },
         {
           text: T(
-            "More buyers rush in immediately to buy everything",
-            "Mehr Käufer stürmen sofort herbei, um alles zu kaufen",
-            "Więcej kupców natychmiast przybiega, aby wykupić wszystko",
-          ),
-        },
-        {
-          text: T(
-            "The items magically double in quantity",
-            "Die Artikel verdoppeln sich wie von Zauberhand",
-            "Ilość towaru magicznie się podwaja",
+            "Finn catches even more fish",
+            "Finn fängt noch mehr Fische",
+            "Finn łowi jeszcze więcej ryb",
           ),
         },
       ],
       hint: T(
-        "Think about what happened to Finn's fish when he charged eight coins.",
-        "Denke daran, was mit Finns Fischen geschah, als er acht Münzen verlangte.",
-        "Przypomnij sobie, co stało się z rybami Finna, gdy zażądał ośmiu monet.",
+        "Remember the sun. Only one captain paid eight coins, so five fish were left.",
+        "Denk an die Sonne. Nur ein Kapitän zahlte acht Münzen, also blieben fünf Fische übrig.",
+        "Pomyśl o słońcu. Tylko jeden kapitan zapłacił osiem monet, więc pięć ryb zostało.",
       ),
     },
     {
       kind: "choice",
-      prompt: T(
-        "What is the market clearing price?",
-        "Was ist der markträumende Preis?",
-        "Czym jest cena równowagi rynkowej?",
-      ),
+      prompt: T("What is the market price?", "Was ist der Marktpreis?", "Czym jest cena rynkowa?"),
       options: [
         {
           text: T(
-            "The price where the amount supplied equals the amount demanded",
-            "Der Preis, bei dem die angebotene Menge der nachgefragten Menge entspricht",
-            "Cena, przy której wielkość podaży zrównuje się z wielkością popytu",
+            "The highest price Finn can think of",
+            "Der höchste Preis, den sich Finn ausdenkt",
+            "Najwyższa cena, jaką Finn potrafi wymyślić",
+          ),
+        },
+        {
+          text: T(
+            "A price the mayor fixes for ever",
+            "Ein Preis, den der Bürgermeister für immer festlegt",
+            "Cena, którą burmistrz ustala raz na zawsze",
+          ),
+        },
+        {
+          text: T(
+            "The price where every fish finds a buyer",
+            "Der Preis, bei dem jeder Fisch einen Käufer findet",
+            "Cena, przy której każda ryba ma kupca",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "A price set by law that can never change",
-            "Ein gesetzlich festgelegter Preis, der sich nie ändern darf",
-            "Cena ustalona ustawowo, która nigdy nie może się zmienić",
-          ),
-        },
-        {
-          text: T(
-            "The highest price a seller can possibly imagine",
-            "Der höchste Preis, den sich ein Verkäufer überhaupt vorstellen kann",
-            "Najwyższa cena, jaką sprzedawca jest w stanie sobie wyobrazić",
-          ),
-        },
       ],
       hint: T(
-        "It balances buyers and sellers so no goods are wasted and no one is left out.",
-        "Er gleicht Käufer und Verkäufer aus, sodass keine Waren vergeudet werden.",
-        "Równoważy kupujących i sprzedających tak, by nic się nie zmarnowało.",
+        "Think of Finn's four coins. Six buyers, six fish, nothing left over.",
+        "Denk an Finns vier Münzen. Sechs Käufer, sechs Fische, nichts bleibt übrig.",
+        "Pomyśl o czterech monetach Finna. Sześciu kupców, sześć ryb, nic nie zostaje.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Finn has 4 fresh fish. Set the price slider to 3 coins so all 4 fish find buyers.",
-        "Finn hat 4 frische Fische. Stelle den Preisschieber auf 3 Münzen, damit alle 4 Fische im Gleichgewicht verkauft werden.",
-        "Finn ma 4 świeże ryby. Ustaw suwak na 3 monety, aby wszystkie 4 ryby znalazły nabywców w równowadze rynkowej.",
+        "Finn has four fish today. Move the price until four villagers want to buy.",
+        "Finn hat heute vier Fische. Stelle den Preis so ein, dass vier Dorfbewohner kaufen wollen.",
+        "Finn ma dziś cztery ryby. Ustaw cenę tak, żeby czterech mieszkańców chciało kupić.",
       ),
       Widget,
       hint: T(
-        "Slide the price to 3 coins and tap check.",
-        "Schiebe den Preis auf 3 Münzen und tippe auf prüfen.",
-        "Przesuń suwak ceny na 3 monety i naciśnij Sprawdź.",
+        "Watch the villagers. Too many means the price is too low. Too few means too high.",
+        "Schau auf die Dorfbewohner. Zu viele heißt: Der Preis ist zu niedrig. Zu wenige: zu hoch.",
+        "Patrz na mieszkańców. Za wielu to za niska cena. Za mało to za wysoka.",
       ),
     },
   ],

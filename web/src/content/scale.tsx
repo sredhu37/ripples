@@ -3,10 +3,11 @@ import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
   BothThriveDiagram,
   GrandHarborFactoryDiagram,
+  LeatherDiagram,
   MayaBulkOrderDiagram,
   MossCustomOrderDiagram,
   SamWorkshopDiagram,
-  ScaleDiscountDiagram,
+  ScaleTermDiagram,
 } from "./scale.diagrams";
 import { ScaleToy } from "./scale.toy";
 import "./scale.css";
@@ -23,23 +24,28 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "scale",
+  takeaway: T(
+    "Making many boots makes each one cheaper. Sam makes special boots, so the town needs both.",
+    "Viele Stiefel zu machen macht jeden einzelnen günstiger. Sam macht besondere Stiefel, deshalb braucht der Ort beide.",
+    "Gdy robi się dużo butów, każda para jest tańsza. Sam robi wyjątkowe buty, więc miasteczko potrzebuje obu.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Sam is a skilled cobbler who crafts boots by hand in Ripple Town.",
-          "Sam ist ein geschickter Schuster, der in Ripple Town Stiefel von Hand fertigt.",
-          "Sam jest zręcznym szewcem, który w Ripple Town własnoręcznie wytwarza buty.",
+          "Sam is a shoemaker. Sam makes boots by hand.",
+          "Sam ist Schuster. Sam macht Stiefel von Hand.",
+          "Sam jest szewcem. Sam szyje buty ręcznie.",
         ),
         T(
-          "Every stitch is placed with care, measuring each villager's foot individually.",
-          "Jeder Stich sitzt perfekt, jeder Fuß wird einzeln vermessen.",
-          "Każdy szew kładzie z ogromną starannością, mierząc stopę każdego mieszkańca.",
+          "Sam measures every foot. One pair takes a whole week.",
+          "Sam misst jeden Fuß aus. Ein Paar dauert eine ganze Woche.",
+          "Sam mierzy każdą stopę. Jedna para zajmuje cały tydzień.",
         ),
         T(
-          "Sam can craft 1 beautiful pair of boots each week.",
-          "Sam schafft jede Woche 1 wunderschönes Paar Stiefel.",
-          "Sam potrafi uszyć 1 piękną parę butów tygodniowo.",
+          "So Sam makes 1 pair of boots each week.",
+          "So macht Sam 1 Paar Stiefel pro Woche.",
+          "Sam robi więc 1 parę butów na tydzień.",
         ),
       ],
       SamWorkshopDiagram,
@@ -47,19 +53,19 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Across the bay at Grand Harbor, a shoe factory opens.",
-          "Drüben im Großen Hafen eröffnet eine moderne Schuhfabrik.",
-          "Po drugiej stronie zatoki, w Grand Harbor, otwiera się fabryka obuwia.",
+          "Across the bay, a boot factory opens.",
+          "Auf der anderen Seite der Bucht eröffnet eine Stiefelfabrik.",
+          "Po drugiej stronie zatoki otwiera się fabryka butów.",
         ),
         T(
-          "Powered by water wheels and mechanical presses, workers cut 100 leather soles a day.",
-          "Angetrieben von Wasserrädern stanzen die Maschinen täglich 100 Ledersohlen.",
-          "Napędzane kołami wodnymi i mechanicznymi prasami maszyny wycinają 100 podeszew dziennie.",
+          "Its machines make 100 boots every day.",
+          "Die Maschinen dort machen jeden Tag 100 Stiefel.",
+          "Jej maszyny robią 100 butów każdego dnia.",
         ),
         T(
-          "Every boot made by the factory looks completely identical.",
-          "Jeder Stiefel aus der Fabrik sieht vollkommen gleich aus.",
-          "Każdy but wyprodukowany w fabryce wygląda zupełnie identycznie.",
+          "Every boot looks exactly the same.",
+          "Jeder Stiefel sieht genau gleich aus.",
+          "Każdy but wygląda tak samo.",
         ),
       ],
       GrandHarborFactoryDiagram,
@@ -67,39 +73,69 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "When Sam buys leather, he purchases 1 sheet at a time for 2 coins.",
-          "Wenn Sam Leder kauft, nimmt er 1 Stück auf einmal für 2 Münzen.",
-          "Gdy Sam kupuje skórę, bierze po 1 płacie na raz za 2 monety.",
+          "Boots need leather. A tanner makes leather and sells it.",
+          "Stiefel brauchen Leder. Ein Gerber macht Leder und verkauft es.",
+          "Do butów potrzeba skóry. Garbarz wyrabia skórę i ją sprzedaje.",
         ),
         T(
-          "The factory orders an entire boatload of 100 sheets directly from the tanners.",
-          "Die Fabrik bestellt eine ganze Schiffsladung von 100 Stück direkt bei der Gerberei.",
-          "Fabryka zamawia całą ładownię 100 płatów bezpośrednio z garbarni.",
+          "Sam buys 1 sheet at a time. Each sheet costs 2 coins.",
+          "Sam kauft 1 Stück auf einmal. Jedes Stück kostet 2 Münzen.",
+          "Sam kupuje po 1 płacie naraz. Każdy płat kosztuje 2 monety.",
         ),
         T(
-          "Because they buy in bulk, the tanners sell each sheet for only 1 coin!",
-          "Weil sie Großmengen abnimmt, kostet das Leder nur 1 Münze pro Stück!",
-          "Dzięki zakupom hurtowym garbarnia sprzedaje każdy płat za jedyną 1 monetę!",
+          "The factory buys 100 sheets in one big order.",
+          "Die Fabrik kauft 100 Stücke in einer großen Bestellung.",
+          "Fabryka kupuje 100 płatów w jednym dużym zamówieniu.",
+        ),
+        T(
+          "For a big order, the tanner charges only 1 coin each.",
+          "Für eine große Bestellung verlangt der Gerber nur 1 Münze pro Stück.",
+          "Za duże zamówienie garbarz bierze tylko 1 monetę za płat.",
         ),
       ],
-      ScaleDiscountDiagram,
+      LeatherDiagram,
     ),
     animatedBeat(
       [
         T(
-          "This cost-saving advantage of producing large volumes is called *economies of scale*.",
-          "Diesen Kostenvorteil bei großen Stückzahlen nennt man *Skaleneffekt* oder Größenvorteil.",
-          "Tę przewagę kosztową przy produkcji na dużą skalę nazywamy *korzyściami skali*.",
+          "Big orders make each sheet cheaper.",
+          "Große Bestellungen machen jedes Stück günstiger.",
+          "Duże zamówienia sprawiają, że każdy płat jest tańszy.",
         ),
         T(
-          "Maya needs 40 pairs of sturdy work boots for her orchard pickers.",
-          "Maya braucht 40 Paar feste Arbeitsstiefel für ihre Erntehelfer.",
-          "Maya potrzebuje 40 par solidnych butów roboczych dla swoich sadowników.",
+          "Making many boots makes each boot cheaper too.",
+          "Viele Stiefel zu machen macht auch jeden Stiefel günstiger.",
+          "Gdy robi się dużo butów, każdy but wychodzi taniej.",
         ),
         T(
-          "She buys standard factory boots for just 3 coins each, saving her orchard a fortune.",
-          "Sie kauft Fabrikstiefel für je nur 3 Münzen und spart ihrer Plantage ein Vermögen.",
-          "Kupuje standardowe buty fabryczne po 3 monety za parę, oszczędzając sadom fortunę.",
+          "This has a name. It is called *economies of scale*.",
+          "Dafür gibt es ein Wort. Es heißt *Skaleneffekt*.",
+          "Ma to swoją nazwę. To *korzyści skali*.",
+        ),
+      ],
+      ScaleTermDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Maya needs 40 pairs of boots for her orchard workers.",
+          "Maya braucht 40 Paar Stiefel für ihre Helfer im Obstgarten.",
+          "Maya potrzebuje 40 par butów dla pracowników w sadzie.",
+        ),
+        T(
+          "Sam makes 1 pair a week. That would take 40 weeks!",
+          "Sam macht 1 Paar pro Woche. Das würde 40 Wochen dauern!",
+          "Sam robi 1 parę na tydzień. To zajęłoby 40 tygodni!",
+        ),
+        T(
+          "The factory makes 100 boots a day. Maya's boots are ready fast.",
+          "Die Fabrik macht 100 Stiefel am Tag. Mayas Stiefel sind schnell fertig.",
+          "Fabryka robi 100 butów dziennie. Buty Mai są szybko gotowe.",
+        ),
+        T(
+          "A plain pair costs only 3 coins. Maya saves coins too.",
+          "Ein einfaches Paar kostet nur 3 Münzen. Maya spart auch Münzen.",
+          "Zwykła para kosztuje tylko 3 monety. Maya oszczędza też monety.",
         ),
       ],
       MayaBulkOrderDiagram,
@@ -107,19 +143,24 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Does this mean Sam's workshop has to close down?",
-          "Bedeutet das, dass Sams Werkstatt schließen muss?",
-          "Czy to oznacza, że warsztat Sama musi zostać zamknięty?",
+          "Mayor Moss wants special boots with a carved buckle.",
+          "Bürgermeister Moss möchte besondere Stiefel mit einer verzierten Schnalle.",
+          "Burmistrz Moss chce wyjątkowych butów z rzeźbioną klamrą.",
         ),
         T(
-          "Not at all! Mayor Moss wants boots with soft calf lining and custom carved buckles.",
-          "Ganz und gar nicht! Bürgermeister Moss will weiches Futter und gravierte Schnallen.",
-          "Wcale nie! Burmistrz Moss pragnie butów z miękkiej cielęcej skóry z grawerowanymi klamrami.",
+          "The factory only makes the same plain boot again and again.",
+          "Die Fabrik macht immer nur denselben einfachen Stiefel.",
+          "Fabryka robi w kółko ten sam zwykły but.",
         ),
         T(
-          "The factory cannot make one-of-a-kind boots, but Sam crafts them with pride for 12 coins.",
-          "Die Fabrik kann keine Unikate bauen, aber Sam fertigt sie mit Stolz für 12 Münzen.",
-          "Fabryka nie potrafi robić unikatów. Sam z dumą tworzy je na zamówienie za 12 monet.",
+          "Sam can make one-of-a-kind boots, made just for Moss.",
+          "Sam kann Unikate machen, nur für Moss gemacht.",
+          "Sam potrafi zrobić unikaty, tylko dla Mossa.",
+        ),
+        T(
+          "They cost 12 coins, and Moss is happy to pay.",
+          "Sie kosten 12 Münzen, und Moss zahlt gern.",
+          "Kosztują 12 monet, a Moss chętnie płaci.",
         ),
       ],
       MossCustomOrderDiagram,
@@ -127,117 +168,122 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Both businesses serve important needs in the economy.",
-          "Beide Unternehmen erfüllen wichtige Aufgaben in der Wirtschaft.",
-          "Oba rodzaje działalności pełnią ważne role w gospodarce.",
+          "Does the factory close Sam's workshop? No!",
+          "Muss Sams Werkstatt wegen der Fabrik schließen? Nein!",
+          "Czy fabryka zamknie warsztat Sama? Nie!",
         ),
         T(
-          "Factories provide affordable essentials in bulk using scale.",
-          "Fabriken liefern durch Größenvorteile günstige Grundausstattung in großen Mengen.",
-          "Fabryki dostarczają podstawowe produkty w dużych ilościach tanio dzięki skali.",
+          "The factory makes many plain boots at a low price.",
+          "Die Fabrik macht viele einfache Stiefel zu einem niedrigen Preis.",
+          "Fabryka robi dużo zwykłych butów w niskiej cenie.",
         ),
         T(
-          "Artisans provide personalized care, custom repairs, and unique creations.",
-          "Handwerker bieten persönliche Betreuung, Reparaturen und einzigartige Maßarbeit.",
-          "Rzemieślnicy oferują indywidualne podejście, naprawy i unikatowe wyroby na wymiar.",
+          "Sam makes boots that fit one person, and mends old ones.",
+          "Sam macht Stiefel, die einem Menschen passen, und flickt alte.",
+          "Sam robi buty dopasowane do jednej osoby i naprawia stare.",
+        ),
+        T(
+          "Big and small businesses both help the town.",
+          "Große und kleine Betriebe helfen beide dem Ort.",
+          "Duże i małe firmy pomagają miasteczku.",
         ),
       ],
       BothThriveDiagram,
     ),
   ],
   toyIntro: T(
-    "Explore how bulk buying lowers unit costs, and route orders to the factory or artisan workshop!",
-    "Erkunde, wie Mengeneinkauf Stückkosten senkt, und leite Aufträge an Fabrik oder Handwerker!",
-    "Odkryj, jak zakupy hurtowe obniżają koszt jednostkowy i kieruj zamówienia do fabryki lub rzemieślnika!",
+    "Make the leather order bigger and watch the price of each sheet. Then try both boot orders.",
+    "Mach die Lederbestellung größer und schau, was ein Stück kostet. Probiere dann beide Stiefelaufträge aus.",
+    "Powiększ zamówienie na skórę i patrz, ile kosztuje jeden płat. Potem sprawdź oba zamówienia na buty.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What are economies of scale?",
-        "Was versteht man unter einem Skaleneffekt?",
-        "Czym są korzyści skali (ekonomia skali)?",
+        "Why does the tanner charge the factory only 1 coin a sheet?",
+        "Warum verlangt der Gerber von der Fabrik nur 1 Münze pro Stück?",
+        "Dlaczego garbarz bierze od fabryki tylko 1 monetę za płat?",
       ),
       options: [
         {
           text: T(
-            "Cost savings per unit achieved when producing goods in large quantities",
-            "Kosteneinsparungen pro Stück durch Produktion in großen Mengen",
-            "Oszczędnościami kosztu jednostkowego osiąganymi dzięki masowej produkcji",
+            "The leather is not as good.",
+            "Das Leder ist nicht so gut.",
+            "Ta skóra jest gorsza.",
+          ),
+        },
+        {
+          text: T(
+            "It is a big order, so each sheet costs less.",
+            "Es ist eine große Bestellung, deshalb kostet jedes Stück weniger.",
+            "To duże zamówienie, więc każdy płat kosztuje mniej.",
           ),
           correct: true,
         },
         {
           text: T(
-            "Weighing boots on a brass scale",
-            "Das Wiegen von Stiefeln auf einer Messingwaage",
-            "Ważeniem butów na mosiężnej wadze",
-          ),
-        },
-        {
-          text: T(
-            "Closing a business every winter",
-            "Einen Betrieb jeden Winter zu schließen",
-            "Zamykaniem firmy na każdy okres zimowy",
+            "The factory is close to the tanner.",
+            "Die Fabrik liegt nah beim Gerber.",
+            "Fabryka jest blisko garbarza.",
           ),
         },
       ],
       hint: T(
-        "Buying materials in bulk and spreading machine costs lowers the cost of each item made.",
-        "Großeinkauf von Rohstoffen und Auslastung von Maschinen senken die Kosten je Stück.",
-        "Kupowanie surowców hurtowo i wykorzystanie maszyn obniża koszt wytworzenia każdej sztuki.",
+        "The tanner sells a lot at once, so each sheet can cost less. That is economies of scale.",
+        "Der Gerber verkauft viel auf einmal, deshalb kann jedes Stück weniger kosten. Das ist der Skaleneffekt.",
+        "Garbarz sprzedaje dużo naraz, więc każdy płat może kosztować mniej. To korzyści skali.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "Why do small artisan workshops thrive even when big factories exist?",
-        "Warum können kleine Handwerksbetriebe neben großen Fabriken erfolgreich sein?",
-        "Dlaczego małe warsztaty rzemieślnicze dobrze prosperują obok wielkich fabryk?",
+        "Why can Sam's workshop still do well next to the factory?",
+        "Warum kann Sams Werkstatt neben der Fabrik trotzdem gut laufen?",
+        "Dlaczego warsztat Sama dobrze sobie radzi obok fabryki?",
       ),
       options: [
         {
           text: T(
-            "They offer custom personalization, repairs, and high-touch individual craft",
-            "Sie bieten individuelle Maßarbeit, Reparaturen und persönliche Betreuung",
-            "Oferują produkty na miarę, naprawy oraz kunsztowne, indywidualne wykonanie",
+            "The factory is not allowed to sell boots.",
+            "Die Fabrik darf keine Stiefel verkaufen.",
+            "Fabryka nie może sprzedawać butów.",
+          ),
+        },
+        {
+          text: T(
+            "Sam gets his leather for free.",
+            "Sam bekommt sein Leder geschenkt.",
+            "Sam dostaje skórę za darmo.",
+          ),
+        },
+        {
+          text: T(
+            "Sam makes special boots that fit one person.",
+            "Sam macht besondere Stiefel, die einem Menschen passen.",
+            "Sam robi wyjątkowe buty dopasowane do jednej osoby.",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "Factories are forbidden from selling shoes",
-            "Fabriken dürfen per Gesetz keine Schuhe verkaufen",
-            "Fabrykom ustawowo zabroniono sprzedaży butów",
-          ),
-        },
-        {
-          text: T(
-            "Artisans never have to buy leather",
-            "Handwerker müssen niemals Leder einkaufen",
-            "Rzemieślnicy nigdy nie muszą kupować skóry",
-          ),
-        },
       ],
       hint: T(
-        "Customers happily pay more for unique items tailored precisely to their needs.",
-        "Kundschaft zahlt gern mehr für individuelle Stücke, die exakt zu ihren Wünschen passen.",
-        "Klienci chętnie płacą więcej za unikatowe wyroby idealnie dopasowane do ich potrzeb.",
+        "The factory makes the same plain boot every time. Some people want a pair made just for them.",
+        "Die Fabrik macht immer denselben einfachen Stiefel. Manche wollen ein Paar nur für sich.",
+        "Fabryka robi zawsze ten sam zwykły but. Niektórzy chcą pary zrobionej tylko dla nich.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Maya needs 40 identical, sturdy boots for orchard pickers at the lowest cost. Where should this order go?",
-        "Maya braucht 40 gleiche, feste Stiefel für Plantagenhelfer zum günstigsten Preis. Wohin gehört der Auftrag?",
-        "Maya potrzebuje 40 identycznych, trwałych butów dla sadowników w najniższej cenie. Gdzie skierować to zamówienie?",
+        "Mayor Moss wants one special pair with a carved buckle. Who should make it?",
+        "Bürgermeister Moss möchte ein besonderes Paar mit verzierter Schnalle. Wer soll es machen?",
+        "Burmistrz Moss chce jednej wyjątkowej pary z rzeźbioną klamrą. Kto ma ją zrobić?",
       ),
       Widget,
       hint: T(
-        "Select the Grand Harbor Factory for identical bulk boots and press Check.",
-        "Wähle die Schuhfabrik im Großen Hafen für gleiche Großserien und drücke Prüfen.",
-        "Wybierz Fabrykę w Grand Harbor dla identycznych butów hurtowych i naciśnij Sprawdź.",
+        "The factory only makes plain boots, all the same. A one-of-a-kind pair is Sam's work.",
+        "Die Fabrik macht nur einfache Stiefel, alle gleich. Ein Unikat ist Sams Arbeit.",
+        "Fabryka robi tylko zwykłe buty, wszystkie takie same. Unikat to praca Sama.",
       ),
     },
   ],

@@ -7,23 +7,31 @@
 
 .competition-controls {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 12px;
+  align-items: stretch;
 }
 
-.competition-shop-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  background: #f8fafc;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
+.competition-controls > .choice-btn {
+  flex: 1 1 200px;
 }
 
-.competition-widget-controls {
+.competition-prices {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 10px;
+  flex: 2 1 300px;
+  gap: 8px;
+}
+
+.competition-prices .choice-btn {
+  flex: 1;
+}
+
+.competition-prompt {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-tag);
+  background: var(--color-sun-tint);
+  border: 2px solid var(--color-sun-shadow);
+  color: var(--color-ink);
+  font-weight: 700;
 }

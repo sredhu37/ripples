@@ -1,367 +1,267 @@
+import { CastPerson, Counter, Villager } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import { Obj } from "./money.kit";
+import fishGoneUrl from "../kit/objects/fish-gone.svg?url";
+import "./supplydemand.css";
 
-export function HarborCatchDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl" ? "Złów w porcie" : lang === "de" ? "Fang am Hafen" : "Harbor Catch";
-  const crateText =
-    lang === "pl" ? "6 świeżych ryb" : lang === "de" ? "6 Frische Fische" : "6 Fresh Fish";
+export const txt = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  lang === "en" ? en : lang === "de" ? de : pl;
 
+const stroke = { stroke: "var(--color-ink)", strokeWidth: 2.5, strokeLinejoin: "round" } as const;
+
+/** One hungry villager, drawn for this lesson only. `served` is false when no fish is left for them. */
+export function Buyer({ x, y, served = true }: { x: number; y: number; served?: boolean }) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <defs>
-        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#0284c7" />
-        </linearGradient>
-      </defs>
-      <rect x="0" y="140" width="400" height="100" fill="url(#waterGrad)" />
-      <rect x="20" y="100" width="140" height="50" rx="4" fill="#78350f" />
-      <polygon points="90,40 40,100 140,100" fill="#f8fafc" />
-      <line x1="90" y1="30" x2="90" y2="100" stroke="#451a03" strokeWidth="4" />
-      {/* Pier */}
-      <rect x="180" y="110" width="200" height="20" fill="#92400e" rx="2" />
-      <rect x="210" y="130" width="16" height="50" fill="#78350f" />
-      <rect x="330" y="130" width="16" height="50" fill="#78350f" />
-      {/* Finn and catch */}
-      <circle cx="230" cy="85" r="14" fill="#fbbf24" />
-      <path d="M216 110 Q230 95 244 110" fill="#0284c7" />
-      {/* Crates with fish */}
-      <rect x="270" y="90" width="76" height="20" fill="#b45309" rx="2" />
-      <text x="308" y="105" textAnchor="middle" fontSize="11" fill="#fef3c7" fontWeight="bold">
-        {crateText}
+    <g transform={`translate(${x} ${y})`} opacity={served ? 1 : 0.4}>
+      <path d="M2 38 Q2 22 15 22 Q28 22 28 38 Z" fill="var(--color-teal)" {...stroke} />
+      <circle cx="15" cy="11" r="9" fill="var(--color-sun)" {...stroke} />
+    </g>
+  );
+}
+
+/** A crowd of buyers in rows of five. The first `served` of them get a fish. */
+export function Crowd({
+  x,
+  y,
+  count,
+  served,
+  pop = false,
+}: {
+  x: number;
+  y: number;
+  count: number;
+  served: number;
+  pop?: boolean;
+}) {
+  return (
+    <>
+      {Array.from({ length: count }, (_, i) => {
+        const buyer = (
+          <Buyer key={i} x={x + (i % 5) * 40} y={y + Math.floor(i / 5) * 48} served={i < served} />
+        );
+        return pop ? <Pop key={i}>{buyer}</Pop> : buyer;
+      })}
+    </>
+  );
+}
+
+/** Fish on the counter. A sold fish leaves a dotted outline, an unsold one stays (dim when it spoils). */
+export function FishRow({
+  supply,
+  sold,
+  spoil = false,
+}: {
+  supply: number;
+  sold: number;
+  spoil?: boolean;
+}) {
+  return (
+    <>
+      {Array.from({ length: supply }, (_, i) => {
+        const fx = 10 + (i % 3) * 58;
+        const fy = 150 + Math.floor(i / 3) * 32;
+        return i < sold ? (
+          <image
+            key={i}
+            x={fx}
+            y={fy}
+            width={52}
+            height={27.4}
+            href={fishGoneUrl}
+            aria-hidden="true"
+          />
+        ) : (
+          <g key={i} opacity={spoil ? 0.45 : 1}>
+            <Obj name="fish" x={fx} y={fy} w={52} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** The price tag with a coin and the number of coins. */
+export function PriceTag({ x, y, price }: { x: number; y: number; price: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <rect
+        width="76"
+        height="92"
+        rx="16"
+        fill="var(--canvas)"
+        stroke="var(--color-choice-border)"
+        strokeWidth="3"
+      />
+      <Obj name="coin" x={19} y={8} w={38} />
+      <text className="sd-price-num" x="38" y="76" textAnchor="middle">
+        {price}
       </text>
-      {step >= 2 && (
-        <g>
-          <circle cx="100" cy="180" r="8" fill="#38bdf8" opacity="0.6" />
-          <circle cx="120" cy="170" r="12" fill="#38bdf8" opacity="0.4" />
-        </g>
+    </Pop>
+  );
+}
+
+function Stall({ supply, sold, spoil }: { supply: number; sold: number; spoil?: boolean }) {
+  return <Counter x={130} goods={<FishRow supply={supply} sold={sold} spoil={spoil} />} />;
+}
+
+export function SupplyDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Finn has six fresh fish.",
+        "Finn hat sechs frische Fische.",
+        "Finn ma sześć świeżych ryb.",
       )}
-    </svg>
+    >
+      {step >= 1 && <Villager who="Finn" x={6} mood="happy" />}
+      {step >= 2 && <Stall supply={6} sold={0} />}
+      {step >= 3 && (
+        <TermChip x={150} y={30} w={150}>
+          {txt(lang, "supply", "Angebot", "podaż")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function DemandDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Six hungry villagers would pay four coins.",
+        "Sechs hungrige Dorfbewohner würden vier Münzen zahlen.",
+        "Sześciu głodnych mieszkańców zapłaci cztery monety.",
+      )}
+    >
+      <CastPerson who="Finn" x={6} y={95} size={130} />
+      <Stall supply={6} sold={0} />
+      {step >= 1 && <Crowd x={430} y={75} count={6} served={6} pop />}
+      {step >= 2 && <PriceTag x={336} y={60} price={4} />}
+      {step >= 3 && (
+        <TermChip x={440} y={10} w={160}>
+          {txt(lang, "demand", "Nachfrage", "popyt")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
 export function HighPriceDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Nadwyżka przy wysokiej cenie"
-      : lang === "de"
-        ? "Hoher Preis Überschuss"
-        : "High Price Surplus";
-  const priceTag =
-    lang === "pl"
-      ? "Cena: 8 monet"
-      : lang === "de"
-        ? "Preisschild: 8 Münzen"
-        : "Price Tag: 8 Coins";
-  const fishLeft =
-    lang === "pl" ? "Zostało 5 ryb" : lang === "de" ? "5 Fische übrig" : "5 Fish Left";
-  const spoiling =
-    lang === "pl"
-      ? "Psują się na słońcu"
-      : lang === "de"
-        ? "Verderben in der Sonne"
-        : "Spoiling in Sun";
-  const buyersCount =
-    lang === "pl" ? "Tylko 1 kupiec" : lang === "de" ? "Nur 1 Käufer" : "Only 1 Buyer";
-  const tooExpensive =
-    lang === "pl" ? "O wiele za drogo!" : lang === "de" ? "Viel zu teuer!" : "Too Expensive!";
-  const surplusMsg =
-    lang === "pl"
-      ? "Nadwyżka (niesprzedane marnotrawstwo)"
-      : lang === "de"
-        ? "Überschuss (Waren verschwendet)"
-        : "Surplus (Unsold Waste)";
-
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#e2e8f0"
-        strokeWidth="2"
-      />
-      <text x="200" y="75" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#0f172a">
-        {priceTag}
-      </text>
-      {/* Crates */}
-      <rect
-        x="70"
-        y="100"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#fef3c7"
-        stroke="#f59e0b"
-        strokeWidth="2"
-      />
-      <text x="130" y="130" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#b45309">
-        {fishLeft}
-      </text>
-      <text x="130" y="152" textAnchor="middle" fontSize="11" fill="#78350f">
-        {spoiling}
-      </text>
-      {/* Buyers */}
-      <rect
-        x="210"
-        y="100"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#fee2e2"
-        stroke="#ef4444"
-        strokeWidth="2"
-      />
-      <text x="270" y="130" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#b91c1c">
-        {buyersCount}
-      </text>
-      <text x="270" y="152" textAnchor="middle" fontSize="11" fill="#991b1b">
-        {tooExpensive}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="192" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#dc2626">
-          {surplusMsg}
-        </text>
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "At eight coins only one villager buys.",
+        "Bei acht Münzen kauft nur ein Dorfbewohner.",
+        "Przy ośmiu monetach kupuje tylko jeden mieszkaniec.",
       )}
-    </svg>
+    >
+      <CastPerson who="Finn" x={6} y={95} size={130} mood={step >= 3 ? "sad" : "happy"} />
+      <Stall supply={6} sold={step >= 2 ? 1 : 0} spoil={step >= 3} />
+      {step >= 1 && <PriceTag x={336} y={60} price={8} />}
+      {step >= 2 && <Crowd x={430} y={75} count={1} served={1} pop />}
+      {step >= 4 && (
+        <TermChip x={410} y={190} w={200}>
+          {txt(lang, "Price too high", "Preis zu hoch", "Cena za wysoka")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
 export function LowPriceDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Niedobór przy niskiej cenie"
-      : lang === "de"
-        ? "Niedriger Preis Mangel"
-        : "Low Price Shortage";
-  const priceTag =
-    lang === "pl" ? "Cena: 1 moneta" : lang === "de" ? "Preisschild: 1 Münze" : "Price Tag: 1 Coin";
-  const fishLeft =
-    lang === "pl" ? "0 ryb w skrzyni" : lang === "de" ? "0 Fische übrig" : "0 Fish Left";
-  const soldOut =
-    lang === "pl" ? "Sprzedane w 10 sekund" : lang === "de" ? "In 10 Sek. weg" : "Sold in 10s";
-  const buyersCount =
-    lang === "pl"
-      ? "15 głodnych kupców"
-      : lang === "de"
-        ? "15 Hungrige Käufer"
-        : "15 Hungry Buyers";
-  const shouting =
-    lang === "pl"
-      ? "Krzyczą i są głodni"
-      : lang === "de"
-        ? "Rufen und hungrig"
-        : "Shouting and Empty";
-  const shortageMsg =
-    lang === "pl"
-      ? "Niedobór (puste brzuchy)"
-      : lang === "de"
-        ? "Mangel (Leere Bäuche)"
-        : "Shortage (Empty Stomachs)";
-
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f8fafc"
-        stroke="#e2e8f0"
-        strokeWidth="2"
-      />
-      <text x="200" y="75" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#0f172a">
-        {priceTag}
-      </text>
-      {/* Sold out */}
-      <rect
-        x="70"
-        y="100"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#fee2e2"
-        stroke="#ef4444"
-        strokeWidth="2"
-      />
-      <text x="130" y="130" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#b91c1c">
-        {fishLeft}
-      </text>
-      <text x="130" y="152" textAnchor="middle" fontSize="11" fill="#991b1b">
-        {soldOut}
-      </text>
-      {/* Huge crowd */}
-      <rect
-        x="210"
-        y="100"
-        width="120"
-        height="70"
-        rx="6"
-        fill="#fef3c7"
-        stroke="#f59e0b"
-        strokeWidth="2"
-      />
-      <text x="270" y="130" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#b45309">
-        {buyersCount}
-      </text>
-      <text x="270" y="152" textAnchor="middle" fontSize="11" fill="#78350f">
-        {shouting}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="192" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#dc2626">
-          {shortageMsg}
-        </text>
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "At one coin fifteen villagers want a fish.",
+        "Bei einer Münze wollen fünfzehn Dorfbewohner einen Fisch.",
+        "Przy jednej monecie piętnastu mieszkańców chce rybę.",
       )}
-    </svg>
+    >
+      <CastPerson who="Finn" x={6} y={95} size={130} mood={step >= 3 ? "think" : "happy"} />
+      <Stall supply={6} sold={step >= 3 ? 6 : 0} />
+      {step >= 1 && <PriceTag x={336} y={60} price={1} />}
+      {step >= 2 && <Crowd x={430} y={20} count={15} served={step >= 3 ? 6 : 15} pop />}
+      {step >= 4 && (
+        <TermChip x={380} y={200} w={220}>
+          {txt(lang, "Price too low", "Preis zu niedrig", "Cena za niska")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
-export function EquilibriumDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl"
-      ? "Równowaga rynkowa"
-      : lang === "de"
-        ? "Marktgleichgewicht"
-        : "Market Equilibrium";
-  const fairPrice =
-    lang === "pl"
-      ? "Uczciwa cena: 4 monety"
-      : lang === "de"
-        ? "Fairer Preis: 4 Münzen"
-        : "Fair Price: 4 Coins";
-  const supplyCount = lang === "pl" ? "6 ryb" : lang === "de" ? "6 Fische" : "6 Fish";
-  const supplyWord = lang === "pl" ? "Podaż" : lang === "de" ? "Angebot" : "Supply";
-  const demandCount = lang === "pl" ? "6 kupców" : lang === "de" ? "6 Käufer" : "6 Buyers";
-  const demandWord = lang === "pl" ? "Popyt" : lang === "de" ? "Nachfrage" : "Demand";
-  const clearedMsg =
-    lang === "pl"
-      ? "Zero odpadów, nikt głodny"
-      : lang === "de"
-        ? "Kein Abfall, kein Mangel"
-        : "No Waste, No Hunger";
-
+export function BalanceDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="40"
-        y="40"
-        width="320"
-        height="160"
-        rx="12"
-        fill="#f0fdf4"
-        stroke="#86efac"
-        strokeWidth="2"
-      />
-      <text x="200" y="75" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#166534">
-        {fairPrice}
-      </text>
-      {/* Supply side */}
-      <rect
-        x="70"
-        y="100"
-        width="110"
-        height="65"
-        rx="6"
-        fill="#dcfce7"
-        stroke="#22c55e"
-        strokeWidth="2"
-      />
-      <text x="125" y="128" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#15803d">
-        {supplyCount}
-      </text>
-      <text x="125" y="148" textAnchor="middle" fontSize="11" fill="#166534">
-        {supplyWord}
-      </text>
-      {/* Scale balance */}
-      <circle cx="200" cy="130" r="14" fill="#22c55e" />
-      <text x="200" y="135" textAnchor="middle" fontSize="14" fill="#ffffff" fontWeight="bold">
-        =
-      </text>
-      {/* Demand side */}
-      <rect
-        x="220"
-        y="100"
-        width="110"
-        height="65"
-        rx="6"
-        fill="#dcfce7"
-        stroke="#22c55e"
-        strokeWidth="2"
-      />
-      <text x="275" y="128" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#15803d">
-        {demandCount}
-      </text>
-      <text x="275" y="148" textAnchor="middle" fontSize="11" fill="#166534">
-        {demandWord}
-      </text>
-      {step >= 2 && (
-        <text x="200" y="190" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#15803d">
-          {clearedMsg}
-        </text>
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "At four coins all six fish are sold.",
+        "Bei vier Münzen sind alle sechs Fische verkauft.",
+        "Przy czterech monetach sprzedaje się wszystkie sześć ryb.",
       )}
-    </svg>
+    >
+      <CastPerson who="Finn" x={6} y={95} size={130} mood="happy" />
+      <Stall supply={6} sold={step >= 3 ? 6 : 0} />
+      {step >= 1 && <PriceTag x={336} y={60} price={4} />}
+      {step >= 2 && <Crowd x={430} y={75} count={6} served={6} pop />}
+      {step >= 3 && (
+        <Pop x={356} y={170}>
+          <circle cx="18" cy="18" r="18" fill="var(--color-teal)" {...stroke} />
+          <path
+            d="M9 19 L16 26 L28 11"
+            fill="none"
+            stroke="var(--canvas)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </Pop>
+      )}
+      {step >= 4 && (
+        <TermChip x={410} y={200} w={215}>
+          {txt(lang, "market price", "Marktpreis", "cena rynkowa")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
-export function MarketHarmonyDiagram({ lang, step }: DiagramProps) {
-  const ariaLabel =
-    lang === "pl" ? "Harmonia rynkowa" : lang === "de" ? "Markt-Harmonie" : "Market Harmony";
-  const balanceTitle =
-    lang === "pl"
-      ? "Podaż i popyt: równowaga"
-      : lang === "de"
-        ? "Angebot & Nachfrage im Gleichgewicht"
-        : "Supply & Demand in Balance";
-  const guideSubtitle =
-    lang === "pl"
-      ? "Ceny kierują towary"
-      : lang === "de"
-        ? "Preise lenken Waren"
-        : "Prices guide goods";
-  const selfBalancing =
-    lang === "pl"
-      ? "Samoregulujący się rynek"
-      : lang === "de"
-        ? "Selbstregulierender Markt"
-        : "Self-Balancing Market";
-
+export function SignalDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 240" className="diagram-svg" aria-label={ariaLabel}>
-      <rect
-        x="30"
-        y="30"
-        width="340"
-        height="180"
-        rx="12"
-        fill="#eff6ff"
-        stroke="#93c5fd"
-        strokeWidth="2"
-      />
-      {/* Balance beam SVG */}
-      <g transform="translate(200, 75)">
-        <polygon points="0,0 -8,22 8,22" fill="#2563eb" />
-        <line x1="-36" y1="0" x2="36" y2="0" stroke="#1d4ed8" strokeWidth="3" />
-        <circle cx="-36" cy="0" r="5" fill="#f59e0b" />
-        <circle cx="36" cy="0" r="5" fill="#10b981" />
-      </g>
-      <text x="200" y="125" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#1e3a8a">
-        {balanceTitle}
-      </text>
-      <text x="200" y="150" textAnchor="middle" fontSize="12" fill="#1e40af">
-        {guideSubtitle}
-      </text>
-      {step >= 2 && (
-        <g>
-          <rect x="100" y="168" width="200" height="24" rx="12" fill="#dbeafe" />
-          <text x="200" y="184" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1d4ed8">
-            {selfBalancing}
-          </text>
-        </g>
+    <DiagramCanvas
+      label={txt(
+        lang,
+        "Many buyers push the price up. Many fish push it down.",
+        "Viele Käufer treiben den Preis hoch. Viele Fische drücken ihn.",
+        "Wielu kupujących podnosi cenę. Dużo ryb ją obniża.",
       )}
-    </svg>
+    >
+      {step >= 1 && <PriceTag x={282} y={70} price={4} />}
+      {step >= 2 && (
+        <>
+          <Crowd x={430} y={50} count={10} served={10} pop />
+          <Pop>
+            <Arrow from={[420, 170]} to={[420, 90]} color="var(--color-teal)" />
+          </Pop>
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          {Array.from({ length: 9 }, (_, i) => (
+            <Pop key={i}>
+              <Obj name="fish" x={30 + (i % 3) * 62} y={60 + Math.floor(i / 3) * 40} w={56} />
+            </Pop>
+          ))}
+          <Pop>
+            <Arrow from={[250, 90]} to={[250, 170]} color="var(--color-accent-shadow)" />
+          </Pop>
+        </>
+      )}
+    </DiagramCanvas>
   );
 }

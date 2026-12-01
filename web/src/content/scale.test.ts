@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcLeatherUnitCost, calcTotalMaterialCost } from "./scale.toy";
+import { bestMaker, calcLeatherUnitCost, calcTotalMaterialCost } from "./scale.toy";
 
 describe("scale calculations", () => {
   it("charges 2 coins per sheet for small orders under 20", () => {
@@ -20,5 +20,12 @@ describe("scale calculations", () => {
     expect(cost20.unitCost).toBe(1);
     expect(cost20.totalCost).toBe(20);
     expect(cost20.discountActive).toBe(true);
+  });
+});
+
+describe("scale order routing", () => {
+  it("sends many plain boots to the factory and a special pair to Sam", () => {
+    expect(bestMaker("plain")).toBe("factory");
+    expect(bestMaker("special")).toBe("sam");
   });
 });

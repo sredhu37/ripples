@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { DiagramCanvas, Pop } from "../components/diagram";
-import { ActionPrompt, CheckButton, Stage } from "../lesson/toolkit";
+import { useEffect, useRef, useState } from "react";
+import { Stage, ToyButton, CheckButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { BootsIcon } from "./marketing.diagrams";
+import coinUrl from "../kit/objects/coin.svg";
+import { Boots } from "./marketing.diagrams";
 
 export interface MarketingChannels {
   poster: boolean;
@@ -33,6 +33,9 @@ export function calcMarketing(channels: MarketingChannels) {
   return { cost, alerted, revenue, profit };
 }
 
+const txt = (en: string, de: string, pl: string, lang: Lang) =>
+  lang === "de" ? de : lang === "pl" ? pl : en;
+
 export function MarketingToy({
   lang,
   onDone,
@@ -49,243 +52,121 @@ export function MarketingToy({
     coral: false,
     crier: false,
   });
-
+  const done = useRef(false);
   const stats = calcMarketing(channels);
 
   useEffect(() => {
-    if (!isWidget && stats.alerted >= 8 && stats.profit > 0) {
+    if (!isWidget && !done.current && stats.alerted >= 8 && stats.profit > 0) {
+      done.current = true;
       onDone?.();
     }
   }, [stats.alerted, stats.profit, onDone, isWidget]);
 
-  const togglePoster = () => setChannels((prev) => ({ ...prev, poster: !prev.poster }));
+  const toggle = (key: keyof MarketingChannels) =>
+    setChannels((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  const toggleCoral = () => setChannels((prev) => ({ ...prev, coral: !prev.coral }));
+  const coins = txt("coins", "Münzen", "monet", lang);
 
-  const toggleCrier = () => setChannels((prev) => ({ ...prev, crier: !prev.crier }));
+  const buttons: { key: keyof MarketingChannels; label: string; detail: string }[] = [
+    {
+      key: "poster",
+      label: txt("Harbor sign", "Hafenschild", "Szyld w porcie", lang),
+      detail: txt("costs 2, reaches 4", "kostet 2, erreicht 4", "koszt 2, dociera do 4", lang),
+    },
+    {
+      key: "coral",
+      label: txt("Finn tries boots", "Finn probiert Stiefel", "Finn mierzy buty", lang),
+      detail: txt("costs 3, reaches 4", "kostet 3, erreicht 4", "koszt 3, dociera do 4", lang),
+    },
+    {
+      key: "crier",
+      label: txt("Town crier", "Marktausrufer", "Goniec miejski", lang),
+      detail: txt("costs 4, reaches 4", "kostet 4, erreicht 4", "koszt 4, dociera do 4", lang),
+    },
+  ];
+  const shown = isWidget ? buttons.slice(0, 1) : buttons;
 
-  const stageLabel =
-    lang === "pl"
-      ? "Przekazywanie wiadomości w Ripple Town"
-      : lang === "de"
-        ? "Werbung in Ripple Town"
-        : "Spreading the word in Ripple Town";
-
-  const canvasLabel =
-    lang === "pl"
-      ? "12 mieszkańców w miasteczku"
-      : lang === "de"
-        ? "12 Leute im Ort"
-        : "12 villagers in town";
-
-  const villagersGridTitle =
-    lang === "pl"
-      ? "Mieszkańcy (łącznie 12)"
-      : lang === "de"
-        ? "Dorfbewohner (12 gesamt)"
-        : "Town Villagers (12 Total)";
-
-  const ledgerTitle =
-    lang === "pl" ? "Księga rachunkowa Sama" : lang === "de" ? "Sams Kasse" : "Sam's Ledger";
-
-  const coinsLabel = lang === "pl" ? "monet" : lang === "de" ? "Münzen" : "coins";
-
-  const adCostLabel =
-    lang === "pl" ? "Koszty reklamy:" : lang === "de" ? "Werbekosten:" : "Ad Cost:";
-
-  const salesLabel =
-    lang === "pl" ? "Sprzedaż (buty):" : lang === "de" ? "Umsatz (Stiefel):" : "Sales (Boots):";
-
-  const netProfitLabel = lang === "pl" ? "ZYSK NETTO" : lang === "de" ? "REINGEWINN" : "NET PROFIT";
-
-  const posterBtnText =
-    lang === "pl"
-      ? "Szyld w porcie (Koszt 2, dociera do 4)"
-      : lang === "de"
-        ? "Hafenschild (Kostet 2, erreicht 4)"
-        : "Harbor Poster (Cost 2, Alerts 4)";
-
-  const coralBtnText =
-    lang === "pl"
-      ? "Próba dla Kapitana Corala (Koszt 3, dociera do 4)"
-      : lang === "de"
-        ? "Probe für Kapitän Coral (Kostet 3, erreicht 4)"
-        : "Captain Coral Sample (Cost 3, Alerts 4)";
-
-  const crierBtnText =
-    lang === "pl"
-      ? "Goniec miejski (Koszt 4, dociera do 4)"
-      : lang === "de"
-        ? "Marktausrufer (Kostet 4, erreicht 4)"
-        : "Market Crier (Cost 4, Alerts 4)";
-
-  const promptText =
+  const prompt =
     stats.alerted < 8
-      ? lang === "pl"
-        ? "Włącz narzędzia marketingowe, aby dotrzeć do co najmniej 8 mieszkańców!"
-        : lang === "de"
-          ? "Aktiviere Werbemittel, um mindestens 8 Dorfbewohner zu erreichen!"
-          : "Activate marketing tools to spread the word to at least 8 villagers!"
-      : lang === "pl"
-        ? "Świetnie! Więcej ludzi wie o butach Sama i osiąga on zdrowy zysk!"
-        : lang === "de"
-          ? "Klasse! Mehr Leute wissen von Sams Stiefeln und er macht einen guten Gewinn!"
-          : "Great! More people know about Sam's boots and he earns a healthy profit!";
+      ? txt(
+          "Switch on ways to reach at least 8 villagers.",
+          "Schalte Werbewege ein, bis mindestens 8 Dorfbewohner Bescheid wissen.",
+          "Włącz sposoby, aby dotrzeć do co najmniej 8 mieszkańców.",
+          lang,
+        )
+      : txt(
+          "More people know about the boots, and Sam earns coins.",
+          "Mehr Leute kennen die Stiefel, und Sam verdient Münzen.",
+          "Więcej osób zna buty, a Sam zarabia monety.",
+          lang,
+        );
 
   return (
     <div className="marketing-wrap">
-      <Stage label={stageLabel}>
-        <DiagramCanvas label={canvasLabel}>
-          {/* Town Map Grid with 12 Villagers */}
-          <Pop x={30} y={30}>
-            <rect
-              x="0"
-              y="0"
-              width="340"
-              height="200"
-              rx="14"
-              fill="#f8fafc"
-              stroke="#cbd5e1"
-              strokeWidth="2"
-            />
-            <text x="170" y="24" textAnchor="middle" fill="#334155" fontSize="13" fontWeight="bold">
-              {villagersGridTitle}
-            </text>
-
-            <g transform="translate(25, 45)">
-              {Array.from({ length: 12 }).map((_, i) => {
-                const isAlerted = i < stats.alerted;
-                const col = i % 4;
-                const row = Math.floor(i / 4);
-                const x = col * 75;
-                const y = row * 45;
-                return (
-                  <g key={i} transform={`translate(${x}, ${y})`}>
-                    <circle
-                      cx="25"
-                      cy="20"
-                      r="16"
-                      fill={isAlerted ? "#dcfce7" : "#f1f5f9"}
-                      stroke={isAlerted ? "#16a34a" : "#94a3b8"}
-                      strokeWidth="2"
-                    />
-                    {isAlerted ? (
-                      <BootsIcon x={12} y={10} size={25} />
-                    ) : (
-                      <text
-                        x="25"
-                        y="25"
-                        textAnchor="middle"
-                        fill="#94a3b8"
-                        fontSize="14"
-                        fontWeight="bold"
-                      >
-                        ?
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-          </Pop>
-
-          {/* Business Balance Card */}
-          <Pop x={390} y={30}>
-            <rect
-              x="0"
-              y="0"
-              width="220"
-              height="200"
-              rx="14"
-              fill="#ffffff"
-              stroke="#cbd5e1"
-              strokeWidth="3"
-            />
-            <text x="110" y="28" textAnchor="middle" fill="#23383f" fontSize={14} fontWeight="bold">
-              {ledgerTitle}
-            </text>
-
-            <rect x="20" y="45" width="180" height="30" rx="6" fill="#fee2e2" />
-            <text x="30" y="65" fill="#991b1b" fontSize={12} fontWeight="bold">
-              {adCostLabel}
-            </text>
-            <text x="190" y="65" textAnchor="end" fill="#991b1b" fontSize={13} fontWeight="bold">
-              {stats.cost} {coinsLabel}
-            </text>
-
-            <rect x="20" y="85" width="180" height="30" rx="6" fill="#dbeafe" />
-            <text x="30" y="105" fill="#1e40af" fontSize={12} fontWeight="bold">
-              {salesLabel}
-            </text>
-            <text x="190" y="105" textAnchor="end" fill="#1e40af" fontSize={13} fontWeight="bold">
-              +{stats.revenue} {coinsLabel}
-            </text>
-
-            <rect
-              x="20"
-              y="130"
-              width="180"
-              height="50"
-              rx="8"
-              fill="#dcfce7"
-              stroke="#16a34a"
-              strokeWidth="2"
-            />
-            <text
-              x="110"
-              y="150"
-              textAnchor="middle"
-              fill="#166534"
-              fontSize={11}
-              fontWeight="bold"
-            >
-              {netProfitLabel}
-            </text>
-            <text
-              x="110"
-              y="172"
-              textAnchor="middle"
-              fill="#15803d"
-              fontSize={18}
-              fontWeight="bold"
-            >
-              {stats.profit >= 0 ? `+${stats.profit}` : stats.profit} {coinsLabel}
-            </text>
-          </Pop>
-        </DiagramCanvas>
+      <Stage
+        label={txt(
+          "Villagers in Ripple Town",
+          "Leute in Ripple Town",
+          "Mieszkańcy Ripple Town",
+          lang,
+        )}
+      >
+        <div className="marketing-grid">
+          {Array.from({ length: 12 }, (_, i) => {
+            const knows = i < stats.alerted;
+            return (
+              <div
+                key={i}
+                className={knows ? "marketing-villager knows" : "marketing-villager"}
+                data-knows={knows ? "yes" : "no"}
+              >
+                {knows ? (
+                  <svg viewBox="0 0 80 52" width="44" height="29" aria-hidden="true">
+                    <Boots x={0} y={0} size={80} />
+                  </svg>
+                ) : (
+                  <span className="marketing-q" aria-hidden="true">
+                    ?
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="marketing-ledger">
+          <div className="marketing-line cost">
+            <span>{txt("Ad cost", "Werbekosten", "Koszt reklamy", lang)}</span>
+            <strong data-testid="marketing-cost">
+              {stats.cost} {coins}
+            </strong>
+          </div>
+          <div className="marketing-line sales">
+            <span>{txt("Boots sold", "Stiefel verkauft", "Sprzedane buty", lang)}</span>
+            <strong data-testid="marketing-sales">
+              +{stats.revenue} {coins}
+            </strong>
+          </div>
+          <div className="marketing-line profit">
+            <span>{txt("Profit", "Gewinn", "Zysk", lang)}</span>
+            <strong data-testid="marketing-profit">
+              {stats.profit > 0 ? "+" : ""}
+              {stats.profit} {coins}
+            </strong>
+          </div>
+          <img className="marketing-coin" src={coinUrl} alt="" aria-hidden="true" />
+        </div>
       </Stage>
 
       <div className="marketing-controls">
-        <div className="row">
-          <button
-            type="button"
-            className={`choice-btn ${channels.poster ? "selected" : ""}`}
-            onClick={togglePoster}
-          >
-            {posterBtnText}
-          </button>
-          {!isWidget && (
-            <>
-              <button
-                type="button"
-                className={`choice-btn ${channels.coral ? "selected" : ""}`}
-                onClick={toggleCoral}
-              >
-                {coralBtnText}
-              </button>
-              <button
-                type="button"
-                className={`choice-btn ${channels.crier ? "selected" : ""}`}
-                onClick={toggleCrier}
-              >
-                {crierBtnText}
-              </button>
-            </>
-          )}
+        <div className="marketing-buttons">
+          {shown.map((b) => (
+            <ToyButton key={b.key} pressed={channels[b.key]} onClick={() => toggle(b.key)}>
+              <span className="marketing-btn-label">{b.label}</span>
+              <span className="marketing-btn-detail">{b.detail}</span>
+            </ToyButton>
+          ))}
         </div>
-
-        {!isWidget && <ActionPrompt lang={lang}>{promptText}</ActionPrompt>}
-
+        {!isWidget && <p className="marketing-prompt">{prompt}</p>}
         {isWidget && onWidgetAnswer && (
           <div className="row nav">
             <CheckButton
