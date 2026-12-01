@@ -2,9 +2,28 @@ import { test } from "@playwright/test";
 import { fakeFamily, openLessonFromMap, openTrail } from "./evidence";
 
 test.use({ launchOptions: { slowMo: 0 }, video: "off" });
-const BEFORE = ["money","work","savings","business","equity","loans","banks","interest","taxes","inflation","printing","rates","profit","sales"];
+const BEFORE = [
+  "money",
+  "work",
+  "savings",
+  "business",
+  "equity",
+  "loans",
+  "banks",
+  "interest",
+  "taxes",
+  "inflation",
+  "printing",
+  "rates",
+  "profit",
+  "sales",
+];
 const SIZES = { tablet: { width: 1194, height: 834 }, phone: { width: 390, height: 844 } } as const;
-const TITLE = { en: "Small and big prices", de: "Kleine und große Preise", pl: "Małe i duże ceny" } as const;
+const TITLE = {
+  en: "Small and big prices",
+  de: "Kleine und große Preise",
+  pl: "Małe i duże ceny",
+} as const;
 const NEXT = { en: "Next", de: "Weiter", pl: "Dalej" } as const;
 
 for (const [size, vp] of Object.entries(SIZES)) {
@@ -18,7 +37,10 @@ for (const [size, vp] of Object.entries(SIZES)) {
       const dir = "../../.evidence/ticketsize";
       const next = page.getByRole("button", { name: NEXT[lang], exact: true });
       let n = 0;
-      const shot = async (name: string) => { await page.waitForTimeout(700); await page.screenshot({ path: `${dir}/${size}-${lang}-${name}.png` }); };
+      const shot = async (name: string) => {
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: `${dir}/${size}-${lang}-${name}.png` });
+      };
       await shot("beat00");
       for (let i = 1; i <= 21; i += 1) {
         await next.click();
