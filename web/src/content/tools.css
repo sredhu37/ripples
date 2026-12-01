@@ -1,122 +1,133 @@
-.tools-wrap {
+.tools-toy {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 8px 0;
+  width: 100%;
 }
 
-.tools-sources-bar {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.tools-source-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 2px solid #cbd5e1;
-  background: #f8fafc;
-  color: #334155;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tools-source-btn.active {
-  border-color: #0284c7;
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.tools-steam-inputs {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-}
-
-.tools-action-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 2px solid #e2e8f0;
-  background: #ffffff;
-  color: #475569;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tools-action-btn.active {
-  border-color: #f97316;
-  background: #fff7ed;
-  color: #c2410c;
-}
-
-.tools-power-display {
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.tools-power-display.full_steam {
-  border-color: #38bdf8;
-  background: #f0f9ff;
-}
-
-.tools-pd-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: #1e293b;
-}
-
-.tools-pd-bar {
-  height: 12px;
-  background: #e2e8f0;
-  border-radius: 6px;
+.tools-toy .stage {
   overflow: hidden;
+  border: 3px solid var(--color-choice-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
-.tools-pd-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #0284c7);
-  transition: width 0.3s ease;
+.tools-spin {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.tools-pd-status {
-  font-size: 12px;
-  color: #64748b;
-  min-height: 18px;
+.tools-spin[data-level="1"] {
+  animation: tools-turn 6s linear infinite;
 }
 
-.tools-actions {
+.tools-spin[data-level="2"] {
+  animation: tools-turn 3s linear infinite;
+}
+
+.tools-spin[data-level="3"] {
+  animation: tools-turn 1.2s linear infinite;
+}
+
+@keyframes tools-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-spin[data-level] {
+    animation: none;
+  }
+}
+
+.tools-meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.tools-meter-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.tools-meter-bar {
+  width: 44px;
+  height: 18px;
+  border: 3px solid var(--color-choice-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+
+.tools-meter-bar[data-on="true"] {
+  border-color: var(--color-teal-shadow);
+  background: var(--color-teal);
+}
+
+.tools-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+}
+
+.tools-group {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 6px;
+}
+
+.tools-group[data-off="true"] {
+  opacity: 0.55;
+}
+
+.tools-group-label {
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tools-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
-.tools-feedback-msg {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  text-align: center;
+@media (max-width: 520px) {
+  .tools-meter-bar {
+    width: 34px;
+  }
+
+  .tools-group-row .btn-toy {
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
 }
 
-.tools-feedback-msg.success {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+.tools-toy .btn-toy {
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-choice-shadow);
+  border: 3px solid var(--color-choice-border);
+  color: var(--color-ink);
 }
 
-.tools-feedback-msg.warning {
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+.tools-toy .btn-toy[aria-pressed="true"] {
+  background: var(--color-teal);
+  box-shadow: 0 3px 0 var(--color-teal-shadow);
+  border-color: var(--color-teal-shadow);
+  color: var(--color-surface);
+}
+
+.tools-toy .btn-toy:disabled {
+  background: var(--color-disabled);
+  box-shadow: none;
+  color: var(--color-ink-subtle);
 }
