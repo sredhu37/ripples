@@ -1,6 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { DiagramCanvas } from "../components/diagram";
+import { ActionPrompt, CheckButton, Stage, ToyButton } from "../lesson/toolkit";
 import type { Lang } from "../progress";
-import { CheckButton } from "../lesson/toolkit";
+import { Block, Ground, Spark, TalkTable } from "./ww1.diagrams";
 import "./ww1.css";
 
 export function calcAllianceCascade(hasMediationTable: boolean, incidentTriggered: boolean) {
@@ -13,177 +15,126 @@ export function calcAllianceCascade(hasMediationTable: boolean, incidentTriggere
   return { conflict: 0, fallenDominoes: 0, status: "defused" };
 }
 
-interface Ww1ToyProps {
+export const TOY_BLOCKS = 6;
+const TOY_X = [50, 150, 250, 350, 450, 550];
+const TOY_BASE = 170;
+const FALL_DEGREES = 40;
+const FALL_DELAY_MS = 220;
+
+/** How far each block leans, from the first block to the last. */
+export function blockTilts(fallen: number): number[] {
+  return Array.from({ length: TOY_BLOCKS }, (_, i) => (i < fallen ? FALL_DEGREES : 0));
+}
+
+const copy: Record<Lang, Record<string, string>> = {
+  en: {
+    stage: "Six country blocks tied by promises, and a talk table",
+    start: "Start a crisis",
+    open: "Open the talk table",
+    close: "Close the talk table",
+    again: "Try again",
+    calm: "Press Start a crisis and watch the blocks.",
+    cascade: "One block fell and pulled the others. Now open the talk table and try again.",
+    defused: "The talk table stopped the chain. The other blocks stay standing.",
+    table: "The talk table is open. Now start a crisis.",
+  },
+  de: {
+    stage: "Sechs Länderklötze, durch Versprechen verbunden, und ein Gesprächstisch",
+    start: "Krise starten",
+    open: "Gesprächstisch öffnen",
+    close: "Gesprächstisch schließen",
+    again: "Nochmal",
+    calm: "Tippe auf Krise starten und sieh den Klötzen zu.",
+    cascade:
+      "Ein Klotz ist gefallen und hat die anderen mitgerissen. Öffne jetzt den Gesprächstisch und versuch es nochmal.",
+    defused: "Der Gesprächstisch hat die Kette gestoppt. Die anderen Klötze bleiben stehen.",
+    table: "Der Gesprächstisch ist offen. Starte jetzt eine Krise.",
+  },
+  pl: {
+    stage: "Sześć klocków-państw połączonych obietnicami i stół rozmów",
+    start: "Zacznij kryzys",
+    open: "Otwórz stół rozmów",
+    close: "Zamknij stół rozmów",
+    again: "Jeszcze raz",
+    calm: "Naciśnij Zacznij kryzys i patrz na klocki.",
+    cascade: "Jeden klocek upadł i pociągnął inne. Otwórz teraz stół rozmów i spróbuj jeszcze raz.",
+    defused: "Stół rozmów zatrzymał łańcuch. Pozostałe klocki stoją dalej.",
+    table: "Stół rozmów jest otwarty. Zacznij teraz kryzys.",
+  },
+};
+
+export function Ww1Toy({
+  lang,
+  mode = "toy",
+  onDone,
+  onAnswer,
+}: {
   lang: Lang;
   mode?: "toy" | "quiz";
   onDone?: () => void;
-}
-
-export function Ww1Toy({ lang, mode = "toy", onDone }: Ww1ToyProps) {
-  const [hasMediationTable, setHasMediationTable] = useState(mode !== "quiz");
-  const [incidentTriggered, setIncidentTriggered] = useState(mode === "quiz");
-  const [showFeedback, setShowFeedback] = useState(false);
-
-  const {
-    conflict: _conflict,
-    fallenDominoes,
-    status,
-  } = calcAllianceCascade(hasMediationTable, incidentTriggered);
+  onAnswer?: (correct: boolean) => void;
+}) {
+  const [hasTable, setHasTable] = useState(false);
+  const [crisis, setCrisis] = useState(false);
+  const text = copy[lang];
+  const { fallenDominoes, status } = calcAllianceCascade(hasTable, crisis);
 
   useEffect(() => {
-    if (mode === "toy" && incidentTriggered && hasMediationTable && onDone) {
-      onDone();
-    }
-  }, [incidentTriggered, hasMediationTable, mode, onDone]);
+    if (mode === "toy" && status === "defused") onDone?.();
+  }, [mode, onDone, status]);
 
-  const handleCheck = () => {
-    setShowFeedback(true);
-    if (mode === "quiz") {
-      if (hasMediationTable && onDone) {
-        onDone();
-      }
-    } else {
-      if (onDone) onDone();
-    }
-  };
-
-  const secretAlliancesLabel =
-    lang === "pl"
-      ? "Sztywne tajne sojusze"
-      : lang === "de"
-        ? "Geheime Bündnisfallen"
-        : "Rigid Secret Alliances";
-
-  const mediationTableLabel =
-    lang === "pl"
-      ? "Genewski stół mediacji pokojowej"
-      : lang === "de"
-        ? "Genfer Vermittlungstisch"
-        : "Geneva Peace Mediation Table";
-
-  const stageTitle = hasMediationTable
-    ? lang === "pl"
-      ? "Genewska rada otwartego dialogu"
-      : lang === "de"
-        ? "Genfer Gesprächsrat"
-        : "Geneva Open Dialogue Council"
-    : lang === "pl"
-      ? "Sześć państw spętanych tajnymi paktami"
-      : lang === "de"
-        ? "Sechs Staaten in Bündnisketten"
-        : "Six Nations Bound by Secret Treaties";
-
-  const triggerIncidentLabel =
-    lang === "pl"
-      ? "Wywołaj spór graniczny"
-      : lang === "de"
-        ? "Grenzstreit auslösen"
-        : "Trigger Border Dispute";
+  const tilts = blockTilts(fallenDominoes);
+  const prompt =
+    status === "cascade"
+      ? text.cascade
+      : status === "defused"
+        ? text.defused
+        : hasTable
+          ? text.table
+          : text.calm;
 
   return (
-    <div className="ww1-wrap">
-      {/* Diplomacy Switch */}
-      <div className="diplomacy-bar">
-        <button
-          type="button"
-          className={`dip-btn ${!hasMediationTable ? "active warning" : ""}`}
-          onClick={() => {
-            setHasMediationTable(false);
-            setShowFeedback(false);
-          }}
-        >
-          ⛓️ {secretAlliancesLabel}
-        </button>
-        <button
-          type="button"
-          className={`dip-btn ${hasMediationTable ? "active" : ""}`}
-          onClick={() => {
-            setHasMediationTable(true);
-            setShowFeedback(false);
-          }}
-        >
-          🕊️ {mediationTableLabel}
-        </button>
-      </div>
-
-      {/* Domino Visualizer */}
-      <div className={`domino-stage ${status}`}>
-        <div className="stage-title">{stageTitle}</div>
-
-        <div className="domino-row">
-          {["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"].map((name, i) => (
-            <div key={name} className={`domino-tile ${fallenDominoes > i ? "fallen" : "upright"}`}>
-              <div className="tile-flag">{fallenDominoes > i ? "💥" : "🏛️"}</div>
-              <div className="tile-name">{name}</div>
-            </div>
+    <div className="ww1-toy">
+      <Stage label={text.stage}>
+        <DiagramCanvas label={text.stage}>
+          <Ground y={TOY_BASE + 4} />
+          {TOY_X.map((x, i) => (
+            <Block
+              key={i}
+              x={x}
+              y={TOY_BASE}
+              index={i}
+              tilt={tilts[i]}
+              delay={crisis ? i * FALL_DELAY_MS : 0}
+              worried={crisis && (i === 0 || tilts[i] > 0)}
+            />
           ))}
+          {crisis && <Spark x={TOY_X[0] - 24} y={40} />}
+          {hasTable && (
+            <g transform="translate(46 192) scale(0.72)">
+              <TalkTable x={0} y={0} />
+            </g>
+          )}
+        </DiagramCanvas>
+      </Stage>
+      <div className="ww1-controls">
+        <ToyButton onClick={() => setCrisis(true)} disabled={crisis} hint={!crisis && !hasTable}>
+          {text.start}
+        </ToyButton>
+        <ToyButton onClick={() => setHasTable((v) => !v)} pressed={hasTable}>
+          {hasTable ? text.close : text.open}
+        </ToyButton>
+        <ToyButton onClick={() => setCrisis(false)} disabled={!crisis}>
+          {text.again}
+        </ToyButton>
+      </div>
+      {mode === "quiz" ? (
+        <div className="row nav">
+          <CheckButton lang={lang} onClick={() => onAnswer?.(status === "defused")} />
         </div>
-
-        <div className="incident-row">
-          <button
-            type="button"
-            className="incident-btn"
-            onClick={() => {
-              setIncidentTriggered(true);
-              setShowFeedback(false);
-            }}
-          >
-            ⚡ {triggerIncidentLabel}
-          </button>
-        </div>
-      </div>
-
-      {/* Outcome Banner */}
-      <div className="status-readout">
-        {status === "calm" && (
-          <span className="calm-text">
-            {lang === "pl"
-              ? "W Europie panuje pokój. Wywołaj spór, aby przetestować system."
-              : lang === "de"
-                ? "Europa hat Frieden. Löse einen Streit aus, um das System zu testen."
-                : "Europe is at peace. Trigger a dispute to test the system."}
-          </span>
-        )}
-        {status === "cascade" && (
-          <span className="danger-text">
-            ⚠️{" "}
-            {lang === "pl"
-              ? "Wszystkie 6 państw zostało wciągniętych do wojny przez efekt domina! (Konflikt: 100%)"
-              : lang === "de"
-                ? "Alle 6 Staaten wurden durch den Dominoeffekt in den Krieg gezogen! (Konflikt: 100%)"
-                : "All 6 nations were dragged in by mutual defense dominoes! (Conflict: 100%)"}
-          </span>
-        )}
-        {status === "defused" && (
-          <span className="peace-text">
-            ✅{" "}
-            {lang === "pl"
-              ? "Spór został skierowany do stołu mediacji i rozwiązany pokojowo! (Konflikt: 0%)"
-              : lang === "de"
-                ? "Der Streit wurde am Vermittlungstisch friedlich gelöst! (Konflikt: 0%)"
-                : "The dispute was brought to the mediation table and defused peacefully! (Conflict: 0%)"}
-          </span>
-        )}
-      </div>
-
-      <div className="ww1-actions">
-        <CheckButton lang={lang} onClick={handleCheck} />
-        {showFeedback && (
-          <div className={`feedback-msg ${hasMediationTable ? "success" : "warning"}`}>
-            {hasMediationTable
-              ? lang === "pl"
-                ? "Doskonale! Genewski stół mediacji pokojowej zapobiegł pułapce domina sojuszy."
-                : lang === "de"
-                  ? "Perfekt! Der Vermittlungstisch verhinderte die Bündnis-Kettenreaktion."
-                  : "Perfect! The Geneva Peace Mediation Table prevented the alliance domino trap."
-              : lang === "pl"
-                ? "Przełącz na Genewski stół mediacji pokojowej, aby zatrzymać kaskadę domina."
-                : lang === "de"
-                  ? "Wähle den Genfer Vermittlungstisch, um die Kettenreaktion zu stoppen."
-                  : "Switch to the Geneva Peace Mediation Table to prevent the domino cascade."}
-          </div>
-        )}
-      </div>
+      ) : (
+        <ActionPrompt lang={lang}>{prompt}</ActionPrompt>
+      )}
     </div>
   );
 }
