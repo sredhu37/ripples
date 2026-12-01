@@ -12,8 +12,8 @@
   font-weight: 700;
 }
 
-.cb-canvas {
-  max-height: 19vh;
+.cb .cb-canvas {
+  max-height: 25vh;
 }
 
 .cb-meter {
@@ -113,7 +113,7 @@
 }
 
 @media (max-width: 640px) {
-  .cb-canvas {
+  .cb .cb-canvas {
     max-height: 22vh;
   }
 
