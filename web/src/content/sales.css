@@ -14,23 +14,67 @@
 .sales-status-bar {
   display: flex;
   justify-content: space-around;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background: var(--color-surface-sunken);
+  border: 2px solid var(--color-choice-border);
+  border-radius: var(--radius-tag);
   padding: 8px 16px;
 }
 
 .sales-metric {
   display: flex;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .sales-metric-label {
-  color: #64748b;
+  color: var(--color-ink-muted);
 }
 
 .sales-metric-val {
-  font-weight: bold;
-  color: #0f172a;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.sales-drop {
+  fill: var(--color-surface);
+  stroke: var(--color-choice-shadow);
+  stroke-width: 4;
+  stroke-dasharray: 12 10;
+}
+
+.sales-drop-hot {
+  fill: var(--color-sun-tint);
+  stroke: var(--color-sun-shadow);
+}
+
+.sales-drop-text {
+  font: 800 20px var(--font-body);
+  fill: var(--color-ink);
+}
+
+.sales-fish-handle {
+  fill: var(--color-teal-tint);
+  stroke: var(--color-teal);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+
+.sales-fish-label {
+  font: 800 16px var(--font-body);
+  fill: var(--color-teal-shadow);
+}
+
+.sales-drag-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.sales-status-bar {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.sales-metric {
+  white-space: nowrap;
 }
