@@ -152,9 +152,7 @@ export function InternetToy({ lang, mode = "toy", onDone, onAnswer }: InternetTo
             <span>{copy.sent[lang]}</span>
             <strong>{sent} / 3</strong>
           </div>
-          <ActionPrompt lang={lang}>
-            {sent === 3 ? copy.complete[lang] : copy.prompt[lang]}
-          </ActionPrompt>
+          <ActionPrompt lang={lang}>{sent === 0 ? copy.prompt[lang] : status}</ActionPrompt>
           {sent < 3 && (
             <div className="row nav">
               <ToyButton onClick={() => setSent((current) => Math.min(3, current + 1))} hint>
@@ -162,7 +160,6 @@ export function InternetToy({ lang, mode = "toy", onDone, onAnswer }: InternetTo
               </ToyButton>
             </div>
           )}
-          {sent > 0 && <p className="internet-status">{status}</p>}
         </div>
       ) : (
         <div className="internet-toy-controls">
@@ -177,8 +174,9 @@ export function InternetToy({ lang, mode = "toy", onDone, onAnswer }: InternetTo
                 aria-label={`${copy.packet[lang]} ${packet}`}
                 aria-pressed={selected === packet}
               >
-                <Packet n={packet as 1 | 2 | 3} w={36} h={48} />
-                <span>{packet}</span>
+                <svg viewBox="-6 -6 52 66" width={44} height={56} aria-hidden="true">
+                  <Packet n={packet as 1 | 2 | 3} w={40} h={54} />
+                </svg>
               </button>
             ))}
           </div>

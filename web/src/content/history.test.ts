@@ -129,23 +129,23 @@ describe("Group 5 History Mechanics", () => {
   });
 
   describe("Lesson 41: Rebuilding (calcRebuildingProgress)", () => {
-    it("returns rivalry when not pooling coal and steel", () => {
+    it("keeps bridge parts apart until the towns choose to work together", () => {
       const res = calcRebuildingProgress(false, 3);
-      expect(res.peaceScore).toBe(15);
-      expect(res.bridgeComplete).toBe(false);
-      expect(res.status).toBe("rivalry");
+      expect(res.partsConnected).toBe(0);
+      expect(res.bridgeReady).toBe(false);
+      expect(res.status).toBe("apart");
     });
 
-    it("builds bridge beams under EGKS", () => {
+    it("connects each of three bridge parts after cooperation begins", () => {
       const res1 = calcRebuildingProgress(true, 2);
-      expect(res1.peaceScore).toBe(60);
-      expect(res1.bridgeComplete).toBe(false);
+      expect(res1.partsConnected).toBe(2);
+      expect(res1.bridgeReady).toBe(false);
       expect(res1.status).toBe("building");
 
-      const res2 = calcRebuildingProgress(true, 4);
-      expect(res2.peaceScore).toBe(100);
-      expect(res2.bridgeComplete).toBe(true);
-      expect(res2.status).toBe("united");
+      const res2 = calcRebuildingProgress(true, 3);
+      expect(res2.partsConnected).toBe(3);
+      expect(res2.bridgeReady).toBe(true);
+      expect(res2.status).toBe("connected");
     });
   });
 
@@ -157,18 +157,18 @@ describe("Group 5 History Mechanics", () => {
       expect(empty.isFullyDecoded).toBe(false);
 
       const partial = calcHistoryInsights({
-        astrolabe: "dialogue",
-        yarn: "wrong",
+        diary: "feeling",
+        map: "wrong",
       });
       expect(partial.correctCount).toBe(1);
       expect(partial.insightsScore).toBe(25);
       expect(partial.isFullyDecoded).toBe(false);
 
       const complete = calcHistoryInsights({
-        astrolabe: "dialogue",
-        yarn: "selfreliance",
-        treaty: "diplomacy",
-        steel: "reconciliation",
+        diary: "feeling",
+        map: "route",
+        seal: "promise",
+        shoe: "wore",
       });
       expect(complete.correctCount).toBe(4);
       expect(complete.insightsScore).toBe(100);

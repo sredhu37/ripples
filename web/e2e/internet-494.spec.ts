@@ -32,7 +32,7 @@ test("internet toy sends packets one route at a time and unlocks questions", asy
   await expect(toy.locator(".internet-progress")).toContainText("2 / 3");
   await send.click();
 
-  await expect(toy.locator(".internet-status")).toContainText("All three packets arrived");
+  await expect(toy.locator(".action-prompt")).toContainText("All three packets arrived");
   await expect(quiz).toBeEnabled();
 
   const widths = await page.evaluate(() => [

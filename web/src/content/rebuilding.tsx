@@ -1,11 +1,12 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  RuinsOfEuropeDiagram,
-  SchumanDeclarationDiagram,
-  CoalAndSteelVatsDiagram,
-  RebuiltRailwayBridgeDiagram,
-  EuropeanUnionStarsDiagram,
+  BridgeDiagram,
+  CoalSteelDiagram,
+  RuinsDiagram,
+  SchumanDiagram,
+  TreatyDiagram,
+  UnionDiagram,
 } from "./rebuilding.diagrams";
 import { RebuildingToy } from "./rebuilding.toy";
 
@@ -16,231 +17,261 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <RebuildingToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <RebuildingToy lang={lang} mode="quiz" onAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "rebuilding",
+  takeaway: T(
+    "After the war, countries shared coal and steel instead of keeping them apart. Sharing helped old rivals become partners.",
+    "Nach dem Krieg teilten Länder Kohle und Stahl, statt alles für sich zu behalten. Das Teilen half alten Rivalen, Partner zu werden.",
+    "Po wojnie kraje dzieliły się węglem i stalą zamiast trzymać je osobno. Dzielenie się pomogło dawnym rywalom stać się partnerami.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "In 1945, after years of war, Europe lay in ruins. Cities, factories, and railway bridges were broken.",
-          "Im Jahr 1945 lagen Städte, Fabriken und Eisenbahnbrücken quer durch Europa in Trümmern.",
-          "W 1945 roku, po latach wojny, Europa leżała w gruzach. Miasta, fabryki i mosty kolejowe były zniszczone.",
+          "In 1945, a long war was over in Europe.",
+          "1945 war in Europa ein langer Krieg zu Ende.",
+          "W 1945 roku w Europie skończyła się długa wojna.",
         ),
         T(
-          "Families had lost their homes, and children needed warm clothes, shelter, and school books.",
-          "Familien hatten ihr Zuhause verloren und Kinder brauchten warme Kleidung, Schutz und Bücher.",
-          "Rodziny straciły dach nad głową, a dzieci potrzebowały ciepłych ubrań, schronienia i podręczników.",
+          "Many houses, factories and bridges were broken.",
+          "Viele Häuser, Fabriken und Brücken waren kaputt.",
+          "Wiele domów, fabryk i mostów było zniszczonych.",
         ),
         T(
-          "After past conflicts, victorious nations had demanded harsh revenge and crippling financial penalties.",
-          "Nach früheren Kriegen hatten die Sieger oft harte Strafen und Reparationen gefordert.",
-          "Po dawnych konfliktach zwycięskie kraje często domagały się odwetu i nakładały rujnujące kary.",
+          "Families needed homes. Trains needed bridges.",
+          "Familien brauchten ein Zuhause. Züge brauchten Brücken.",
+          "Rodziny potrzebowały domów. Pociągi potrzebowały mostów.",
         ),
         T(
-          "Wise thinkers realized that continuing endless cycles of bitterness would only bring future misery.",
-          "Kluge Denker erkannten: Endlose Bitterkeit würde nur neue Not bringen.",
-          "Mądrzy przywódcy zrozumieli, że powtarzanie cyklu wrogości przyniesie jedynie kolejne cierpienia.",
+          "People had to *rebuild*. That means making broken things whole again.",
+          "Die Menschen mussten *wiederaufbauen*. Das heißt, Kaputtes wieder heil zu machen.",
+          "Ludzie musieli *odbudować* kraj. To znaczy naprawić to, co zniszczone.",
         ),
       ],
-      RuinsOfEuropeDiagram,
+      RuinsDiagram,
     ),
     animatedBeat(
       [
         T(
-          "On May 9, 1950, French foreign minister Robert Schuman announced an ingenious plan.",
-          "Am 9. Mai 1950 verkündete der französische Außenminister Robert Schuman einen genialen Plan.",
-          "9 maja 1950 roku francuski minister spraw zagranicznych Robert Schuman ogłosił przełomowy plan.",
+          "To rebuild, people needed coal and steel.",
+          "Zum Wiederaufbauen brauchten die Menschen Kohle und Stahl.",
+          "Do odbudowy ludzie potrzebowali węgla i stali.",
         ),
         T(
-          "Together with economist Jean Monnet, he proposed pooling French and German coal and steel together.",
-          "Gemeinsam mit Jean Monnet schlug er vor, französische und deutsche Kohle und Stahl zusammenzulegen.",
-          "Wraz z ekonomistą Jeanem Monnetem zaproponował połączenie francuskiej i niemieckiej produkcji węgla i stali.",
+          "Coal heats homes and runs factories.",
+          "Kohle heizt Häuser und treibt Fabriken an.",
+          "Węgiel ogrzewa domy i napędza fabryki.",
         ),
         T(
-          "Coal was the fuel that heated homes. Steel was the metal for building trains.",
-          "Kohle war der Brennstoff zum Heizen. Stahl war das Metall für Züge und Brücken.",
-          "Węgiel ogrzewał domy. Ze stali budowano pociągi i mosty.",
+          "Steel makes trains, tracks and bridges.",
+          "Aus Stahl macht man Züge, Schienen und Brücken.",
+          "Ze stali robi się pociągi, tory i mosty.",
         ),
         T(
-          "Because neither country could build weapons without coal and steel, pooling them made war impossible.",
-          "Ohne Kohle und Stahl kann man keine Waffen bauen. Teilen machte Krieg unmöglich.",
-          "Ponieważ bez węgla i stali nie można produkować broni, wspólne zarządzanie nimi czyniło wojnę niemożliwą.",
+          "France and Germany were old rivals. Each had its own coal and steel.",
+          "Frankreich und Deutschland waren alte Rivalen. Jedes Land hatte eigene Kohle und eigenen Stahl.",
+          "Francja i Niemcy były dawnymi rywalami. Każdy kraj miał własny węgiel i własną stal.",
         ),
       ],
-      SchumanDeclarationDiagram,
+      CoalSteelDiagram,
     ),
     animatedBeat(
       [
         T(
-          "In 1951, France, Germany, Italy, Belgium, the Netherlands, and Luxembourg signed the historic treaty.",
-          "1951 unterzeichneten Frankreich, Deutschland, Italien und die Benelux-Staaten den Vertrag.",
-          "W 1951 roku Francja, Niemcy, Włochy, Belgia, Holandia i Luksemburg podpisały historyczny traktat.",
+          "On 9 May 1950, Robert Schuman, a French minister, shared a plan.",
+          "Am 9. Mai 1950 stellte der französische Minister Robert Schuman einen Plan vor.",
+          "9 maja 1950 roku francuski minister Robert Schuman przedstawił plan.",
         ),
         T(
-          "They created the European Coal and Steel Community (*EGKS*), governed by a shared council.",
-          "Sie gründeten die Europäische Gemeinschaft für Kohle und Stahl (*EGKS*) unter gemeinsamer Aufsicht.",
-          "Utworzyły one Europejską Wspólnotę Węgla i Stali (*EWWiS*), zarządzaną przez wspólny organ nadzorczy.",
+          "His plan: France and Germany put their coal and steel together.",
+          "Sein Plan: Frankreich und Deutschland legen ihre Kohle und ihren Stahl zusammen.",
+          "Jego plan: Francja i Niemcy łączą swój węgiel i swoją stal.",
         ),
         T(
-          "For the first time ever, countries shared their heavy industries. One European group was in charge.",
-          "Erstmals übertrugen souveräne Staaten die Kontrolle ihrer Schlüsselindustrie an eine europäische Behörde.",
-          "Po raz pierwszy w historii suwerenne kraje przekazały kontrolę nad strategicznym przemysłem wspólnej instytucji.",
+          "Putting things together to share is called *pooling*.",
+          "Etwas zusammenzulegen, um es zu teilen, heißt *bündeln*.",
+          "Gdy wszyscy dokładają do wspólnej kupki, nazywamy to *wspólną pulą*.",
         ),
         T(
-          "Instead of secretly hoarding weapons, neighbors worked side by side in the mines and foundries.",
-          "Statt heimlich Waffen zu horten, arbeiteten die Nachbarn Seite an Seite in Zechen und Hütten.",
-          "Zamiast potajemnie gromadzić broń, sąsiedzi pracowali ramię w ramię w kopalniach i hutach.",
+          "Schuman said it would make war between them impossible. Other countries could join too.",
+          "Schuman sagte, so wäre Krieg zwischen ihnen unmöglich. Andere Länder durften mitmachen.",
+          "Schuman powiedział, że wojna między nimi stanie się niemożliwa. Inne kraje też mogły dołączyć.",
         ),
       ],
-      CoalAndSteelVatsDiagram,
+      SchumanDiagram,
     ),
     animatedBeat(
       [
         T(
-          "With shared steel and energy, workers rebuilt broken railway bridges across the Rhine river.",
-          "Mit gemeinsamem Stahl und Strom bauten Arbeiter zerstörte Eisenbahnbrücken über den Rhein auf.",
-          "Dzięki wspólnej stali i energii robotnicy odbudowali zniszczone mosty kolejowe na Renie.",
+          "In 1951, six countries signed a treaty in Paris.",
+          "1951 unterschrieben sechs Länder in Paris einen Vertrag.",
+          "W 1951 roku sześć krajów podpisało w Paryżu traktat.",
         ),
         T(
-          "New freight trains carried clean water pipes, bricks, and medicine to recovering communities.",
-          "Güterzüge brachten Wasserrohre, Ziegelsteine und Medikamente in die Dörfer und Städte.",
-          "Nowe pociągi towarowe przewoziły rury wodociągowe, cegły i lekarstwa do odbudowujących się miast.",
+          "They were France, Germany, Italy, Belgium, the Netherlands and Luxembourg.",
+          "Es waren Frankreich, Deutschland, Italien, Belgien, die Niederlande und Luxemburg.",
+          "Były to Francja, Niemcy, Włochy, Belgia, Holandia i Luksemburg.",
         ),
         T(
-          "In 1963, Charles de Gaulle and Konrad Adenauer signed a treaty of friendship and *reconciliation*.",
-          "1963 unterzeichneten Charles de Gaulle und Konrad Adenauer den Elysee-Vertrag der *Versöhnung*.",
-          "W 1963 roku de Gaulle i Adenauer podpisali Traktat Elizejski o przyjaźni i *pojednaniu*.",
+          "Together they made the *ECSC*, the European Coal and Steel Community.",
+          "Zusammen gründeten sie die *EGKS*, die Europäische Gemeinschaft für Kohle und Stahl.",
+          "Razem utworzyły *EWWiS*, czyli Europejską Wspólnotę Węgla i Stali.",
         ),
         T(
-          "Former bitter battlefield enemies pledged to become trusted lifelong friends and partners.",
-          "Frühere Feinde versprachen feierlich, vertraute Freunde und Partner fürs Leben zu werden.",
-          "Dawni wrogowie z pól bitewnych złożyli uroczystą obietnicę trwałego partnerstwa i przyjaźni.",
+          "Now they used coal and steel together, under shared rules.",
+          "Nun nutzten sie Kohle und Stahl gemeinsam, nach gemeinsamen Regeln.",
+          "Odtąd korzystały z węgla i stali razem, według wspólnych zasad.",
         ),
       ],
-      RebuiltRailwayBridgeDiagram,
+      TreatyDiagram,
     ),
     animatedBeat(
       [
         T(
-          "This magnificent cooperative foundation blossomed into the modern *European Union*.",
-          "Dieses bündnisvolle Fundament wuchs zur heutigen *Europäischen Union* heran.",
-          "Ten solidny fundament współpracy przekształcił się w nowoczesną *Unię Europejską*.",
+          "Shared steel could be used to build trains, tracks and bridges.",
+          "Der gemeinsame Stahl konnte für Züge, Schienen und Brücken genutzt werden.",
+          "Wspólnej stali można było użyć na pociągi, tory i mosty.",
         ),
         T(
-          "Today, the EU unites twenty-seven democratic nations. They share peace, freedom, and law.",
-          "Heute vereint die EU siebenundzwanzig Demokratien. Sie teilen Frieden, Recht und Freiheit.",
-          "Dziś Unia Europejska łączy dwadzieścia siedem demokratycznych państw w przestrzeni wolności, prawa i pokoju.",
+          "Broken bridges could be built again, and trains could cross.",
+          "Kaputte Brücken konnten neu gebaut werden, und Züge konnten hinüberfahren.",
+          "Zniszczone mosty można było zbudować na nowo, a pociągi mogły po nich jeździć.",
         ),
         T(
-          "Under the Schengen Agreement, families travel across international borders without passports or guards.",
-          "Dank Schengen reisen Familien ohne Passkontrollen oder Grenzposten durch die Nachbarländer.",
-          "Dzięki układowi z Schengen rodziny podróżują między państwami bez kontroli paszportowych i szlabanów granicznych.",
+          "In 1963, Charles de Gaulle and Konrad Adenauer signed a friendship treaty. They led France and Germany.",
+          "1963 unterschrieben Charles de Gaulle und Konrad Adenauer einen Freundschaftsvertrag. Sie führten Frankreich und Deutschland.",
+          "W 1963 roku Charles de Gaulle i Konrad Adenauer podpisali traktat o przyjaźni. Stali na czele Francji i Niemiec.",
         ),
         T(
-          "Rebuilding proved that sharing resources and working together can transform rivalry into eternal peace.",
-          "Der Wiederaufbau bewies: Gemeinsames Teilen kann jahrhundertealte Feindschaft in Frieden verwandeln.",
-          "Odbudowa udowodniła, że dzielenie się zasobami i współpraca potrafią przekształcić dawną rywalizację w trwały pokój.",
+          "Becoming friends again after a fight is called *reconciliation*.",
+          "Sich nach einem Streit wieder zu vertragen, heißt *Versöhnung*.",
+          "Pogodzenie się po kłótni nazywamy *pojednaniem*.",
         ),
       ],
-      EuropeanUnionStarsDiagram,
+      BridgeDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "Step by step, this grew into the *European Union*.",
+          "Schritt für Schritt wurde daraus die *Europäische Union*.",
+          "Krok po kroku wyrosła z tego *Unia Europejska*.",
+        ),
+        T(
+          "In 2012, the EU won the Nobel Peace Prize.",
+          "2012 bekam die EU den Friedensnobelpreis.",
+          "W 2012 roku UE dostała Pokojową Nagrodę Nobla.",
+        ),
+        T(
+          "In the Schengen area, people can cross borders without border checks.",
+          "Im Schengen-Raum können Menschen Grenzen ohne Grenzkontrollen überqueren.",
+          "W strefie Schengen ludzie przekraczają granice bez kontroli granicznych.",
+        ),
+        T(
+          "Old rivals chose to share and work together.",
+          "Frühere Rivalen entschieden sich zu teilen und zusammenzuarbeiten.",
+          "Dawni rywale postanowili się dzielić i współpracować.",
+        ),
+      ],
+      UnionDiagram,
     ),
   ],
   toyIntro: T(
-    "Pool coal and steel resources to install the four girders of the European Peace Bridge.",
-    "Bringe Kohle und Stahl zusammen, um die vier Träger der europäischen Friedensbrücke einzubauen.",
-    "Połącz zasoby węgla i stali, aby zamontować cztery dźwigary europejskiego Mostu Pokoju.",
+    "Two countries want a bridge. Choose how they work, then add the bridge parts.",
+    "Zwei Länder wollen eine Brücke. Wähle, wie sie arbeiten, und setze die Brückenteile ein.",
+    "Dwa kraje chcą mieć most. Wybierz, jak działają, i dodaj części mostu.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Why did European leaders pool their coal and steel production in 1950?",
-        "Warum legten europäische Politiker 1950 ihre Kohle- und Stahlproduktion zusammen?",
-        "Dlaczego europejscy przywódcy połączyli produkcję węgla i stali w 1950 roku?",
+        "Why did Schuman want France and Germany to share coal and steel?",
+        "Warum wollte Schuman, dass Frankreich und Deutschland Kohle und Stahl teilen?",
+        "Dlaczego Schuman chciał, żeby Francja i Niemcy dzieliły węgiel i stal?",
       ),
       options: [
         {
           text: T(
-            "To rebuild broken infrastructure and make war between historic rivals materially impossible",
-            "Um Brücken wieder aufzubauen und einen Krieg zwischen Nachbarn materiell unmöglich zu machen",
-            "Aby odbudować infrastrukturę i uczynić wojnę między sąsiadami materialnie niemożliwą",
+            "So each country could keep a secret pile.",
+            "Damit jedes Land einen geheimen Haufen behalten konnte.",
+            "Żeby każdy kraj mógł mieć tajną kupkę.",
+          ),
+        },
+        {
+          text: T(
+            "So war between them would become impossible.",
+            "Damit Krieg zwischen ihnen unmöglich würde.",
+            "Żeby wojna między nimi stała się niemożliwa.",
           ),
           correct: true,
         },
         {
           text: T(
-            "To build a skyscraper reaching all the way to the moon",
-            "Um einen Wolkenkratzer bis zum Mond zu bauen",
-            "Aby zbudować wieżowiec sięgający aż na Księżyc",
-          ),
-        },
-        {
-          text: T(
-            "To manufacture twelve million miniature tin whistles for ducks",
-            "Um zwölf Millionen Blechpfeifen für Enten herzustellen",
-            "Aby wyprodukować dwanaście milionów miniaturowych gwizdków dla kaczek",
+            "So nobody would ever need bridges again.",
+            "Damit niemand je wieder Brücken brauchte.",
+            "Żeby nikt już nigdy nie potrzebował mostów.",
           ),
         },
       ],
       hint: T(
-        "Because steel and coal were required to build weapons, pooling them ensured mutual security.",
-        "Weil man für Waffen Stahl und Kohle braucht, sicherte das Teilen den Frieden ab.",
-        "Ponieważ produkcja broni wymaga węgla i stali, ich wspólna kontrola gwarantowała pokój.",
+        "Schuman said that sharing coal and steel would make war between France and Germany impossible.",
+        "Schuman sagte: Wenn sie Kohle und Stahl teilen, wird Krieg zwischen Frankreich und Deutschland unmöglich.",
+        "Schuman powiedział, że wspólny węgiel i wspólna stal uczynią wojnę między Francją a Niemcami niemożliwą.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What did the 1963 Elysee Treaty between France and Germany accomplish?",
-        "Was bewirkte der Elysee-Vertrag von 1963 zwischen Frankreich und Deutschland?",
-        "Co osiągnięto na mocy Traktatu Elizejskiego z 1963 roku między Francją a Niemcami?",
+        "What did Charles de Gaulle and Konrad Adenauer sign in 1963?",
+        "Was unterschrieben Charles de Gaulle und Konrad Adenauer 1963?",
+        "Co podpisali w 1963 roku Charles de Gaulle i Konrad Adenauer?",
       ),
       options: [
         {
           text: T(
-            "It sealed permanent friendship, youth exchange, and reconciliation between former adversaries",
-            "Er besiegelte dauerhafte Freundschaft, Jugendaustausch und Versöhnung zwischen früheren Gegnern",
-            "Przypieczętował trwałą przyjaźń, wymianę młodzieży i pojednanie między dawnymi wrogami",
+            "A plan to close all the borders.",
+            "Einen Plan, alle Grenzen zu schließen.",
+            "Plan zamknięcia wszystkich granic.",
+          ),
+        },
+        {
+          text: T(
+            "A plan to build one giant bridge.",
+            "Einen Plan, eine riesige Brücke zu bauen.",
+            "Plan zbudowania jednego gigantycznego mostu.",
+          ),
+        },
+        {
+          text: T(
+            "A treaty of friendship between France and Germany.",
+            "Einen Freundschaftsvertrag zwischen Frankreich und Deutschland.",
+            "Traktat o przyjaźni między Francją a Niemcami.",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "It made singing lullabies to sheep compulsory on Sundays",
-            "Er machte das Singen von Schlafliedern für Schafe an Sonntagen zur Pflicht",
-            "Wprowadził obowiązek śpiewania kołysanek owcom w każdą niedzielę",
-          ),
-        },
-        {
-          text: T(
-            "It ordered all school chalkboards to be replaced with blueberry pies",
-            "Er ordnete an, alle Schultafeln durch Blaubeerkuchen zu ersetzen",
-            "Nakazał wymianę wszystkich tablic szkolnych na placki jagodowe",
-          ),
-        },
       ],
       hint: T(
-        "Konrad Adenauer and Charles de Gaulle established a lasting partnership of reconciliation.",
-        "Konrad Adenauer und Charles de Gaulle begründeten eine feste Partnerschaft der Versöhnung.",
-        "Konrad Adenauer i Charles de Gaulle przypieczętowali historyczne pojednanie narodów.",
+        "They signed the Elysee Treaty to start close cooperation between France and Germany.",
+        "Sie unterschrieben den Elysee-Vertrag. Er begründete die enge Zusammenarbeit zwischen Frankreich und Deutschland.",
+        "Podpisali Traktat Elizejski. Rozpoczął on bliską współpracę Francji i Niemiec.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Select 'Pooled Coal & Steel (EGKS)' and install all 4 steel beams to connect the European Peace Bridge.",
-        "Wähle Montanunion (EGKS) und baue alle 4 Stahlträger ein, um die Brücke zu vollenden.",
-        "Wybierz 'Wspólnotę Węgla i Stali (EWWiS)' i zamontuj wszystkie 4 dźwigary, by ukończyć Most Pokoju.",
+        "Let the countries share coal and steel. Then finish all three bridge parts and press Check.",
+        "Lass die Länder Kohle und Stahl teilen. Setze dann alle drei Brückenteile ein und tippe auf Prüfen.",
+        "Niech kraje dzielą węgiel i stal. Potem dodaj wszystkie trzy części mostu i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Click Montanunion, then click + Connect Steel Beam until all 4 are placed, and tap check.",
-        "Klicke auf Montanunion, dann auf Träger einbauen bis alle 4 sitzen, und tippe auf prüfen.",
-        "Wybierz Wspólnotę Węgla i Stali, następnie dodawaj dźwigary, aż zamontujesz wszystkie 4, i kliknij sprawdź.",
+        "First choose sharing. Then add a bridge part three times and press Check.",
+        "Wähle zuerst das Teilen. Setze dann dreimal ein Brückenteil ein und tippe auf Prüfen.",
+        "Najpierw wybierz dzielenie się. Potem trzy razy dodaj część mostu i naciśnij Sprawdź.",
       ),
     },
   ],
@@ -310,14 +341,24 @@ export const lesson: Lesson = {
     ],
     simplified: [
       {
-        en: "We explain European integration through the tangible physical materials of coal energy and steel bridges.",
-        de: "Wir erklären europäische Einigung anfassbar über Kohle zum Heizen und Stahl für Brücken.",
-        pl: "Wyjaśniamy integrację europejską przez pryzmat konkretnych surowców: węgla do ogrzewania i stali na mosty.",
+        en: "We tell the story with coal and steel, two things a child can picture.",
+        de: "Wir erzählen die Geschichte mit Kohle und Stahl, zwei Dingen, die man sich gut vorstellen kann.",
+        pl: "Opowiadamy tę historię przez węgiel i stal, dwie rzeczy, które łatwo sobie wyobrazić.",
       },
       {
-        en: "We demonstrate how sharing critical economic resources removes the physical capacity for war.",
-        de: "Wir zeigen, wie das Teilen lebenswichtiger Ressourcen die materielle Möglichkeit für Kriege nimmt.",
-        pl: "Pokazujemy, jak wspólne zarządzanie surowcami strategicznymi uniemożliwia wywołanie wojny.",
+        en: "We tell Schuman's aim, that war between France and Germany would become impossible, not every reason behind the plan.",
+        de: "Wir erzählen Schumans Ziel, dass Krieg zwischen Frankreich und Deutschland unmöglich werden sollte, nicht jeden Grund hinter dem Plan.",
+        pl: "Mówimy o celu Schumana, czyli o tym, że wojna między Francją a Niemcami miała stać się niemożliwa, a nie o wszystkich powodach planu.",
+      },
+      {
+        en: "We say Germany where the treaty of 1951 named West Germany.",
+        de: "Wir sagen Deutschland, wo der Vertrag von 1951 Westdeutschland meinte.",
+        pl: "Mówimy Niemcy tam, gdzie w traktacie z 1951 roku chodziło o Niemcy Zachodnie.",
+      },
+      {
+        en: "The bridge in the toy is a picture of rebuilding. It is not one real bridge.",
+        de: "Die Brücke im Spiel ist ein Bild für den Wiederaufbau. Es ist keine echte einzelne Brücke.",
+        pl: "Most w zabawie to obraz odbudowy. To nie jest jeden prawdziwy most.",
       },
       {
         en: "We connect post-war reconciliation directly to modern everyday benefits like borderless European travel.",
