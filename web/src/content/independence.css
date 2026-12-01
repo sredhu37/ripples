@@ -1,86 +1,120 @@
-.independence-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-.charkha-box {
-  background: var(--card, #ffffff);
-  border: 2px solid var(--border, #e2e8f0);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.independence-toy {
+  display: grid;
+  justify-items: center;
   gap: 10px;
-  text-align: center;
+  width: min(100%, 520px);
+  margin: 0 auto;
 }
 
-.charkha-box.complete {
-  border-color: #86efac;
-  background: #f0fdf4;
+.independence-toy-stage {
+  width: min(100%, 440px);
+  padding: 8px;
+  border: 2px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  background: var(--color-sun-tint);
+  box-shadow: var(--shadow-raised);
 }
 
-.wheel-art {
-  font-size: 40px;
-}
-
-.charkha-title {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.spool-count {
-  font-size: 13px;
-  font-weight: 600;
-  color: #d97706;
-}
-
-.charkha-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.solidarity-meter-card {
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 8px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sol-label {
-  font-size: 12px;
-}
-
-.sol-bar {
+.independence-toy-stage svg {
+  display: block;
   width: 100%;
-  height: 8px;
-  background: #e2e8f0;
-  border-radius: 4px;
-  overflow: hidden;
+  height: auto;
 }
 
-.sol-fill {
-  height: 100%;
-  background: #16a34a;
-  transition: width 0.3s ease;
+.independence-thread {
+  fill: none;
+  stroke: var(--color-teal);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  transition:
+    opacity 180ms ease,
+    stroke-dashoffset 260ms ease;
 }
 
-.freedom-banner {
-  font-size: 12px;
-  font-weight: 800;
-  color: #15803d;
-  text-align: center;
-  margin-top: 4px;
+.independence-thread-visible {
+  opacity: 1;
+  stroke-dashoffset: 0;
 }
 
-.independence-actions {
+.independence-toy-progress {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.independence-spools {
+  display: inline-flex;
   gap: 8px;
+}
+
+.independence-spool {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+
+.independence-spool-thread {
+  width: 12px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-disabled);
+  transition: background 180ms ease;
+}
+
+.independence-spool-filled .independence-spool-thread {
+  background: var(--color-teal);
+}
+
+.independence-status,
+.independence-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border: 2px dashed var(--color-hint-border);
+  border-radius: var(--radius-tag);
+  background: var(--color-sun-tint);
+  color: var(--color-hint-ink);
+  text-align: center;
+}
+
+.independence-status-ready,
+.independence-feedback-ready {
+  border-style: solid;
+  border-color: var(--color-teal);
+  background: var(--color-teal-tint);
+  color: var(--color-teal-shadow);
+}
+
+.independence-check {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 599px) {
+  .independence-toy-stage {
+    padding: 8px;
+  }
+
+  .independence-toy-progress {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .independence-thread,
+  .independence-spool-thread {
+    transition: none;
+  }
 }
