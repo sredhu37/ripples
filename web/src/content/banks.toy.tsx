@@ -128,8 +128,16 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
     );
   }
 
-  const bankStroke = trouble ? "#c0392b" : s.rush ? "#f08a2e" : "#4fa75a";
-  const bankFill = trouble ? "#fdeaea" : s.rush ? "#fff4e4" : "#ffffff";
+  const bankStroke = trouble
+    ? "var(--color-accent)"
+    : s.rush
+      ? "var(--color-amber)"
+      : "var(--color-teal)";
+  const bankFill = trouble
+    ? "var(--color-accent-tint)"
+    : s.rush
+      ? "var(--color-sun-tint)"
+      : "var(--color-surface)";
   const askGap = Math.min(34, 200 / Math.max(asks, 1));
   const askStart = 320 - (asks * askGap) / 2;
 
@@ -163,8 +171,8 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             width="170"
             height="216"
             rx="18"
-            fill="#fff"
-            stroke="#23383f"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
             strokeWidth="3"
           />
           <Person {...CAST.Finn} x={44} y={10} size={86} />
@@ -172,10 +180,10 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             {lang === "pl" ? "Oszczędzający" : lang === "de" ? "Sparer" : "Savers"}
           </text>
           <Coin x={28} y={152} size={38} />
-          <text x="76" y="182" fill="#23383f" style={big}>
+          <text x="76" y="182" fill="var(--color-ink)" style={big}>
             {s.saved}
           </text>
-          <text x="89" y="208" textAnchor="middle" fill="#5b7078" style={small}>
+          <text x="89" y="208" textAnchor="middle" fill="var(--color-ink-muted)" style={small}>
             {lang === "pl" ? "zaoszczędzone" : lang === "de" ? "Münzen gespart" : "coins saved"}
           </text>
 
@@ -195,10 +203,10 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             strokeWidth="5"
           />
           <BankBuilding x={226} y={8} size={84} />
-          <text x="316" y="46" fill="#23383f" style={big}>
+          <text x="316" y="46" fill="var(--color-ink)" style={big}>
             {ready}
           </text>
-          <text x="316" y="68" fill="#5b7078" style={small}>
+          <text x="316" y="68" fill="var(--color-ink-muted)" style={small}>
             {lang === "pl" ? "w gotowości" : lang === "de" ? "bereit" : "ready"}
           </text>
           <text x="320" y="110" textAnchor="middle" className="diagram-name">
@@ -222,8 +230,8 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             width="170"
             height="216"
             rx="18"
-            fill="#fff"
-            stroke="#23383f"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
             strokeWidth="3"
           />
           <Person {...CAST.Bea} x={474} y={14} size={72} />
@@ -232,7 +240,7 @@ export function BankBoard({ lang, s }: { lang: Lang; s: Board }) {
             Bea
           </text>
           <CoinGrid n={s.lent} x={472} y={116} size={20} perRow={7} />
-          <text x="551" y="208" textAnchor="middle" fill="#5b7078" style={small}>
+          <text x="551" y="208" textAnchor="middle" fill="var(--color-ink-muted)" style={small}>
             {lang === "pl"
               ? `pożyczono ${s.lent}`
               : lang === "de"
