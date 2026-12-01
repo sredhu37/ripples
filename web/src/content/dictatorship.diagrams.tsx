@@ -1,375 +1,478 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, Bubble, DiagramCanvas, Label, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import breadGone from "../kit/objects/bread-gone.svg";
 
-export function TakeoverDiagram({ lang, step }: DiagramProps) {
-  const harbor = lang === "pl" ? "Odległa Przystań" : lang === "de" ? "Ferner Hafen" : "Far Harbor";
-  const takeover =
-    lang === "pl"
-      ? "Barnaby przejmuje kontrolę"
-      : lang === "de"
-        ? "Barnaby übernimmt Kontrolle"
-        : "Barnaby takes control";
-  const boxTitle =
-    lang === "pl"
-      ? "Władza bez kontroli"
-      : lang === "de"
-        ? "Unkontrollierte Macht"
-        : "Unchecked Power";
-  const line1 =
-    lang === "pl"
-      ? "• Zakaz zgromadzeń"
-      : lang === "de"
-        ? "• Verbietet Treffen"
-        : "• Bans public meetings";
-  const line2 =
-    lang === "pl"
-      ? "• Zamknięcie gazety"
-      : lang === "de"
-        ? "• Schließt die Zeitung"
-        : "• Shuts town newspaper";
-  const line3 =
-    lang === "pl"
-      ? "• Zakaz wolnych wyborów"
-      : lang === "de"
-        ? "• Keine Wahlen erlaubt"
-        : "• No elections allowed";
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
 
+const INK = "var(--color-ink)";
+
+/** A flat crown. (x, y) is the top left corner of a 60 x 40 crown, scaled by s. */
+export function Crown({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(60, 30)">
-        <rect x="0" y="20" width="120" height="120" fill="#fee2e2" stroke="#ef4444" rx="6" />
-        <text x="60" y="55" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#991b1b">
-          {harbor}
-        </text>
-        <text x="60" y="90" textAnchor="middle" fontSize="30">
-          🛑
-        </text>
-        <text x="60" y="125" textAnchor="middle" fontSize="9" fill="#b91c1c">
-          {takeover}
-        </text>
-      </g>
-      {step >= 2 && (
-        <g transform="translate(210, 40)">
-          <rect x="0" y="10" width="150" height="100" fill="#fef2f2" stroke="#fca5a5" rx="4" />
-          <text x="75" y="35" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#991b1b">
-            {boxTitle}
-          </text>
-          <text x="12" y="60" fontSize="9" fill="#7f1d1d">
-            {line1}
-          </text>
-          <text x="12" y="75" fontSize="9" fill="#7f1d1d">
-            {line2}
-          </text>
-          <text x="12" y="90" fontSize="9" fill="#7f1d1d">
-            {line3}
-          </text>
-        </g>
-      )}
-    </svg>
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <polygon
+        points="0,40 0,8 15,24 30,0 45,24 60,8 60,40"
+        fill="var(--color-sun)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <circle cx="30" cy="26" r="5" fill="var(--color-accent)" stroke={INK} strokeWidth="2" />
+    </g>
   );
 }
 
-export function SilencedFeedbackDiagram({ lang, step }: DiagramProps) {
-  const pipeTitle =
-    lang === "pl" ? "Pęknięta rura!" : lang === "de" ? "Wasserrohr leckt!" : "Water Pipe Leaks!";
-  const pipeSub =
-    lang === "pl"
-      ? "Zalewa ulicę Główną"
-      : lang === "de"
-        ? "Flutet die Hauptstraße"
-        : "Flooding Main Street";
-
-  const silenceTitle =
-    lang === "pl"
-      ? "Uciszeni mieszkańcy"
-      : lang === "de"
-        ? "Bürger zum Schweigen gebracht"
-        : "Silenced Citizens";
-  const silenceLine1 =
-    lang === "pl"
-      ? "Strach przed złymi wieściami"
-      : lang === "de"
-        ? "Angst vor schlechten Nachrichten"
-        : "Afraid to speak up";
-  const silenceLine2 =
-    lang === "pl"
-      ? "Zablokowany obieg informacji"
-      : lang === "de"
-        ? "Keine freie Rückmeldung"
-        : "No free feedback loop";
-
+function House({ x, y, w = 76, fill }: { x: number; y: number; w?: number; fill: string }) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(50, 40)">
-        <rect x="0" y="0" width="130" height="120" fill="#fef2f2" stroke="#f87171" rx="6" />
-        <text x="65" y="30" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#991b1b">
-          {pipeTitle}
-        </text>
-        <text x="65" y="65" textAnchor="middle" fontSize="24">
-          🌊💦
-        </text>
-        <text x="65" y="95" textAnchor="middle" fontSize="10" fill="#b91c1c">
-          {pipeSub}
-        </text>
-      </g>
-      {step >= 2 && (
-        <g transform="translate(220, 40)">
-          <rect x="0" y="0" width="140" height="120" fill="#f1f5f9" stroke="#94a3b8" rx="6" />
-          <text x="70" y="30" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#475569">
-            {silenceTitle}
-          </text>
-          <text x="70" y="65" textAnchor="middle" fontSize="24">
-            🤐🔒
-          </text>
-          <text x="70" y="90" textAnchor="middle" fontSize="8" fill="#64748b">
-            {silenceLine1}
-          </text>
-          <text x="70" y="105" textAnchor="middle" fontSize="8" fill="#64748b">
-            {silenceLine2}
-          </text>
-        </g>
-      )}
-    </svg>
+    <g>
+      <rect x={x} y={y} width={w} height="64" rx="6" fill={fill} stroke={INK} strokeWidth="4" />
+      <polygon
+        points={`${x - 8},${y + 2} ${x + w / 2},${y - 34} ${x + w + 8},${y + 2}`}
+        fill="var(--color-accent)"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <rect
+        x={x + w / 2 - 9}
+        y={y + 28}
+        width="18"
+        height="36"
+        rx="4"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="3"
+      />
+    </g>
   );
 }
 
-export function ContrastDiagram({ lang, step }: DiagramProps) {
-  const mainTitle =
-    lang === "pl"
-      ? "Informacja i naprawa problemów"
-      : lang === "de"
-        ? "Rückmeldung und Problemlösung"
-        : "Feedback and Problem Solving";
-
-  const closedTitle =
-    lang === "pl"
-      ? "Dyktatura (Zamknięta)"
-      : lang === "de"
-        ? "Diktatur (Geschlossen)"
-        : "Dictatorship (Closed)";
-  const c1 =
-    lang === "pl"
-      ? "• Błędy są ukrywane"
-      : lang === "de"
-        ? "• Fehler werden versteckt"
-        : "• Mistakes are hidden";
-  const c2 =
-    lang === "pl"
-      ? "• Złe wieści są karane"
-      : lang === "de"
-        ? "• Schlechte News bestraft"
-        : "• Bad news is punished";
-  const c3 =
-    lang === "pl"
-      ? "• Szkody nieustannie rosną"
-      : lang === "de"
-        ? "• Schäden wachsen an"
-        : "• Damage keeps growing";
-
-  const openTitle =
-    lang === "pl"
-      ? "Wolne państwo (Otwarte)"
-      : lang === "de"
-        ? "Freie Gesellschaft (Offen)"
-        : "Open Society (Free)";
-  const o1 =
-    lang === "pl"
-      ? "• Obywatele zgłaszają błędy"
-      : lang === "de"
-        ? "• Bürger melden Probleme"
-        : "• People report problems";
-  const o2 =
-    lang === "pl"
-      ? "• Wolna prasa wytyka wady"
-      : lang === "de"
-        ? "• Freie Presse zeigt Fehler"
-        : "• Free press flags errors";
-  const o3 =
-    lang === "pl"
-      ? "• Naprawy ruszają szybko"
-      : lang === "de"
-        ? "• Schnelle Reparaturen"
-        : "• Fixes happen quickly";
-
-  const footer =
-    lang === "pl"
-      ? "Wolność słowa naprawia błędy"
-      : lang === "de"
-        ? "Meinungsfreiheit behebt Fehler"
-        : "Free speech fixes mistakes";
-
+function Newspaper({ x, y }: { x: number; y: number }) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(20, 20)">
-        <text x="180" y="20" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#334155">
-          {mainTitle}
-        </text>
-        <g transform="translate(10, 40)">
-          <rect x="0" y="0" width="165" height="100" fill="#fee2e2" rx="4" />
-          <text x="82" y="25" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#991b1b">
-            {closedTitle}
-          </text>
-          <text x="12" y="50" fontSize="9" fill="#7f1d1d">
-            {c1}
-          </text>
-          <text x="12" y="70" fontSize="9" fill="#7f1d1d">
-            {c2}
-          </text>
-          <text x="12" y="90" fontSize="9" fill="#7f1d1d">
-            {c3}
-          </text>
-        </g>
-        <g transform="translate(185, 40)">
-          <rect x="0" y="0" width="165" height="100" fill="#f0fdf4" rx="4" />
-          <text x="82" y="25" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#166534">
-            {openTitle}
-          </text>
-          <text x="12" y="50" fontSize="9" fill="#14532d">
-            {o1}
-          </text>
-          <text x="12" y="70" fontSize="9" fill="#14532d">
-            {o2}
-          </text>
-          <text x="12" y="90" fontSize="9" fill="#14532d">
-            {o3}
-          </text>
-        </g>
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width="96"
+        height="72"
+        rx="8"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="4"
+      />
+      <rect x={x + 12} y={y + 12} width="34" height="26" rx="4" fill="var(--color-river)" />
+      <g stroke="var(--color-ink-subtle)" strokeWidth="5" strokeLinecap="round">
+        <line x1={x + 54} y1={y + 18} x2={x + 84} y2={y + 18} />
+        <line x1={x + 54} y1={y + 32} x2={x + 84} y2={y + 32} />
+        <line x1={x + 12} y1={y + 50} x2={x + 84} y2={y + 50} />
+        <line x1={x + 12} y1={y + 62} x2={x + 70} y2={y + 62} />
       </g>
-      {step >= 2 && (
-        <text x="200" y="175" textAnchor="middle" fontSize="11" fill="#475569">
-          {footer}
-        </text>
+    </g>
+  );
+}
+
+function Ballot({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect
+        x={x + 20}
+        y={y - 6}
+        width="48"
+        height="30"
+        rx="4"
+        fill="var(--color-surface)"
+        stroke={INK}
+        strokeWidth="3"
+        transform={`rotate(-8 ${x + 44} ${y + 8})`}
+      />
+      <rect
+        x={x}
+        y={y + 16}
+        width="88"
+        height="62"
+        rx="10"
+        fill="var(--color-teal)"
+        stroke={INK}
+        strokeWidth="4"
+      />
+      <rect x={x + 20} y={y + 26} width="48" height="8" rx="4" fill={INK} />
+    </g>
+  );
+}
+
+export function Scales({ x, y }: { x: number; y: number }) {
+  return (
+    <g stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x + 45} y1={y} x2={x + 45} y2={y + 70} />
+      <line x1={x + 8} y1={y + 10} x2={x + 82} y2={y + 10} />
+      <rect x={x + 22} y={y + 68} width="46" height="10" rx="5" fill="var(--color-teal)" />
+      <path d={`M${x - 4} ${y + 40} h24 a12 8 0 0 1 -24 0 Z`} fill="var(--color-sun)" />
+      <path d={`M${x + 70} ${y + 40} h24 a12 8 0 0 1 -24 0 Z`} fill="var(--color-sun)" />
+      <path d={`M${x + 8} ${y + 10} L${x - 2} ${y + 40}`} />
+      <path d={`M${x + 8} ${y + 10} L${x + 20} ${y + 40}`} />
+      <path d={`M${x + 82} ${y + 10} L${x + 72} ${y + 40}`} />
+      <path d={`M${x + 82} ${y + 10} L${x + 94} ${y + 40}`} />
+    </g>
+  );
+}
+
+/** A red cross that says "not allowed" or "does not work". Centered on (x, y). */
+function Cross({ x, y, r = 34 }: { x: number; y: number; r?: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <g stroke="var(--color-accent)" strokeWidth="10" strokeLinecap="round">
+        <line x1={-r} y1={-r} x2={r} y2={r} />
+        <line x1={-r} y1={r} x2={r} y2={-r} />
+      </g>
+    </Pop>
+  );
+}
+
+function Drop({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <path
+      transform={`translate(${x} ${y}) scale(${s})`}
+      d="M0 -18 C12 -2 14 6 8 14 C3 20 -3 20 -8 14 C-14 6 -12 -2 0 -18 Z"
+      fill="var(--color-river)"
+      stroke="var(--color-sea)"
+      strokeWidth="3"
+    />
+  );
+}
+
+/** The ground strip with the water pipe underneath. The street is at y = 195. */
+function Underground() {
+  return (
+    <>
+      <path
+        d="M30 195 H610 V206 a34 34 0 0 1 -34 34 H64 a34 34 0 0 1 -34 -34 Z"
+        fill="var(--color-stone-locked)"
+      />
+      <rect x="30" y="193" width="580" height="5" fill={INK} />
+      <rect
+        x="50"
+        y="205"
+        width="540"
+        height="22"
+        rx="11"
+        fill="var(--color-teal)"
+        stroke={INK}
+        strokeWidth="4"
+      />
+    </>
+  );
+}
+
+function Crack({ x }: { x: number }) {
+  return (
+    <polyline
+      points={`${x - 14},206 ${x - 4},216 ${x + 4},208 ${x + 14},226`}
+      fill="none"
+      stroke="var(--color-accent)"
+      strokeWidth="6"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    />
+  );
+}
+
+function Puddle({ x, w }: { x: number; w: number }) {
+  return (
+    <Pop x={x} y={188}>
+      <ellipse rx={w} ry="12" fill="var(--color-river)" stroke="var(--color-sea)" strokeWidth="4" />
+    </Pop>
+  );
+}
+
+function Wrench({ x, y }: { x: number; y: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <g transform="rotate(-35)" stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <rect x="-8" y="-6" width="16" height="64" rx="8" fill="var(--color-sun)" />
+        <circle cx="0" cy="-10" r="17" fill="var(--color-sun)" />
+        <rect x="-6" y="-34" width="12" height="20" fill="var(--color-teal-tint)" stroke="none" />
+      </g>
+    </Pop>
+  );
+}
+
+function Check({ x, y }: { x: number; y: number }) {
+  return (
+    <Pop x={x} y={y}>
+      <circle r="24" fill="var(--color-meadow)" stroke={INK} strokeWidth="4" />
+      <path
+        d="M-11 0 L-3 9 L12 -9"
+        fill="none"
+        stroke={INK}
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Pop>
+  );
+}
+
+export function TownRulerDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "A town and its ruler",
+        "Eine Stadt und ihr Herrscher",
+        "Miasto i jego władca",
       )}
-    </svg>
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-sun-tint)" />
+      <path
+        d="M30 205 H610 V206 a34 34 0 0 1 -34 34 H64 a34 34 0 0 1 -34 -34 Z"
+        fill="var(--color-river-light)"
+      />
+      <rect x="30" y="203" width="580" height="4" fill={INK} />
+      {step >= 1 && (
+        <Pop>
+          <House x={70} y={140} fill="var(--color-surface)" />
+          <House x={160} y={140} fill="var(--color-surface-sunken)" />
+          <House x={250} y={140} fill="var(--color-surface)" />
+        </Pop>
+      )}
+      {step >= 2 && (
+        <Pop>
+          <Crown x={460} y={55} s={1.8} />
+          <Arrow from={[445, 110]} to={[345, 150]} />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <TermChip x={70} y={50} w={250}>
+          {text(lang, "dictatorship", "Diktatur", "dyktatura")}
+        </TermChip>
+      )}
+      {step >= 4 && (
+        <Pop>
+          <g opacity="0.55">
+            <Scales x={480} y={150} />
+          </g>
+          <Cross x={525} y={185} r={28} />
+        </Pop>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function SilencedDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "The paper and the vote stop",
+        "Zeitung und Wahl enden",
+        "Gazeta i głosowanie znikają",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Sam" mood="happy" x={50} y={80} size={150} />
+          <CastPerson who="Finn" mood="happy" x={160} y={80} size={150} />
+          <Pop x={330} y={118}>
+            <Newspaper x={0} y={0} />
+          </Pop>
+        </>
+      )}
+      {step >= 2 && <Cross x={378} y={154} r={38} />}
+      {step >= 3 && (
+        <>
+          <Pop x={475} y={112}>
+            <Ballot x={0} y={0} />
+          </Pop>
+          <Cross x={519} y={152} r={38} />
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function LeakDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "A cracked water pipe",
+        "Ein gesprungenes Wasserrohr",
+        "Pęknięta rura z wodą",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      <Underground />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Sam" mood={step >= 3 ? "sad" : "think"} x={50} y={45} size={150} />
+          <Puddle x={370} w={44} />
+        </>
+      )}
+      {step >= 2 && (
+        <Pop>
+          <Crack x={370} />
+          <Drop x={370} y={168} s={0.9} />
+        </Pop>
+      )}
+      {step >= 3 && <Crown x={510} y={80} s={1.4} />}
+      {step >= 4 && (
+        <>
+          <CastPerson who="Finn" mood="sad" x={150} y={45} size={150} />
+          <Bubble x={250} y={50} w={110} h={64} tail="bottom-left">
+            <text
+              x="55"
+              y="44"
+              textAnchor="middle"
+              fontSize="40"
+              fontWeight="800"
+              fill={INK}
+              letterSpacing="4"
+            >
+              ...
+            </text>
+          </Bubble>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function FloodDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Water fills the cellars",
+        "Wasser füllt die Keller",
+        "Woda zalewa piwnice",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      <Underground />
+      <Crack x={370} />
+      <Puddle x={370} w={step >= 1 ? 80 : 44} />
+      {step >= 2 && (
+        <Pop>
+          <House x={210} y={131} w={96} fill="var(--color-surface)" />
+          <rect
+            x="210"
+            y="198"
+            width="96"
+            height="38"
+            rx="6"
+            fill="var(--color-river)"
+            stroke={INK}
+            strokeWidth="3"
+          />
+        </Pop>
+      )}
+      {step >= 3 && (
+        <>
+          <CastPerson who="Bea" mood="sad" x={445} y={45} size={150} />
+          <image href={breadGone} x="535" y="108" width="76" height="76" />
+        </>
+      )}
+      {step >= 4 && (
+        <>
+          <Crown x={60} y={110} s={1.2} />
+          <Bubble x={44} y={36} w={90} h={56} tail="bottom-left">
+            <text x="45" y="42" textAnchor="middle" fontSize="38" fontWeight="800" fill={INK}>
+              ?
+            </text>
+          </Bubble>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function FreeTownDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "A free town fixes the pipe",
+        "Eine freie Stadt repariert das Rohr",
+        "Wolne miasto naprawia rurę",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-meadow)" />
+      <Underground />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Sam" mood={step >= 5 ? "happy" : "think"} x={50} y={45} size={150} />
+          {step < 5 && <Puddle x={370} w={44} />}
+          {step < 5 && <Crack x={370} />}
+        </>
+      )}
+      {step >= 2 && (
+        <Bubble x={170} y={46} w={110} h={64} tail="bottom-left">
+          <g transform="translate(55 34)">
+            <Drop x={0} y={4} s={1.3} />
+          </g>
+        </Bubble>
+      )}
+      {step >= 3 && (
+        <TermChip x={310} y={46} w={270}>
+          {text(lang, "freedom of speech", "Meinungsfreiheit", "wolność słowa")}
+        </TermChip>
+      )}
+      {step >= 4 && step < 5 && (
+        <>
+          <Pop x={480} y={112}>
+            <Newspaper x={0} y={0} />
+          </Pop>
+          <Wrench x={425} y={150} />
+        </>
+      )}
+      {step >= 5 && <Check x={370} y={166} />}
+    </DiagramCanvas>
   );
 }
 
 export function SafeguardsDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Konstytucyjne tarcze przed dyktaturą"
-      : lang === "de"
-        ? "Verfassungs-Schutz vor Diktatur"
-        : "Constitutional Safeguards Against Dictatorship";
-
-  const pressTitle = lang === "pl" ? "Wolna prasa" : lang === "de" ? "Freie Presse" : "Free Press";
-  const pressSub =
-    lang === "pl" ? "Niezależne media" : lang === "de" ? "Unabhängige Medien" : "Independent news";
-
-  const courtsTitle =
-    lang === "pl"
-      ? "Niezawisłe sądy"
-      : lang === "de"
-        ? "Unabhängige Gerichte"
-        : "Independent Courts";
-  const courtsSub =
-    lang === "pl"
-      ? "Kontrola władzy"
-      : lang === "de"
-        ? "Richter prüfen Macht"
-        : "Judges check power";
-
-  const electionsTitle =
-    lang === "pl" ? "Wolne wybory" : lang === "de" ? "Freie Wahlen" : "Free Elections";
-  const electionsSub =
-    lang === "pl" ? "Pokojowa zmiana" : lang === "de" ? "Friedlicher Wechsel" : "Peaceful change";
-
-  const footer =
-    lang === "pl"
-      ? "Godność i prawa chronione"
-      : lang === "de"
-        ? "Regeln schützen Würde, Grundrechte"
-        : "Rules protect dignity, rights";
-
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(30, 30)">
-        <text x="170" y="20" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#334155">
-          {title}
-        </text>
-        <g transform="translate(10, 45)">
-          <rect x="0" y="0" width="100" height="70" fill="#e0e7ff" rx="4" />
-          <text x="50" y="30" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {pressTitle}
-          </text>
-          <text x="50" y="50" textAnchor="middle" fontSize="8" fill="#3730a3">
-            {pressSub}
-          </text>
-        </g>
-        <g transform="translate(120, 45)">
-          <rect x="0" y="0" width="100" height="70" fill="#e0e7ff" rx="4" />
-          <text x="50" y="30" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {courtsTitle}
-          </text>
-          <text x="50" y="50" textAnchor="middle" fontSize="8" fill="#3730a3">
-            {courtsSub}
-          </text>
-        </g>
-        <g transform="translate(230, 45)">
-          <rect x="0" y="0" width="100" height="70" fill="#e0e7ff" rx="4" />
-          <text x="50" y="30" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {electionsTitle}
-          </text>
-          <text x="50" y="50" textAnchor="middle" fontSize="8" fill="#3730a3">
-            {electionsSub}
-          </text>
-        </g>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="165" textAnchor="middle" fontSize="11" fill="#15803d" fontWeight="bold">
-          {footer}
-        </text>
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Rules that keep power in check",
+        "Regeln gegen zu viel Macht",
+        "Zasady pilnujące władzy",
       )}
-    </svg>
-  );
-}
-
-export function VigilanceDiagram({ lang, step }: DiagramProps) {
-  const vigilance =
-    lang === "pl"
-      ? "Czujność obywatelska"
-      : lang === "de"
-        ? "Wachsame Bürger"
-        : "Citizen Vigilance";
-  const freedomTitle =
-    lang === "pl"
-      ? "Obrona wolności"
-      : lang === "de"
-        ? "Schutz der Freiheit"
-        : "Protecting Freedom";
-  const freedomSub =
-    lang === "pl"
-      ? "Każde pokolenie chroni praw"
-      : lang === "de"
-        ? "Jede Generation verteidigt Rechte"
-        : "Every generation defends rights";
-
-  return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(50, 40)">
-        <circle cx="50" cy="50" r="35" fill="#fef08a" />
-        <text x="50" y="55" textAnchor="middle" fontSize="24">
-          🛡️
-        </text>
-        <text x="50" y="105" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#854d0e">
-          {vigilance}
-        </text>
-      </g>
-      {step >= 2 && (
-        <g transform="translate(210, 40)">
-          <rect x="0" y="15" width="150" height="70" fill="#dcfce7" rx="6" />
-          <text x="75" y="45" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#166534">
-            {freedomTitle}
-          </text>
-          <text x="75" y="65" textAnchor="middle" fontSize="8" fill="#15803d">
-            {freedomSub}
-          </text>
-        </g>
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-sun-tint)" />
+      {step >= 1 && (
+        <TermChip x={175} y={44} w={290}>
+          {text(lang, "safeguards", "Schutzregeln", "zabezpieczenia")}
+        </TermChip>
       )}
-    </svg>
+      {step >= 2 && (
+        <Pop>
+          <Scales x={80} y={115} />
+          <Label x={125} y={228}>
+            {text(lang, "Courts", "Gerichte", "Sądy")}
+          </Label>
+        </Pop>
+      )}
+      {step >= 3 && (
+        <Pop>
+          <Newspaper x={272} y={125} />
+          <Label x={320} y={228}>
+            {text(lang, "Free press", "Freie Presse", "Wolna prasa")}
+          </Label>
+        </Pop>
+      )}
+      {step >= 4 && (
+        <Pop>
+          <Ballot x={452} y={118} />
+          <Label x={496} y={228}>
+            {text(lang, "Elections", "Wahlen", "Wybory")}
+          </Label>
+        </Pop>
+      )}
+    </DiagramCanvas>
   );
 }

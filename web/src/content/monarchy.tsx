@@ -1,13 +1,15 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
+  AbsoluteDiagram,
   CastleDiagram,
-  ComparisonDiagram,
-  ModernRoleDiagram,
-  TraditionDiagram,
-  TwoKingsDiagram,
+  CompareDiagram,
+  CouncilDiagram,
+  HeirDiagram,
+  QueenDiagram,
 } from "./monarchy.diagrams";
 import { MonarchyToy } from "./monarchy.toy";
+import "./monarchy.css";
 
 const T = (en: string, de: string, pl: string): Text => ({ en, de, pl });
 
@@ -16,33 +18,38 @@ function Toy({ lang, onDone }: ToyProps) {
 }
 
 function Widget({ lang, onAnswer }: WidgetProps) {
-  return <MonarchyToy lang={lang} mode="quiz" onDone={() => onAnswer(true)} />;
+  return <MonarchyToy lang={lang} mode="quiz" onWidgetAnswer={onAnswer} />;
 }
 
 export const lesson: Lesson = {
   id: "monarchy",
+  takeaway: T(
+    "On Castle Island, an elected council makes the laws. The queen keeps the tradition.",
+    "Auf der Schlossinsel macht ein gewählter Rat die Gesetze. Die Königin bewahrt die Tradition.",
+    "Na Wyspie Zamkowej prawa stanowi wybrana rada. Królowa pielęgnuje tradycję.",
+  ),
   story: [
     animatedBeat(
       [
         T(
-          "Across the water on Castle Island, leaders are not chosen by elections.",
-          "Auf der Schlossinsel jenseits des Wassers werden die Anführer nicht durch Wahlen bestimmt.",
-          "Po drugiej stronie zatoki, na Wyspie Zamkowej, przywódcy nie są wybierani w wyborach.",
+          "Across the water lies Castle Island. A king lives in the castle.",
+          "Jenseits des Wassers liegt die Schlossinsel. Im Schloss wohnt ein König.",
+          "Za wodą leży Wyspa Zamkowa. W zamku mieszka król.",
         ),
         T(
-          "Instead, leadership passes down within a single ruling family from parent to child.",
-          "Stattdessen wird die Führung innerhalb einer Herrscherfamilie von den Eltern an das Kind vererbt.",
-          "Zamiast tego władza przechodzi wewnątrz jednego panującego rodu z rodziców na dzieci.",
+          "His name is King Arjun. Nobody voted for him.",
+          "Er heißt König Felix. Niemand hat ihn gewählt.",
+          "Nazywa się król Jan. Nikt na niego nie głosował.",
         ),
         T(
-          "This system of hereditary rule by a king or queen is called a *monarchy*.",
-          "Dieses System der Erbfolge durch einen König oder eine Königin nennt man *Monarchie*.",
-          "Ten ustrój dziedzicznej władzy króla lub królowej nazywa się *monarchią*.",
+          "His mother was queen before him. Now the crown is his.",
+          "Vor ihm war seine Mutter Königin. Jetzt gehört die Krone ihm.",
+          "Przed nim królową była jego mama. Teraz korona należy do niego.",
         ),
         T(
-          "For hundreds of years, many places in history were ruled by monarchs.",
-          "Hunderte von Jahren lang wurden viele Orte in der Geschichte von Monarchen regiert.",
-          "Przez setki lat wiele krain w historii świata było rządzonych przez monarchów.",
+          "A land with a king or queen is a *monarchy*.",
+          "Ein Land mit einem König oder einer Königin ist eine *Monarchie*.",
+          "Kraj z królem lub królową to *monarchia*.",
         ),
       ],
       CastleDiagram,
@@ -50,182 +57,212 @@ export const lesson: Lesson = {
     animatedBeat(
       [
         T(
-          "Long ago, Castle Island had an absolute king named Jasper who held total power alone.",
-          "Vor langer Zeit hatte die Schlossinsel einen König namens Jasper. Er besaß die gesamte Macht allein.",
-          "Dawno temu Wyspą Zamkową rządził król Jasper, który skupiał w swoich rękach pełnię władzy.",
+          "King Arjun decides everything alone. He fixes the roads.",
+          "König Felix entscheidet alles allein. Er repariert die Straßen.",
+          "Król Jan sam o wszystkim decyduje. Naprawia drogi.",
         ),
         T(
-          "When King Jasper was wise and caring, the island flourished and bridges were repaired.",
-          "Als König Jasper weise und fürsorglich war, blühte die Insel auf und Brücken wurden repariert.",
-          "Gdy król Jasper rządził mądrze i odpowiedzialnie, wyspa rozkwitała, a kamienne mosty były naprawiane.",
+          "He is wise. The roads are smooth and people pay only a few coins.",
+          "Er ist weise. Die Straßen sind glatt und die Leute zahlen nur wenige Münzen.",
+          "Jest mądry. Drogi są równe, a ludzie płacą tylko kilka monet.",
         ),
         T(
-          "Later, his son Prince Leo inherited the crown. But Leo cared only about hunting fancy peacocks.",
-          "Sein Sohn Prinz Leo erbte die Krone. Doch er kümmerte sich nur noch um die Jagd nach Pfauen.",
-          "Potem koronę odziedziczył jego syn, książę Leo. Lecz dbał tylko o polowania na rzadkie pawie.",
-        ),
-        T(
-          "The town roads cracked and taxes spiked. But citizens had no vote to change their leader.",
-          "Die Dorfstraßen bekamen Risse und Steuern stiegen, aber Bürger durften ihren Anführer nicht abwählen.",
-          "Drogi niszczały, a podatki rosły, lecz mieszkańcy nie mieli prawa głosu, by zmienić swojego władcę.",
+          "One ruler who decides everything alone is an *absolute monarchy*.",
+          "Ein Herrscher, der alles allein entscheidet, führt eine *absolute Monarchie*.",
+          "Jeden władca, który sam o wszystkim decyduje, to *monarchia absolutna*.",
         ),
       ],
-      TwoKingsDiagram,
+      AbsoluteDiagram,
     ),
     animatedBeat(
       [
         T(
-          "The people of Castle Island realized: trusting power to luck of birth is very risky.",
-          "Die Menschen auf der Schlossinsel erkannten: Macht dem Zufall der Geburt zu überlassen ist riskant.",
-          "Mieszkańcy Wyspy Zamkowej zrozumieli: powierzenie władzy przypadkowi narodzin jest bardzo ryzykowne.",
+          "Years later, Karan gets the crown from his father Arjun.",
+          "Jahre später bekommt Leon die Krone von seinem Vater Felix.",
+          "Po latach koronę dostaje Antoni od swojego taty Jana.",
         ),
         T(
-          "An *absolute monarchy* gives one person total power without elections or courts to check them.",
-          "Eine *absolute Monarchie* gibt einer Person die gesamte Macht ohne Wahlen oder Gerichte zur Kontrolle.",
-          "*Monarchia absolutna* daje jednemu człowiekowi pełną władzę bez wyborów i bez sądów mogących go powstrzymać.",
+          "Karan only wants to play. He forgets about the roads.",
+          "Leon will nur spielen. Die Straßen vergisst er.",
+          "Antoni chce tylko się bawić. Zapomina o drogach.",
         ),
         T(
-          "A *constitutional monarchy* keeps the king or queen as a symbol of unity. An elected parliament governs.",
-          "Eine *konstitutionelle Monarchie* behält den Monarchen als Symbol, während ein gewähltes Parlament regiert.",
-          "*Monarchia konstytucyjna* pozostawia monarchę jako symbol jedności, podczas gdy krajem rządzi wybrany parlament.",
+          "The roads crack. Now people must pay many more coins.",
+          "Die Straßen reißen auf. Jetzt müssen die Leute viel mehr Münzen zahlen.",
+          "Drogi pękają. Teraz ludzie muszą płacić dużo więcej monet.",
         ),
         T(
-          "In a constitutional system, written laws protect citizens and parliament manages the budget.",
-          "In einem konstitutionellen System schützen geschriebene Gesetze die Bürger und das Parlament führt das Budget.",
-          "W ustroju konstytucyjnym spisane prawa chronią obywateli, a parlament zarządza publicznymi pieniędzmi.",
+          "But nobody can vote Karan out. The people cannot choose someone else.",
+          "Aber niemand kann Leon abwählen. Die Leute können niemand anderen wählen.",
+          "Ale Antoniego nie da się odwołać w głosowaniu. Ludzie nie mogą wybrać kogoś innego.",
         ),
       ],
-      ComparisonDiagram,
+      HeirDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Today, Queen Rosa wears the golden crown for festivals and welcomes visiting travelers.",
-          "Heute trägt Königin Rosa die Krone bei Festen und begrüßt reisende Gäste.",
-          "Dziś królowa Rosa zakłada złotą koronę podczas świąt i wita przybywających gości.",
+          "The islanders talk. Letting one ruler decide everything is risky.",
+          "Die Inselbewohner beraten sich. Wenn einer allein alles entscheidet, ist das riskant.",
+          "Mieszkańcy wyspy naradzają się. Gdy jeden władca sam wszystko decyduje, to ryzykowne.",
         ),
         T(
-          "She represents shared tradition, but she cannot pass laws or raise taxes on her own.",
-          "Sie vertritt die Tradition, kann aber keine Gesetze erlassen oder Steuern eigenmächtig erhöhen.",
-          "Reprezentuje wspólną tradycję, lecz nie może samodzielnie stanowić praw ani podnosić podatków.",
+          "So they vote for a council. The council makes the laws.",
+          "Also wählen sie einen Rat. Der Rat macht die Gesetze.",
+          "Wybierają więc radę. Rada stanowi prawa.",
         ),
         T(
-          "The island's freely elected council makes all decisions, ensuring stability and fairness.",
-          "Der frei gewählte Rat der Insel trifft alle Entscheidungen und sichert Stabilität und Fairness.",
-          "Wszystkie decyzje podejmuje wolno wybrana rada wyspy, gwarantując stabilność i sprawiedliwość.",
+          "They write the rules in one book. It is called a *constitution*.",
+          "Sie schreiben die Regeln in ein Buch. Es heißt *Verfassung*.",
+          "Zapisują zasady w jednej książce. To *konstytucja*.",
+        ),
+        T(
+          "Now everyone follows the written rules, even the ruler.",
+          "Jetzt halten sich alle an die aufgeschriebenen Regeln, auch der Herrscher.",
+          "Teraz wszyscy przestrzegają spisanych zasad, nawet władca.",
         ),
       ],
-      ModernRoleDiagram,
+      CouncilDiagram,
     ),
     animatedBeat(
       [
         T(
-          "Combining tradition with elected representation allows people to honor their history while governing fairly.",
-          "Tradition mit gewählten Vertretern zu verbinden ermöglicht es, Geschichte zu ehren und gerecht zu regieren.",
-          "Połączenie szacunku dla tradycji z wybieranymi przedstawicielami pozwala pielęgnować historię i rządzić sprawiedliwie.",
+          "Today Queen Kriti wears the crown.",
+          "Heute trägt Königin Lena die Krone.",
+          "Dziś koronę nosi królowa Maja.",
         ),
         T(
-          "This balance ensures that governing decisions are always accountable to the citizens.",
-          "Dieses Gleichgewicht stellt sicher, dass politische Entscheidungen stets den Bürgern gegenüber rechenschaftspflichtig sind.",
-          "Taka równowaga sprawia, że decyzje rządzących podlegają nieustannej kontroli ze strony obywateli.",
+          "She welcomes guests and cuts ribbons. She cannot make laws alone.",
+          "Sie begrüßt Gäste und schneidet Bänder durch. Gesetze macht sie nicht allein.",
+          "Wita gości i przecina wstęgi. Sama nie stanowi praw.",
+        ),
+        T(
+          "The elected council makes the laws.",
+          "Der gewählte Rat macht die Gesetze.",
+          "Prawa stanowi wybrana rada.",
+        ),
+        T(
+          "A queen or king with a council and written rules is a *constitutional monarchy*.",
+          "Eine Königin oder ein König mit Rat und aufgeschriebenen Regeln ist eine *konstitutionelle Monarchie*.",
+          "Królowa lub król, rada i spisane zasady to *monarchia konstytucyjna*.",
         ),
       ],
-      TraditionDiagram,
+      QueenDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "In an absolute monarchy, one ruler decides.",
+          "In einer absoluten Monarchie entscheidet ein Herrscher.",
+          "W monarchii absolutnej decyduje jeden władca.",
+        ),
+        T(
+          "In a constitutional monarchy, an elected council decides.",
+          "In einer konstitutionellen Monarchie entscheidet ein gewählter Rat.",
+          "W monarchii konstytucyjnej decyduje wybrana rada.",
+        ),
+        T(
+          "With a council and written rules, roads stay smooth.",
+          "Mit Rat und Regeln bleiben die Straßen glatt.",
+          "Dzięki radzie i zasadom drogi pozostają równe.",
+        ),
+      ],
+      CompareDiagram,
     ),
   ],
   toyIntro: T(
-    "Explore the Castle Island simulator to compare an absolute monarchy with a constitutional monarchy.",
-    "Erkunde den Schlossinsel-Simulator, um absolute und konstitutionelle Monarchie zu vergleichen.",
-    "Wypróbuj symulator Wyspy Zamkowej, aby porównać monarchię absolutną z monarchią konstytucyjną.",
+    "Try both rules on Castle Island. Change the ruler and watch the roads.",
+    "Probiere beide Regeln auf der Schlossinsel aus. Wechsle den Herrscher und schau auf die Straßen.",
+    "Wypróbuj obie zasady na Wyspie Zamkowej. Zmień władcę i patrz na drogi.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "What defines how leaders are chosen in a monarchy?",
-        "Wie werden Anführer in einer Monarchie bestimmt?",
-        "W jaki sposób wyłania się przywódców w tradycyjnej monarchii?",
+        "In a monarchy like Castle Island, how does someone get the crown?",
+        "Wie bekommt man in einer Monarchie wie der Schlossinsel die Krone?",
+        "Jak w monarchii takiej jak Wyspa Zamkowa dostaje się koronę?",
       ),
       options: [
         {
           text: T(
-            "Leadership is hereditary and passes down within a ruling royal family",
-            "Die Herrschaft ist erblich und wird innerhalb einer königlichen Familie weitergegeben",
-            "Władza jest dziedziczna i przechodzi z pokolenia na pokolenie w rodzie królewskim",
+            "The village votes every year",
+            "Das Dorf wählt jedes Jahr",
+            "Wieś głosuje co roku",
+          ),
+        },
+        {
+          text: T(
+            "It passes to a child of the ruler",
+            "Sie geht an ein Kind des Herrschers",
+            "Przechodzi na dziecko władcy",
           ),
           correct: true,
         },
         {
           text: T(
-            "All citizens vote every four weeks in secret booths",
-            "Alle Bürger wählen alle vier Wochen in geheimen Kabinen",
-            "Wszyscy obywatele głosują co cztery tygodnie w tajnych kabinach",
-          ),
-        },
-        {
-          text: T(
-            "The fastest runner in the village gets the crown",
-            "Der schnellste Läufer des Dorfes bekommt die Krone",
-            "Koronę otrzymuje ten, kto najszybciej przebiegnie dystans wokół miasteczka",
+            "The fastest runner wins it",
+            "Der schnellste Läufer gewinnt sie",
+            "Wygrywa ją najszybszy biegacz",
           ),
         },
       ],
       hint: T(
-        "In a monarchy, titles and leadership are inherited by birth within a family line.",
-        "In einer Monarchie werden Titel und Führung durch Geburt in einer Familie vererbt.",
-        "W monarchii tytuły i władzę dziedziczy się przez urodzenie w rodzie panującym.",
+        "On Castle Island the crown stays in one family. A child gets it from a parent.",
+        "Auf der Schlossinsel bleibt die Krone in einer Familie. Ein Kind bekommt sie von den Eltern.",
+        "Na Wyspie Zamkowej korona zostaje w jednej rodzinie. Dziecko dostaje ją od rodzica.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "What is the key difference between an absolute and a constitutional monarchy?",
-        "Was ist der Hauptunterschied zwischen einer absoluten und einer konstitutionellen Monarchie?",
-        "Jaka jest kluczowa różnica między monarchią absolutną a konstytucyjną?",
+        "Why can a careless ruler cause trouble in an absolute monarchy?",
+        "Warum kann ein sorgloser Herrscher in einer absoluten Monarchie Ärger machen?",
+        "Dlaczego beztroski władca może narobić kłopotów w monarchii absolutnej?",
       ),
       options: [
         {
           text: T(
-            "In a constitutional monarchy, real lawmaking power belongs to an elected parliament",
-            "In einer konstitutionellen Monarchie liegt die Gesetzgebung bei einem gewählten Parlament unter Gesetzen",
-            "W monarchii konstytucyjnej rzeczywista władza ustawodawcza należy do wybranego parlamentu związanego prawem",
+            "Heavy crowns make rulers tired and grumpy",
+            "Schwere Kronen machen Herrscher müde und mürrisch",
+            "Ciężkie korony męczą władców i psują im humor",
+          ),
+        },
+        {
+          text: T(
+            "The castle has far too many stairs",
+            "Das Schloss hat viel zu viele Treppen",
+            "Zamek ma o wiele za dużo schodów",
+          ),
+        },
+        {
+          text: T(
+            "One ruler decides and nobody can vote them out",
+            "Einer entscheidet und niemand kann ihn abwählen",
+            "Jeden decyduje i nikt nie może go odwołać",
           ),
           correct: true,
         },
-        {
-          text: T(
-            "In an absolute monarchy, the king must ask permission from cats",
-            "In einer absoluten Monarchie muss der König Katzen um Erlaubnis bitten",
-            "W monarchii absolutnej król musi pytać o zgodę koty",
-          ),
-        },
-        {
-          text: T(
-            "There is no difference between them",
-            "Es gibt überhaupt keinen Unterschied zwischen ihnen",
-            "Nie ma między nimi żadnej różnicy",
-          ),
-        },
       ],
       hint: T(
-        "Constitutional monarchies place governing power in an elected parliament and written constitution.",
-        "Konstitutionelle Monarchien legen die Regierungsmacht in ein gewähltes Parlament und eine Verfassung.",
-        "Monarchie konstytucyjne powierzają realną władzę wybranemu parlamentowi i spisanej konstytucji.",
+        "Karan decided alone, and the people could not choose someone else.",
+        "Leon hat allein entschieden und die Leute konnten niemand anderen wählen.",
+        "Antoni decydował sam, a ludzie nie mogli wybrać kogoś innego.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "In a modern constitutional monarchy, who makes the laws and taxes?",
-        "Wer beschließt in einer modernen konstitutionellen Monarchie die Gesetze und Steuern?",
-        "Kto w nowoczesnej monarchii konstytucyjnej uchwala ustawy i podatki?",
+        "Pick the rule that keeps the roads smooth, even with a careless ruler.",
+        "Wähle die Regel, bei der die Straßen glatt bleiben, auch mit einem sorglosen Herrscher.",
+        "Wybierz zasadę, przy której drogi są równe, nawet gdy władca jest beztroski.",
       ),
       Widget,
       hint: T(
-        "Remember: In a constitutional monarchy, governing power rests with the elected parliament.",
-        "Denke daran: In einer konstitutionellen Monarchie liegt die Regierungsmacht beim gewählten Parlament.",
-        "Pamiętaj: W monarchii konstytucyjnej władza rządzenia spoczywa w rękach wybranego parlamentu.",
+        "A council and written rules protect the roads. The ruler alone does not.",
+        "Ein Rat und aufgeschriebene Regeln schützen die Straßen. Der Herrscher allein nicht.",
+        "Rada i spisane zasady chronią drogi. Sam władca ich nie ochroni.",
       ),
     },
   ],

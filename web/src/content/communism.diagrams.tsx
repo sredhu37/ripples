@@ -1,393 +1,360 @@
+import { CastPerson } from "../components/cast";
+import { Arrow, DiagramCanvas, Pop, TermChip } from "../components/diagram";
 import type { DiagramProps } from "../lesson/types";
+import bread from "../kit/objects/bread.svg";
+import breadGone from "../kit/objects/bread-gone.svg";
+import coin from "../kit/objects/coin.svg";
+import fish from "../kit/objects/fish.svg";
+import shoe from "../kit/objects/shoe.svg";
+import bulb from "../kit/icons/bulb.svg";
 
-export function CentralDeskDiagram({ lang, step }: DiagramProps) {
-  const deskTitle =
-    lang === "pl"
-      ? "Centralne Biuro Planowania"
-      : lang === "de"
-        ? "Staatliche Plankommission"
-        : "Central Planning Desk";
-  const deskLine1 =
-    lang === "pl" ? "Ustala odgórne kwoty" : lang === "de" ? "Bestimmt Quoten" : "Decides quotas";
-  const deskLine2 =
-    lang === "pl"
-      ? "Właściciel fabryk i warsztatów"
-      : lang === "de"
-        ? "Besitzt alle Betriebe"
-        : "Owns all tools & shops";
+const text = (lang: DiagramProps["lang"], en: string, de: string, pl: string) =>
+  ({ en, de, pl })[lang];
 
-  const idealTitle =
-    lang === "pl" ? "Deklarowany ideał" : lang === "de" ? "Das erklärte Ideal" : "The Stated Ideal";
-  const idealLine1 =
-    lang === "pl"
-      ? "Równy podział dóbr"
-      : lang === "de"
-        ? "Gleiche Verteilung"
-        : "Equal distribution";
-  const idealLine2 =
-    lang === "pl"
-      ? "Brak bogatych i biednych"
-      : lang === "de"
-        ? "Keine Reichen & Armen"
-        : "No rich or poor";
-
+/** A flat winter coat, 40 wide and 44 high before scaling. */
+export function Coat({
+  x,
+  y,
+  scale = 1,
+  faded = false,
+}: {
+  x: number;
+  y: number;
+  scale?: number;
+  faded?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(45, 30)">
-        <rect x="0" y="10" width="145" height="120" fill="#fee2e2" stroke="#ef4444" rx="6" />
-        <text x="72" y="35" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#991b1b">
-          {deskTitle}
-        </text>
-        <text x="72" y="70" textAnchor="middle" fontSize="24">
-          📋🏢
-        </text>
-        <text x="72" y="95" textAnchor="middle" fontSize="9" fill="#7f1d1d">
-          {deskLine1}
-        </text>
-        <text x="72" y="110" textAnchor="middle" fontSize="9" fill="#7f1d1d">
-          {deskLine2}
-        </text>
-      </g>
-      {step >= 2 && (
-        <g transform="translate(210, 30)">
-          <rect x="0" y="10" width="145" height="120" fill="#f1f5f9" stroke="#cbd5e1" rx="6" />
-          <text x="72" y="35" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {idealTitle}
-          </text>
-          <text x="72" y="70" textAnchor="middle" fontSize="24">
-            ⚖️🤝
-          </text>
-          <text x="72" y="95" textAnchor="middle" fontSize="9" fill="#475569">
-            {idealLine1}
-          </text>
-          <text x="72" y="110" textAnchor="middle" fontSize="9" fill="#475569">
-            {idealLine2}
-          </text>
-        </g>
-      )}
-    </svg>
+    <g transform={`translate(${x} ${y}) scale(${scale})`} opacity={faded ? 0.45 : 1}>
+      <path
+        d="M10 4 L30 4 L40 14 L40 36 L32 36 L32 44 L8 44 L8 36 L0 36 L0 14 Z"
+        fill="var(--color-accent)"
+        stroke="var(--color-ink)"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="M20 4 L20 44" stroke="var(--color-ink)" strokeWidth="3" />
+      <circle cx="26" cy="20" r="2.5" fill="var(--color-sun)" />
+      <circle cx="26" cy="30" r="2.5" fill="var(--color-sun)" />
+    </g>
   );
 }
 
-export function KnowledgeProblemDiagram({ lang, step }: DiagramProps) {
-  const mainTitle =
-    lang === "pl"
-      ? "Problem wiedzy lokalnej"
-      : lang === "de"
-        ? "Das lokale Wissensproblem"
-        : "The Local Knowledge Problem";
-
-  const mountain = lang === "pl" ? "Góry" : lang === "de" ? "Gebirge" : "Mountain";
-  const mountainNeed =
-    lang === "pl" ? "Potrzeba 60 płaszczy" : lang === "de" ? "Braucht 60 Mäntel" : "Needs 60 coats";
-
-  const harbor = lang === "pl" ? "Przystań" : lang === "de" ? "Hafen" : "Harbor";
-  const harborNeed =
-    lang === "pl" ? "Ciepło, słońce" : lang === "de" ? "Sonne & Wärme" : "Needs sun hats";
-
-  const order =
-    lang === "pl" ? "Odgórny nakaz" : lang === "de" ? "Zentraler Befehl" : "Central Order";
-  const orderAlloc =
-    lang === "pl"
-      ? "Równo po 33 sztuki"
-      : lang === "de"
-        ? "Gleich je 33 Stück"
-        : "Equal 33 to each";
-
-  const footer =
-    lang === "pl"
-      ? "Góry marzną, płaszcze leżą"
-      : lang === "de"
-        ? "Gebirge friert, Mäntel ungenutzt"
-        : "Mountain freezes, coats unused";
-
+/** A row of coats; the last `faded` ones are drawn pale (not used). */
+function CoatRow({
+  count,
+  x,
+  y,
+  gap = 46,
+  scale = 1,
+  faded = 0,
+}: {
+  count: number;
+  x: number;
+  y: number;
+  gap?: number;
+  scale?: number;
+  faded?: number;
+}) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(35, 20)">
-        <text x="165" y="20" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#334155">
-          {mainTitle}
-        </text>
-        <g transform="translate(0, 40)">
-          <rect x="0" y="0" width="105" height="90" fill="#e0f2fe" rx="4" />
-          <text x="52" y="25" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {mountain}
-          </text>
-          <text x="52" y="50" textAnchor="middle" fontSize="18">
-            ❄️🧥
-          </text>
-          <text x="52" y="75" textAnchor="middle" fontSize="9" fill="#0369a1">
-            {mountainNeed}
-          </text>
-        </g>
-        <g transform="translate(115, 40)">
-          <rect x="0" y="0" width="105" height="90" fill="#fef9c3" rx="4" />
-          <text x="52" y="25" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {harbor}
-          </text>
-          <text x="52" y="50" textAnchor="middle" fontSize="18">
-            ☀️🧢
-          </text>
-          <text x="52" y="75" textAnchor="middle" fontSize="9" fill="#854d0e">
-            {harborNeed}
-          </text>
-        </g>
-        <g transform="translate(230, 40)">
-          <rect x="0" y="0" width="105" height="90" fill="#fee2e2" rx="4" />
-          <text x="52" y="25" textAnchor="middle" fontSize="10" fontWeight="bold">
-            {order}
-          </text>
-          <text x="52" y="50" textAnchor="middle" fontSize="18">
-            📦📦
-          </text>
-          <text x="52" y="75" textAnchor="middle" fontSize="9" fill="#991b1b">
-            {orderAlloc}
-          </text>
-        </g>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="170" textAnchor="middle" fontSize="10" fill="#dc2626" fontWeight="bold">
-          {footer}
-        </text>
-      )}
-    </svg>
+    <>
+      {Array.from({ length: count }, (_, i) => (
+        <Coat key={i} x={x + i * gap} y={y} scale={scale} faded={i >= count - faded} />
+      ))}
+    </>
   );
 }
 
-export function ShortagesQueuesDiagram({ lang, step }: DiagramProps) {
-  const shelfTitle =
-    lang === "pl" ? "Półka w sklepie" : lang === "de" ? "Ladenregal" : "Store Shelf";
-  const shelfDesc =
-    lang === "pl"
-      ? "Chroniczne braki towaru"
-      : lang === "de"
-        ? "Mangel & leere Regale"
-        : "Shortages & Out of Stock";
-
-  const queueTitle =
-    lang === "pl"
-      ? "Kolejki po towar"
-      : lang === "de"
-        ? "Lange Warteschlangen"
-        : "Long Waiting Queues";
-  const queueDesc =
-    lang === "pl"
-      ? "Godziny stania w ogonkach"
-      : lang === "de"
-        ? "Stundenlanges Anstehen"
-        : "Hours of waiting";
-
-  const footer =
-    lang === "pl"
-      ? "Ludzie chcą czego innego"
-      : lang === "de"
-        ? "Angebot verfehlt den Bedarf"
-        : "Supply misses real needs";
-
+function Desk({ x, y }: { x: number; y: number }) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(45, 30)">
-        <rect
-          x="0"
-          y="10"
-          width="140"
-          height="100"
-          fill="#f8fafc"
-          stroke="#94a3b8"
-          strokeDasharray="4"
-          rx="4"
-        />
-        <text x="70" y="35" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#64748b">
-          {shelfTitle}
-        </text>
-        <text x="70" y="65" textAnchor="middle" fontSize="20">
-          📭
-        </text>
-        <text x="70" y="90" textAnchor="middle" fontSize="9" fill="#64748b">
-          {shelfDesc}
-        </text>
-      </g>
+    <g>
+      <rect x={x + 14} y={y + 22} width="14" height="40" fill="#a86f3c" />
+      <rect x={x + 122} y={y + 22} width="14" height="40" fill="#a86f3c" />
+      <rect
+        x={x}
+        y={y}
+        width="150"
+        height="22"
+        rx="8"
+        fill="#a86f3c"
+        stroke="var(--color-ink)"
+        strokeWidth="4"
+      />
+    </g>
+  );
+}
+
+function Village({ x, y, tint, title }: { x: number; y: number; tint: string; title: string }) {
+  return (
+    <Pop x={x} y={y}>
+      <rect width="190" height="84" rx="22" fill={tint} stroke="var(--color-ink)" strokeWidth="4" />
+      <text className="diagram-name" x="95" y="28" textAnchor="middle">
+        {title}
+      </text>
+    </Pop>
+  );
+}
+
+export function DeskDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "One desk plans the town",
+        "Ein Schreibtisch plant",
+        "Jedno biurko planuje",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-teal-tint)" />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Moss" mood="think" x={50} y={50} size={150} />
+          <Desk x={50} y={150} />
+        </>
+      )}
       {step >= 2 && (
-        <g transform="translate(210, 30)">
-          <rect x="0" y="10" width="145" height="100" fill="#fef2f2" stroke="#fca5a5" rx="4" />
-          <text x="72" y="35" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#991b1b">
-            {queueTitle}
-          </text>
-          <text x="72" y="65" textAnchor="middle" fontSize="20">
-            🚶🚶🚶🚶
-          </text>
-          <text x="72" y="90" textAnchor="middle" fontSize="9" fill="#7f1d1d">
-            {queueDesc}
-          </text>
-        </g>
+        <>
+          <rect
+            x="318"
+            y="48"
+            width="272"
+            height="100"
+            rx="22"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="4"
+          />
+          <image href={bread} x="336" y="62" width="72" height="72" />
+          <image href={shoe} x="424" y="62" width="72" height="72" />
+          <image href={fish} x="506" y="62" width="72" height="72" />
+        </>
       )}
       {step >= 3 && (
-        <text x="200" y="165" textAnchor="middle" fontSize="10" fill="#475569">
-          {footer}
-        </text>
+        <>
+          <Arrow from={[215, 150]} to={[308, 110]} />
+        </>
       )}
-    </svg>
+      {step >= 4 && (
+        <TermChip x={330} y={178} w={220}>
+          {text(lang, "communism", "Kommunismus", "komunizm")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
-export function CoreDifferenceDiagram({ lang, step }: DiagramProps) {
-  const title =
-    lang === "pl"
-      ? "Mechanizmy koordynacji gospodarczej"
-      : lang === "de"
-        ? "Wirtschaftliche Koordination"
-        : "Economic Coordination Mechanisms";
-
-  const marketTitle =
-    lang === "pl"
-      ? "Koordynacja rynkowa"
-      : lang === "de"
-        ? "Markt-Koordination"
-        : "Market Coordination";
-  const m1 =
-    lang === "pl"
-      ? "• Ceny pokazują rzadkość dóbr"
-      : lang === "de"
-        ? "• Preise zeigen Knappheit"
-        : "• Prices reflect real scarcity";
-  const m2 =
-    lang === "pl"
-      ? "• Zdecentralizowane decyzje"
-      : lang === "de"
-        ? "• Dezentrale Entscheide"
-        : "• Decentralized decisions";
-  const m3 =
-    lang === "pl"
-      ? "• Bogaty wybór i elastyczność"
-      : lang === "de"
-        ? "• Hohe Vielfalt & Flexibilität"
-        : "• High variety & flexibility";
-
-  const planTitle =
-    lang === "pl"
-      ? "Centralne planowanie"
-      : lang === "de"
-        ? "Zentrale Planwirtschaft"
-        : "Central Planning";
-  const p1 =
-    lang === "pl"
-      ? "• Biuro ustala odgórne plany"
-      : lang === "de"
-        ? "• Büro bestimmt Quoten"
-        : "• Central desk sets quotas";
-  const p2 =
-    lang === "pl"
-      ? "• Brak lokalnych informacji"
-      : lang === "de"
-        ? "• Fehlende Detail-Infos"
-        : "• Lacks local daily details";
-  const p3 =
-    lang === "pl"
-      ? "• Chroniczne braki i kolejki"
-      : lang === "de"
-        ? "• Häufig Mangel & Schlangen"
-        : "• Frequent shortages & lines";
-
-  const footer =
-    lang === "pl"
-      ? "Miliony wiedzą różne rzeczy"
-      : lang === "de"
-        ? "Millionen wissen Verschiedenes"
-        : "Millions know different things";
-
+export function PlanDiagram({ lang, step }: DiagramProps) {
+  const hill = text(lang, "Hill Village", "Bergdorf", "Wioska w górach");
+  const harbor = text(lang, "Harbor Village", "Hafendorf", "Wioska w porcie");
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(20, 20)">
-        <text x="180" y="20" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#334155">
-          {title}
-        </text>
-        <g transform="translate(10, 40)">
-          <rect x="0" y="0" width="165" height="95" fill="#f0fdf4" rx="4" />
-          <text x="82" y="25" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#166534">
-            {marketTitle}
-          </text>
-          <text x="12" y="45" fontSize="8" fill="#14532d">
-            {m1}
-          </text>
-          <text x="12" y="60" fontSize="8" fill="#14532d">
-            {m2}
-          </text>
-          <text x="12" y="75" fontSize="8" fill="#14532d">
-            {m3}
-          </text>
-        </g>
-        <g transform="translate(185, 40)">
-          <rect x="0" y="0" width="165" height="95" fill="#fee2e2" rx="4" />
-          <text x="82" y="25" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#991b1b">
-            {planTitle}
-          </text>
-          <text x="12" y="45" fontSize="8" fill="#7f1d1d">
-            {p1}
-          </text>
-          <text x="12" y="60" fontSize="8" fill="#7f1d1d">
-            {p2}
-          </text>
-          <text x="12" y="75" fontSize="8" fill="#7f1d1d">
-            {p3}
-          </text>
-        </g>
-      </g>
-      {step >= 2 && (
-        <text x="200" y="175" textAnchor="middle" fontSize="10" fill="#475569">
-          {footer}
-        </text>
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Eight coats, two villages",
+        "Acht Mäntel, zwei Dörfer",
+        "Osiem płaszczy, dwie wioski",
       )}
-    </svg>
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-sun-tint)" />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Moss" mood="happy" x={46} y={90} size={130} />
+          <Pop x={184} y={50}>
+            <rect
+              width="124"
+              height="112"
+              rx="22"
+              fill="var(--color-surface)"
+              stroke="var(--color-ink)"
+              strokeWidth="4"
+            />
+            <CoatRow count={4} x={14} y={14} gap={27} scale={0.6} />
+            <CoatRow count={4} x={14} y={62} gap={27} scale={0.6} />
+          </Pop>
+        </>
+      )}
+      {step >= 2 && (
+        <>
+          <Village x={390} y={46} tint="var(--color-river-light)" title={hill} />
+          <Village x={390} y={146} tint="var(--color-meadow)" title={harbor} />
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <Arrow from={[316, 96]} to={[382, 88]} />
+          <Arrow from={[316, 120]} to={[382, 188]} />
+          <CoatRow count={4} x={412} y={78} gap={38} scale={0.66} />
+          <CoatRow count={4} x={412} y={178} gap={38} scale={0.66} />
+        </>
+      )}
+      {step >= 4 && (
+        <TermChip x={160} y={178} w={190}>
+          {text(lang, "central plan", "zentraler Plan", "centralny plan")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
   );
 }
 
-export function PlanningOutcomeDiagram({ lang, step }: DiagramProps) {
-  const monopolyTitle =
-    lang === "pl" ? "Monopol państwowy" : lang === "de" ? "Staatsmonopol" : "Central Monopoly";
-  const monopolySub =
-    lang === "pl" ? "Brak alternatyw" : lang === "de" ? "Keine Alternativen" : "No alternatives";
-
-  const signalsTitle =
-    lang === "pl" ? "Utracone sygnały" : lang === "de" ? "Verlorene Signale" : "Lost Signals";
-  const signalsSub =
-    lang === "pl"
-      ? "Brak cen rynkowych"
-      : lang === "de"
-        ? "Keine Preissignale"
-        : "No price guidance";
-
+export function MissDiagram({ lang, step }: DiagramProps) {
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full">
-      <rect width="400" height="200" fill="#f8fafc" rx="8" />
-      <g transform="translate(50, 40)">
-        <rect x="0" y="0" width="130" height="90" fill="#fee2e2" stroke="#ef4444" rx="6" />
-        <text x="65" y="28" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#991b1b">
-          {monopolyTitle}
-        </text>
-        <text x="65" y="55" textAnchor="middle" fontSize="20">
-          🔒
-        </text>
-        <text x="65" y="75" textAnchor="middle" fontSize="9" fill="#7f1d1d">
-          {monopolySub}
-        </text>
-      </g>
-      {step >= 2 && (
-        <g transform="translate(220, 40)">
-          <rect x="0" y="0" width="130" height="90" fill="#f1f5f9" stroke="#64748b" rx="6" />
-          <text x="65" y="28" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#334155">
-            {signalsTitle}
-          </text>
-          <text x="65" y="55" textAnchor="middle" fontSize="20">
-            📉
-          </text>
-          <text x="65" y="75" textAnchor="middle" fontSize="9" fill="#475569">
-            {signalsSub}
-          </text>
-        </g>
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Cold and warm villages",
+        "Kaltes und warmes Dorf",
+        "Zimna i ciepła wioska",
       )}
-    </svg>
+    >
+      <rect x="30" y="28" width="280" height="212" rx="34" fill="var(--color-river-light)" />
+      <rect x="330" y="28" width="280" height="212" rx="34" fill="var(--color-meadow)" />
+      {step >= 1 && <CastPerson who="Pim" mood="sad" x={50} y={44} size={120} />}
+      {step >= 2 && (
+        <>
+          <CoatRow count={4} x={62} y={178} gap={52} />
+          <Pop x={168} y={64}>
+            <rect width="134" height="52" rx="26" fill="var(--color-accent)" />
+            <text className="chip-text" x="67" y="35" textAnchor="middle">
+              {text(lang, "2 too few", "2 fehlen", "brakuje 2")}
+            </text>
+          </Pop>
+        </>
+      )}
+      {step >= 3 && <CastPerson who="Pip" mood="happy" x={350} y={44} size={120} />}
+      {step >= 4 && (
+        <>
+          <CoatRow count={4} x={362} y={178} gap={52} faded={2} />
+          <Pop x={468} y={64}>
+            <rect width="134" height="52" rx="26" fill="var(--color-teal)" />
+            <text className="chip-text" x="67" y="35" textAnchor="middle">
+              {text(lang, "2 left over", "2 übrig", "2 zbywają")}
+            </text>
+          </Pop>
+        </>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function KnowledgeDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "A desk far from the villages",
+        "Ein Schreibtisch weit weg",
+        "Biurko daleko od wiosek",
+      )}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-surface-sunken)" />
+      {step >= 1 && <CastPerson who="Moss" mood="think" x={44} y={50} size={120} />}
+      {step >= 2 && (
+        <>
+          <path
+            d="M175 140 L330 140"
+            stroke="var(--color-ink-muted)"
+            strokeWidth="6"
+            strokeDasharray="4 16"
+            strokeLinecap="round"
+          />
+          <text
+            x="252"
+            y="122"
+            textAnchor="middle"
+            fontSize="44"
+            fontWeight="800"
+            fill="var(--color-accent)"
+          >
+            ?
+          </text>
+        </>
+      )}
+      {step >= 3 && (
+        <>
+          <CastPerson who="Pim" mood="sad" x={350} y={72} size={100} />
+          <CastPerson who="Pip" mood="happy" x={480} y={72} size={100} />
+          <image href={bulb} x="376" y="30" width="48" height="48" />
+          <image href={bulb} x="506" y="30" width="48" height="48" />
+        </>
+      )}
+      {step >= 4 && (
+        <TermChip x={190} y={184} w={260}>
+          {text(lang, "local knowledge", "Wissen vor Ort", "wiedza z miejsca")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function ShortageDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(lang, "An empty bread shelf", "Ein leeres Brotregal", "Pusta półka z chlebem")}
+    >
+      <rect x="30" y="28" width="580" height="212" rx="34" fill="var(--color-accent-tint)" />
+      {step >= 1 && (
+        <>
+          <rect x="60" y="58" width="250" height="14" rx="7" fill="#a86f3c" />
+          <rect x="60" y="150" width="250" height="14" rx="7" fill="#a86f3c" />
+          <image href={breadGone} x="76" y="80" width="68" height="68" />
+          <image href={breadGone} x="156" y="80" width="68" height="68" />
+          <image href={breadGone} x="236" y="80" width="68" height="68" />
+        </>
+      )}
+      {step >= 2 && (
+        <>
+          <CastPerson who="Finn" mood="sad" x={330} y={84} size={110} />
+          <CastPerson who="Sam" mood="sad" x={410} y={84} size={110} />
+          <CastPerson who="Bea" mood="sad" x={490} y={84} size={110} />
+        </>
+      )}
+      {step >= 3 && (
+        <TermChip x={90} y={178} w={190}>
+          {text(lang, "shortage", "Mangel", "niedobór")}
+        </TermChip>
+      )}
+    </DiagramCanvas>
+  );
+}
+
+export function TwoWaysDiagram({ lang, step }: DiagramProps) {
+  return (
+    <DiagramCanvas
+      label={text(
+        lang,
+        "Two ways to decide",
+        "Zwei Wege zu entscheiden",
+        "Dwa sposoby decydowania",
+      )}
+    >
+      <rect x="30" y="28" width="280" height="212" rx="34" fill="var(--color-teal-tint)" />
+      <rect x="330" y="28" width="280" height="212" rx="34" fill="var(--color-sun-tint)" />
+      {step >= 1 && (
+        <>
+          <CastPerson who="Moss" mood="happy" x={50} y={56} size={120} />
+          <Desk x={48} y={140} />
+          <image href={bread} x="218" y="96" width="64" height="64" />
+        </>
+      )}
+      {step >= 2 && (
+        <>
+          <CastPerson who="Bea" mood="happy" x={350} y={50} size={120} />
+          <image href={bread} x="478" y="70" width="64" height="64" />
+          <image href={coin} x="546" y="100" width="48" height="48" />
+        </>
+      )}
+      {step >= 3 && (
+        <Pop x={278} y={40}>
+          <circle
+            cx="42"
+            cy="30"
+            r="40"
+            fill="var(--color-surface)"
+            stroke="var(--color-ink)"
+            strokeWidth="4"
+          />
+          <image href={bulb} x="16" y="4" width="52" height="52" />
+        </Pop>
+      )}
+    </DiagramCanvas>
   );
 }
