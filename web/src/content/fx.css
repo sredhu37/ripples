@@ -1,3 +1,49 @@
+.fx-n,
+.fx-c,
+.fx-place,
+.fx-name,
+.fx-week,
+.fx-board-n,
+.fx-board-c {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+}
+
+.fx-n {
+  font-size: 28px;
+}
+
+.fx-c {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.fx-place {
+  font-size: 20px;
+  fill: var(--color-teal-shadow);
+}
+
+.fx-name {
+  font-size: 22px;
+  fill: var(--color-ink);
+}
+
+.fx-week {
+  font-size: 16px;
+  fill: #fff;
+}
+
+.fx-board-n {
+  font-size: 34px;
+  fill: var(--color-sun);
+}
+
+.fx-board-c {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  fill: var(--color-sun-tint);
+}
+
 .fx-toy {
   display: flex;
   flex-direction: column;
@@ -5,60 +51,48 @@
   width: 100%;
 }
 
-.fx-days {
+.fx-toy .stage {
+  padding: 8px;
+}
+
+.fx-toy .diagram {
+  max-height: 44vh;
+}
+
+.fx-weeks {
   display: flex;
   gap: 8px;
   justify-content: center;
-}
-
-.fx-scene {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 12px;
   flex-wrap: wrap;
-  min-height: 130px;
 }
 
-.fx-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 100px;
-  font-weight: 800;
+.fx-weeks .btn-toy {
+  background: var(--color-surface);
+  color: var(--color-teal-shadow);
+  border: 3px solid var(--color-teal);
+  box-shadow: 0 3px 0 var(--color-choice-shadow);
 }
 
-.fx-rate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 14px;
-  border-radius: 14px;
-  border: 3px solid var(--ink);
-  background: #fff;
-  font-weight: 800;
+.fx-weeks .btn-toy[aria-pressed="true"] {
+  background: var(--color-teal);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--color-teal-shadow);
 }
 
-.fx-rate-label {
-  font-size: 0.85em;
-}
+@media (max-width: 560px) {
+  .fx-weeks {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
 
-.fx-toy-car {
-  width: 80px;
-  height: 40px;
-  border-radius: 12px;
-  border: 3px solid var(--ink);
-  background: #e8863a;
-}
-
-.fx-bought .fx-toy-car {
-  outline: 4px solid #2e8b57;
+  .fx-weeks .btn-toy {
+    padding-inline: 10px;
+    font-size: 0.95rem;
+  }
 }
 
 .fx-actions {
   display: flex;
   justify-content: center;
-  min-height: 48px;
+  min-height: 56px;
 }

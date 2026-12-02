@@ -6,65 +6,68 @@
 }
 
 .gdp-total {
-  margin: 0 0 6px;
-  font-weight: 700;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
   text-align: center;
+  color: var(--color-ink);
 }
 
-.gdp-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.gdp-row-name {
-  flex: 0 0 70px;
-  text-align: right;
-  font-weight: 700;
-}
-
-.gdp-track {
-  display: flex;
-  flex: 1;
-  min-height: 34px;
-  border-radius: 10px;
-  border: 3px solid var(--ink);
-  background: #fff;
-  overflow: hidden;
-}
-
-.gdp-fill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #a9d18e;
-  font-weight: 700;
-  transition: width 0.3s ease;
-}
-
-.gdp-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 8px 0 0;
-  text-align: center;
-  font-weight: 600;
+.gdp-seg {
+  transition:
+    width 0.3s ease,
+    transform 0.3s ease;
 }
 
 .gdp-controls {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px 24px;
+}
+
+.gdp-controls .slider {
+  flex: 1 1 220px;
+  max-width: 340px;
 }
 
 .gdp-status {
   margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-tag);
+  background: var(--color-sun-tint);
+  border: 2px solid var(--color-sun-shadow);
+  color: var(--color-ink);
+  font-weight: 700;
   text-align: center;
-  font-weight: 600;
 }
 
 .gdp-actions {
   display: flex;
   justify-content: center;
+}
+
+.gdp .stage {
+  padding: 8px;
+  min-height: 0;
+}
+
+.gdp .gdp-scene {
+  max-height: 32vh;
+}
+
+.gdp .gdp-scene-narrow {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .gdp .gdp-scene-wide {
+    display: none;
+  }
+
+  .gdp .gdp-scene-narrow {
+    display: block;
+    max-height: none;
+  }
 }

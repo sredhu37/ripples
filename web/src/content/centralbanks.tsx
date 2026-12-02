@@ -19,12 +19,14 @@ function Toy({ lang, onDone }: ToyProps) {
   return <CentralBanksToy lang={lang} onDone={onDone} />;
 }
 
-/** The child decides for three banks and presses Check. */
+/** The child decides for three banks and presses Check. The order differs from the toy. */
+const WIDGET_ORDER: Who[] = ["pim", "bea", "sam"];
+
 function LendWidget({ lang, onAnswer }: WidgetProps) {
   const [choices, setChoices] = useState<Partial<Record<Who, Choice>>>({});
   return (
     <>
-      <WindowRound lang={lang} onChange={setChoices} />
+      <WindowRound lang={lang} onChange={setChoices} order={WIDGET_ORDER} quiz />
       <div className="row nav">
         <CheckButton lang={lang} onClick={() => onAnswer(allRight(choices))} />
       </div>
@@ -34,6 +36,11 @@ function LendWidget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "centralbanks",
+  takeaway: T(
+    "A central bank keeps prices steady and says no to printing coins for votes. In a panic, it can lend coins against something valuable.",
+    "Eine Zentralbank hält die Preise stabil und sagt nein, wenn Münzen für Stimmen gedruckt werden sollen. In einer Panik kann sie Münzen gegen etwas Wertvolles leihen.",
+    "Bank centralny dba o stabilne ceny i mówi nie, gdy ktoś chce drukować monety dla głosów. W panice może pożyczyć monety pod coś cennego.",
+  ),
   story: [
     animatedBeat(
       [
@@ -130,7 +137,7 @@ export const lesson: Lesson = {
         T(
           "Finn, Bea and many others rush to get their coins out.",
           "Finn, Bea und viele andere rennen los und holen ihre Münzen ab.",
-          "Finn, Bea i wielu innych biegnie po swoje monety.",
+          "Finn, Bea i wielu innych biegną po swoje monety.",
         ),
         T(
           "But the bank lent most coins to others. It cannot pay everyone today.",
@@ -277,9 +284,9 @@ export const lesson: Lesson = {
       ),
       Widget: LendWidget,
       hint: T(
-        "Bea and Sam have real collateral, so lend to them. A drawing is worth nothing, so refuse it.",
-        "Bea und Sam haben ein echtes Pfand, also leihe ihnen. Eine Zeichnung ist nichts wert, also lehne ab.",
-        "Bea i Sam mają prawdziwy zastaw, więc pożycz im. Rysunek nic nie jest wart, więc odmów.",
+        "A house and a pile of shoes are worth something, so lend against them. A drawing is worth nothing, so refuse it.",
+        "Ein Haus und ein Stapel Schuhe sind etwas wert, also leihe ihnen Münzen. Eine Zeichnung ist nichts wert, also lehne ab.",
+        "Dom i stos butów mają wartość, więc pożycz im monety. Rysunek nic nie jest wart, więc odmów.",
       ),
     },
   ],

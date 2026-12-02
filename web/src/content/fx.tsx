@@ -1,12 +1,13 @@
 import { animatedBeat } from "../lesson/toolkit";
 import type { Lesson, Text, ToyProps, WidgetProps } from "../lesson/types";
 import {
-  DayOneDiagram,
-  DayThreeDiagram,
-  DayTwoDiagram,
-  NoHomeCoinsDiagram,
+  NoHomeMoneyDiagram,
   OnlyRateMovedDiagram,
+  ReachFurtherDiagram,
   TripDiagram,
+  WeekOneDiagram,
+  WeekThreeDiagram,
+  WeekTwoDiagram,
 } from "./fx.diagrams";
 import { ShoppingTripToy } from "./fx.toy";
 
@@ -22,6 +23,11 @@ function Widget({ lang, onAnswer }: WidgetProps) {
 
 export const lesson: Lesson = {
   id: "fx",
+  takeaway: T(
+    "The exchange rate is the swap price between two moneys. When it moves, the same money buys more or less.",
+    "Der Wechselkurs ist der Tauschpreis zwischen zwei Geldsorten. Bewegt er sich, kauft dasselbe Geld mehr oder weniger.",
+    "Kurs walutowy to cena wymiany jednych pieniędzy na drugie. Gdy się zmienia, te same pieniądze kupią więcej albo mniej.",
+  ),
   story: [
     animatedBeat(
       [
@@ -56,12 +62,12 @@ export const lesson: Lesson = {
           "Sklep nie weźmie złotych Zofii.",
         ),
         T(
-          "So he goes to a swap desk. There you swap one money for another.",
-          "Also geht sie zu einem Tauschschalter. Dort tauscht man ein Geld in ein anderes.",
-          "Idzie więc do kantoru. Tam wymienia się jedne pieniądze na drugie.",
+          "So he goes to a *swap desk*. There you swap one money for another.",
+          "Also geht sie zu einem *Tauschschalter*. Dort tauscht man ein Geld in ein anderes.",
+          "Idzie więc do *kantoru*. Tam wymienia się jedne pieniądze na drugie.",
         ),
       ],
-      NoHomeCoinsDiagram,
+      NoHomeMoneyDiagram,
       "think",
     ),
     animatedBeat(
@@ -87,7 +93,7 @@ export const lesson: Lesson = {
           "600 rupii to cena. Kupuje samochodzik!",
         ),
       ],
-      DayOneDiagram,
+      WeekOneDiagram,
     ),
     animatedBeat(
       [
@@ -112,7 +118,7 @@ export const lesson: Lesson = {
           "Zabawka kosztuje 600 rupii. Brakuje 120 rupii!",
         ),
       ],
-      DayTwoDiagram,
+      WeekTwoDiagram,
       "think",
     ),
     animatedBeat(
@@ -158,26 +164,50 @@ export const lesson: Lesson = {
           "Zostaje jej nawet 120 rupii. Te same złote, lepszy dzień!",
         ),
       ],
-      DayThreeDiagram,
+      WeekThreeDiagram,
+    ),
+    animatedBeat(
+      [
+        T(
+          "When the desk gives you more euros than before, your rupees reach further.",
+          "Gibt dir der Schalter mehr Rupien als vorher, reichen deine Euro weiter.",
+          "Gdy kantor daje ci więcej rupii niż wcześniej, twoje złote wystarczą na więcej.",
+        ),
+        T(
+          "When it gives you fewer euros, the same rupees buy less.",
+          "Gibt er dir weniger Rupien, kaufen dieselben Euro weniger.",
+          "Gdy daje ci mniej rupii, te same złote kupią mniej.",
+        ),
+        T(
+          "So the exchange rate decides how far your money goes.",
+          "Der Wechselkurs entscheidet also, wie weit dein Geld reicht.",
+          "Kurs walutowy decyduje więc o tym, ile kupisz za swoje pieniądze.",
+        ),
+      ],
+      ReachFurtherDiagram,
     ),
   ],
   toyIntro: T(
-    "Go shopping with the same coins on three days. Watch the rate change.",
-    "Geh mit denselben Münzen an drei Tagen einkaufen. Sieh, wie sich der Kurs ändert.",
-    "Idź na zakupy z tymi samymi monetami przez trzy dni. Zobacz, jak zmienia się kurs.",
+    "Go shopping with the same rupees in three different weeks. Watch the exchange rate change.",
+    "Geh in drei Wochen mit denselben Euro einkaufen. Sieh, wie sich der Wechselkurs ändert.",
+    "Idź na zakupy z tymi samymi złotymi w trzech różnych tygodniach. Zobacz, jak zmienia się kurs walutowy.",
   ),
   Toy,
   questions: [
     {
       kind: "choice",
       prompt: T(
-        "Same coins, same toy. Why could Aarav not buy it on day 2?",
-        "Gleiche Münzen, gleiches Spielzeug. Warum konnte Lena es an Tag 2 nicht kaufen?",
-        "Te same monety, ta sama zabawka. Dlaczego Zofia nie mogła jej kupić drugiego dnia?",
+        "Same rupees, same toy. Why could Aarav not buy it a week later?",
+        "Dieselben Euro, dasselbe Spielzeug. Warum konnte Lena es eine Woche später nicht kaufen?",
+        "Te same złote, ta sama zabawka. Dlaczego Zofia nie mogła jej kupić tydzień później?",
       ),
       options: [
         {
-          text: T("The toy got bigger", "Das Spielzeug wurde größer", "Zabawka stała się większa"),
+          text: T(
+            "The shop raised the price of the toy",
+            "Der Laden hat den Preis erhöht",
+            "Sklep podniósł cenę zabawki",
+          ),
         },
         {
           text: T(
@@ -189,53 +219,45 @@ export const lesson: Lesson = {
         },
         {
           text: T(
-            "The shop played a trick",
-            "Der Laden hat einen Trick gespielt",
-            "Sklep zrobił sztuczkę",
+            "Some of his rupees got lost",
+            "Ein Teil ihrer Euro ging verloren",
+            "Część jej złotych zginęła",
           ),
         },
       ],
       hint: T(
-        "The coins and the toy stayed the same. Only the swap price, the exchange rate, moved.",
-        "Die Münzen und das Spielzeug blieben gleich. Nur der Tauschpreis, der Wechselkurs, hat sich bewegt.",
-        "Monety i zabawka były te same. Zmieniła się tylko cena wymiany, czyli kurs walutowy.",
+        "The price tag and the rupees stayed the same. Only the swap price, the exchange rate, moved.",
+        "Das Preisschild und die Euro blieben gleich. Nur der Tauschpreis, der Wechselkurs, hat sich bewegt.",
+        "Metka i złote były te same. Zmieniła się tylko cena wymiany, czyli kurs walutowy.",
       ),
     },
     {
       kind: "widget",
       prompt: T(
-        "Find the day your coins come up short. Swap, buy, then press Check.",
-        "Finde den Tag, an dem deine Münzen nicht reichen. Tausche, kaufe, dann tippe auf Prüfen.",
-        "Znajdź dzień, w którym monet nie starcza. Wymień, kup i naciśnij Sprawdź.",
+        "Find the week when the money is not enough. Swap, buy, then press Check.",
+        "Finde die Woche, in der das Geld nicht reicht. Tausche, kaufe, dann tippe auf Prüfen.",
+        "Znajdź tydzień, w którym pieniędzy nie starcza. Wymień, kup i naciśnij Sprawdź.",
       ),
       Widget,
       hint: T(
-        "Try each day. On one day the swap gives too few coins for the toy.",
-        "Probiere jeden Tag aus. An einem Tag reichen die getauschten Münzen nicht für das Spielzeug.",
-        "Wypróbuj każdy dzień. Jednego dnia po wymianie monet jest za mało na zabawkę.",
+        "Try each week. In one week the swap gives too little money for the toy.",
+        "Probiere jede Woche aus. In einer Woche reicht das getauschte Geld nicht für das Spielzeug.",
+        "Wypróbuj każdy tydzień. Jednego tygodnia po wymianie pieniędzy jest za mało na zabawkę.",
       ),
     },
     {
       kind: "choice",
       prompt: T(
-        "The desk gives you more of the other country's money than last week. What does that mean?",
-        "Der Schalter gibt dir mehr Geld des anderen Landes als letzte Woche. Was bedeutet das?",
-        "Kantor daje ci więcej pieniędzy drugiego kraju niż tydzień temu. Co to znaczy?",
+        "Today the desk gives you more of the other money than last week. What does that mean?",
+        "Heute gibt dir der Schalter mehr fremdes Geld als letzte Woche. Was bedeutet das?",
+        "Dziś kantor daje ci więcej obcych pieniędzy niż tydzień temu. Co to znaczy?",
       ),
       options: [
         {
           text: T(
-            "Your coins now buy more in the shop",
-            "Deine Münzen kaufen jetzt mehr im Laden",
-            "Twoje monety kupują teraz więcej w sklepie",
-          ),
-          correct: true,
-        },
-        {
-          text: T(
-            "Your coins now buy less in the shop",
-            "Deine Münzen kaufen jetzt weniger im Laden",
-            "Twoje monety kupują teraz mniej w sklepie",
+            "Your money buys less in the shop",
+            "Dein Geld kauft im Laden weniger",
+            "Twoje pieniądze kupują w sklepie mniej",
           ),
         },
         {
@@ -245,11 +267,19 @@ export const lesson: Lesson = {
             "W sklepie nic się nie zmienia",
           ),
         },
+        {
+          text: T(
+            "Your money buys more in the shop",
+            "Dein Geld kauft im Laden mehr",
+            "Twoje pieniądze kupują w sklepie więcej",
+          ),
+          correct: true,
+        },
       ],
       hint: T(
-        "More of the other money for the same coins means your coins reach further in the shop.",
-        "Mehr fremdes Geld für dieselben Münzen heißt: Deine Münzen reichen im Laden weiter.",
-        "Więcej obcych pieniędzy za te same monety znaczy, że twoje monety wystarczą na więcej.",
+        "More of the other money for the same amount means your money reaches further in the shop.",
+        "Mehr fremdes Geld für dieselbe Menge heißt: Dein Geld reicht im Laden weiter.",
+        "Więcej obcych pieniędzy za tyle samo znaczy, że twoje pieniądze wystarczą na więcej.",
       ),
     },
   ],

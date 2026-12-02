@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BREAD_PRICE, FISH_PRICE, MAX_GDP, townGdp } from "./gdp.logic";
+import { BREAD_PRICE, FISH_PRICE, MAX_GDP, coinsWordPl, toyStep, townGdp } from "./gdp.logic";
 
 describe("town GDP", () => {
   it("counts a sold item at its price", () => {
@@ -18,5 +18,37 @@ describe("town GDP", () => {
 
   it("has a largest possible total", () => {
     expect(townGdp({ fish: 10, bread: 10, breadSold: true })).toBe(MAX_GDP);
+  });
+
+  it("matches the sums the story tells: 6 + 8 + 8 is 22", () => {
+    const finn = 3 * 2;
+    const bea = 4 * 2;
+    const sam = 2 * 4;
+    expect([finn, bea, sam]).toEqual([6, 8, 8]);
+    expect(finn + bea + sam).toBe(22);
+  });
+});
+
+describe("toy prompt", () => {
+  const none = { fishMoved: false, gaveAway: false, breadMovedWhileGiven: false };
+
+  it("walks from fish to give to bread to done", () => {
+    expect(toyStep(none)).toBe("fish");
+    expect(toyStep({ ...none, fishMoved: true })).toBe("give");
+    expect(toyStep({ ...none, fishMoved: true, gaveAway: true })).toBe("bread");
+    expect(toyStep({ fishMoved: true, gaveAway: true, breadMovedWhileGiven: true })).toBe("done");
+  });
+});
+
+describe("Polish coins", () => {
+  it("picks the plural form", () => {
+    expect(coinsWordPl(1)).toBe("moneta");
+    expect(coinsWordPl(2)).toBe("monety");
+    expect(coinsWordPl(4)).toBe("monety");
+    expect(coinsWordPl(5)).toBe("monet");
+    expect(coinsWordPl(8)).toBe("monet");
+    expect(coinsWordPl(12)).toBe("monet");
+    expect(coinsWordPl(22)).toBe("monety");
+    expect(coinsWordPl(0)).toBe("monet");
   });
 });
