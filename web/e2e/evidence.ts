@@ -110,9 +110,10 @@ export async function fakeFamily(
       avatar: kid.avatar ?? VILLAGERS.find((v) => !used.includes(v)) ?? VILLAGERS[0],
       lang: kid.lang ?? "en",
       muted: kid.muted ?? true,
-      badges: kid.badges ?? [],
-      disabledLessons: kid.disabledLessons ?? [],
-      shells: kid.shells ?? {},
+      // Copies: a spec shares one list across its tests, and a finished lesson pushes a badge.
+      badges: [...(kid.badges ?? [])],
+      disabledLessons: [...(kid.disabledLessons ?? [])],
+      shells: { ...kid.shells },
     });
   };
   for (const kid of options.kids ?? [{}]) addKid(kid);
