@@ -1,0 +1,22 @@
+on:
+  push:
+    branches:
+      - "*"
+
+jobs:
+  job_id:
+    runs-on: ubuntu-latest
+
+    # Add "id-token" with the intended permissions.
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - uses: 'actions/checkout@v7'
+
+    - uses: 'google-github-actions/auth@v3'
+      with:
+        project_id: 'sredhu37-test-12'
+        workload_identity_provider: 'projects/699047209075/locations/global/workloadIdentityPools/github-actions-pool/providers/github-actions-provider'
+        
