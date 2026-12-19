@@ -78,11 +78,13 @@ UX rules (the ux-ui review agent checks these first):
 Every screen, lesson text and badge is checked against [ai-slop-ban-list.md](ai-slop-ban-list.md) (70 signs) before building and before showing. Report "N of 70 fired". Most of the list targets marketing pages, so most signs cannot fire here (no pricing, logos, testimonials or stats).
 
 Exceptions, because this is a tool for one child aged 8 (drafted 19.12.2026, Sunny approves in the pull request):
+
 1. **Celebration moments only.** The `pop-in` scale overshoot (up to 1.12, 0.4 s or less) and the confetti float on a correct answer, a badge and the lesson celebration screen, including the ring pattern behind the celebration. Not on buttons, cards, hover or navigation. Sign 65 (bouncy easing) and signs 26 and 66 (decorative motion) are waived for these only, and they must respect `prefers-reduced-motion`.
 2. **Fredoka** as the rounded heading font. Chosen for a young reader and not a default of the sources. Signs 29 and 30 are waived for it.
 3. **Hard-stop gradients on progress bars** (`.dot-now` and the slider fills). They draw a fill level, not decoration. Sign 21 does not apply to them.
 
 Not exempt, and open for Sunny to decide (found by search, not changed here):
+
 - The modal scrim `backdrop-filter: blur(2px)` in `styles.css` (sign 24).
 - Uppercase labels in five CSS rules (sign 32).
 - Only 7 CSS files respect `prefers-reduced-motion`. The celebration animations should be checked for it (sign 67).
