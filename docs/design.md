@@ -73,6 +73,22 @@ UX rules (the ux-ui review agent checks these first):
 - **Map header and sheets.** The map header shows, in order, the logo, shell pill, Timeline, Medal, Gear and profile button ([#438](https://github.com/sredhu37/ripples/issues/438)). It has no progress pill; the map itself shows progress. The gear opens the Settings sheet, the medal icon the Medal sheet (the badges). A sheet is centred on tablet and desktop and a bottom sheet on phones; Escape, its Close button and a tap outside close it.
 - **Profile pictures.** The profile form's picture choices have no visible character names, but each button keeps its accessible name. Profile picker and family settings lists still show nicknames.
 
+## AI-slop ban list and Ripples exceptions
+
+Every screen, lesson text and badge is checked against [ai-slop-ban-list.md](ai-slop-ban-list.md) (70 signs) before building and before showing. Report "N of 70 fired". Most of the list targets marketing pages, so most signs cannot fire here (no pricing, logos, testimonials or stats).
+
+Exceptions, because this is a tool for one child aged 8 (drafted 19.12.2026, Sunny approves in the pull request):
+
+1. **Celebration moments only.** The `pop-in` scale overshoot (up to 1.12, 0.4 s or less) and the confetti float on a correct answer, a badge and the lesson celebration screen, including the ring pattern behind the celebration. Not on buttons, cards, hover or navigation. Sign 65 (bouncy easing) and signs 26 and 66 (decorative motion) are waived for these only, and they must respect `prefers-reduced-motion`.
+2. **Fredoka** as the rounded heading font. Chosen for a young reader and not a default of the sources. Signs 29 and 30 are waived for it.
+3. **Hard-stop gradients on progress bars** (`.dot-now` and the slider fills). They draw a fill level, not decoration. Sign 21 does not apply to them.
+
+Not exempt, and open for Sunny to decide (found by search, not changed here):
+
+- The modal scrim `backdrop-filter: blur(2px)` in `styles.css` (sign 24).
+- Uppercase labels in five CSS rules (sign 32).
+- Only 7 CSS files respect `prefers-reduced-motion`. The celebration animations should be checked for it (sign 67).
+
 ## Technology and hosting
 
 - React, TypeScript and Vite. Output is static files.
